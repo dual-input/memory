@@ -6,27 +6,24 @@ import { type MouseEvent, type ReactNode, useMemo, useState } from "react"
 
 import { progress, resting, waiting } from "../../src/find.ts"
 import { answer, from, isDropped, isMinor, isWork, list, type Memory, type Note, text } from "../../src/notes.ts"
-import { day, ICON, KindIcon, ONE, STATUS, Title, TYPE, TypeIcon, WAIT } from "./kinds.tsx"
+import { day, ICON, isOutside, KindIcon, ONE, STATUS, Title, TypeIcon, WAIT } from "./kinds.tsx"
 
 const CODE = "https://github.com/dual-input/dualinput"
 
 type Facts = [name: string, values: ReactNode[]][]
 
-/** What a note's header says about it, each with its name. */
+/** What a note's header says about it, each with its name, short of what `Context` says under its title. */
 export function factsOf(memory: Memory, note: Note, open: (to: Note) => void): Facts {
   const header = (field: string) => list(note.header[field])
   const links = (names: string[], of: Map<string, Note>) => names.flatMap((name) => of.get(name) ?? []).map((to) => <NoteLink key={to.file} note={to} open={open} />)
-  const item = note.kind === "item"
   const facts: Facts = [
     [isWork(note) ? "Status" : "Kind", [<WithIcon key="1" icon={<KindIcon note={note} />}>{isWork(note) ? (STATUS[text(note.header["status"])]?.name ?? "") : (ONE[note.kind] ?? note.kind)}</WithIcon>]],
-    ["Type", item ? [<WithIcon key="1" icon={<TypeIcon note={note} />}>{isMinor(note) ? `Minor ${text(note.header["type"])}` : (TYPE[text(note.header["type"])]?.name ?? "")}</WithIcon>] : []],
     ["Waits for", [...(waiting(memory, note).includes("testing") ? [<span key="testing">{WAIT["testing"]?.says.replace("Waits for s", "S")}</span>] : []), ...links(header("needs"), memory.notes)]],
     ["Project", links(header("project"), memory.notes)],
-    ["About", note.isPart ? [] : note.about.flatMap((name) => memory.parts.get(name) ?? []).map((part) => <WithIcon key={part.name} icon={<PartIcon />}><NoteLink note={part} open={open} /></WithIcon>)],
     ["Led to", links(header("led_to"), memory.notes)],
     ["Evidence", header("evidence")],
     ["Seen on", header("seen_on")],
-    ["Also called", header("also")],
+    ["Related words", header("also")],
     ["Commits", header("commits").map((hash) => <a key={hash} className="font-mono text-[12.5px] hover:text-primary hover:underline" href={`${CODE}/commit/${hash}`}>{hash}</a>)],
     [note.kind === "change" ? "Landed" : "Since", [day(note.date)]],
   ]
@@ -45,6 +42,49 @@ function WithIcon({ icon, children }: { icon: ReactNode; children: ReactNode }) 
 function PartIcon() {
   const Icon = ICON["overview"]
   return Icon ? <Icon aria-hidden className="size-3.5 shrink-0 text-faint" strokeWidth={1.75} /> : null
+}
+
+/** How a sentence goes from what an item is to the part it's in. */
+const TO: Record<string, string> = { bug: "Bug in", feature: "Feature for", question: "Question about", check: "Check on", upkeep: "Upkeep of" }
+
+/**
+ * What a note is about, as a sentence under its title, so a reader who opens one out of nowhere knows
+ * where they are before they read it. Dual Input's own parts come before the sim and the aircraft.
+ */
+function Context({ memory, note, open }: { memory: Memory; note: Note; open: (to: Note) => void }) {
+  const parts = note.about.toSorted((a, b) => Number(isOutside(a)) - Number(isOutside(b))).flatMap((name) => memory.parts.get(name) ?? [])
+  if (parts.length === 0) return null
+  const words = note.kind === "item" ? (TO[text(note.header["type"])] ?? "About") : note.kind === "change" ? "Change to" : "About"
+  return (
+    <p className="mt-4 flex gap-2 text-[14.5px] leading-6 text-muted">
+      {note.kind === "item" && <TypeIcon note={note} className="mt-1" />}
+      <span className="text-pretty">
+        {isMinor(note) ? `Minor ${words.toLowerCase()}` : words}{" "}
+        {parts.map((part, i) => (
+          <span key={part.name}>
+            {i > 0 && (i < parts.length - 1 ? ", " : parts.length > 2 ? ", and " : " and ")}
+            <PartLink part={part} open={open} />
+          </span>
+        ))}
+      </span>
+    </p>
+  )
+}
+
+/** A part's name in a sentence, with what it is on a card by it, so a reader who meets the name needn't leave. */
+function PartLink({ part, open }: { part: Note; open: (to: Note) => void }) {
+  const [near, setNear] = useState<Spot>()
+  return (
+    <>
+      <button type="button" onClick={() => open(part)} onMouseEnter={(event) => setNear(spotBy(event.currentTarget, part))} onMouseLeave={() => setNear(undefined)} className="group whitespace-nowrap font-medium text-foreground hover:text-primary">
+        <span className="ml-0.5 mr-1 inline-block align-[-2px] group-hover:[&_svg]:text-primary">
+          <PartIcon />
+        </span>
+        {text(part.header["name"])}
+      </button>
+      {near && <Near {...near} />}
+    </>
+  )
 }
 
 /** The parts a note is about, each a way to its page. */
@@ -70,14 +110,10 @@ export function Reading({ memory, note, open, facts, factsClass = "" }: { memory
       <h1 className="text-balance text-[22px] font-semibold leading-[1.32] tracking-[-0.017em] md:text-2xl md:leading-[1.3]">
         <Title>{note.isPart ? text(note.header["name"]) : note.title}</Title>
       </h1>
-      {note.isPart && !note.body && (
-        <p className="mt-2 text-pretty text-base leading-relaxed text-muted">
-          <Title>{note.title}</Title>
-        </p>
-      )}
+      {!note.isPart && note.kind !== "project" && <Context memory={memory} note={note} open={open} />}
       {!isWork(note) && isDropped(note) && <p className="mt-4 rounded-4xl bg-warning/12 px-3.5 py-2.5 text-[13.5px] text-warning">Dropped on {day(text(note.header["dropped"]))}, with nothing in its place.</p>}
       {facts.length > 0 && (
-        <dl className={`mt-5 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 text-[13px] ${factsClass}`}>
+        <dl className={`mt-4 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 text-[13px] ${factsClass}`}>
           {facts.map(([name, values]) => (
             <div key={name} className="contents">
               <dt className="text-faint">{name}</dt>
@@ -88,7 +124,7 @@ export function Reading({ memory, note, open, facts, factsClass = "" }: { memory
           ))}
         </dl>
       )}
-      {note.body && <Prose memory={memory} note={note} source={note.body} open={open} className={factsClass ? "mt-5" : "mt-7"} />}
+      {note.body && <Prose memory={memory} note={note} source={note.body} open={open} className="mt-4" />}
 
       {note.history.length > 0 && <History memory={memory} note={note} open={open} />}
       <Related title="Rests on" notes={basis} open={open} />
@@ -185,11 +221,40 @@ export function History({ memory, note, open }: { memory: Memory; note: Note; op
   )
 }
 
+interface Spot {
+  note: Note
+  x: number
+  y: number
+}
+
+const spotBy = (link: HTMLElement, note: Note): Spot => {
+  const box = link.getBoundingClientRect()
+  return { note, x: Math.max(8, Math.min(box.left, innerWidth - 340)), y: box.bottom + 8 }
+}
+
+/** What a link leads to, on a card below it: a note's question and answer, or a part's name and what it is. */
+function Near({ note, x, y }: Spot) {
+  const says = note.isPart ? note.title : answer(note)
+  return (
+    <span role="tooltip" style={{ left: x, top: y }} className="card pop-in pointer-events-none fixed z-40 flex w-80 origin-top-left gap-2.5 whitespace-normal px-3 py-2.5 text-[13px] font-normal leading-[1.45] text-foreground max-md:hidden">
+      <KindIcon note={note} className="mt-0.5" />
+      <span className="min-w-0">
+        <span className="font-medium">{note.isPart ? text(note.header["name"]) : <Title>{note.title}</Title>}</span>
+        {says && (
+          <span className="mt-0.5 block text-muted">
+            <Title>{says}</Title>
+          </span>
+        )}
+      </span>
+    </span>
+  )
+}
+
 const escaped = (source: string) => source.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;")
 
 /** A note's text. Its links to other notes open here, and any HTML in it shows as text, since anyone can send a note. */
 export function Prose({ memory, note, source, open, className }: { memory: Memory; note: Note; source: string; open: (to: Note) => void; className?: string }) {
-  const [near, setNear] = useState<{ note: Note; x: number; y: number }>()
+  const [near, setNear] = useState<Spot>()
   const html = useMemo(() => {
     const marked = new Marked({ gfm: true })
     marked.use({
@@ -223,25 +288,12 @@ export function Prose({ memory, note, source, open, className }: { memory: Memor
         onMouseOver={(event) => {
           const found = linked(event)
           if (!found?.to) return setNear(undefined)
-          const box = found.link.getBoundingClientRect()
-          setNear({ note: found.to, x: Math.min(box.left, innerWidth - 340), y: box.bottom + 8 })
+          setNear(spotBy(found.link, found.to))
         }}
         onMouseLeave={() => setNear(undefined)}
         dangerouslySetInnerHTML={{ __html: html }}
       />
-      {near && (
-        <div role="tooltip" style={{ left: near.x, top: near.y }} className="card pop-in pointer-events-none fixed z-40 flex w-80 origin-top-left gap-2.5 px-3 py-2.5 text-[13px] leading-[1.45] max-md:hidden">
-          <KindIcon note={near.note} className="mt-0.5" />
-          <span className="min-w-0">
-            <Title>{near.note.title}</Title>
-            {answer(near.note) && (
-              <span className="mt-0.5 block text-muted">
-                <Title>{answer(near.note)}</Title>
-              </span>
-            )}
-          </span>
-        </div>
-      )}
+      {near && <Near {...near} />}
     </>
   )
 }

@@ -8,7 +8,7 @@ import { items, projects } from "../../src/find.ts"
 import { isOpen, type Memory, type Note, text } from "../../src/notes.ts"
 import { Changes } from "./changes.tsx"
 import { Items } from "./items.tsx"
-import { Key, tops } from "./kinds.tsx"
+import { Key, OURS, OUTSIDE, tops } from "./kinds.tsx"
 import { Count, Glide, Room } from "./kit.tsx"
 import { useMemory, Written } from "./live.tsx"
 import { Overview } from "./overview.tsx"
@@ -111,7 +111,7 @@ export function App() {
           {VIEWS.map(({ view, name, icon }) => (
             <TabIcon key={view} icon={icon} name={name} on={!menu && at === view} onClick={() => go({ view, note: undefined })} />
           ))}
-          <TabIcon icon={BookOpen} name="Search and systems" on={menu || at.startsWith("part/")} onClick={() => setMenu(!menu)} />
+          <TabIcon icon={BookOpen} name="Search and parts" on={menu || at.startsWith("part/")} onClick={() => setMenu(!menu)} />
         </nav>
         <button type="button" aria-label="Close the menu" tabIndex={-1} className={`fixed inset-0 z-20 bg-black/50 transition-opacity duration-200 lg:hidden ${menu ? "" : "pointer-events-none opacity-0"}`} onClick={() => setMenu(false)} />
         <nav
@@ -140,8 +140,9 @@ export function App() {
               ))}
             </div>
             <div className="-mx-2.5 my-3 border-t border-hairline" />
+            <h2 className="px-2.5 pb-1.5 pt-1 text-xs text-faint">{OURS}</h2>
             <Tree memory={memory} parts={tops(memory, false)} at={place.view} go={go} />
-            <div className="-mx-2.5 my-3 border-t border-hairline" />
+            <h2 className="px-2.5 pb-1.5 pt-6 text-xs text-faint">{OUTSIDE}</h2>
             <Tree memory={memory} parts={tops(memory, true)} at={place.view} go={go} closed />
           </div>
           <div className="shrink-0 border-t border-hairline px-2.5 py-2.5">
@@ -212,7 +213,7 @@ function TabIcon({ icon: Icon, name, on, onClick }: { icon: LucideIcon; name: st
  */
 function Tree({ memory, parts, at, go, closed, deep }: { memory: Memory; parts: Note[]; at: string; go: (to: Partial<Place>) => void; closed?: boolean; deep?: boolean }) {
   return (
-    <ul className={deep ? "ml-[17px] border-l border-hairline pl-1.5" : `flex flex-col ${closed ? "gap-px" : "gap-4"}`}>
+    <ul className={deep ? "ml-[17px] border-l border-hairline pl-1.5" : "flex flex-col gap-px"}>
       {parts.map((part) => (
         <Branch key={part.name} memory={memory} part={part} at={at} go={go} closed={closed || deep} deep={deep} />
       ))}

@@ -7,7 +7,7 @@ import { useMemo } from "react"
 import { items, projects } from "../../src/find.ts"
 import { isMinor, type Memory, newest, type Note, text } from "../../src/notes.ts"
 import type { Place } from "./app.tsx"
-import { tops } from "./kinds.tsx"
+import { OURS, OUTSIDE, tops } from "./kinds.tsx"
 import { Area } from "./kit.tsx"
 import { ProjectCard } from "./projects.tsx"
 import { NoteRow, Opened, useArrows } from "./rows.tsx"
@@ -36,8 +36,8 @@ export function Overview({ memory, place, go, open }: { memory: Memory; place: P
           <p className="mt-2 text-pretty text-[15px] leading-relaxed text-muted">
             A shared cockpit for Microsoft Flight Simulator 2024: pilots on their own PCs fly one aircraft together. This is what we know about it: how it works, why it's built this way, what we found out about the sim, and what's open.
           </p>
-          <PartList title="Its systems" memory={memory} parts={tops(memory, false)} open={open} />
-          <PartList title="What it works with" memory={memory} parts={tops(memory, true)} open={open} />
+          <PartList title={OURS} memory={memory} parts={tops(memory, false)} open={open} />
+          <PartList title={OUTSIDE} memory={memory} parts={tops(memory, true)} open={open} />
         </div>
       </section>
 

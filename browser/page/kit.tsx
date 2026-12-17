@@ -107,7 +107,7 @@ export function Columns({ least, areas }: { least: number; areas: { key: string;
   return (
     <div ref={box} className="flex items-start gap-3">
       {columns.map(({ held }, i) => (
-        <div key={i} className="grid min-w-0 flex-1 gap-3">
+        <div key={i} className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)] gap-3">
           {held}
         </div>
       ))}

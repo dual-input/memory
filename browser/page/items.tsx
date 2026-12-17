@@ -250,12 +250,12 @@ function Row({ memory, by, apart, note, onPick }: Omit<Shown, "groups"> & { note
         type="button"
         data-item={note.name}
         onClick={() => onPick(note)}
-        className={`min-w-0 text-left text-[13.5px] leading-[1.45] after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary sm:truncate ${isQuiet(note) ? "text-muted" : ""}`}
+        className={`min-w-0 text-left text-[13.5px] leading-[1.45] after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary ${isQuiet(note) ? "text-muted" : ""}`}
       >
         <Title>{note.title}</Title>
       </button>
-      {apart && by !== "project" && <InProject memory={memory} note={note} className="max-sm:hidden" />}
-      <span className="truncate text-xs text-faint max-sm:hidden">{where.join(" · ")}</span>
+      {apart && by !== "project" && <InProject memory={memory} note={note} className="shrink-[99] max-sm:hidden" />}
+      <span className="shrink-[99] truncate text-xs text-faint max-sm:hidden">{where.join(" · ")}</span>
       <span className="ml-auto" />
       {by !== "waits" && <Waits memory={memory} note={note} />}
       <CopyIcon note={note} className="relative z-10 -my-1 hidden [@media(hover:hover)]:block" />

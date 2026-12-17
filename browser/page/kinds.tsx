@@ -84,7 +84,11 @@ export function plain(source: string): string {
 /** The sim and the aircraft, which Dual Input works with and isn't made of. */
 export const isOutside = (part: string) => /^(aircraft|sim)(\/|$)/.test(part)
 
-/** The top parts: Dual Input's own systems, or what it works with, the sim first. */
+/** What each of the two groups of parts is called, wherever it's listed. */
+export const OURS = "Parts of Dual Input"
+export const OUTSIDE = "What it works with"
+
+/** The top parts: Dual Input's own, or what it works with, the sim first. */
 export function tops(memory: Memory, outside: boolean): Note[] {
   const parts = memory.below().filter(({ name }) => isOutside(name) === outside)
   return outside ? parts.sort((a, b) => b.name.localeCompare(a.name)) : parts
