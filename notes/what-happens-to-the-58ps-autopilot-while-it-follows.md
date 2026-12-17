@@ -13,6 +13,7 @@ Its autopilot doesn't know.
 
 - Through the last 10s of following in heading and altitude hold, it held the aileron at 14.6% to 21.4% toward a bank the aircraft never reached.
 - As it was let go, the trim ran from -3.7% to +38.7% in one run and from -6.1% to -55.1% in another, within 0.5s. The bank reached 7° to 8°, and it was back on heading and level after about 9s, within 110 ft.
+- In a session the day before, the bank reached 16.0° and 23.8°, and the trim fell to -77% and -62% before it came back.
 - With the autopilot off, nothing moved.
 - It also happens behind a pilot whose aircraft moves: in the first flight with friends the trim ran to -91% within 0.5s of one handover.
 

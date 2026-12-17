@@ -12,7 +12,7 @@ code: [src/engines/sync-engine/src/runs.rs, src/engines/sync-engine/src/state.rs
 | A name with an expression, `K('X', Math.round(value * 16), 0)` | The same, with the expression worked out | Nothing |
 | `toggle: B('X_Toggle')` | One action with no value | Nothing |
 | `inc:` and `dec:` | One step at a time, the shorter way round when `wrap` is true | Nothing |
-| A function | Each `write()` it calls, in call order | Whatever it writes, since it runs anyway |
+| A function | Each `write()` it calls, in call order | Whatever it writes, since it runs anyway, though a catch-up skips the entry |
 | `none` | Nothing, ever | |
 
 **Where a value goes.**

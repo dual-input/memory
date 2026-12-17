@@ -1,8 +1,8 @@
 ---
-title: The 58P banks up to 8° and runs its trim for a few seconds after a handover with the autopilot engaged
+title: The 58P banks by itself, by 7° to 24°, and runs its trim for a few seconds after a handover with the autopilot engaged
 kind: item
 about: [aircraft/baron-58p, sync/engine/who-sends]
-date: 2026-11-19
+date: 2026-12-17
 type: bug
 state: later
 code: [src/engines/sync-engine/src/state.rs]
@@ -17,3 +17,7 @@ On the 58P that also means setting the flight director and the modes again, whic
 The probe that would try this, `experiments/areas/flight-model/p40-handover-autopilot/`, hasn't run in its latest form.
 
 The user kept it as a known limit on 2026-11-19.
+
+## History
+
+- 2026-12-17: It said up to 8°, from the probe of 2026-11-19 alone, and left out the two steeper banks of the session the day before.

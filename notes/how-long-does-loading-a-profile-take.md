@@ -12,7 +12,7 @@ A handler has 1ms.
 The load took 1,500µs, of which 200µs went on starting the runtime and 350µs on compiling 18 functions.
 State sync now starts a spare runtime ahead of the next load, and a function compiles at its first run.
 
-With 183 state entries and 41 events, the 58P's is our largest profile, so there's little room left for a bigger one.
+The 58P's profile has 183 state entries and 41 events, so one much bigger would pass the 1ms again (inference).
 
 ## History
 
