@@ -12,7 +12,10 @@
 //   before/     each new note as its writer left it
 //   reports/    what each checker changed, and what it couldn't confirm
 //
-// Read the reports, then copy the notes here yourself. Run again, it goes on where it stopped.
+//   missing.md  what old pages say that no note does, from `missing`
+//
+// Read the reports, then copy the notes here yourself. Run again, it goes on where it stopped. Before old pages
+// go, `missing` has another agent look for what would be lost with them.
 
 import { execFileSync, spawn } from "node:child_process"
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:fs"
@@ -36,19 +39,11 @@ interface Batch {
 
 export async function write(folder: string): Promise<number> {
   const at = (...names: string[]) => path.join(path.resolve(folder), ...names)
-  const code = checkouts()[0]
-  if (!code) throw new Error("the agents read Dual Input's code, so it has to be checked out beside the memory")
   if (!existsSync(at("list.md"))) throw new Error(`${at("list.md")} isn't there. src/write.ts says what goes in it`)
   const batches = batchesIn(readFileSync(at("list.md"), "utf8"))
   if (batches.length === 0) throw new Error("list.md names no note, as `- notes/findings/its-name.md: ...`")
 
-  if (!existsSync(at("sources"))) {
-    mkdirSync(at("sources"), { recursive: true })
-    execFileSync("git", ["archive", "-o", at("sources.tar"), "main", "--", ...SOURCES], { cwd: code })
-    execFileSync("tar", ["-xf", at("sources.tar"), "-C", at("sources")])
-    rmSync(at("sources.tar"))
-  }
-  if (!existsSync(at("memory"))) for (const part of ["README.md", "parts", "notes"]) cpSync(path.join(ROOT, part), at("memory", part), { recursive: true })
+  gather(at())
   for (const made of ["before", "reports"]) mkdirSync(at(made), { recursive: true })
 
   const system = `# Who reads the project memory\n\n${readers()}`
@@ -75,6 +70,30 @@ export async function write(folder: string): Promise<number> {
   const unchecked = batches.filter((_batch, i) => !existsSync(at("reports", `${i + 1}.md`)))
   console.log(unchecked.length > 0 ? `\nNot checked: ${unchecked.map(({ name }) => name).join(", ")}. Run this again for them.` : `\nAll written and checked. Read ${at("reports")}, then copy the notes from ${at("memory")}.`)
   return unchecked.length > 0 ? 1 : 0
+}
+
+/** Looks for what old pages say that no note does, with the memory as it is here now, and writes missing.md. */
+export async function missing(folder: string, pages: string[]): Promise<number> {
+  const at = path.resolve(folder)
+  rmSync(path.join(at, "memory"), { recursive: true, force: true })
+  gather(at)
+  for (const page of pages) if (!existsSync(path.join(at, "sources", page))) throw new Error(`${page} isn't in the folder's sources`)
+  console.log(await agent("missing", comparing(pages), `# Who reads the project memory\n\n${readers()}`, at))
+  return existsSync(path.join(at, "missing.md")) ? 0 : 1
+}
+
+/** Puts Dual Input's files and the memory in the agents' folder, unless they're there. */
+function gather(folder: string): void {
+  const at = (...names: string[]) => path.join(folder, ...names)
+  const code = checkouts()[0]
+  if (!code) throw new Error("the agents read Dual Input's code, so it has to be checked out beside the memory")
+  if (!existsSync(at("sources"))) {
+    mkdirSync(at("sources"), { recursive: true })
+    execFileSync("git", ["archive", "-o", at("sources.tar"), "main", "--", ...SOURCES], { cwd: code })
+    execFileSync("tar", ["-xf", at("sources.tar"), "-C", at("sources")])
+    rmSync(at("sources.tar"))
+  }
+  if (!existsSync(at("memory"))) for (const part of ["README.md", "parts", "notes"]) cpSync(path.join(ROOT, part), at("memory", part), { recursive: true })
 }
 
 export function batchesIn(list: string): Batch[] {
@@ -120,6 +139,24 @@ Find out whether what they say is true, and correct what isn't, in the files. ${
 - The texts are public: take out a person's name, a PC's name, a home folder, and anything from a private record.
 
 Then write reports/${number}.md: for each file, what was wrong, quoted, with the file and line that shows it and what you changed it to, and what you couldn't confirm. Reply with one line when it's written.`
+
+const comparing = (pages: string[]) => `${ABOUT}
+
+Notes have replaced these old pages, which are about to be deleted:
+
+${pages.map((page) => `- ${page}`).join("\n")}
+
+${where()} Read all of those pages, and all the notes on what they're about, with the parts they're in. Then find what would be lost: anything on the pages that still holds today, that someone working on Dual Input could need, and that neither a note nor a comment in the code says. Check against the code that it still holds before you list it. Facts about the sim or an aircraft count too, wherever in memory/ they'd go.
+
+It isn't lost, so leave it out, when it's only:
+
+- a plan for what's built now, or what a design changed in other documents
+- a list of test cases that the tests have, or a budget that a test or bench checks
+- how something used to work, or what a page used to say
+- the same thing in other words, or in more detail than anyone would look for
+- about something the pages share with a part of Dual Input that has no notes yet
+
+Write missing.md: for each thing, what it is in a sentence or two, where the old page says it (file and line), where in the code it shows or why you trust it, and which note it belongs in, or the question a new note would answer. The ones that matter most first. If there's little or nothing, say so. A short list you're sure of beats a long one. Reply with one line when it's written.`
 
 /** Runs one agent in the folder, which can read and write files there and nothing else, and says how it went. */
 function agent(name: string, prompt: string, system: string, cwd: string): Promise<string> {

@@ -13,4 +13,5 @@ Each piece adds a line below when it lands, with its new notes and anything wort
 
 ## To look over
 
+- **Sync's old pages**, 2026-12-17: [What sets the 58P's mixture?](../findings/what-sets-the-58ps-mixture.md), [Which autopilot events does the 58P take?](../findings/which-autopilot-events-does-the-58p-take.md), and a paragraph each in [How is a write checked?](../how-it-works/how-is-a-write-checked.md) and [How long does an aircraft restore its switches?](../findings/how-long-does-an-aircraft-restore-its-switches.md) That the aircraft copies its mixture over the sim's was read in its files, and nobody has tried the write.
 - **What profiles taught us about aircraft**, 2026-12-17, one note so far, from trying out the way of working: [Why does a switch spring back after it's set from outside?](../findings/why-does-a-switch-spring-back-after-its-set-from-outside.md) It couldn't say how the magneto key's START failed to sync, since nobody wrote that down.

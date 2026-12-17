@@ -59,9 +59,9 @@ The same push may have added to the roll in the first flight. Nobody has separat
 
 ## Where to check
 
-- The replays: `record/areas/sync/results/2026-11-16-flight-with-friends-replayed-writes.txt`
+- The replays: `experiments/areas/sync/results/2026-11-16-flight-with-friends-replayed-writes.txt`
 - The tests of 2026-11-17: `p31-handover-*` and `p32-presets-*` in `experiments/areas/sync/results/`
-- The fix in the sim: `record/areas/sync/results/2026-11-18-stage-14b-session-in-the-sim.txt`
+- The fix in the sim: `experiments/areas/sync/results/2026-11-18-stage-14b-session-in-the-sim.txt`
 - The runs of 2026-11-19: `p40-handover-autopilot-2026-11-19-*` in `experiments/areas/flight-model/results/`
 
 ## History

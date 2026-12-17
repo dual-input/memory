@@ -57,6 +57,11 @@ The check only knows what the control reads. If a profile sets a switch but not 
 
 It can also be too strict: a control that takes longer than 1.5 seconds to read its new value is reported even though it gets there.
 
+A pilot's hardware can also undo a write, if it keeps sending its own position. In a test on the 58P on 2026-11-17, it put the gear handle and the parking brake back between writes, and the sim had bound that hardware by itself (`experiments/areas/sync/results/p31-handover-2026-11-17-17-57-21.txt`). By the code, what follows depends on when the control goes back:
+
+- **Before the new value is read,** the write is reported as failed, as if the aircraft had ignored it.
+- **After it's read,** the check passes. The hardware's position then counts as the pilot's own change, and goes to the crew if the control is shared and this PC isn't catching up.
+
 ## In the code
 
 `check` in `src/engines/sync-engine/src/state.rs` closes the wait, and `reading` in the same file does the matching. The 1.5 seconds is `CHECK` in `lib.rs` beside it. The log line comes from `src/features/state-sync/core/src/carry.rs`, and the card from `notices.rs` beside it.

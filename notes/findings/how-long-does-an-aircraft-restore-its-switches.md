@@ -11,6 +11,8 @@ Up to about 12 seconds after the pilot clicks Ready to fly, the button that ends
 
 Many aircraft move their own switches after loading, often to put them back as they were last left. Dual Input can't tell such a move from a pilot's, so it has to wait until they stop.
 
+The sim can do the restoring. An aircraft can list its own `L:` variables under `[LocalVars]` in its `systems.cfg`. The sim saves them to a `state.cfg` file when a flight ends, and sets them again the next time the aircraft is used ([SDK documentation](https://docs.flightsimulator.com/msfs2024/retail/content-configuration/cfg-files/systems.cfg/)). The Baron lists 40. The list shows which variables may move by themselves after a load, but an aircraft's own code can restore more. We haven't tested this, and [developers have reported](https://devsupport.flightsimulator.com/t/persistent-local-vars-localvars-in-system-cfg-not-working-on-msfs2024/17492) that it fails on some MSFS 2024 builds (unverified).
+
 ## What was measured
 
 On 2026-10-05, in MSFS 2024, each aircraft was loaded parked and left untouched for 2 minutes. The test read a list of standard switches and settings every frame, and followed a few of each aircraft's own:

@@ -43,6 +43,6 @@ The likely reason for the lost commands is that a second 1 changes nothing while
 
 ## Where to check
 
-The results are in `experiments/areas/sync/results/`: `p02-stepped-writes-2026-10-05-19-37-47.txt` for the barometer and `p04-a350-heading-2026-10-05-20-04-47.txt` for the heading. The test of 2026-11-09 is in `record/areas/sync/results/2026-11-09-stage-14-session-reruns.txt`.
+The results are in `experiments/areas/sync/results/`: `p02-stepped-writes-2026-10-05-19-37-47.txt` for the barometer and `p04-a350-heading-2026-10-05-20-04-47.txt` for the heading. The test of 2026-11-09 is in `experiments/areas/sync/results/2026-11-09-stage-14-session-reruns.txt`.
 
 [What does each form of write send?](../how-it-works/what-does-each-form-of-write-send.md) explains how steps and their pace work.

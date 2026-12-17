@@ -50,7 +50,7 @@ The fix is covered by engine tests that run without the sim, such as `a_reading_
 
 It waits until the last press has gone. A code review the same day found that a newer value used to cut the presses short while counting from where they would have ended. Going to 2 and then quickly to 0 would have left the clock on 2. This was found by reading the code, not measured.
 
-The raw readings are in `record/areas/sync/results/2026-12-02-clock-middle-mode.txt`.
+The raw readings are in `experiments/areas/sync/results/2026-12-02-clock-middle-mode.txt`.
 
 ## History
 

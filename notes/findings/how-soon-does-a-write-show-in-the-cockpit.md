@@ -65,4 +65,4 @@ The Baron's times fall into two tight groups. That may come from how often the t
 - Simple values: the `show` lines in `experiments/areas/sync/results/p01-guided-load-2026-10-05-*.txt`, from `p01-guided-load.mjs`. The one ending in `16-45-26` is an earlier load that isn't among the 10.
 - The Fenix: `p02-stepped-writes-2026-10-05-*.txt`, in the same folder
 - The autopilot and the heading bug in calculator code: `p33-frame-order-2026-11-19-19-17-58.txt`, in the same folder
-- Through Dual Input: `2026-11-09-stage-14-session-reruns.txt` and `2026-11-18-stage-14b-session-in-the-sim.txt`, in `record/areas/sync/results/`
+- Through Dual Input: `2026-11-09-stage-14-session-reruns.txt` and `2026-11-18-stage-14b-session-in-the-sim.txt`, in `experiments/areas/sync/results/`

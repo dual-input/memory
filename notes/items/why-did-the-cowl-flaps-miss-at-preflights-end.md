@@ -16,4 +16,4 @@ Each cowl flap was written twice more in the same flight, and those writes lande
 
 The profile sets them with the key events `K:COWLFLAP1_SET` and `K:COWLFLAP2_SET`. Since 2026-11-27, key events [reach the sim another way](../decisions/why-do-events-and-presets-go-as-calculator-code.md), so first see whether it still happens: end preflight with the pilot flying's cowl flaps open and the other pilot's closed.
 
-The readings are in `record/areas/sync/results/2026-11-16-flight-with-friends-replayed-writes.txt`, in Dual Input's repository.
+The readings are in `experiments/areas/sync/results/2026-11-16-flight-with-friends-replayed-writes.txt`, in Dual Input's repository.

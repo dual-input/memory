@@ -19,9 +19,11 @@ It's a KFC 150, which is the [sim's own autopilot](../sim/autopilot.md) behind t
 - [What does the 58P's heading bug round to?](../../notes/findings/what-does-the-58ps-heading-bug-round-to.md)
 - [When does a write wait?](../../notes/how-it-works/when-does-a-write-wait.md) Its altitude hold and vertical speed mode are the example.
 - [How soon does the sim show an autopilot event's effect?](../../notes/findings/how-soon-does-the-sim-show-an-autopilot-events-effect.md)
+- [Which autopilot events does the 58P take?](../../notes/findings/which-autopilot-events-does-the-58p-take.md) Separate on and off events for most of its modes.
 
 ## Its controls and profile
 
+- [What sets the 58P's mixture?](../../notes/findings/what-sets-the-58ps-mixture.md) Its own variables, which overwrite the sim's.
 - [Why does fsVarsBVarCall jam an input event?](../../notes/findings/why-does-fsvarsbvarcall-jam-an-input-event.md) Found on four of the 58P's controls.
 - [How long does loading a profile take?](../../notes/findings/how-long-does-loading-a-profile-take.md) The 58P's takes about a millisecond.
 

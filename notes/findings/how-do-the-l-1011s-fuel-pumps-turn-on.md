@@ -53,6 +53,6 @@ The first run wasn't meant to leave the message out. Dual Input sent it through 
 
 ## Where to check
 
-- The run of 2026-11-09: `record/areas/sync/results/2026-11-09-stage-14-session-reruns.txt`
-- The run of 2026-11-10: `record/areas/sync/results/2026-11-10-stage-14-h-retest.txt`
+- The run of 2026-11-09: `experiments/areas/sync/results/2026-11-09-stage-14-session-reruns.txt`
+- The run of 2026-11-10: `experiments/areas/sync/results/2026-11-10-stage-14-h-retest.txt`
 - In the aircraft's package: `L1011_COCKPIT.behavior.xml` for the click, and `L1011_ENGINEER_PANEL.js` for the script

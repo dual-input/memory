@@ -37,4 +37,4 @@ Only these two lights were tested. Knobs work differently again: [How does the F
 ## Where to check
 
 - 2026-10-05: `experiments/areas/sync/results/p02-stepped-writes-2026-10-05-19-37-47.txt`
-- 2026-11-09, with both the failed and the passing profile: `record/areas/sync/results/2026-11-09-stage-14-session-reruns.txt`
+- 2026-11-09, with both the failed and the passing profile: `experiments/areas/sync/results/2026-11-09-stage-14-session-reruns.txt`

@@ -2,20 +2,6 @@
 name: Sync
 also: [cockpit sync]
 date: 2026-12-17
-replaces:
-  - record/areas/sync/02-live-sync.md
-  - record/areas/sync/03-catch-up.md
-  - record/areas/sync/04-order-and-recovery.md
-  - record/areas/sync/05-units.md
-  - record/areas/sync/log.md
-  - record/decisions/039-cut-link-replays-others-late-join.md
-  - record/decisions/040-catch-up-first-final-value-order.md
-  - record/decisions/041-core-crash-comes-back-as-late-joiner.md
-  - record/decisions/042-vector-clock-records-what-applied.md
-  - record/decisions/043-driven-entries-and-putting-back.md
-  - record/decisions/048-settled-30s-after-ready-to-fly.md
-  - record/decisions/061-catch-up-order-kept-in-memory.md
-  - record/decisions/064-write-function-at-limit-stops-its-entry.md
 ---
 
 Sync keeps the crew's cockpits the same: when one pilot moves a switch, knob, or lever, it also moves in every other cockpit. Each pilot runs their own copy of the aircraft in their own simulator, so without Sync, a switch flipped in one would stay where it was in the others.

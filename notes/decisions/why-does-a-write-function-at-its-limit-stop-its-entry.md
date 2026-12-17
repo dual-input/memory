@@ -35,7 +35,7 @@ A working script is very unlikely to be stopped by mistake. The time limit count
 
 A script that throws an error loses only that write, since it ends at once and holds nothing up.
 
-The limits are `CHECKS` and `MEMORY` in `src/engines/sandbox/src/lib.rs`. The test is `a_write_function_stuck_in_a_loop_stops_its_entry`, in the sync engine's `tests/engine.rs`. Decision 064 in the project's record has the original reasoning.
+The limits are `CHECKS` and `MEMORY` in `src/engines/sandbox/src/lib.rs`. The test is `a_write_function_stuck_in_a_loop_stops_its_entry`, in the sync engine's `tests/engine.rs`.
 
 ## History
 

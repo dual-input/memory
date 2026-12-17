@@ -7,7 +7,7 @@ status: now
 
 Before this memory, we wrote everything about Dual Input down in `record/`, a folder in its main repository. It grew to about 890,000 words of designs, plans, decisions, and test logs, and nobody can tell from a page whether it still holds. This project moves what does into the memory, a part at a time.
 
-It's done when `record/` is gone and nothing links to it. Today, 578 files of Dual Input's code do.
+It's done when `record/` is gone and nothing links to it. When we started, 578 files of Dual Input's code did.
 
 Sync moved first, with what we knew about the sim and the aircraft along the way. The rest goes in 25 pieces. Each is small enough to finish in one sitting, so the work can stop after any of them.
 
@@ -46,11 +46,12 @@ What profile authors and their AI tools need comes first, since they're Dual Inp
 1. **List the notes.** Read everything the old pages say about it, and write down the questions someone would ask today. Each becomes a note.
 2. **Have them written.** Put the list in a folder outside any repository, and run `node memory.ts write <folder>`. It gives fresh agents the old pages, the code, and who reads the notes, and nothing about how to write. We tried writing with guidelines and without, and the notes written without them opened more clearly.
 3. **Have them checked.** The same command then has other agents check every claim against the code and the test results. When sync moved, the check corrected 184 mistakes, and 110 of them had come in with the rewriting, so no piece skips this. Read the reports, and look into whatever a checker couldn't confirm.
-4. **Take out the links.** A comment in the code keeps its reason and loses its link, since an agent that opens the file is shown its notes anyway. Each docs page also lists the files it was written from, under `sources` at its top, so a change to one of them leads to the page. 36 pages list old pages there, and the docs' build fails on a file that's gone, so name the note in its place, by its address on GitHub.
-5. **Move the raw test results** to `experiments/`, where the others are.
-6. **Delete the old pages.** A page that several pieces share, such as a log, loses what moved, and goes once it's empty.
-7. **Say what's new** in [Look over the notes that moved](../items/look-over-the-notes-that-moved.md), with anything you weren't sure about. The user reads the notes when they have time, not before each piece, so don't wait for them.
-8. **Land it.** Dual Input's side goes on its local `main`, and out when the user says. Push the memory after each piece, which also updates the website. The user said yes to that on 2026-12-17.
+4. **Look for what's missing.** `node memory.ts missing <folder> <old page>...` has another agent compare the pages with the notes. On sync's pages it found four facts about the sim and an aircraft that no note had. Write those too, or say in the item why one stays behind.
+5. **Take out the links.** A comment in the code keeps its reason and loses its link, since an agent that opens the file is shown its notes anyway. `node tools/unlink-record.mjs` in Dual Input's repository does nearly all of it. Each docs page also lists the files it was written from, under `sources` at its top, so a change to one of them leads to the page. 36 pages list old pages there, and the docs' build fails on a file that's gone, so name the note in its place, by its address on GitHub.
+6. **Move the raw test results** to `experiments/`, where the others are.
+7. **Delete the old pages.** A page that several pieces share, such as a log, loses what moved, and goes once it's empty.
+8. **Say what's new** in [Look over the notes that moved](../items/look-over-the-notes-that-moved.md), with anything you weren't sure about. The user reads the notes when they have time, not before each piece, so don't wait for them.
+9. **Land it.** Run `node tools/check.ts` first: the messages' generated files change with the comments. Dual Input's side goes on its local `main`, and out when the user says. Push the memory after each piece, which also updates the website. The user said yes to that on 2026-12-17.
 
 The old pages stay in Git, and for the first months also in a copy beside the checkouts on the user's PC, in `dualinput-record`. Search it when you suspect something was missed or moved wrong. It's as `record/` was on 2026-12-17, so never take it for what holds now.
 

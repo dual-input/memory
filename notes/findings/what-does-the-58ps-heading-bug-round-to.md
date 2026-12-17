@@ -42,8 +42,8 @@ Whether other aircraft round the same way. The preset comes from a template that
 
 ## Where to check
 
-- The readings of 2026-11-18: `record/areas/sync/results/2026-11-18-stage-14b-session-in-the-sim.txt`
-- The 1° reading, from the first flight with friends: `record/areas/sync/results/2026-11-16-flight-with-friends-replayed-writes.txt`
+- The readings of 2026-11-18: `experiments/areas/sync/results/2026-11-18-stage-14b-session-in-the-sim.txt`
+- The 1° reading, from the first flight with friends: `experiments/areas/sync/results/2026-11-16-flight-with-friends-replayed-writes.txt`
 - The sim's own event: `experiments/areas/sync/results/p31-heading-bug-from-a-panel-2026-11-17.txt`
 - The sim's template: `Instrument_Subtemplates.xml`, in the MSFS 2024 SDK (read in version 1.8.1)
 
