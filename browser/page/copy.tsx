@@ -58,7 +58,7 @@ export function CopyIcon({ note, className }: { note: Note; className: string })
   const [said, press] = useCopy(note)
   const [Icon, color, words] = LOOK[said ?? ""] ?? [Sparkles, "", "Copy prompt"]
   return (
-    <span className={`${className} rounded-2xl ${said ? "" : "opacity-0 focus-within:opacity-100 group-hover:opacity-100"}`}>
+    <span data-said={said} className={`prompt ${className} rounded-2xl ${said ? "" : "opacity-0 focus-within:opacity-100 group-hover:opacity-100"}`}>
       <button type="button" onClick={press} aria-label={words} title={words} className="grid size-7 place-items-center rounded-2xl text-muted hover:bg-hover hover:text-foreground">
         <Icon key={said} className={`size-3.5 ${color} ${said ? "zoom-in" : ""}`} strokeWidth={said ? 2.25 : 1.75} />
       </button>

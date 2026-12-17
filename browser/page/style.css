@@ -151,6 +151,15 @@ dialog.leaving::backdrop { animation: fade-out 100ms ease-in forwards; }
 .turn-in { animation: turn-in 170ms ease-out; }
 .grow { transform-origin: left; transition: width 400ms ease-out; animation: grow 500ms cubic-bezier(0.2, 0, 0, 1) 150ms backwards; }
 .opening { animation: opening 150ms; }
+/* The prompt button takes no room in its row until the row is pointed at. Then what's at the row's end
+   slides out of its way, and the rest fades under it, so no name ever wraps or moves. */
+@media (hover: hover) {
+  .row .slides { transition: translate 140ms cubic-bezier(0.1, 0.8, 0.2, 1); }
+  .row:is(:hover, :has(.prompt:is([data-said], :focus-within))) {
+    .slides { translate: -1.75rem 0; }
+    .fades { mask-image: linear-gradient(to left, transparent 1.5rem, #000 3.25rem); }
+  }
+}
 /* A note an agent wrote while the page was open. */
 .lit { animation: lit 2.6s ease-out; }
 

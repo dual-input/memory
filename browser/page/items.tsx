@@ -241,24 +241,29 @@ function Rows({ groups, ...shared }: Shown) {
 function Row({ memory, by, apart, note, onPick }: Omit<Shown, "groups"> & { note: Note }) {
   const where = whereOf(memory, note, by)
   return (
-    <li className="group relative flex min-h-8 items-center gap-2.5 rounded-2xl px-2.5 py-1 hover:bg-hover">
+    <li className="row group relative flex min-h-8 items-center gap-2.5 rounded-2xl px-2.5 py-1 hover:bg-hover">
       <JustWritten note={note} />
       {by !== "status" && <KindIcon note={note} />}
       {by !== "type" && <TypeIcon note={note} className={isQuiet(note) ? "opacity-60" : ""} />}
       {/* The button covers the row, and what can be pressed on its own sits above it. */}
-      <button
-        type="button"
-        data-item={note.name}
-        onClick={() => onPick(note)}
-        className={`min-w-0 text-left text-[13.5px] leading-[1.45] after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary ${isQuiet(note) ? "text-muted" : ""}`}
-      >
-        <Title>{note.title}</Title>
-      </button>
-      {apart && by !== "project" && <InProject memory={memory} note={note} className="shrink-[99] max-sm:hidden" />}
-      <span className="shrink-[99] truncate text-xs text-faint max-sm:hidden">{where.join(" · ")}</span>
-      <span className="ml-auto" />
-      {by !== "waits" && <Waits memory={memory} note={note} />}
-      <CopyIcon note={note} className="relative z-10 -my-1 hidden [@media(hover:hover)]:block" />
+      <span className="fades flex min-w-0 flex-1 items-center gap-2.5">
+        <button
+          type="button"
+          data-item={note.name}
+          onClick={() => onPick(note)}
+          className={`min-w-0 text-left text-[13.5px] leading-[1.45] after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary ${isQuiet(note) ? "text-muted" : ""}`}
+        >
+          <Title>{note.title}</Title>
+        </button>
+        {apart && by !== "project" && <InProject memory={memory} note={note} className="shrink-[99] max-sm:hidden" />}
+        <span className="shrink-[99] truncate text-xs text-faint max-sm:hidden">{where.join(" · ")}</span>
+      </span>
+      {by !== "waits" && waiting(memory, note).length > 0 && (
+        <span className="slides relative z-10 flex gap-2.5">
+          <Waits memory={memory} note={note} />
+        </span>
+      )}
+      <CopyIcon note={note} className="absolute right-1.5 top-1/2 z-10 hidden -translate-y-1/2 [@media(hover:hover)]:block" />
     </li>
   )
 }
