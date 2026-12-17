@@ -20,6 +20,7 @@ Each lever still has the value it had before every event that followed.
 None of these applies until the whole replay has arrived, since a later one can't be ruled out before.
 
 **Meanwhile** the returning pilot can't take control, their displays are locked, and the banner says they're catching up.
+What they move in the cockpit is sent as usual, though [the banner says otherwise](a-pilots-moves-during-a-replay-are-sent-not-reset.md).
 
 A link that comes up for a new member or a restarted core brings no replay.
 Those [catch up](how-does-a-catch-up-run.md) instead.

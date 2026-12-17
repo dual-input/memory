@@ -258,7 +258,7 @@ function rows(memory: Memory, notes: Note[], within?: Note): string {
       const where = note.isPart ? [] : note.about.filter((name) => name !== within?.name).map((name) => partName(memory, name))
       const state = note.kind === "item" ? `<span class="state">${esc(text(note.header["state"]))}</span> ` : isDropped(note) ? '<span class="state">dropped</span> ' : ""
       return `<li class="${slug(note.kind)}"><a href="${hrefOf(note)}">${note.isPart ? esc(shown(note)) : inline(note.title)}</a>
-      <small><span class="kind ${slug(note.kind)}">${esc(note.kind)}</span> ${state}${esc(day(note.date))}${where.length > 0 ? ` · ${where.map(esc).join(", ")}` : ""}</small></li>`
+      <small><span class="kind ${slug(note.kind)}">${esc(note.kind === "item" ? text(note.header["type"]) : note.kind)}</span> ${state}${esc(day(note.date))}${where.length > 0 ? ` · ${where.map(esc).join(", ")}` : ""}</small></li>`
     })
     .join("")}</ul>`
 }
