@@ -1,0 +1,7 @@
+# Without this, Cloudflare names no encoding, and some tools then read a degree sign as two letters.
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+/parts/*
+  Content-Type: text/markdown; charset=utf-8
+/notes/*
+  Content-Type: text/markdown; charset=utf-8

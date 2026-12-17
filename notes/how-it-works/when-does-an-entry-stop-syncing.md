@@ -12,7 +12,7 @@ There are three reasons:
 | Reason | What happened |
 | --- | --- |
 | The aircraft drives it | For at least 30 seconds, this PC's own sim changed or fired it at least once in every 3 seconds, and another PC's change to it arrived in that time. [Why that stops it](../decisions/why-does-an-entry-the-aircraft-drives-stop-syncing.md) |
-| Its write function hit a limit | The script that sets the control ran too long, about 100ms, or used up its 64 MB of memory. [Why that stops it](../decisions/why-does-a-write-function-at-its-limit-stop-its-entry.md) |
+| Its write function hit a limit | The script that sets the control did more work than a script may, or the profile's scripts together reached 64 MB of memory. A script that never ends gets there in about 100ms on our development PC. [Why that stops it](../decisions/why-does-a-write-function-at-its-limit-stop-its-entry.md) |
 | Its write function doesn't compile | This shows the first time the function runs. The tool that builds profiles refuses such a function, so it should never reach a pilot |
 
 The first reason never applies to an entry only the pilot flying may change, such as an engine lever. It also counts nothing until preflight has ended. The 3-second windows run back to back from the first change, and the stop comes with a change in the 11th, 30 to 33 seconds after the first, or later if the other PC's change comes later.
