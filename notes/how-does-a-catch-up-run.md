@@ -51,4 +51,4 @@ It's built as a list of steps so later ones can follow, and it has one step, sta
 ## History
 
 - 2026-11-10: State sync could answer the moment its profile loaded, before any watch had read, so a catch-up asked just before the load came back with almost nothing.
-- 2026-11-09: A write that waited for a first reading held the catch-up open. Six `instrument()` entries no panel could read held one open forever, and with it everything that PC sent.
+- 2026-11-09: A write that waited for a first reading held the catch-up open. Six `instrument()` entries no panel could read held one open for good, and nothing that pilot did reached the crew.
