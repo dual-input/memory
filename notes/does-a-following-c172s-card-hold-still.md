@@ -1,12 +1,14 @@
 ---
-title: Check whether a following C172's heading card holds still while we write its heading
+title: Does a following C172's heading card hold still?
 kind: item
 about: [aircraft/c172, sync/engine/readings]
 date: 2026-11-30
 type: check
-state: new
-needs: [sim]
+status: new
+needs: [testing]
 ---
+
+Check whether it holds still while we write the aircraft's heading.
 
 Cold and dark, the card stayed put while the heading moved, so the drift changed by as much.
 A following card that does the same would be put back at each step of the pilot flying's turn.

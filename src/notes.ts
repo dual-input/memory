@@ -3,20 +3,17 @@
 // A note is a Markdown file in notes/, named for the question it answers. A part is a Markdown
 // file in parts/, whose path is the part's name, so parts/sync/engine.md is the part `sync/engine`.
 
-import { existsSync, readdirSync, readFileSync } from "node:fs"
-import path from "node:path"
-import { fileURLToPath } from "node:url"
+//
+// It touches no disk, since the browser's page runs it as it is. load.ts reads the files.
 
-export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
-
-export const KINDS = ["overview", "how it works", "decision", "finding", "item", "change"] as const
+export const KINDS = ["overview", "how it works", "decision", "finding", "project", "item", "change"] as const
 export type Kind = (typeof KINDS)[number]
 
-export const STATES = ["new", "later", "next", "now", "done", "dropped"] as const
+export const STATUSES = ["new", "later", "next", "now", "done", "dropped"] as const
 export const TYPES = ["feature", "bug", "upkeep", "question", "check"] as const
 export const EVIDENCE = ["measured", "read in files", "documented", "unverified"] as const
-/** What an item can wait for besides another item. */
-export const WAITS = { sim: "the sim", crew: "a crew member" } as const
+/** What an item can wait for besides another item. Testing is whatever takes a person: the sim, a second pilot, another PC. */
+export const WAITS = { testing: "testing" } as const
 
 export type Field = string | string[]
 
@@ -81,7 +78,7 @@ export class Memory {
 
 /** The notes a header names by field, such as a decision's findings. */
 export function named(note: Note): string[] {
-  return ["rests_on", "part_of", "needs", "led_to"].flatMap((field) => list(note.header[field])).filter((name) => !(name in WAITS))
+  return ["rests_on", "project", "needs", "led_to"].flatMap((field) => list(note.header[field])).filter((name) => !(name in WAITS))
 }
 
 export function parentOf(part: string): string | undefined {
@@ -97,38 +94,34 @@ export function text(field: Field | undefined): string {
   return typeof field === "string" ? field : ""
 }
 
-/** Whether the note's answer holds no more: an item dropped, or any other note marked so. */
+/** Whether the note is about work, which has a status, where any other note has an answer. */
+export function isWork(note: Note): boolean {
+  return note.kind === "item" || note.kind === "project"
+}
+
+/** Whether the note's answer holds no more: work that was dropped, or any other note marked so. */
 export function isDropped(note: Note): boolean {
-  return note.kind === "item" ? note.header["state"] === "dropped" : "dropped" in note.header
+  return isWork(note) ? note.header["status"] === "dropped" : "dropped" in note.header
 }
 
 export function isOpen(note: Note): boolean {
-  return note.kind === "item" && !["done", "dropped"].includes(text(note.header["state"]))
+  return isWork(note) && !["done", "dropped"].includes(text(note.header["status"]))
+}
+
+/** Whether an item is one no pilot would miss if it were never done. */
+export function isMinor(note: Note): boolean {
+  return note.header["minor"] === "true"
 }
 
 /** A note's title as every list shows it, with what a reader must not miss beside it. */
 export function marked(note: Note): string {
-  if (note.kind === "item") return `${note.title} [${text(note.header["state"]) || "no state"}]`
+  if (isWork(note)) return `${note.title} [${text(note.header["status"]) || "no status"}${isMinor(note) ? ", minor" : ""}]`
   return isDropped(note) ? `${note.title} [dropped]` : note.title
 }
 
 /** Newest first, and by title within a day. */
 export function newest(a: Note, b: Note): number {
   return b.date.localeCompare(a.date) || a.title.localeCompare(b.title)
-}
-
-export function load(root = ROOT): Memory {
-  const files = [...markdownIn(root, "parts"), ...markdownIn(root, "notes")]
-  return new Memory(files.map((file) => parse(file, readFileSync(path.join(root, file), "utf8"))))
-}
-
-function markdownIn(root: string, folder: string): string[] {
-  const at = path.join(root, folder)
-  if (!existsSync(at)) return []
-  return readdirSync(at, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
-    .map((entry) => path.relative(root, path.join(entry.parentPath, entry.name)).replaceAll("\\", "/"))
-    .sort()
 }
 
 /** Reads one file. `file` is its path from the memory's root. */
@@ -248,8 +241,25 @@ function linksIn(file: string, lines: string[]): string[] {
     const prose = line.replace(/(`+).*?\1/g, "")
     for (const [, target = ""] of prose.matchAll(/\]\(([^)\s]+)\)/g)) {
       if (/^[a-z]+:/i.test(target) || target.startsWith("#")) continue
-      found.add(path.posix.normalize(path.posix.join(path.posix.dirname(file), decodeURIComponent(target.split("#")[0] ?? ""))))
+      found.add(from(file, target))
     }
   }
   return [...found]
+}
+
+/** The file a link in `file` leads to, both from the memory's root. */
+export function from(file: string, target: string): string {
+  const at = file.split("/").slice(0, -1)
+  for (const step of decodeURIComponent(target.split("#")[0] ?? "").split("/")) {
+    if (step === ".." && at.length > 0 && at.at(-1) !== "..") at.pop()
+    else if (step && step !== ".") at.push(step)
+  }
+  return at.join("/")
+}
+
+/** Whether a header's path names `rel`: the file itself, or a folder it's in. */
+export function names(entry: string, rel: string): boolean {
+  const at = entry.replace(/\/$/, "").toLowerCase()
+  const file = rel.toLowerCase()
+  return file === at || file.startsWith(`${at}/`)
 }

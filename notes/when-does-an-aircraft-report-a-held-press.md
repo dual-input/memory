@@ -1,12 +1,15 @@
 ---
-title: Check whether the C172's autopilot reports a held button while it's held or at its release
+title: When does the C172's autopilot report a held press?
 kind: item
 about: [aircraft/c172, sync/engine/events]
 date: 2026-12-02
 type: check
-state: new
-needs: [sim]
+status: new
+minor: true
+needs: [testing]
 ---
+
+Check whether it reports a held button while it's held or at its release.
 
 The KAP 140's long press of BARO, written as a push, a wait, and a release, fires `H:KAP140_Long_Push_BARO`.
 

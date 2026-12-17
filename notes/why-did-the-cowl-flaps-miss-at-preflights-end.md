@@ -1,14 +1,16 @@
 ---
-title: The 58P's cowl flaps missed their catch-up write at preflight's end, and nobody knows why
+title: Why did the 58P's cowl flaps miss a catch-up write?
 kind: item
 about: [aircraft/baron-58p, sync/catch-up]
 date: 2026-11-16
 type: question
-state: new
-needs: [sim]
+status: new
+minor: true
+needs: [testing]
 ---
 
-In the first flight with friends, both were written to 16384 and still read 0 at the check.
+They missed the write at preflight's end, in the first flight with friends.
+Both were written to 16384 and still read 0 at the check.
 Their two later writes in the same flight landed.
 
 `record/areas/sync/results/2026-11-16-flight-with-friends-replayed-writes.txt` in Dual Input's repository has the readings.

@@ -11,9 +11,10 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import os from "node:os"
 import path from "node:path"
 
-import { locate, names } from "./code.ts"
+import { locate } from "./code.ts"
 import { forFile } from "./find.ts"
-import { list, load, marked, type Memory, type Note, ROOT, text } from "./notes.ts"
+import { load, ROOT } from "./load.ts"
+import { list, marked, type Memory, names, type Note, text } from "./notes.ts"
 
 /** The older changes to a file stay out of the list, since a busy file gathers dozens. */
 const CHANGES = 3

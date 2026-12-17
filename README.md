@@ -16,8 +16,8 @@ node memory.ts search why does a toggle wait
 | `search <words>` | Which notes answer this? `--kind` and `--part` narrow it |
 | `part`, or `part <name>` | What parts are there, and what's known about one? |
 | `file <path>` | Which notes are about this file of Dual Input's code? |
-| `items` | What's open? `--state`, `--type`, `--part`, `--needs` |
-| `sim` | What's waiting for someone in the sim? |
+| `items` | What's open? `--status`, `--type`, `--part`, `--project`, and `--needs testing` for what waits on a test |
+| `projects` | What bigger work is there, and how far is each? |
 | `rests <note>` | What has to be looked at again if this turns out wrong? |
 | `check` | What's wrong with the notes? |
 | `serve` | All of it in a browser, on http://localhost:5195. `--lan` opens it to your phone and other PCs on your network |
@@ -31,6 +31,8 @@ Where a note and the code disagree, the code is right, and the note needs fixing
 
 **One note for one question.**
 The title is the answer, as a full sentence with no period.
+An item or a project has no answer yet, so its title is a short name, as an issue's is: `Catch-up crawls when writes don't land`, or `Does a reloaded panel keep its name?`.
+Its text starts with what the name leaves out.
 The file is named for the question, so a link survives the day the answer flips: `why-does-settling-take-30-seconds.md` still fits if it becomes 40.
 
 **The text shows only what holds today.**
@@ -53,7 +55,7 @@ An answer that falls away with nothing in its place keeps its note, with `droppe
 **Between the header and History, write what the answer needs:** three sentences, a table, a drawing.
 There's no template and no length to aim for.
 
-### Six kinds
+### Seven kinds
 
 | `kind` | What it is |
 | --- | --- |
@@ -61,7 +63,8 @@ There's no template and no length to aim for.
 | `how it works` | How one piece works, checked against the code |
 | `decision` | Why it's this way, and what it was chosen over |
 | `finding` | What we learned, and how we know |
-| `item` | Anything open, from a typo to a whole feature. A plan is a big item with smaller ones under it |
+| `project` | Work that takes several items and then ends: what it's for, and what's true once it's done. Its items name it, and its page counts them and lists what came of them, so nothing in it has to be kept up |
+| `item` | Anything open, from a typo to a feature |
 | `change` | What happened: one for each piece of work that landed, with why, and what to watch for if something breaks later. It's never rewritten |
 
 ### Where they go
@@ -89,10 +92,10 @@ rests_on: [how-long-does-an-aircraft-restore-its-switches]
 
 | Field | On | Says |
 | --- | --- | --- |
-| `title` | all | The answer. Put it in double quotes if it has `: ` in it or starts with a backtick |
-| `kind` | all | One of the six |
+| `title` | all | The answer, or the short name of an item or a project. Put it in double quotes if it has `: ` in it or starts with a backtick |
+| `kind` | all | One of the seven |
 | `about` | all but overviews | The narrowest parts it's about |
-| `date` | all | The day the answer last changed |
+| `date` | all | The day the answer last changed, or for an item or a project, its status |
 | `code` | any | The files or folders of Dual Input's code it explains, from that repository's root. An agent that opens one of them is shown this note's title |
 | `name` | overview | What people call the part |
 | `also` | overview | Its other names, which search knows too |
@@ -101,16 +104,18 @@ rests_on: [how-long-does-an-aircraft-restore-its-switches]
 | `seen_on` | finding | The version of the sim, and of the aircraft, it was seen on |
 | `rests_on` | decision | The findings behind it, or `[]` |
 | `type` | item | `feature`, `bug`, `upkeep`, `question`, or `check` |
-| `state` | item | `new`, `later`, `next`, `now`, `done`, or `dropped` |
-| `part_of` | item | The bigger item it belongs to |
-| `needs` | item | What it waits for: `sim`, `crew`, or another item |
+| `status` | item, project | `new`, `later`, `next`, `now`, `done`, or `dropped` |
+| `minor` | item | `true` when no pilot would miss it if it were never done. It's about the item alone, not its place in a queue, so it stays right as other items come and go |
+| `project` | item | The project it belongs to, if any. A part says where the work is, and a project what it's for |
+| `needs` | item | What it waits for: another item, or `testing`, for anything that takes a person in the sim, a second pilot, or another PC. The text says what to test and with what |
 | `led_to` | item | What came of it, once it's done |
 | `roadmap` | item | A line for pilots. Without one, the item never shows in public |
 | `commits` | change | Its commits in Dual Input's repository |
 | `dropped` | any but items and changes | The day it was dropped with nothing in its place |
 
 File anything open as a `new` item.
-Moving it on from there is the user's call: the person who runs the project decides what gets built and when.
+The user, who runs the project, decides what gets built and when: `later` for not yet, `next` for picked, and `now` while someone's on it.
+Move an item on when they say so, and close it once its work has landed, since they read the list to choose what's next.
 
 ## When to write
 
@@ -130,7 +135,7 @@ If you contribute from outside, send the notes as a second pull request here, an
 ## The check
 
 `node memory.ts check` runs on the notes you commit, through a Git hook.
-It knows every rule above that a program can: a name or a link to nothing, a code path that isn't there, a title that changed with no line in History, a change that was rewritten, and a note that's gone.
+It knows every rule above that a program can: a name or a link to nothing, a code path that isn't there, an answer that changed with no line in History, a change that was rewritten, and a note that's gone.
 
 To set this up on a new PC, clone it beside Dual Input's checkout:
 
@@ -138,4 +143,5 @@ To set this up on a new PC, clone it beside Dual Input's checkout:
 git clone -c core.hooksPath=.githooks https://github.com/dual-input/memory dualinput-memory
 ```
 
-It needs Node 22.18 or newer, and nothing to install.
+The lookups and the check need Node 22.18 or newer, and nothing to install.
+The browser needs its packages once, with `npm install`.

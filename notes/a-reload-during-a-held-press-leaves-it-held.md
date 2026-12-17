@@ -1,12 +1,14 @@
 ---
-title: Reloading a profile while one of its writes waits drops the rest, so a held button stays down
+title: Reloading a profile mid-press leaves the button down
 kind: item
 about: [sync/engine/writes]
 date: 2026-12-02
 type: bug
-state: later
+status: later
+minor: true
 ---
 
+Reloading a profile while one of its writes waits drops the rest of that write.
 The actions after a `wait()` live in the engine, which goes with the profile.
 A push whose release comes after the wait leaves the button down until someone presses it.
 

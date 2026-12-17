@@ -1,12 +1,15 @@
 ---
-title: The 50ms hold, the 2s gap, and the 3s and 30s of the driven-entry test are still the first guesses
+title: Are sync's timing values right?
 kind: item
 about: [sync/cockpit-stream, sync/engine/readings]
 date: 2026-10-25
 type: question
-state: new
+status: new
+minor: true
 code: [src/platform/cockpit-stream/src/lib.rs, src/platform/cockpit-stream/src/order.rs, src/engines/sync-engine/src/events.rs]
 ---
+
+The 50ms hold, the 2s gap, and the 3s and 30s of the driven-entry test are still the first guesses.
 
 | Value | Where | What it trades |
 | --- | --- | --- |

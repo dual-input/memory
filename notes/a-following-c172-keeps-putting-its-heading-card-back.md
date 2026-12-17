@@ -1,13 +1,16 @@
 ---
-title: A following C172 can put its heading card back over and over with a turn of 0, and overshoot by 1° for a few frames
+title: A following C172's heading card is put back over and over
 kind: item
 about: [sync/engine/readings, aircraft/c172]
 date: 2026-11-30
 type: bug
-state: later
+status: later
+minor: true
 ---
 
-Its knob turns in whole degrees, so a write lands up to 0.5° off.
+The put-backs can have a turn of 0, and the card can overshoot by 1° for a few frames.
+
+The C172's heading knob turns in whole degrees, so a write lands up to 0.5° off.
 When that's further than the entry's tolerance:
 
 - each time its own gyro drifts by the tolerance, the entry is put back with a turn of 0, a row in the Sync log each time

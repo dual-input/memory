@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import path from "node:path"
 
-import { ROOT } from "./notes.ts"
+import { ROOT } from "./load.ts"
 
 let found: string[] | undefined
 
@@ -42,11 +42,4 @@ export function locate(file: string): { rel: string; main: string } | undefined 
     }
     if (path.dirname(dir) === dir) return undefined
   }
-}
-
-/** Whether a note's `code` entry names `rel`: the file itself, or a folder it's in. */
-export function names(entry: string, rel: string): boolean {
-  const at = entry.replace(/\/$/, "").toLowerCase()
-  const file = rel.toLowerCase()
-  return file === at || file.startsWith(`${at}/`)
 }

@@ -10,9 +10,8 @@ import path from "node:path"
 import { after, before, test } from "node:test"
 import { pathToFileURL } from "node:url"
 
-import { names } from "./src/code.ts"
 import { search, words } from "./src/find.ts"
-import { Memory, parse } from "./src/notes.ts"
+import { marked, Memory, names, parse } from "./src/notes.ts"
 
 const HERE = import.meta.dirname
 let dir: string
@@ -110,11 +109,41 @@ test("a header YAML would read another way", () => {
 })
 
 test("an item that's done with nothing to show for it", () => {
-  const item = "---\ntitle: Turn it\nkind: item\nabout: [knobs]\ndate: 2026-12-01\ntype: feature\nstate: done\n---\n"
+  const item = "---\ntitle: Turn it\nkind: item\nabout: [knobs]\ndate: 2026-12-01\ntype: feature\nstatus: done\n---\n"
   put("notes/turn-it.md", item)
   const said = check()
   rmSync(path.join(dir, "memory/notes/turn-it.md"))
   assert.match(said, /`led_to` names nothing/)
+})
+
+test("an item is minor or goes without the mark", () => {
+  const item = (mark: string) => parse("notes/a.md", `---\ntitle: Turn it\nkind: item\nabout: [knobs]\ndate: 2026-12-01\ntype: bug\nstatus: new\n${mark}---\n`)
+  assert.equal(marked(item("minor: true\n")), "Turn it [new, minor]")
+  assert.equal(marked(item("")), "Turn it [new]")
+  put("notes/a-no.md", "---\ntitle: Turn it\nkind: item\nabout: [knobs]\ndate: 2026-12-01\ntype: bug\nstatus: new\nminor: false\n---\n")
+  const said = check()
+  rmSync(path.join(dir, "memory/notes/a-no.md"))
+  assert.match(said, /`minor` is `true`/)
+})
+
+test("an item can be renamed with no word of its old name", () => {
+  const item = "---\ntitle: The knob was turned by hand\nkind: item\nabout: [knobs]\ndate: 2026-12-01\ntype: bug\nstatus: new\n---\n"
+  put("notes/a-turned-knob.md", item)
+  execFileSync("git", ["add", "-A"], { cwd: path.join(dir, "memory"), stdio: "ignore" })
+  execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-m", "item", "--no-verify"], { cwd: path.join(dir, "memory"), stdio: "ignore" })
+  assert.match(broken("notes/a-turned-knob.md", item.replace("The knob was turned by hand", "Knob turned by hand"), item), /nothing wrong/)
+})
+
+test("a project that's finished with an item still open", () => {
+  const project = (status: string) => `---\ntitle: Better knobs\nkind: project\nabout: [knobs]\ndate: 2026-12-01\nstatus: ${status}\n---\n`
+  put("notes/better-knobs.md", project("now"))
+  put("notes/a-loose-knob.md", "---\ntitle: A knob is loose\nkind: item\nabout: [knobs]\ndate: 2026-12-01\ntype: bug\nstatus: new\nproject: better-knobs\n---\n")
+  const going = check()
+  put("notes/better-knobs.md", project("done"))
+  const done = check()
+  for (const name of ["better-knobs", "a-loose-knob"]) rmSync(path.join(dir, `memory/notes/${name}.md`))
+  assert.match(going, /nothing wrong/)
+  assert.match(done, /it's done, and notes\/a-loose-knob\.md is still open in it/)
 })
 
 test("a `#` inside a code block is no heading", () => {

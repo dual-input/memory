@@ -1,10 +1,10 @@
 ---
-title: Make sync work for crews of three and more
+title: Sync for crews of three and more
 kind: item
 about: [sync/cockpit-stream, sync/catch-up]
 date: 2026-10-16
 type: feature
-state: later
+status: later
 ---
 
 The order, the conflict rule, and replays were designed for any number of PCs, and the stream's order is tested with three.

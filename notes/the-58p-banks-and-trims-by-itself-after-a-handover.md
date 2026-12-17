@@ -1,13 +1,14 @@
 ---
-title: The 58P banks by itself, by 7° to 24°, and runs its trim for a few seconds after a handover with the autopilot engaged
+title: The 58P banks by itself after a handover
 kind: item
 about: [aircraft/baron-58p, sync/engine/who-sends]
 date: 2026-12-17
 type: bug
-state: later
+status: later
 code: [src/engines/sync-engine/src/state.rs]
 ---
 
+It banks by 7° to 24° and runs its trim for a few seconds, when control passes with the autopilot engaged.
 [Its autopilot winds up while it follows](what-happens-to-the-58ps-autopilot-while-it-follows.md).
 Our write of the trim as control passes doesn't hold it.
 

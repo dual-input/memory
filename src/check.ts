@@ -5,7 +5,8 @@ import { execFileSync } from "node:child_process"
 import os from "node:os"
 
 import { codeExists, checkouts } from "./code.ts"
-import { EVIDENCE, isDropped, KINDS, list, type Memory, type Note, outsideCode, parentOf, parse, ROOT, STATES, text, TYPES, WAITS } from "./notes.ts"
+import { ROOT } from "./load.ts"
+import { EVIDENCE, isDropped, isOpen, isWork, KINDS, list, type Memory, type Note, outsideCode, parentOf, parse, STATUSES, text, TYPES, WAITS } from "./notes.ts"
 
 /** The fields each kind takes beside the ones every note has, and whether it has to have them. */
 const FIELDS: Record<string, Record<string, "needed" | "optional">> = {
@@ -13,7 +14,8 @@ const FIELDS: Record<string, Record<string, "needed" | "optional">> = {
   "how it works": { code: "optional", dropped: "optional" },
   decision: { rests_on: "needed", code: "optional", dropped: "optional" },
   finding: { evidence: "needed", seen_on: "needed", code: "optional", dropped: "optional" },
-  item: { type: "needed", state: "needed", part_of: "optional", needs: "optional", roadmap: "optional", led_to: "optional", code: "optional" },
+  item: { type: "needed", status: "needed", minor: "optional", project: "optional", needs: "optional", roadmap: "optional", led_to: "optional", code: "optional" },
+  project: { status: "needed", roadmap: "optional" },
   change: { commits: "optional", code: "optional" },
 }
 
@@ -50,7 +52,7 @@ export function check(memory: Memory, { only, base = "HEAD" }: { only?: Set<stri
 }
 
 function checkHeader(note: Note, memory: Memory, tell: (message: string) => void, noCode: boolean): void {
-  if (!note.title) tell("it has no `title`, the answer in a full sentence")
+  if (!note.title) tell("it has no `title`")
   if (note.title.endsWith(".")) tell("its title ends in a period, which no title does")
   if (!(KINDS as readonly string[]).includes(note.kind)) return tell(`its \`kind\` is \`${note.kind}\`, not one of ${KINDS.join(", ")}`)
   if (note.isPart !== (note.kind === "overview")) tell(note.isPart ? "a file in parts/ is an overview" : "an overview goes in parts/, where its path is its part's name")
@@ -96,7 +98,7 @@ function checkHeader(note: Note, memory: Memory, tell: (message: string) => void
     }
   }
   refer("rests_on", ["finding"])
-  refer("part_of", ["item"])
+  refer("project", ["project"])
   refer("needs", ["item"])
   refer("led_to", ["decision", "finding", "change", "how it works", "item"])
 
@@ -104,20 +106,21 @@ function checkHeader(note: Note, memory: Memory, tell: (message: string) => void
     const evidence = text(note.header["evidence"])
     if (evidence && !(EVIDENCE as readonly string[]).includes(evidence)) tell(`its \`evidence\` is \`${evidence}\`, not one of ${EVIDENCE.join(", ")}`)
   }
-  if (note.kind === "item") checkItem(note, memory, tell)
+  if (isWork(note)) checkWork(note, memory, tell)
 }
 
-function checkItem(note: Note, memory: Memory, tell: (message: string) => void): void {
-  const state = text(note.header["state"])
+function checkWork(note: Note, memory: Memory, tell: (message: string) => void): void {
+  const status = text(note.header["status"])
   const type = text(note.header["type"])
   if (type && !(TYPES as readonly string[]).includes(type)) tell(`its \`type\` is \`${type}\`, not one of ${TYPES.join(", ")}`)
-  if (state && !(STATES as readonly string[]).includes(state)) tell(`its \`state\` is \`${state}\`, not one of ${STATES.join(", ")}`)
-  if (state === "done" && list(note.header["led_to"]).length === 0) tell("it's done, and `led_to` names nothing that came of it")
-  if (state === "dropped" && note.history.length === 0) tell("it's dropped, and History doesn't say when and why")
-  const seen = new Set([note.name])
-  for (let up = text(note.header["part_of"]); up; up = text(memory.notes.get(up)?.header["part_of"])) {
-    if (seen.has(up)) return tell("it's part of itself, through `part_of`")
-    seen.add(up)
+  if (status && !(STATUSES as readonly string[]).includes(status)) tell(`its \`status\` is \`${status}\`, not one of ${STATUSES.join(", ")}`)
+  if ("minor" in note.header && note.header["minor"] !== "true") tell("`minor` is `true`, and an item that isn't minor goes without it")
+  if (note.kind === "item" && status === "done" && list(note.header["led_to"]).length === 0) tell("it's done, and `led_to` names nothing that came of it")
+  if (status === "dropped" && note.history.length === 0) tell("it's dropped, and History doesn't say when and why")
+  if (note.kind === "project" && !isOpen(note)) {
+    for (const item of memory.notes.values()) {
+      if (item.header["project"] === note.name && isOpen(item)) tell(`it's ${status}, and ${item.file} is still open in it`)
+    }
   }
 }
 
@@ -139,7 +142,8 @@ function checkAgainst(old: Note, note: Note, tell: (message: string) => void): v
     if (old.body !== note.body || old.title !== note.title) tell("a change is never rewritten: what came later goes in a note of its own")
     return
   }
-  if (old.title && old.title !== note.title && note.history.length <= old.history.length) {
+  // An item's or a project's title is a name, which can be made clearer, where any other note's is its answer.
+  if (!isWork(note) && old.title && old.title !== note.title && note.history.length <= old.history.length) {
     tell(`its answer was "${old.title}", and History has no new line saying so and why it changed`)
   }
   if (note.history.length < old.history.length) tell("History lost an entry")
@@ -178,7 +182,7 @@ export function affected(memory: Memory, base = "HEAD"): { note: Note; by: Note 
     const old = before.get(note.file)
     if (old === undefined) return false
     const was = parse(note.file, old)
-    return was.title !== note.title || note.history.length > was.history.length || (isDropped(note) && !isDropped(was))
+    return (!isWork(note) && was.title !== note.title) || note.history.length > was.history.length || (isDropped(note) && !isDropped(was))
   }
   const same = (note: Note) => {
     const old = before.get(note.file)

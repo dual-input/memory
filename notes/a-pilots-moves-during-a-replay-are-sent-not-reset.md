@@ -1,13 +1,14 @@
 ---
-title: "During a replay the banner says anything the pilot moves will be reset, but the engine sends it to the crew"
+title: Replay's banner says moves will be reset, but they're sent
 kind: item
 about: [sync/cockpit-stream, sync/state-sync]
 date: 2026-12-17
 type: bug
-state: new
+status: new
 code: [src/platform/cockpit-stream/src/lib.rs, src/features/state-sync/core/src/lib.rs]
 ---
 
+During a replay the banner says anything the pilot moves will be reset, and the engine sends it to the crew.
 Found by reading the code for these notes, not seen in a flight.
 
 `say_catching_up` shows the same card for a catch-up and for a replay: "Anything you move in the cockpit now will be reset."

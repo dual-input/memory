@@ -1,12 +1,15 @@
 ---
-title: Check whether an event we write sets off the same side effects as a click, in the Bonanza with its flight director off
+title: Does a written event set off what a click does?
 kind: item
-about: [sync/engine/events, sim/key-events]
+about: [sync/engine/events, sim/key-events, aircraft/bonanza]
 date: 2026-12-13
 type: check
-state: new
-needs: [sim]
+status: new
+minor: true
+needs: [testing]
 ---
+
+Check whether an event we write has the same side effects as a click, in the Bonanza with its flight director off.
 
 Write `K:AP_MASTER` and watch for `K:TOGGLE_FLIGHT_DIRECTOR`.
 Its click fires both, and a block that runs twice a second turns the director on once the autopilot engages.

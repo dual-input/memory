@@ -1,13 +1,14 @@
 ---
-title: A crew member's change to an entry that never gets a reading waits for good, and nobody is told
+title: A change to an entry that never reads waits silently
 kind: item
 about: [sync/engine/writes]
 date: 2026-12-17
 type: bug
-state: new
+status: new
 code: [src/engines/sync-engine/src/state.rs]
 ---
 
+A crew member's change to an entry that never gets a reading waits for good, and nobody is told.
 Found by reading the code for these notes, not seen in a flight.
 
 A write [waits for its entry's first reading](when-does-a-write-wait.md).

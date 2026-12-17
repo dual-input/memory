@@ -1,8 +1,7 @@
 // The lookups: search, the notes that name a file, what's under a part, the items, and what rests on
 // a finding. Each answers with titles, since a title is the answer and most questions end there.
 
-import { names } from "./code.ts"
-import { isDropped, isOpen, KINDS, list, marked, type Memory, named, newest, type Note, text } from "./notes.ts"
+import { isDropped, isMinor, isOpen, isWork, KINDS, list, marked, type Memory, named, names, newest, type Note, text, WAITS } from "./notes.ts"
 
 /** Two lines a note: its kind and answer, then its file, with the date the answer last changed. */
 export function line(note: Note, more = ""): string {
@@ -74,27 +73,59 @@ export function forFile(memory: Memory, rel: string): Note[] {
   return memory
     .all()
     .filter((note) => note.code.some((entry) => names(entry, rel)))
-    .filter((note) => note.kind !== "item" || isOpen(note))
+    .filter((note) => !isWork(note) || isOpen(note))
     .sort((x, y) => (KINDS as readonly string[]).indexOf(x.kind) - (KINDS as readonly string[]).indexOf(y.kind) || newest(x, y))
 }
 
 export interface ItemFilter {
-  state?: string
+  status?: string
   type?: string
   needs?: string
   part?: string
+  project?: string
 }
 
-/** Open items unless a state is asked for, the user's order of states first. */
+/** The statuses with what's being worked on first. */
+export const FIRST = ["now", "next", "new", "later", "done", "dropped"]
+
+/** What's being worked on first, and within a status, what's minor last. */
+export function byStatus(a: Note, b: Note): number {
+  const rank = (note: Note) => FIRST.indexOf(text(note.header["status"]))
+  return rank(a) - rank(b) || Number(isMinor(a)) - Number(isMinor(b)) || newest(a, b)
+}
+
+/** Open items unless a status is asked for, what's being worked on first, and what's minor last in each status. */
 export function items(memory: Memory, filter: ItemFilter): Note[] {
-  const order = ["now", "next", "new", "later", "done", "dropped"]
   return [...memory.notes.values()]
     .filter((note) => note.kind === "item")
-    .filter((note) => (filter.state ? text(note.header["state"]) === filter.state : isOpen(note)))
+    .filter((note) => (filter.status ? text(note.header["status"]) === filter.status : isOpen(note)))
     .filter((note) => !filter.type || text(note.header["type"]) === filter.type)
     .filter((note) => !filter.needs || list(note.header["needs"]).includes(filter.needs))
+    .filter((note) => !filter.project || note.header["project"] === filter.project)
     .filter((note) => !filter.part || note.about.some((name) => name === filter.part || name.startsWith(`${filter.part}/`)))
-    .sort((x, y) => order.indexOf(text(x.header["state"])) - order.indexOf(text(y.header["state"])) || newest(x, y))
+    .sort(byStatus)
+}
+
+/** What an item waits for: `testing`, or `item` while another it needs is open. Nothing means it can be started. */
+export function waiting(memory: Memory, note: Note): string[] {
+  const needs = list(note.header["needs"]).flatMap((name) => {
+    if (name in WAITS) return name
+    const other = memory.notes.get(name)
+    return other && isOpen(other) ? "item" : []
+  })
+  return [...new Set(needs)]
+}
+
+export function projects(memory: Memory): Note[] {
+  return [...memory.notes.values()].filter((note) => note.kind === "project").sort(byStatus)
+}
+
+/** A project's items, how many of the ones it kept are done, and what came of them. */
+export function progress(memory: Memory, project: Note): { items: Note[]; done: number; all: number; landed: Note[] } {
+  const items = [...memory.notes.values()].filter((note) => note.kind === "item" && note.header["project"] === project.name).sort(byStatus)
+  const kept = items.filter((item) => !isDropped(item))
+  const came = items.flatMap((item) => list(item.header["led_to"])).flatMap((name) => memory.notes.get(name) ?? [])
+  return { items, done: kept.filter((item) => item.header["status"] === "done").length, all: kept.length, landed: [...new Set(came)].filter((note) => !isWork(note)).sort(newest) }
 }
 
 /** What to look at again when `note` turns out wrong: what names it in a header, and what its text links. */

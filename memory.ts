@@ -8,8 +8,9 @@ import { parseArgs } from "node:util"
 
 import { affected, changed, check } from "./src/check.ts"
 import { checkouts, locate } from "./src/code.ts"
-import { forFile, grouped, items, line, resting, search, tree } from "./src/find.ts"
-import { KINDS, load, marked, type Memory, type Note } from "./src/notes.ts"
+import { forFile, grouped, items, line, progress, projects, resting, search, tree } from "./src/find.ts"
+import { load } from "./src/load.ts"
+import { KINDS, marked, type Memory, type Note } from "./src/notes.ts"
 
 const HELP = `node memory.ts <command>
 
@@ -18,8 +19,8 @@ const HELP = `node memory.ts <command>
   part [<part>]             every part, or what's under one
   file <path>               the notes that name a file of Dual Input's code
   items                     the open items
-                              --state, --type, --part, --needs <sim, crew, or an item>
-  sim                       everything waiting on the sim
+                              --status, --type, --part, --project, --needs <testing, or an item>
+  projects                  the projects, and how far each is
   rests <note>              what to look at again if a note turns out wrong
   check                     what's wrong with the notes
                               --changed for the ones not committed yet, --base <commit>
@@ -33,9 +34,10 @@ export async function run(args: string[]): Promise<number> {
     options: {
       kind: { type: "string" },
       part: { type: "string" },
-      state: { type: "string" },
+      status: { type: "string" },
       type: { type: "string" },
       needs: { type: "string" },
+      project: { type: "string" },
       base: { type: "string" },
       port: { type: "string" },
       lan: { type: "boolean" },
@@ -81,10 +83,12 @@ export async function run(args: string[]): Promise<number> {
       print(forFile(memory, rel).map((note) => line(note)).join("\n"))
       return 0
     }
-    case "items":
-    case "sim": {
-      const needs = command === "sim" ? "sim" : values.needs
-      print(items(memory, { state: values.state, type: values.type, part: values.part, needs }).map((note) => line(note)).join("\n"))
+    case "items": {
+      print(items(memory, { status: values.status, type: values.type, part: values.part, project: values.project, needs: values.needs }).map((note) => line(note)).join("\n"))
+      return 0
+    }
+    case "projects": {
+      print(projects(memory).map((note) => line(note, `  ${progress(memory, note).done} of ${progress(memory, note).all} items done`)).join("\n"))
       return 0
     }
     case "rests": {
@@ -114,8 +118,9 @@ export async function run(args: string[]): Promise<number> {
       return found.length === 0 ? 0 : 1
     }
     case "serve": {
-      const { serve } = await import("./src/browser.ts")
-      serve(Number(values.port ?? 5195), values.lan)
+      if (!existsSync(new URL("./node_modules/vite", import.meta.url))) return fail("The browser needs its packages once: run `npm install` in the memory's folder")
+      const { serve } = await import("./browser/server.ts")
+      await serve(Number(values.port ?? 5195), values.lan)
       return 0
     }
     default:
