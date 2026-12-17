@@ -1,5 +1,5 @@
 ---
-title: "`fsVarsBVarCall` with a value lands once and then jams that input event for everyone, until the flight is loaded again"
+title: Why does fsVarsBVarCall jam an input event?
 kind: finding
 about: [sim/input-events, sim/calculator-code, aircraft/baron-58p]
 date: 2026-11-17
@@ -8,19 +8,37 @@ seen_on: ["MSFS 2024, version not recorded", bksq-aircraft-baronpro 0.1.1]
 code: [experiments/areas/sync/p32-presets/]
 ---
 
-In the 58P, parked, with our module calling presets on command:
+We don't know why, only that it does. `fsVarsBVarCall` is the sim SDK's function for calling an [input event's](../parts/sim/input-events.md) preset, an operation on one of the aircraft's controls, from a module inside the sim. Called with a value, it sets the control once, and then nothing moves that control until the flight is loaded again.
 
-- `fsVarsBVarCall` with a value moved the control the first time, on all four presets tried.
-  Nothing moved it after that: not our module, not a panel, not calculator code, and the knob was stuck under the mouse too.
-  38 calls in all, across the four.
-- Loading the flight again cleared it.
-- Calculator code from our module took every value, 8 of 8 on the heading bug and 8 of 8 on a cabin heat handle.
-- A panel's calls took every value too, as long as `fsVarsBVarCall` hadn't come first.
-- Called with *no* value, as for a `_Toggle`, it works: the 58P's battery moved in 101ms and 133ms.
+Dual Input doesn't use the function. Its module calls every preset as [calculator code](why-do-events-and-presets-go-as-calculator-code.md), the sim's own scripting language, such as `90 (>B:INSTRUMENT_Heading_Bug_Set)`.
 
-Why it jams is unknown.
+## What was measured
 
-This was behind [the 58P's drift](what-made-the-58p-drift-after-a-handover.md).
+On 2026-11-17, in the Black Square Baron 58P (package version 0.1.1) on MSFS 2024, a probe called presets from our module and from a cockpit panel's JavaScript. After each preset's first `fsVarsBVarCall`:
+
+| Preset | That first call | Later calls that moved the control |
+| --- | --- | --- |
+| `INSTRUMENT_Heading_Bug_Set` | Landed | 0 of 25 |
+| `INSTRUMENT_Altimeter_1_Set` | Landed | 0 of 5 |
+| `PASSENGER_Cabin_Heat_2_Set` | Landed | 0 of 5 |
+| `INSTRUMENT_Altimeter_2_Set` | Landed | 0 of 3 |
+
+- **The jam blocks every caller.** The later calls came from our module and from the panel, and on the second altimeter from calculator code too. The pilot also found the heading bug's own knob stuck in the cockpit.
+- **The function reports no error.** In a session earlier that day it returned 0 for every call, including those that did nothing.
+- **Loading the flight again clears it.**
+
+## What it shows
+
+The fault comes with the function, not with the presets or with calling them from a module. With no `fsVarsBVarCall` before them, calculator code from our module landed 8 of 8 values on the heading bug. On another cabin heat handle, 8 of 8 landed with module and panel calls mixed. A panel's calls alone set the first altimeter to all 4 values within its range.
+
+It also explains a fault in the first flight with friends, when Dual Input still used the function: the host's heading bug took its first value and none of the 39 after it, which [made the 58P drift after a handover](what-made-the-58p-drift-after-a-handover.md).
+
+## What isn't known
+
+- Whether it happens in other aircraft: only the 58P was tested.
+- Whether a call without a value can jam too. It probably doesn't: `ELECTRICAL_Battery_1_Toggle` moved the battery switch that way in 101ms and 133ms, and in the first flight with friends all 3 of Dual Input's writes to the host's battery switch landed. Nobody has tested it directly.
+
+The probe is `experiments/areas/sync/p32-presets/check.ts`, and its two reports are in `experiments/areas/sync/results/`, named `p32-presets-2026-11-17-*`.
 
 ## History
 

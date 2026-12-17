@@ -1,34 +1,43 @@
 ---
-title: An entry stops syncing until the next load when every aircraft keeps changing it by itself, or when its write function hits a limit or doesn't compile
+title: When does an entry stop syncing?
 kind: how it works
 about: [sync/engine/readings, sync/engine/writes]
 date: 2026-11-26
 code: [src/engines/sync-engine/src/events.rs, src/engines/sync-engine/src/state.rs]
 ---
 
-A stopped entry sends nothing and skips what arrives, on that PC only, until the profile next loads.
-The pilot gets the "Couldn't sync" card, and the core's log gets a line.
+An entry, one control or event that an aircraft's profile lists to sync, stops syncing when Dual Input finds that carrying on would do harm or can't work. It stays stopped on that PC until the profile next loads, as when the aircraft is loaded again.
 
-**The aircraft drives it.**
-A timer or a blinking light in a profile is a mistake that would send a change at every tick.
-The sign no pilot makes is that every PC's own aircraft keeps changing the entry, so a PC stops a shared entry or an event entry when both hold:
+There are three reasons:
 
-- Its own aircraft changed it in each of 11 windows of 3s in a row, counted from the first change, so between 30s and 33s after it.
-- A change to it from another PC arrived at least once in that time.
+| Reason | What happened |
+| --- | --- |
+| The aircraft drives it | For at least 30 seconds, this PC's own sim changed or fired it at least once in every 3 seconds, and another PC's change to it arrived in that time. [Why that stops it](why-does-an-entry-the-aircraft-drives-stop-syncing.md) |
+| Its write function hit a limit | The script that sets the control ran too long, about 100ms, or used up its 64 MB of memory. [Why that stops it](why-does-a-write-function-at-its-limit-stop-its-entry.md) |
+| Its write function doesn't compile | This shows the first time the function runs. The tool that builds profiles refuses such a function, so it should never reach a pilot |
 
-A pilot turning a knob changes it on one PC only, and the others only take writes, so this never catches a pilot.
-Entries the pilot flying owns are left out, since following machines put them back, and a hand resting on a throttle would trip it.
-That means [nothing catches such an entry at runtime](an-entry-the-pilot-flying-owns-can-drift-unnoticed.md).
+The first reason never applies to an entry only the pilot flying may change, such as an engine lever. It also counts nothing until preflight has ended. The 3-second windows run back to back from the first change, and the stop comes with a change in the 11th, 30 to 33 seconds after the first, or later if the other PC's change comes later.
 
-**Its write function hits a limit.**
-[Why it stops rather than failing one write](why-does-a-write-function-at-its-limit-stop-its-entry.md).
+## What stopping means
 
-**Its write function doesn't compile.**
-A function compiles at its first run, so this shows at its first write.
-The profile builder refuses such a function, so only a bundle it didn't build can hold one.
+- **This PC sends no changes to the entry,** and drops one that was about to go out.
+- **It skips changes that arrive for it,** and any write still under way ends, so the crew's later changes don't wait for it.
+- **[Catch-ups](../parts/sync/catch-up.md) leave it out,** both when this PC gives its values and when it takes another's.
+- **The pilot is told once,** with a card such as "Couldn't sync Beacon", unless a card has already named that control since the profile loaded. The core's log gets a line with the reason either way.
 
-A stop also ends what the entry had under way: its run, its pending values, its waiting write, and a change the stream still holds.
-If another pilot's change was waiting on that write, it counts as applied, so the stream moves on.
+The control still works in the pilot's own cockpit. Dual Input also keeps reading it, so other entries' write functions still see its value.
+
+Each PC decides for itself. An entry that stopped on one PC can still be syncing between the others.
+
+## What doesn't stop an entry
+
+- **A write that never lands.** The pilot usually sees the same "Couldn't sync" card, but the next change is [written as usual](how-is-a-write-checked.md).
+- **A write function that throws an error.** Only that write fails. If the entry is for an event, there's no card, only a line in the log.
+- **A value over 4 KB.** It isn't sent, and the next one is tried.
+
+The card looks the same whatever caused it, so the log is the place to tell them apart: a stopped entry has the line "an entry stopped syncing", with its reason.
+
+In the code, `stop` in `src/engines/sync-engine/src/state.rs` does the stopping, and `Why` in `lib.rs` beside it lists the reasons.
 
 ## History
 

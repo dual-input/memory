@@ -1,21 +1,48 @@
 ---
-title: A core that crashed comes back as a late joiner, since repairing it in place would take four mechanisms for something that shouldn't happen
+title: Why does a crashed core come back as a late joiner?
 kind: decision
 about: [sync/catch-up]
 date: 2026-11-24
 rests_on: []
 ---
 
-A crash loses everything the engine and the stream held in memory.
-Recovering in place needed a journal written before every send, four structures rebuilt, a comparison with the sim, and a wait for the panels.
-A late join is a path that has to work anyway.
+Because a crash is treated as a bug to fix, not a state worth building a special recovery for. The core is the Dual Input program that runs beside the simulator on each pilot's PC and keeps the two cockpits in step. If it crashes while the sim keeps running, the desktop app starts it again, and it rejoins the way a pilot who arrives mid-flight does: through a [catch-up](../parts/sync/catch-up.md), which sets its cockpit to the values in the pilot flying's.
 
-So a pilot flying whose core crashes loses control, and presses made in those seconds are gone.
-A crash is a bug to fix rather than a state to recover from (user, 2026-10-12).
+This was decided on 2026-10-12. The same path already brings back a pilot whose sim crashed, so a core crash needs almost no code of its own.
 
-Two things differ from a real late join, because the aircraft didn't reload: it counts as settled at once, and [its shadow values take the flying machine's](a-restarted-core-can-have-wrong-shadow-values.md).
+## What it was chosen over
 
-**When nobody else can take control**, the restarted core takes it itself: alone in its session, or when both pilots' cores restarted at once, where the lower pilot ID wins.
+The first choice, made on 2026-10-09, was to recover in place: the restarted core would carry on where it stopped and replay what it missed, as happens [after a cut link](why-is-a-cut-link-replayed.md).
+
+After a cut link, the core still knows what it has applied. A crashed core has lost that, because it was only in memory. Recovering in place would have needed:
+
+- a journal written to disk before every message sent
+- four lost structures rebuilt from it
+- a comparison of the result with the sim
+- a wait for the cockpit's panels to reconnect
+
+That is a lot of machinery for something that should never happen.
+
+## What it costs
+
+- **The pilot flying usually loses control.** Their restarted core passes it to the other pilot, if that pilot is in the flight or preflight hasn't ended. Their aircraft then follows the other one, so it jumps back by the seconds the core was down.
+- **Presses are lost** if either pilot made them while the core was down. That covers presses on displays and buttons that sync as one-time events.
+- **A control Dual Input can only count may be wrong.** For some controls it keeps a [shadow value](how-does-a-shadow-value-work.md), its own tally of the turns. The restarted core copies the pilot flying's tally without turning the control, which is right only if neither pilot turned that control in the meantime.
+
+## How it differs from an ordinary late join
+
+The aircraft never reloaded, so Dual Input assumes that nothing in it is still restoring itself. The core counts it as [settled](when-does-an-aircraft-count-as-settled.md) at once, without [the usual 30 seconds](why-does-settling-take-30-seconds.md). It also copies shadow values instead of turning the controls to match them, because the controls stayed where they were.
+
+## When there's nobody to catch up from
+
+Two cases were added on 2026-11-24, after a core that restarted alone flew on for over 3 minutes with nobody holding control:
+
+- **A core alone in its session** takes control again, as a host does.
+- **Two cores that both restarted** each claim control for their own pilot. The claim naming the lower pilot ID wins, and the other PC catches up from that one.
+
+In both cases the winning core has nobody to copy shadow values from, so they start at the profile's defaults.
+
+For every kind of failure side by side, see [what comes back after something goes down](what-comes-back-after-something-goes-down.md). The restart is in `src/platform/session/src/joining.rs` and `control.rs`.
 
 ## History
 

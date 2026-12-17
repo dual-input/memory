@@ -8,8 +8,8 @@ status: later
 minor: true
 ---
 
-A shadow value is wrong if the pilot turned that control while the core was down.
-The restarted core takes the flying machine's value, since nothing in the aircraft can be read.
+A shadow value is wrong if either pilot turned that control while the core was down.
+The restarted core takes the flying machine's value and turns nothing, since nothing in the aircraft can be read.
 
 Worse when it comes back alone, or when both pilots' cores restarted: there's no flying machine to take it from, so each shadow starts at its default, and a joiner's catch-up then copies it.
 

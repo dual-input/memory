@@ -1,24 +1,31 @@
 ---
-title: An aircraft counts as settled 30s after Ready to fly, or at once when the core started after that
+title: When does an aircraft count as settled?
 kind: how it works
 about: [sync/catch-up, sim/loading]
 date: 2026-10-23
 code: [src/engines/sync-engine/src/lib.rs, src/features/state-sync/core/src/lib.rs]
 ---
 
-An aircraft that just loaded goes on restoring its own switches.
-Until it has settled, a pilot can't press Ready, and their catch-up doesn't end, since a restored switch looks just like one the pilot moved.
+An aircraft counts as settled 30 seconds after its pilot clicks Ready to fly, the button that ends the sim's loading. Many aircraft go on moving their own switches for a while after that click, to restore how they were last left, and Dual Input would otherwise take those moves for the pilot's.
 
-The 30s (`SETTLE`) counts from the click on Ready to fly, which state sync sees as the move from the stage Ready to fly to Flying:
+Nothing else counts: Dual Input doesn't watch for the switches to go quiet. [Why does settling take 30 seconds?](why-does-settling-take-30-seconds.md) has the reason.
 
-| | Settled |
-| --- | --- |
-| Ready to fly came after the profile loaded | 30s after it |
-| The profile loaded later, as in a session started mid-flight | 30s after the same click, so usually at once |
-| The core found the sim already flying, as after a core restart | At once, since nothing reloaded |
-| The flight loads twice | 30s after the last one |
+## What waits for it
 
-A restore later than 30s syncs like a pilot's change: it wins, and moves that control in every cockpit.
-[Why we took that trade](why-does-settling-take-30-seconds.md).
+- **Ready in preflight.** A pilot can't press Dual Input's own Ready, which is separate from the sim's button, until their aircraft has settled. With no profile loaded for the aircraft, Ready doesn't wait.
+- **The end of a [catch-up](how-does-a-catch-up-run.md).** A late joiner's catch-up stays open until the aircraft has settled, even if its writes were made earlier. Until then, a switch the aircraft restores is put back to the flying pilot's value.
 
-The bench sets the development setting `state-sync.settle-ms` to 0, so its scenarios don't wait.
+## When the count starts
+
+The sim marks the click with an event called `RTC_END`, and the 30 seconds run from there.
+
+- **The profile or session starts later:** the count still runs from the click, so an aircraft that has been flying for 30 seconds is settled at once.
+- **The aircraft loads again:** the count starts again at the next click.
+- **The pilot hasn't clicked yet:** the aircraft isn't settled, however long it waits.
+- **Dual Input didn't see the click:** if its core, the program on the pilot's PC, starts and finds the sim already flying, the aircraft counts as settled at once. This is what happens [after a core crash](what-comes-back-after-something-goes-down.md), where nothing reloaded. A core that starts while the sim is already waiting for the click skips the 30 seconds too, though that aircraft may still have switches to restore.
+
+## What can still go wrong
+
+A switch the aircraft restores by itself after the 30 seconds syncs like a pilot's change, so it moves in every cockpit. Of the six aircraft we measured, only the Fenix A320 changed real state that late: its ground power and door locks flipped back 46 to 54 seconds after the click (MSFS 2024, 2026-10-05). [How long does an aircraft restore its switches?](how-long-does-an-aircraft-restore-its-switches.md) has the measurements.
+
+The rule is `settle` in `src/engines/sync-engine/src/lib.rs`, with the time in `SETTLE`. A development setting, `state-sync.settle-ms`, shortens it for tests.

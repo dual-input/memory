@@ -20,19 +20,22 @@ replaces:
   - record/decisions/064-write-function-at-limit-stops-its-entry.md
 ---
 
-A profile lists what to sync in an aircraft, one entry for each switch, knob, lever, or event ([what an entry says](../notes/what-does-a-profile-entry-tell-the-sync-engine.md)).
-Three pieces of code carry an entry's change from one cockpit to the others, and [one change traced end to end](../notes/how-does-a-change-reach-the-other-cockpits.md) shows them at work:
+Sync keeps the crew's cockpits the same: when one pilot moves a switch, knob, or lever, it also moves in every other cockpit. Each pilot runs their own copy of the aircraft in their own simulator, so without Sync, a switch flipped in one would stay where it was in the others.
 
-| Part | Its job | Code |
-| --- | --- | --- |
-| [The sync engine](sync/engine.md) | Decides what each reading, arrival, and frame means for the profile's entries | `src/engines/sync-engine/` |
-| [The cockpit stream](sync/cockpit-stream.md) | Carries every cockpit message between PCs in one order, and replays what a cut link missed | `src/platform/cockpit-stream/` |
-| [State sync](sync/state-sync.md) | Joins the engine to the sim, the stream, and the session | `src/features/state-sync/` |
+Sync covers the controls named in the aircraft's profile, a file that says how to read and write each one. It can't restore what a profile can't read, such as the page many displays show or a route typed into the flight computer. Presses on a cockpit display cross in the same stream as Sync's changes, but another part of Dual Input, pointer sync, makes and plays them. The aircraft's movement through the air is sent separately.
 
-[Catch-up](sync/catch-up.md) runs across all three: it brings a cockpit that missed changes to the pilot flying's state.
+## Start here
 
-Two words come up in every note here.
-The **flying machine** is the PC of the pilot flying, and a **following machine** is any other crew member's.
+- [How does a change reach the other cockpits?](../notes/how-does-a-change-reach-the-other-cockpits.md) follows one switch from start to finish.
+- [Why do changes cross as values?](../notes/why-do-changes-cross-as-values.md) gives the choice the design rests on.
+- [What does a pilot see of Sync?](../notes/what-does-a-pilot-see-of-sync.md)
+- [How is sync tested?](../notes/how-is-sync-tested.md)
 
-Sync doesn't carry the aircraft's position, yoke, rudder, or brakes, which the flight model's samples do.
-Presses on a display travel on the cockpit stream, but pointer sync makes and plays them.
+## The parts of Sync
+
+- [The sync engine](../parts/sync/engine.md) decides what to send, what to write, and whether a write worked.
+- [The cockpit stream](../parts/sync/cockpit-stream.md) carries changes between the PCs and keeps them in order.
+- [State sync](../parts/sync/state-sync.md) connects the engine to the simulator and the stream.
+- [Catch-up](../parts/sync/catch-up.md) brings a cockpit up to date when preflight ends, and when its pilot joins late or comes back after a restart.
+
+How each aircraft behaves is under [aircraft](../parts/aircraft.md), and how the simulator behaves is under [the sim](../parts/sim.md).

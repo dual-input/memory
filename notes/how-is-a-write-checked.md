@@ -1,30 +1,66 @@
 ---
-title: A write gets one attempt, and if no reading matches it within 1.5s it's logged and the pilot is told once
+title: How is a write checked?
 kind: how it works
 about: [sync/engine/writes]
 date: 2026-11-17
 code: [src/engines/sync-engine/src/state.rs, src/features/state-sync/core/src/notices.rs]
 ---
 
-A value is pending from the moment it's written.
-1.5s (`CHECK`) after the write's last action, a value still pending is dropped, and:
+After Dual Input sets a control in the cockpit, it waits for the control to read the value it should now have. If that hasn't happened 1.5 seconds after the write's last action, it reports that the write never landed. It [doesn't try again](why-does-a-write-get-one-attempt.md).
 
-- the core's log gets `a write never landed`, with the entry, the value wanted, and the reading
-- the pilot gets a "Couldn't sync" card, once for each entry in each load
+The check runs on the PC that made the write, such as a copilot's PC setting its beacon switch to match the captain's.
 
-Nothing is sent again ([why one attempt](why-does-a-write-get-one-attempt.md), and [why 1.5s](why-is-a-write-checked-after-1-5-seconds.md)).
-If several values of one entry run out in the same frame, they make one log line, for the last of them.
+## What happens, in order
 
-**Different rules for some:**
+1. **The value becomes pending.** The sync engine, the part of Dual Input that decides what to write, remembers the value it expects to read.
+2. **Readings come in.** One that matches a pending value means the write landed. It clears that value and any older ones still pending for the same control. It also tells the engine that [the change was its own](how-does-the-engine-tell-a-pilots-change-from-its-own-write.md), not the pilot's.
+3. **Or time runs out.** The engine drops the value and reports it. Any later reading of it counts as the pilot's own change.
 
-- On a following machine, an entry the pilot flying owns is dropped at its check with no warning ([why](why-does-a-following-machine-not-warn-about-the-pilot-flyings-entries.md)).
-- A function's value is checked even if the function wrote nothing, such as one that skips while the battery is off. The engine can't tell a deliberate skip from a bug, so it judges by the cockpit.
-- A catch-up's write that still waits for its first reading 1.5s after the catch-up started is flagged and counts as made. A live change in the same spot [waits with nobody told](a-change-to-an-entry-that-never-reads-waits-silently.md).
-- A read-only entry is compared 1.5s after another PC's value arrives, and a difference goes in the log only.
-- A shadow value, an event, and a put-back aren't checked, since there's nothing to read or nothing to say.
+A match means equal as a 32-bit float, or closer than the entry's [tolerance](how-does-a-tolerance-work.md) if it has one.
 
-**What gets past it:** a write that sets the readout and not the cause reads back right while the system stays wrong.
-[The L-1011's fuel pumps](how-do-the-l-1011s-fuel-pumps-turn-on.md) do that if only their switch is written.
+The reason for the length of the wait is in [why is a write checked after 1.5 seconds?](why-is-a-write-checked-after-1-5-seconds.md)
+
+## Which value it waits for
+
+This depends on [the form of the write](what-does-each-form-of-write-send.md):
+
+| Form of `write` | Value expected |
+| --- | --- |
+| A name or a `toggle` | The value wanted |
+| A name with a calculation in it | The value wanted, not the calculated one |
+| `inc` and `dec` | The value after each step |
+| A [function](how-does-a-write-function-run.md) | The value wanted, or the one the function gives to `expect()` |
+
+`expect()` is for aircraft that round. The Baron 58P's heading bug, set to 1°, [reads 1.0107°](what-does-the-58ps-heading-bug-round-to.md). Without `expect()`, that reading would match nothing, and a write that worked would be reported as failed.
+
+A function's value is waited for even if the function wrote nothing, because the engine can't tell a deliberate skip from a mistake.
+
+If the control already reads the value, there's nothing to wait for.
+
+## What a failed write leaves behind
+
+- **In the log:** a line "a write never landed", with the entry, the value wanted, and the last reading. Later failures of the same control are logged too. If several of its values run out in the same frame, as the steps of one `inc` or `dec` write do, they share one line, for the last of them.
+- **For the pilot:** a card such as "Couldn't sync Beacon", shown once for each control until the aircraft is loaded again.
+
+The entry keeps syncing, and its next change is written as usual.
+
+## What isn't checked this way
+
+- **The pilot flying's controls, on another pilot's PC.** These are checked, but a failure isn't reported, because [that PC's own autopilot keeps moving them](why-does-a-following-machine-not-warn-about-the-pilot-flyings-entries.md).
+- **A write still waiting for [its control's first reading](why-does-a-write-wait-for-the-first-reading.md).** In a catch-up, it's given up on and reported 1.5 seconds after the catch-up started. A live change goes on waiting, and nobody is told.
+- **A control being put back, or set as control passes.** Nothing is pending.
+- **[Shadow values](how-does-a-shadow-value-work.md) and [events](how-does-an-event-entry-sync.md).** They have nothing to read.
+- **Entries with `write: none`.** Nothing is written. 1.5 seconds after another PC's value arrives, the two cockpits are compared, and a difference goes in the log.
+
+## What it can miss
+
+The check only knows what the control reads. If a profile sets a switch but not the thing that makes the switch work, the check passes and the system stays off. The L-1011's [fuel pumps](how-do-the-l-1011s-fuel-pumps-turn-on.md) need an event as well as the switch, for example.
+
+It can also be too strict: a control that takes longer than 1.5 seconds to read its new value is reported even though it gets there.
+
+## In the code
+
+`check` in `src/engines/sync-engine/src/state.rs` closes the wait, and `reading` in the same file does the matching. The 1.5 seconds is `CHECK` in `lib.rs` beside it. The log line comes from `src/features/state-sync/core/src/carry.rs`, and the card from `notices.rs` beside it.
 
 ## History
 

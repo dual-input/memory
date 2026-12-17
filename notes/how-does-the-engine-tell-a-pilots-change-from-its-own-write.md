@@ -1,33 +1,50 @@
 ---
-title: A reading that matches a pending value is our own write coming back, and one that nothing explains is a pilot's change
+title: How does the engine tell a pilot's change from its own write?
 kind: how it works
 about: [sync/engine/readings]
 date: 2026-12-02
 code: [src/engines/sync-engine/src/state.rs]
 ---
 
-`Engine::reading` asks these questions of each reading, in this order, and stops at the first yes:
+It remembers each value it writes to a control until the control reads that value back. A reading that matches a remembered value is the engine's own write landing. One that matches none is normally the pilot's change.
 
-| | Question | If yes |
-| --- | --- | --- |
-| 1 | Is it the entry's first reading? | Kept, and counted as taken when the profile loaded. A write that waited for it goes. |
-| 2 | Is it the same as the last reading? | Nothing happens. |
-| 3 | Does it match a pending value, one we wrote that hasn't been read yet? | It's that write **read back**. It clears that value and every older one pending. |
-| 4 | Is it within the entry's tolerance of the last counted value? | It's drift, and nothing happens. |
-| 5 | Does the entry have a write waiting its turn, and is this the value it wants? | The write ahead of it brought the value, as altitude hold's event turns vertical speed mode off. Nothing is sent. |
-| 6 | Has the entry's write function sent something that hasn't read back? | It's that write **on its way** past another value ([why](why-does-a-reading-on-a-write-functions-way-wait.md)). Nothing is sent, unless the write never lands. |
-| 7 | None of these | It's a **local change**, which is sent or [put back](what-happens-to-a-change-a-pc-may-not-send.md). |
+The engine is the sync engine, the part of Dual Input that decides what to send to the other pilots' PCs. The simulator reports that a control moved, but not who moved it. If the engine took its own write for a pilot's change, it would send the crew's change back to them.
 
-Two numbers are the same when they're equal as `f32`, since a value written as 165 came back as 165.000002 (measured on MSFS 2024, 2026-10-02, on an AI object's `A:` variable).
+## Controls with a value
 
-A value stays pending until a reading matches it, with no time limit but [the check](how-is-a-write-checked.md).
-So a knob the other pilot turns arrives as 100, 101, 102, and a reading of 100 that lags behind clears 100 and sends nothing.
-A pilot who turns the knob back through 101 a second later is heard, since those values cleared long ago.
-A rule that remembered what we wrote for a fixed time would have swallowed that turn.
+Each control that syncs has an entry in the aircraft's profile. A value the engine has written to an entry and not yet read back is **pending**. The engine takes each new reading through these checks, and the first that fits decides:
 
-An event has no reading, so it uses [tokens](how-does-an-event-entry-sync.md) instead.
+1. **It's the entry's first reading.** The engine keeps it and sends nothing. A write that was [waiting for it](why-does-a-write-wait-for-the-first-reading.md) can now go.
+2. **It equals the previous reading.** Nothing changed.
+3. **It matches a pending value.** The write landed. That value is cleared, and so is every value pending before it.
+4. **It's within the entry's [tolerance](how-does-a-tolerance-work.md)** of the last value that counted. The movement is too small to be a change.
+5. **It's the value a [waiting write](when-does-a-write-wait.md) is about to set.** Another write caused it, as when turning on altitude hold turns off vertical speed mode.
+6. **The entry's write function is still waiting for its value.** The reading is taken as a step on the way there, and [held back](why-does-a-reading-on-a-write-functions-way-wait.md).
+7. **None of these.** It's a local change. The engine sends it, or [puts the control back](why-is-a-following-pilots-change-put-back.md) if this pilot may not change it now. Before preflight ends it does neither.
 
-In the code and the profile extension's Sync log, the names are `pending`, `read back`, `passes` (question 6), `now reads` (question 5), and `local change`.
+Check 3 clears older values because readings can skip some. If the engine writes 100, 101, and 102 and the next reading is 102, all three writes are done.
+
+A value stays pending for at most 1.5 seconds after its write's last action. Then the engine [gives up on it](how-is-a-write-checked.md), and a later reading of that value counts as a local change.
+
+A put-back leaves nothing pending. Its reading comes through as a local change, but it normally matches the crew's value, and then nothing is sent or written. If the control landed somewhere else, it's put back again.
+
+## Events
+
+Some entries follow an event, such as a button press, which has no value to compare. When the engine fires one for a crew member, it leaves a **token** for the event the entry listens to. The next time that event is reported, it uses up the token and isn't sent.
+
+These tokens match by name alone. An unused one expires 1 second after the write's last action, because some aircraft never report the event, and an old token would swallow the pilot's next press.
+
+Entries that keep a value by [counting events](how-does-a-shadow-value-work.md) use tokens too, one for each step the engine sends. Each of those expires 1 second after its own step, and one left by setting a variable must match the variable's value as well as its name.
+
+Two related filters catch other reports that aren't a new press: [the same input event reported twice](how-is-an-input-event-reported-twice-filtered.md), and [a side effect the profile says to ignore](how-does-ignore-work.md).
+
+## Why not ignore written values for a while?
+
+That would also ignore a pilot who turns a knob back through the same values a second later. Pending values clear as soon as they're read, within 2 frames for the direct writes that landed when we timed them on six aircraft, so that pilot is heard.
+
+## In the code
+
+`reading` in `src/engines/sync-engine/src/state.rs` holds the checks, in this order. Tokens are in `events.rs` beside it.
 
 ## History
 

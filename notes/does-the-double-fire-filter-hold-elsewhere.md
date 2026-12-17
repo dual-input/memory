@@ -10,6 +10,6 @@ code: [src/engines/sync-engine/src/events.rs]
 ---
 
 Check whether the sim's second report of an input event stays within 3 frames in other aircraft, and below 20 fps.
-It was [measured](does-the-sim-report-an-input-event-twice.md) in the PA-24 down to 20 fps, and seen once in the A220.
+It was [measured](does-the-sim-report-an-input-event-twice.md) only in the PA-24, down to 20 fps.
 
 Below 5 fps both reports get through by design, since a frame is longer than the filter's 200ms.
