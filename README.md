@@ -1,6 +1,6 @@
 # Dual Input's project memory
 
-A repository of knowledge on [Dual Input](https://github.com/dual-input/dualinput), a shared cockpit for Microsoft Flight Simulator 2024, constantly kept up to date by AI agents.
+A repository of knowledge on [Dual Input](https://github.com/dual-input/dualinput), constantly kept up to date by AI agents.
 It contains information about Dual Input and its systems, research results, a log of how it's built, open items, projects being worked on, and more.
 
 For humans, a web interface is available at [memory.dualinput.app](https://memory.dualinput.app).
