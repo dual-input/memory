@@ -6,7 +6,7 @@ import os from "node:os"
 
 import { codeExists, checkouts } from "./code.ts"
 import { ROOT } from "./load.ts"
-import { EVIDENCE, isDropped, isOpen, isWork, KINDS, list, type Memory, type Note, outsideCode, parentOf, parse, STATUSES, text, TYPES, WAITS } from "./notes.ts"
+import { EVIDENCE, answer, isDropped, isOpen, isQuestion, isWork, KINDS, list, type Memory, type Note, outsideCode, parentOf, parse, plain, STATUSES, text, TYPES, WAITS } from "./notes.ts"
 
 /** The fields each kind takes beside the ones every note has, and whether it has to have them. */
 const FIELDS: Record<string, Record<string, "needed" | "optional">> = {
@@ -70,6 +70,9 @@ function checkHeader(note: Note, memory: Memory, tell: (message: string) => void
   }
 
   if (note.isPart) {
+    for (const other of list(note.header["also"])) {
+      if (plain(other) === plain(text(note.header["name"]))) tell(`\`also\` has \`${other}\`, which is its own name again`)
+    }
     const parent = parentOf(note.name)
     if (parent && !memory.parts.has(parent)) tell(`the part above it, \`${parent}\`, has no overview`)
   } else {
@@ -143,9 +146,8 @@ function checkAgainst(old: Note, note: Note, tell: (message: string) => void): v
     if (!note.body.includes(old.body) || (old.title !== note.title && !note.body.includes(old.title))) tell("a change is never rewritten: what came later goes in a note of its own, and a name that's made shorter leaves its old one in the text")
     return
   }
-  // An item's or a project's title is a name, which can be made clearer, where any other note's is its answer.
-  if (!isWork(note) && old.title && old.title !== note.title && note.history.length <= old.history.length) {
-    tell(`its answer was "${old.title}", and History has no new line saying so and why it changed`)
+  if (isQuestion(note) && old.date !== note.date && note.history.length <= old.history.length) {
+    tell(`its \`date\` moved from ${old.date}, which says its answer changed, and History has no new line saying what it was and why it changed`)
   }
   if (note.history.length < old.history.length) tell("History lost an entry")
 }
@@ -183,7 +185,7 @@ export function affected(memory: Memory, base = "HEAD"): { note: Note; by: Note 
     const old = before.get(note.file)
     if (old === undefined) return false
     const was = parse(note.file, old)
-    return (!isWork(note) && was.title !== note.title) || note.history.length > was.history.length || (isDropped(note) && !isDropped(was))
+    return (isQuestion(note) && was.date !== note.date) || note.history.length > was.history.length || (isDropped(note) && !isDropped(was))
   }
   const same = (note: Note) => {
     const old = before.get(note.file)
@@ -194,6 +196,20 @@ export function affected(memory: Memory, base = "HEAD"): { note: Note; by: Note 
     .all()
     .filter(moved)
     .flatMap((by) => memory.mentions(by).filter((note) => note.kind !== "change" && same(note)).map((note) => ({ note, by })))
+}
+
+/**
+ * The notes whose answer reads another way since `base` while their date stayed. Nothing but a reader
+ * can tell better words from another answer, so whoever changed one is asked.
+ */
+export function reworded(memory: Memory, base = "HEAD"): { note: Note; was: string }[] {
+  const before = committed(base)
+  return memory.all().flatMap((note) => {
+    const old = before.get(note.file)
+    if (old === undefined || !isQuestion(note)) return []
+    const was = parse(note.file, old)
+    return answer(was) !== answer(note) && was.date === note.date ? [{ note, was: answer(was) }] : []
+  })
 }
 
 /** The note and part files that differ from `HEAD`, for a check of one commit. */

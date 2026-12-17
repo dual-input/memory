@@ -81,6 +81,11 @@ export function named(note: Note): string[] {
   return ["rests_on", "project", "needs", "led_to"].flatMap((field) => list(note.header[field])).filter((name) => !(name in WAITS))
 }
 
+/** A name as it's compared with another, so `Event entries`, `event-entry`, and `event entry` are one. */
+export function plain(name: string): string {
+  return name.toLowerCase().replaceAll("-", " ").replace(/ies$/, "y").replace(/(?<=..)s$/, "")
+}
+
 export function parentOf(part: string): string | undefined {
   const cut = part.lastIndexOf("/")
   return cut < 0 ? undefined : part.slice(0, cut)
@@ -92,6 +97,22 @@ export function list(field: Field | undefined): string[] {
 
 export function text(field: Field | undefined): string {
   return typeof field === "string" ? field : ""
+}
+
+/** Whether the note's title is a question, which its text answers. An overview, work, and a change have a name instead. */
+export function isQuestion(note: Note): boolean {
+  return ["how it works", "decision", "finding"].includes(note.kind)
+}
+
+/**
+ * The answer to a note's question, for lists to show beside it: the first sentence of its text, or
+ * the first two where the first is only a "No."
+ */
+export function answer(note: Note): string {
+  if (!isQuestion(note)) return ""
+  const first = (note.body.split(/\n\s*\n/)[0] ?? "").replace(/\s*\n\s*/g, " ").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replaceAll("**", "")
+  const sentences = first.match(/.+?[.!?]["')]*(?=\s|$)/g) ?? [first]
+  return ((sentences[0]?.length ?? 0) < 12 ? sentences.slice(0, 2).join("") : (sentences[0] ?? "")).trim()
 }
 
 /** Whether the note is about work, which has a status, where any other note has an answer. */

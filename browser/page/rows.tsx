@@ -3,7 +3,7 @@
 
 import { useEffect, useRef } from "react"
 
-import { isDropped, isMinor, isWork, type Memory, type Note, text } from "../../src/notes.ts"
+import { answer, isDropped, isMinor, isWork, type Memory, type Note, text } from "../../src/notes.ts"
 import type { Place } from "./app.tsx"
 import { day, KindIcon, Title } from "./kinds.tsx"
 import { Sheet } from "./sheet.tsx"
@@ -37,10 +37,11 @@ export function Opened({ memory, place, rows, go, open }: { memory: Memory; plac
 }
 
 /**
- * One note, told by its title. An item's is only a name, so it says where it is too, short of `inside`,
- * the part whose page this is.
+ * One note, told by its title, and by its answer where the title is a question. An item's is only a name,
+ * so it says where it is too, short of `inside`, the part whose page this is.
  */
 export function NoteRow({ memory, note, inside, dated, onPick }: { memory: Memory; note: Note; inside?: string; dated?: boolean; onPick: (note: Note) => void }) {
+  const says = answer(note)
   const where = !isWork(note) ? [] : note.about.filter((name) => name !== inside).map((name) => text(memory.parts.get(name)?.header["name"]) || name)
   return (
     <li className="relative flex items-start gap-2.5 rounded-lg px-3 py-1.5 hover:bg-hover">
@@ -55,6 +56,11 @@ export function NoteRow({ memory, note, inside, dated, onPick }: { memory: Memor
           <Title>{note.title}</Title>
         </button>
         {where.length > 0 && <span className="whitespace-nowrap text-xs text-faint">{where.slice(0, 2).join(" · ")}</span>}
+        {says && (
+          <span className="block text-[13px] text-muted">
+            <Title>{says}</Title>
+          </span>
+        )}
       </span>
       {dated && <span className="shrink-0 pt-px text-xs leading-[1.6] tabular-nums text-faint">{day(note.date)}</span>}
     </li>

@@ -1,11 +1,11 @@
 // The lookups: search, the notes that name a file, what's under a part, the items, and what rests on
-// a finding. Each answers with titles, since a title is the answer and most questions end there.
+// a finding. Each shows a note's question with its answer, since most lookups end there.
 
-import { isDropped, isMinor, isOpen, isWork, KINDS, list, marked, type Memory, named, names, newest, type Note, text, WAITS } from "./notes.ts"
+import { answer, isDropped, isMinor, isOpen, isWork, KINDS, list, marked, type Memory, named, names, newest, type Note, text, WAITS } from "./notes.ts"
 
-/** Two lines a note: its kind and answer, then its file, with the date the answer last changed. */
+/** A note's kind and title, the answer if its title is a question, and its file, with the date the answer last changed. */
 export function line(note: Note, more = ""): string {
-  return `${note.kind.padEnd(12)}  ${marked(note)}\n${" ".repeat(14)}${note.file}  ${note.date}${more}`
+  return [`${note.kind.padEnd(12)}  ${marked(note)}`, answer(note), `${note.file}  ${note.date}${more}`].filter(Boolean).join(`\n${" ".repeat(14)}`)
 }
 
 export function grouped(notes: Note[]): string {
@@ -29,7 +29,7 @@ export function words(source: string): string[] {
 
 /**
  * Ranks notes for a question. A word counts for more in a title, a file name, or a part's other names
- * than in the text, and for more when few notes hold it.
+ * than in the answer, for more there than in the rest of the text, and for more when few notes hold it.
  */
 export function search(memory: Memory, query: string, pick: (note: Note) => boolean = () => true): Note[] {
   const wanted = [...new Set(words(query))]
@@ -43,6 +43,7 @@ export function search(memory: Memory, query: string, pick: (note: Note) => bool
     add(note.title, 8)
     add(note.name, 6)
     for (const name of note.isPart ? [note.name] : note.about) add([name, text(memory.parts.get(name)?.header["name"]), ...list(memory.parts.get(name)?.header["also"])].join(" "), note.isPart ? 8 : 2)
+    add(answer(note), 3)
     add(note.body, 1)
     add(note.code.join(" "), 1)
     add(list(note.header["commits"]).join(" "), 8)

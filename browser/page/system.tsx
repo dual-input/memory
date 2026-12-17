@@ -54,9 +54,11 @@ export function SystemPage({ memory, part, place, go, open, onMenu }: Props) {
         </header>
         <div className="min-h-0 flex-1 px-5 pb-8 pt-2 lg:overflow-y-auto lg:px-6 lg:pb-16">
           <h1 className="text-balance text-2xl font-semibold leading-[1.3] tracking-[-0.017em]">{text(part.header["name"])}</h1>
-          <p className="mt-1.5 text-pretty text-[15px] leading-relaxed text-muted">
-            <Title>{part.title}</Title>
-          </p>
+          {!part.body && (
+            <p className="mt-1.5 text-pretty text-[15px] leading-relaxed text-muted">
+              <Title>{part.title}</Title>
+            </p>
+          )}
           {also.length > 0 && <p className="mt-2 text-pretty text-[13px] leading-relaxed text-faint">Also called {also.join(", ")}</p>}
           {part.body && <Prose memory={memory} note={part} source={part.body} open={open} className="mt-6" />}
           <PartList title="Inside it" memory={memory} parts={inside} open={open} />

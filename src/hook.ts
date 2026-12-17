@@ -1,10 +1,10 @@
-// What Claude Code shows an agent as it opens or edits one of Dual Input's files: the titles of the
-// notes that name the file. tools/memory.ts in Dual Input's repository calls it from its hook.
+// What Claude Code shows an agent as it opens or edits one of Dual Input's files: the notes that name
+// the file, each by its title, with the answer where the title is a question. tools/memory.ts in Dual Input's repository calls it from its hook.
 //
 // A file of the old record whose part has moved here gets a pointer to that part instead, since a
 // search for a word still lands there.
 //
-// It stays quiet so an agent keeps reading it: each file once in a session, each title once, and
+// It stays quiet so an agent keeps reading it: each file once in a session, each note once, and
 // nothing for a file no note names.
 
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
@@ -14,7 +14,7 @@ import path from "node:path"
 import { locate } from "./code.ts"
 import { forFile } from "./find.ts"
 import { load, ROOT } from "./load.ts"
-import { list, marked, type Memory, names, type Note, text } from "./notes.ts"
+import { answer, list, marked, type Memory, names, type Note, text } from "./notes.ts"
 
 /** The older changes to a file stay out of the list, since a busy file gathers dozens. */
 const CHANGES = 3
@@ -58,8 +58,8 @@ export function onFile(payload: Payload, project: string): string | undefined {
 
   const more = changes.length - CHANGES
   return [
-    `Notes in the project memory about ${at.rel}. Each title is the answer as it stands; read the note when you need more, in ${ROOT}:`,
-    ...shown.map((note) => `- ${kindOf(note)}: ${marked(note)} (${note.file})`),
+    `Notes in the project memory about ${at.rel}. Where a title is a question, its answer as it stands follows; read the note when you need more, in ${ROOT}:`,
+    ...shown.map((note) => `- ${[`${kindOf(note)}:`, marked(note), answer(note), `(${note.file})`].filter(Boolean).join(" ")}`),
     ...(more > 0 ? [`- and ${more} older ${more === 1 ? "change" : "changes"}: node tools/memory.ts file ${at.rel}`] : []),
   ].join("\n")
 }

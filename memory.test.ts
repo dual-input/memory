@@ -11,15 +11,15 @@ import { after, before, test } from "node:test"
 import { pathToFileURL } from "node:url"
 
 import { search, words } from "./src/find.ts"
-import { marked, Memory, names, parse } from "./src/notes.ts"
+import { answer, marked, Memory, names, parse } from "./src/notes.ts"
 
 const HERE = import.meta.dirname
 let dir: string
 let code: string
 
 const PART = "---\ntitle: A part\nkind: overview\nname: Knobs\ndate: 2026-12-01\n---\n"
-const FINDING = "---\ntitle: The knob turns\nkind: finding\nabout: [knobs]\ndate: 2026-12-01\nevidence: measured\nseen_on: [MSFS 2024]\n---\n\nIt does.\n"
-const DECISION = "---\ntitle: We turn the knob\nkind: decision\nabout: [knobs]\ndate: 2026-12-02\nrests_on: [does-the-knob-turn]\ncode: [src/knob.rs]\n---\n\nSince [it turns](does-the-knob-turn.md).\n\n## History\n\n- 2026-12-02: We left it alone, and nothing turned.\n"
+const FINDING = "---\ntitle: Does the knob turn?\nkind: finding\nabout: [knobs]\ndate: 2026-12-01\nevidence: measured\nseen_on: [MSFS 2024]\n---\n\nIt does.\n"
+const DECISION = "---\ntitle: Why turn the knob?\nkind: decision\nabout: [knobs]\ndate: 2026-12-02\nrests_on: [does-the-knob-turn]\ncode: [src/knob.rs]\n---\n\nSince [it turns](does-the-knob-turn.md).\n\n## History\n\n- 2026-12-02: We left it alone, and nothing turned.\n"
 const CHANGE = "---\ntitle: The knob was built\nkind: change\nabout: [knobs]\ndate: 2026-12-01\ncode: [src/gone.rs]\n---\n\nIt was.\n"
 
 // The check runs as it does for a person, in a copy of this repository with notes of its own.
@@ -81,13 +81,29 @@ test("a code path that isn't there, except in a change, which is never rewritten
 })
 
 test("an answer that changed with no word of the old one", () => {
-  assert.match(decision("We turn the knob", "We leave the knob"), /its answer was "We turn the knob"/)
-  const told = DECISION.replace("We turn the knob", "We leave the knob").replace("- 2026-12-02: We", "- 2026-12-02: We turned it, and it broke.\n- 2026-12-02: We")
+  const moved = DECISION.replace("date: 2026-12-02", "date: 2026-12-03").replace("Since [it turns]", "To oil it, since [it turns]")
+  assert.match(broken("notes/why-turn-the-knob.md", moved, DECISION), /its `date` moved from 2026-12-02/)
+  const told = moved.replace("- 2026-12-02: We", "- 2026-12-03: It was only because it turns.\n- 2026-12-02: We")
   assert.match(broken("notes/why-turn-the-knob.md", told, DECISION), /nothing wrong/)
 })
 
+test("an answer in other words is asked about, and fails nothing", () => {
+  const said = decision("Since [it turns](does-the-knob-turn.md).", "Because [it turns](does-the-knob-turn.md).")
+  assert.match(said, /nothing wrong/)
+  assert.match(said, /in other words.*\n.*why-turn-the-knob\.md, which began "Since it turns\."/)
+  assert.doesNotMatch(decision("turns](does-the-knob-turn.md).", "turns](does-the-knob-turn.md). It needs oil."), /in other words/)
+})
+
+test("the answer is the first sentence of the text, as a list can show it", () => {
+  const reads = (body: string) => answer(parse("notes/a.md", FINDING.replace("It does.", body)))
+  assert.equal(reads("It **turns** by [a step](b.md) of 1.5°. Then it stops."), "It turns by a step of 1.5°.")
+  assert.equal(reads("No. It only clicks. Nothing turns."), "No. It only clicks.")
+  assert.equal(reads("In two ways: by hand, and by\nan event.\n\nMore."), "In two ways: by hand, and by an event.")
+  assert.equal(answer(parse("notes/2026-12-01-the-knob.md", CHANGE)), "")
+})
+
 test("a new answer lists the notes that link to it, and fails nothing", () => {
-  const turned = `${FINDING.replace("The knob turns", "The knob sticks")}\n## History\n\n- 2026-12-01: It turned, until it was oiled.\n`
+  const turned = `${FINDING.replace("It does.", "It sticks.")}\n## History\n\n- 2026-12-01: It turned, until it was oiled.\n`
   const said = broken("notes/does-the-knob-turn.md", turned, FINDING)
   assert.match(said, /nothing wrong/)
   assert.match(said, /why-turn-the-knob\.md, for notes\/does-the-knob-turn\.md/)
@@ -110,7 +126,7 @@ test("a note that was deleted", () => {
 })
 
 test("a header YAML would read another way", () => {
-  assert.match(decision("title: We turn the knob", "title: The knob: we turn it"), /needs double quotes/)
+  assert.match(decision("title: Why turn the knob?", "title: The knob: why turn it?"), /needs double quotes/)
   assert.match(decision("rests_on", "rest_on"), /`rest_on` is no field of a decision/)
 })
 
@@ -172,7 +188,7 @@ test("the hook sends an agent from an old file to the part that replaced it, onc
   const open = (file: string) => onFile({ session_id: path.basename(dir), tool_input: { file_path: path.join(code, file) } }, code)
   assert.match(open("record/knobs.md"), /under Knobs: start at .*knobs\.md/)
   assert.equal(open("record/knobs.md"), undefined)
-  assert.match(open("src/knob.rs"), /- decision: We turn the knob/)
+  assert.match(open("src/knob.rs"), /- decision: Why turn the knob\? Since it turns\. \(notes\//)
   put("parts/knobs.md", PART)
   rmSync(path.join(os.tmpdir(), "dualinput-memory", `${path.basename(dir)}.json`), { force: true })
 })

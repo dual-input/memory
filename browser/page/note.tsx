@@ -5,7 +5,7 @@ import { Marked, type Token, type Tokens } from "marked"
 import { type MouseEvent, type ReactNode, useMemo, useState } from "react"
 
 import { progress, resting, waiting } from "../../src/find.ts"
-import { from, isDropped, isMinor, isWork, list, type Memory, type Note, text } from "../../src/notes.ts"
+import { answer, from, isDropped, isMinor, isWork, list, type Memory, type Note, text } from "../../src/notes.ts"
 import { day, ICON, KindIcon, ONE, STATUS, Title, TYPE, TypeIcon, WAIT } from "./kinds.tsx"
 
 const CODE = "https://github.com/dual-input/dualinput"
@@ -70,7 +70,7 @@ export function Reading({ memory, note, open, facts, factsClass = "" }: { memory
       <h1 className="text-balance text-[22px] font-semibold leading-[1.32] tracking-[-0.017em] md:text-2xl md:leading-[1.3]">
         <Title>{note.isPart ? text(note.header["name"]) : note.title}</Title>
       </h1>
-      {note.isPart && (
+      {note.isPart && !note.body && (
         <p className="mt-2 text-pretty text-base leading-relaxed text-muted">
           <Title>{note.title}</Title>
         </p>
@@ -232,7 +232,14 @@ export function Prose({ memory, note, source, open, className }: { memory: Memor
       {near && (
         <div role="tooltip" style={{ left: near.x, top: near.y }} className="arrive pointer-events-none fixed z-40 flex w-80 gap-2.5 rounded-[10px] border border-border bg-raised px-3 py-2.5 text-[13px] leading-[1.45] shadow-lg shadow-black/25 max-md:hidden">
           <KindIcon note={near.note} className="mt-0.5" />
-          <Title>{near.note.title}</Title>
+          <span className="min-w-0">
+            <Title>{near.note.title}</Title>
+            {answer(near.note) && (
+              <span className="mt-0.5 block text-muted">
+                <Title>{answer(near.note)}</Title>
+              </span>
+            )}
+          </span>
         </div>
       )}
     </>

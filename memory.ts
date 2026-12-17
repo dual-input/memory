@@ -6,11 +6,11 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseArgs } from "node:util"
 
-import { affected, changed, check } from "./src/check.ts"
+import { affected, changed, check, reworded } from "./src/check.ts"
 import { checkouts, locate } from "./src/code.ts"
 import { forFile, grouped, items, line, progress, projects, resting, search, tree } from "./src/find.ts"
 import { load } from "./src/load.ts"
-import { KINDS, marked, type Memory, type Note } from "./src/notes.ts"
+import { KINDS, list, marked, type Memory, type Note, plain, text } from "./src/notes.ts"
 
 const HELP = `node memory.ts <command>
 
@@ -110,6 +110,11 @@ export async function run(args: string[]): Promise<number> {
       const found = check(memory, { only: values.changed ? changed() : undefined, base: values.base })
       for (const { file, message } of found) console.log(`${file}: ${message}`)
       console.log(found.length === 0 ? `${memory.all().length} files, nothing wrong.` : `\n${found.length} ${found.length === 1 ? "problem" : "problems"}.`)
+      const other = reworded(memory, values.base)
+      if (other.length > 0) {
+        console.log("\nThese give their answer in other words. If what they say changed too, move `date` and put what it was in History:")
+        for (const { note, was } of other) console.log(`  ${note.file}, which began "${was}"`)
+      }
       const again = affected(memory, values.base)
       if (again.length > 0) {
         console.log("\nRead these again, since each links to a note whose answer changed:")
@@ -141,7 +146,7 @@ function partAt(memory: Memory, name: string): Note | undefined {
   return (
     memory.parts.get(asked) ??
     all.find((part) => part.name.endsWith(`/${asked}`)) ??
-    all.find((part) => [part.header["also"] ?? []].flat().some((other) => other.toLowerCase() === asked))
+    all.find((part) => [text(part.header["name"]), ...list(part.header["also"])].some((other) => plain(other) === plain(asked)))
   )
 }
 

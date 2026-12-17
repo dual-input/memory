@@ -24,19 +24,19 @@ node memory.ts search why does a toggle wait
 
 From Dual Input's own repository, and from any worktree of it, it's `node tools/memory.ts <command>`.
 
-A title is the answer, so a search often ends at the titles.
+Most titles are questions, and each lookup shows the answer below them, so a search often ends there.
 Where a note and the code disagree, the code is right, and the note needs fixing.
 
 ## The notes
 
 **One note for one question.**
-The title is the answer, as a full sentence with no period.
+The title is the question, and the first sentence of the text answers it, since lists show the two together.
 An item, a project, or a change has a short name instead, as an issue's is: `Catch-up crawls when writes don't land`, `Does a reloaded panel keep its name?`, or `Entries can have a tolerance`.
 Its text starts with what the name leaves out.
-The file is named for the question, so a link survives the day the answer flips: `why-does-settling-take-30-seconds.md` still fits if it becomes 40.
+The file is named for the question too, so a link survives the day the answer flips.
 
 **The text shows only what holds today.**
-When the answer changes, rewrite it as if it had always been so, and move what it said before to `## History`, the last section, with the date it stopped holding and why.
+When the answer changes, rewrite it as if it had always been so, move `date` to today, and put what it said before in `## History`, the last section, with the date it stopped holding and why.
 Never put a correction on top of the old text.
 
 ```md
@@ -52,7 +52,7 @@ When an answer changes, the check lists the notes that link to it, so read those
 **Nothing is deleted.**
 An answer that falls away with nothing in its place keeps its note, with `dropped:` and the date in its header, and every list says so beside its title.
 
-**Between the header and History, write what the answer needs:** three sentences, a table, a drawing.
+**Between the header and History, write what the answer needs.**
 There's no template and no length to aim for.
 
 ### Seven kinds
@@ -82,7 +82,7 @@ Keep parts narrow, and split one whose notes have become a pile.
 
 ```yaml
 ---
-title: An aircraft counts as settled after a plain 30s, since every aircraft we measured was done by then
+title: Why does settling take 30 seconds?
 kind: decision
 about: [sync/catch-up, sim/loading]
 date: 2026-10-23
@@ -92,11 +92,11 @@ rests_on: [how-long-does-an-aircraft-restore-its-switches]
 
 | Field | On | Says |
 | --- | --- | --- |
-| `title` | all | The answer, or the short name of an item, a project, or a change. Put it in double quotes if it has `: ` in it or starts with a backtick |
+| `title` | all | The question, or the short name of an item, a project, or a change. An overview's is one line on what the part is, for lists. Put it in double quotes if it has `: ` in it or starts with a backtick |
 | `kind` | all | One of the seven |
 | `about` | all but overviews | The narrowest parts it's about |
 | `date` | all | The day the answer last changed, or for an item or a project, its status |
-| `code` | any | The files or folders of Dual Input's code it explains, from that repository's root. An agent that opens one of them is shown this note's title |
+| `code` | any | The files or folders of Dual Input's code it explains, from that repository's root. An agent that opens one of them is shown this note's question and answer |
 | `name` | overview | What people call the part |
 | `also` | overview | Its other names, which search knows too |
 | `replaces` | overview | The files of Dual Input's old `record/` this part took the place of. An agent that opens one is sent here |
@@ -124,18 +124,17 @@ Move an item on when they say so, and close it once its work has landed, since t
 
 If you contribute from outside, send the notes as a second pull request here, and link the two.
 
-## How to write
+## Who reads the notes
 
-- Use plain words, and write so it can be read once, at speed, by someone who wasn't there.
-- Say what you know firsthand apart from what you don't. `evidence` covers the finding's title, so mark anything in the text that's weaker, as "(unverified)" or "(arithmetic)".
-- Never invent a name, a number, a version, or a path. Say you don't know, and file a check.
-- Record a decision with who made it and when where that matters, as "(user, 2026-11-17)".
-- Everything here is public: no personal details, no home folder paths, and nothing from decompiled code or private files.
+People who have never seen Dual Input read these notes, and so do developers and AI agents in the middle of a task.
+The first should be able to follow a note from its first sentence, and the second have to be able to trust it.
+
+Everything here is public: no personal details, no home folder paths, and nothing from decompiled code or private files.
 
 ## The check
 
 `node memory.ts check` runs on the notes you commit, through a Git hook.
-It knows every rule above that a program can: a name or a link to nothing, a code path that isn't there, an answer that changed with no line in History, a change that was rewritten, and a note that's gone.
+It knows every rule above that a program can: a name or a link to nothing, a code path that isn't there, a `date` that moved with no line in History, a change that was rewritten, and a note that's gone.
 
 To set this up on a new PC, clone it beside Dual Input's checkout:
 

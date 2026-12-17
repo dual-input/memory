@@ -4,7 +4,7 @@ import { CornerDownLeft, Search } from "lucide-react"
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react"
 
 import { search } from "../../src/find.ts"
-import { type Memory, newest, type Note, text } from "../../src/notes.ts"
+import { answer, type Memory, newest, type Note, text } from "../../src/notes.ts"
 import { KindIcon, Title } from "./kinds.tsx"
 
 export function Palette({ memory, open, close }: { memory: Memory; open: (to: Note) => void; close: () => void }) {
@@ -57,6 +57,11 @@ export function Palette({ memory, open, close }: { memory: Memory; open: (to: No
             <span className="min-w-0 flex-1 text-[13.5px] leading-[1.5]">
               {note.isPart && <span className="font-medium">{text(note.header["name"])}. </span>}
               <Title>{note.title}</Title>
+              {answer(note) && (
+                <span className="block truncate text-[13px] text-muted">
+                  <Title>{answer(note)}</Title>
+                </span>
+              )}
             </span>
             {i === at && <CornerDownLeft className="mt-[3px] size-4 shrink-0 text-faint" strokeWidth={1.75} />}
           </li>
