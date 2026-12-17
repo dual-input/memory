@@ -86,6 +86,14 @@ test("an answer that changed with no word of the old one", () => {
   assert.match(broken("notes/why-turn-the-knob.md", told, DECISION), /nothing wrong/)
 })
 
+test("a new answer lists the notes that link to it, and fails nothing", () => {
+  const turned = `${FINDING.replace("The knob turns", "The knob sticks")}\n## History\n\n- 2026-12-01: It turned, until it was oiled.\n`
+  const said = broken("notes/does-the-knob-turn.md", turned, FINDING)
+  assert.match(said, /nothing wrong/)
+  assert.match(said, /why-turn-the-knob\.md, for notes\/does-the-knob-turn\.md/)
+  assert.doesNotMatch(check(), /Read these again/)
+})
+
 test("a change that was rewritten", () => assert.match(broken("notes/2026-12-01-the-knob.md", CHANGE.replace("It was.", "It wasn't."), CHANGE), /never rewritten/))
 
 test("a note that was deleted", () => {

@@ -3,6 +3,7 @@
 
 import { readFileSync } from "node:fs"
 import { createServer } from "node:http"
+import os from "node:os"
 import path from "node:path"
 
 // @ts-ignore: marked comes with no types here, as its one file.
@@ -13,7 +14,7 @@ import { isDropped, isOpen, KINDS, list, load, type Memory, newest, type Note, p
 const CODE = "https://github.com/dual-input/dualinput"
 const MANY: Record<string, string> = { overview: "Parts", "how it works": "How it works", decision: "Decisions", finding: "Findings", item: "Items", change: "Changes" }
 
-export function serve(port: number): void {
+export function serve(port: number, lan = false): void {
   const server = createServer((request, response) => {
     const url = new URL(request.url ?? "/", "http://localhost")
     if (url.pathname === "/style.css") {
@@ -39,8 +40,19 @@ export function serve(port: number): void {
     console.error(error.code === "EADDRINUSE" ? `Port ${port} is taken, maybe by this same browser. Pick another with --port.` : error.message)
     process.exitCode = 1
   })
-  // Only this PC can open it.
-  server.listen(port, "127.0.0.1", () => console.log(`The project memory is on http://localhost:${port}`))
+  // Only this PC can open it, unless it's asked to serve the local network too, such as for a phone.
+  server.listen(port, lan ? "0.0.0.0" : "127.0.0.1", () => {
+    console.log(`The project memory is on http://localhost:${port}`)
+    if (lan) for (const address of onNetwork()) console.log(`and on the local network, on http://${address}:${port}`)
+  })
+}
+
+/** This PC's addresses on the networks it's in. */
+function onNetwork(): string[] {
+  return Object.values(os.networkInterfaces())
+    .flatMap((found) => found ?? [])
+    .filter((found) => found.family === "IPv4" && !found.internal && !found.address.startsWith("169.254."))
+    .map((found) => found.address)
 }
 
 function route(memory: Memory, url: URL): string | undefined {

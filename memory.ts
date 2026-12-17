@@ -6,7 +6,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseArgs } from "node:util"
 
-import { changed, check } from "./src/check.ts"
+import { affected, changed, check } from "./src/check.ts"
 import { checkouts, locate } from "./src/code.ts"
 import { forFile, grouped, items, line, resting, search, tree } from "./src/find.ts"
 import { KINDS, load, marked, type Memory, type Note } from "./src/notes.ts"
@@ -24,7 +24,7 @@ const HELP = `node memory.ts <command>
   check                     what's wrong with the notes
                               --changed for the ones not committed yet, --base <commit>
   serve                     the browser, on http://localhost:5195
-                              --port <port>`
+                              --lan to open it from other devices too, --port <port>`
 
 export async function run(args: string[]): Promise<number> {
   const { values, positionals } = parseArgs({
@@ -38,6 +38,7 @@ export async function run(args: string[]): Promise<number> {
       needs: { type: "string" },
       base: { type: "string" },
       port: { type: "string" },
+      lan: { type: "boolean" },
       all: { type: "boolean" },
       changed: { type: "boolean" },
     },
@@ -105,11 +106,16 @@ export async function run(args: string[]): Promise<number> {
       const found = check(memory, { only: values.changed ? changed() : undefined, base: values.base })
       for (const { file, message } of found) console.log(`${file}: ${message}`)
       console.log(found.length === 0 ? `${memory.all().length} files, nothing wrong.` : `\n${found.length} ${found.length === 1 ? "problem" : "problems"}.`)
+      const again = affected(memory, values.base)
+      if (again.length > 0) {
+        console.log("\nRead these again, since each links to a note whose answer changed:")
+        for (const { note, by } of again) console.log(`  ${note.file}, for ${by.file}`)
+      }
       return found.length === 0 ? 0 : 1
     }
     case "serve": {
       const { serve } = await import("./src/browser.ts")
-      serve(Number(values.port ?? 5195))
+      serve(Number(values.port ?? 5195), values.lan)
       return 0
     }
     default:

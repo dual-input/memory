@@ -168,6 +168,29 @@ function committed(base: string): Map<string, string> {
   return files
 }
 
+/**
+ * The notes to read again because one they link to or rest on has a new answer, which theirs may
+ * repeat or lean on. A note changed since `base` too has been looked at already.
+ */
+export function affected(memory: Memory, base = "HEAD"): { note: Note; by: Note }[] {
+  const before = committed(base)
+  const moved = (note: Note) => {
+    const old = before.get(note.file)
+    if (old === undefined) return false
+    const was = parse(note.file, old)
+    return was.title !== note.title || note.history.length > was.history.length || (isDropped(note) && !isDropped(was))
+  }
+  const same = (note: Note) => {
+    const old = before.get(note.file)
+    const was = old === undefined ? undefined : parse(note.file, old)
+    return was !== undefined && was.body === note.body && was.title === note.title
+  }
+  return memory
+    .all()
+    .filter(moved)
+    .flatMap((by) => memory.mentions(by).filter((note) => note.kind !== "change" && same(note)).map((note) => ({ note, by })))
+}
+
 /** The note and part files that differ from `HEAD`, for a check of one commit. */
 export function changed(): Set<string> {
   try {

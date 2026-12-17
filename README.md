@@ -20,7 +20,7 @@ node memory.ts search why does a toggle wait
 | `sim` | What's waiting for someone in the sim? |
 | `rests <note>` | What has to be looked at again if this turns out wrong? |
 | `check` | What's wrong with the notes? |
-| `serve` | All of it in a browser, on http://localhost:5195 |
+| `serve` | All of it in a browser, on http://localhost:5195. `--lan` opens it to your phone and other PCs on your network |
 
 From Dual Input's own repository, and from any worktree of it, it's `node tools/memory.ts <command>`.
 
@@ -42,6 +42,10 @@ Never put a correction on top of the old text.
 
 - 2026-10-23: The rule had four parts. On every aircraft it gave 30s, its own floor, so three of the parts did nothing.
 ```
+
+**Say a thing in one note, and link to it from the others.**
+A second copy is the one nobody updates.
+When an answer changes, the check lists the notes that link to it, so read those again.
 
 **Nothing is deleted.**
 An answer that falls away with nothing in its place keeps its note, with `dropped:` and the date in its header, and every list says so beside its title.
@@ -66,7 +70,8 @@ A note goes in `notes/`, in no folder, so no link to it ever breaks.
 Link to it as `[words](its-file.md)`.
 
 A part goes in `parts/`, and its path is its name: `parts/sync/engine.md` is the part `sync/engine`, inside `sync`.
-A part exists because that file does, so before a note can be about something new, write its overview.
+A part exists because that file does, so when a note is about something new, add its overview first.
+Anyone can, but look at `part` before you do, since it may be there under another name.
 The aircraft and the sim's own features are parts too.
 Keep parts narrow, and split one whose notes have become a pile.
 
