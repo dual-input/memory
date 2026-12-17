@@ -1,6 +1,7 @@
 // Serves the browser: the page through Vite, the notes as they are on disk, and word to every open
 // page when one changes, so a note shows as an agent writes it. `site` makes a website of the same page,
-// with the notes as they are when it's built, for memory.dualinput.app.
+// with the notes as they are when it's built, for memory.dualinput.app. It holds them as plain text too, for
+// AI tools.
 //
 // The page's own files are in client/, where no address can name one. Vite answers an address with the
 // file of that name, so /items would give items.tsx to a browser that doesn't say it wants a page,
@@ -17,6 +18,7 @@ import { ROOT, sources } from "../src/load.ts"
 import { parse } from "../src/notes.ts"
 import { releases } from "../src/releases.ts"
 import { colored } from "./colors.ts"
+import { plainText } from "./plain-text.ts"
 
 /** What the page reads: the notes, the colors of their code, and the releases their changes went out in. */
 async function everything(): Promise<string> {
@@ -31,6 +33,7 @@ function notes(): Plugin {
     name: "notes",
     async generateBundle() {
       this.emitFile({ type: "asset", fileName: NOTES, source: await everything() })
+      for (const { file, source } of plainText(sources())) this.emitFile({ type: "asset", fileName: file, source })
     },
     configureServer(server) {
       // Reading Dual Input's grammar takes a few seconds, so the first page needn't wait for it.

@@ -10,6 +10,7 @@ import path from "node:path"
 import { after, before, test } from "node:test"
 import { pathToFileURL } from "node:url"
 
+import { plainText } from "./browser/plain-text.ts"
 import { asTyped, search, words } from "./src/find.ts"
 import { answer, FOLDERS, marked, Memory, names, parse, split } from "./src/notes.ts"
 import { releasesIn } from "./src/releases.ts"
@@ -226,6 +227,25 @@ test("the hook sends an agent from an old file to the part that replaced it, onc
 test("a folder in `code` names the files in it", () => {
   assert.ok(names("src/engine/", "src/engine/lib.rs"))
   assert.ok(!names("src/engine/", "src/engines/lib.rs"))
+})
+
+test("an AI tool finds every part from the index, and every note from its part's page", () => {
+  const item = (status: string) => `---\ntitle: The knob ${status}\nabout: [knobs]\ndate: 2026-12-01\ntype: bug\nstatus: ${status}\n---\n\nIt sticks.\n`
+  const served = new Map(
+    plainText([
+      { file: "parts/knobs.md", source: PART },
+      { file: "parts/knobs/steps.md", source: PART.replace("Knobs", "Steps") },
+      { file: "notes/findings/does-the-knob-turn.md", source: FINDING },
+      { file: "notes/decisions/why-turn-the-knob.md", source: DECISION },
+      { file: "notes/items/open.md", source: item("new") },
+      { file: "notes/items/done.md", source: item("done") },
+    ]).map(({ file, source }) => [file, source]),
+  )
+  assert.match(served.get("llms.txt") ?? "", /^- \[Knobs\]\(\/parts\/knobs\.md\): A knob is round\.\n {2}- \[Steps\]\(\/parts\/knobs\/steps\.md\): A knob is round\.$/m)
+  const page = served.get("parts/knobs.md") ?? ""
+  for (const file of ["parts/knobs/steps.md", "notes/findings/does-the-knob-turn.md", "notes/decisions/why-turn-the-knob.md", "notes/items/open.md"]) assert.ok(page.includes(`](/${file})`), file)
+  assert.ok(!page.includes("notes/items/done.md"))
+  assert.equal(served.get("notes/findings/does-the-knob-turn.md"), FINDING)
 })
 
 test("the release a change went out in", () => {

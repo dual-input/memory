@@ -155,6 +155,19 @@ export function resting(memory: Memory, note: Note): { rests: Note[]; links: Not
   return { rests: mentions.filter((other) => named(other).includes(note.name)), links: mentions.filter((other) => !named(other).includes(note.name)) }
 }
 
+/** The sim and the aircraft, which Dual Input works with and isn't made of. */
+export const isOutside = (part: string) => /^(aircraft|sim)(\/|$)/.test(part)
+
+/** What each of the two groups of parts is called, wherever it's listed. */
+export const OURS = "Parts of Dual Input"
+export const OUTSIDE = "What it works with"
+
+/** The top parts: Dual Input's own, or what it works with, the sim first. */
+export function tops(memory: Memory, outside: boolean): Note[] {
+  const parts = memory.below().filter(({ name }) => isOutside(name) === outside)
+  return outside ? parts.sort((a, b) => b.name.localeCompare(a.name)) : parts
+}
+
 /** The parts as a tree, each with what it is and how many notes it and the parts below it have. */
 export function tree(memory: Memory, from?: string, depth = 0): string {
   return memory

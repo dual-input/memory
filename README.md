@@ -149,3 +149,5 @@ The lookups and the check need Node 22.18 or newer, and nothing to install.
 The browser needs its packages once, with `npm install`.
 
 A push to `main` puts the notes on memory.dualinput.app (`.github/workflows/deploy.yml`).
+AI tools read them there as plain text: [llms.txt](https://memory.dualinput.app/llms.txt) lists the parts, and each part's page lists its notes.
+Each deploy makes both lists from the notes, so there's nothing to update by hand (`browser/plain-text.ts`).

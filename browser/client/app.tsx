@@ -4,11 +4,11 @@
 import { BookOpen, Brain, ChevronRight, GitCommitHorizontal, LayoutGrid, ListTodo, type LucideIcon, Search, Target } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 
-import { items, projects } from "../../src/find.ts"
+import { items, OURS, OUTSIDE, projects, tops } from "../../src/find.ts"
 import { isOpen, type Memory, type Note, text } from "../../src/notes.ts"
 import { Changes } from "./pages/changes.tsx"
 import { Items } from "./pages/items.tsx"
-import { Key, OURS, OUTSIDE, tops } from "./kit/kinds.tsx"
+import { Key } from "./kit/kinds.tsx"
 import { Count, Glide, Room } from "./kit/kit.tsx"
 import { useMemory, Written } from "./live.tsx"
 import { Overview } from "./pages/overview.tsx"

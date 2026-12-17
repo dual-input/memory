@@ -4,11 +4,11 @@
 import { CircleSlash2, Eye, EyeOff, Kanban, Layers2, ListFilter, Rows3, Target, X } from "lucide-react"
 import { type ReactNode, useMemo } from "react"
 
-import { byStatus, FIRST, progress, projects, waiting } from "../../../src/find.ts"
+import { byStatus, FIRST, isOutside, progress, projects, waiting } from "../../../src/find.ts"
 import { isMinor, isOpen, type Memory, type Note, text } from "../../../src/notes.ts"
 import type { Place } from "../app.tsx"
 import { CopyIcon } from "../note/copy.tsx"
-import { isOutside, KindIcon, STATUS, Title, TYPE, TypeIcon, WAIT } from "../kit/kinds.tsx"
+import { KindIcon, STATUS, Title, TYPE, TypeIcon, WAIT } from "../kit/kinds.tsx"
 import { arriving, CARD, Columns, Count, OUTLINE, SECONDARY, Switch } from "../kit/kit.tsx"
 import { JustWritten } from "../live.tsx"
 import { Menu, Option } from "../kit/menu.tsx"

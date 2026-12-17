@@ -4,10 +4,9 @@
 import { ArrowRight, CirclePlay, GitCommitHorizontal, ListTodo } from "lucide-react"
 import { useMemo } from "react"
 
-import { items, projects } from "../../../src/find.ts"
+import { items, OURS, OUTSIDE, projects, tops } from "../../../src/find.ts"
 import { isMinor, type Memory, newest, type Note, text } from "../../../src/notes.ts"
 import type { Place } from "../app.tsx"
-import { OURS, OUTSIDE, tops } from "../kit/kinds.tsx"
 import { Area } from "../kit/kit.tsx"
 import { ProjectCard } from "./projects.tsx"
 import { NoteRow, Opened, useArrows } from "../kit/rows.tsx"

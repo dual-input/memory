@@ -4,9 +4,9 @@ import { ExternalLink, FileCode, Folder, GitCommitHorizontal } from "lucide-reac
 import { Marked, type Token, type Tokens } from "marked"
 import { type MouseEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react"
 
-import { progress, resting, waiting } from "../../../src/find.ts"
+import { isOutside, progress, resting, waiting } from "../../../src/find.ts"
 import { answer, from, isDropped, isMinor, isWork, list, type Memory, type Note, slug, text } from "../../../src/notes.ts"
-import { day, ICON, isOutside, KindIcon, ONE, STATUS, Title, TypeIcon, WAIT } from "../kit/kinds.tsx"
+import { day, ICON, KindIcon, ONE, STATUS, Title, TypeIcon, WAIT } from "../kit/kinds.tsx"
 import { still } from "../kit/kit.tsx"
 import { colors, releases } from "../live.tsx"
 
