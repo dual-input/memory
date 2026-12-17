@@ -9,7 +9,7 @@ import { EVIDENCE, isDropped, KINDS, list, type Memory, type Note, outsideCode, 
 
 /** The fields each kind takes beside the ones every note has, and whether it has to have them. */
 const FIELDS: Record<string, Record<string, "needed" | "optional">> = {
-  overview: { name: "needed", also: "optional", code: "optional", dropped: "optional" },
+  overview: { name: "needed", also: "optional", replaces: "optional", code: "optional", dropped: "optional" },
   "how it works": { code: "optional", dropped: "optional" },
   decision: { rests_on: "needed", code: "optional", dropped: "optional" },
   finding: { evidence: "needed", seen_on: "needed", code: "optional", dropped: "optional" },
@@ -80,7 +80,7 @@ function checkHeader(note: Note, memory: Memory, tell: (message: string) => void
   }
   // A change says what was true when it landed, and is never rewritten, so a file it names may be gone.
   if (!noCode && note.kind !== "change" && !isDropped(note)) {
-    for (const file of note.code) {
+    for (const file of [...note.code, ...list(note.header["replaces"])]) {
       if (file.includes("\\") || file.startsWith("/") || /^[A-Za-z]:/.test(file)) tell(`\`${file}\` isn't a path from Dual Input's root, with forward slashes`)
       else if (!codeExists(file)) tell(`\`${file}\` isn't in Dual Input's code`)
     }

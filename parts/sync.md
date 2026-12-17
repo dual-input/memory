@@ -4,6 +4,20 @@ kind: overview
 name: Sync
 also: [cockpit sync]
 date: 2026-12-17
+replaces:
+  - record/areas/sync/02-live-sync.md
+  - record/areas/sync/03-catch-up.md
+  - record/areas/sync/04-order-and-recovery.md
+  - record/areas/sync/05-units.md
+  - record/areas/sync/log.md
+  - record/decisions/039-cut-link-replays-others-late-join.md
+  - record/decisions/040-catch-up-first-final-value-order.md
+  - record/decisions/041-core-crash-comes-back-as-late-joiner.md
+  - record/decisions/042-vector-clock-records-what-applied.md
+  - record/decisions/043-driven-entries-and-putting-back.md
+  - record/decisions/048-settled-30s-after-ready-to-fly.md
+  - record/decisions/061-catch-up-order-kept-in-memory.md
+  - record/decisions/064-write-function-at-limit-stops-its-entry.md
 ---
 
 A profile lists what to sync in an aircraft, one entry for each switch, knob, lever, or event ([what an entry says](../notes/what-does-a-profile-entry-tell-the-sync-engine.md)).

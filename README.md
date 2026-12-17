@@ -96,6 +96,7 @@ rests_on: [how-long-does-an-aircraft-restore-its-switches]
 | `code` | any | The files or folders of Dual Input's code it explains, from that repository's root. An agent that opens one of them is shown this note's title |
 | `name` | overview | What people call the part |
 | `also` | overview | Its other names, which search knows too |
+| `replaces` | overview | The files of Dual Input's old `record/` this part took the place of. An agent that opens one is sent here |
 | `evidence` | finding | `measured`, `read in files`, `documented`, or `unverified` |
 | `seen_on` | finding | The version of the sim, and of the aircraft, it was seen on |
 | `rests_on` | decision | The findings behind it, or `[]` |

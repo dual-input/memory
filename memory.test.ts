@@ -8,6 +8,7 @@ import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { after, before, test } from "node:test"
+import { pathToFileURL } from "node:url"
 
 import { names } from "./src/code.ts"
 import { search, words } from "./src/find.ts"
@@ -126,6 +127,19 @@ test("search finds a note by another form of its words", () => {
   const memory = new Memory([parse("parts/knobs.md", PART), parse("notes/does-the-knob-turn.md", FINDING), parse("notes/why-turn-the-knob.md", DECISION)])
   assert.deepEqual(words("writes writing write"), ["writ", "writ", "writ"])
   assert.deepEqual(search(memory, "did anything turning break").map((note) => note.name).sort(), ["does-the-knob-turn", "why-turn-the-knob"])
+})
+
+test("the hook sends an agent from an old file to the part that replaced it, once", async () => {
+  const { onFile } = await import(pathToFileURL(path.join(dir, "memory/src/hook.ts")).href)
+  mkdirSync(path.join(code, "record"), { recursive: true })
+  writeFileSync(path.join(code, "record/knobs.md"), "")
+  put("parts/knobs.md", PART.replace("name: Knobs", "name: Knobs\nreplaces: [record/knobs.md]"))
+  const open = (file: string) => onFile({ session_id: path.basename(dir), tool_input: { file_path: path.join(code, file) } }, code)
+  assert.match(open("record/knobs.md"), /under Knobs: start at .*knobs\.md/)
+  assert.equal(open("record/knobs.md"), undefined)
+  assert.match(open("src/knob.rs"), /- decision: We turn the knob/)
+  put("parts/knobs.md", PART)
+  rmSync(path.join(os.tmpdir(), "dualinput-memory", `${path.basename(dir)}.json`), { force: true })
 })
 
 test("a folder in `code` names the files in it", () => {
