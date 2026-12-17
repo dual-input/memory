@@ -17,14 +17,16 @@ const LATELY = 15
 
 export function Overview({ memory, place, go, open }: { memory: Memory; place: Place; go: (to: Partial<Place>, replace?: boolean) => void; open: (to: Note) => void }) {
   useArrows()
-  const { going, work, waiting, minor, landed } = useMemo(() => {
+  const { going, later, work, waiting, minor, landed } = useMemo(() => {
     const now = (note: Note) => ["now", "next"].includes(text(note.header["status"]))
     const changes = [...memory.notes.values()].filter((note) => note.kind === "change")
     const going = projects(memory).filter(now)
+    // What comes after them, so the page says where the work goes next.
+    const later = projects(memory).filter((project) => text(project.header["status"]) === "later")
     // A project's card speaks for its items.
     const all = items(memory, {}).filter((note) => !going.some((project) => project.name === note.header["project"]))
     const rest = all.filter((note) => !now(note))
-    return { going, work: all.filter(now), waiting: rest.filter((note) => !isMinor(note)), minor: rest.filter(isMinor).length, landed: changes.sort(newest).slice(0, LATELY) }
+    return { going, later, work: all.filter(now), waiting: rest.filter((note) => !isMinor(note)), minor: rest.filter(isMinor).length, landed: changes.sort(newest).slice(0, LATELY) }
   }, [memory])
   const busy = going.length + work.length > 0
   return (
@@ -57,6 +59,16 @@ export function Overview({ memory, place, go, open }: { memory: Memory; place: P
             ))}
           </ul>
           {!busy && <p className="px-4 py-1.5 text-[13px] text-faint">Nothing right now</p>}
+          {later.length > 0 && (
+            <>
+              <h3 className="px-4 pb-1 pt-4 text-xs text-faint">Later</h3>
+              <ul className="px-1.5 pb-[5px]">
+                {later.map((project) => (
+                  <NoteRow key={project.file} memory={memory} note={project} onPick={open} />
+                ))}
+              </ul>
+            </>
+          )}
         </Panel>
         <Panel at={1} icon={ListTodo} title="Open" count={waiting.length} more="All items" onMore={() => go({ view: "items" })}>
           <ul className="px-1.5 empty:hidden">

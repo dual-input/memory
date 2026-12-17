@@ -249,6 +249,12 @@ test("an AI tool finds every part from the index, and every note from its part's
   assert.equal(served.get("notes/findings/does-the-knob-turn.md"), FINDING)
 })
 
+test("a quoted item after a comma keeps its comma", () => {
+  const note = parse("notes/findings/f.md", '---\ntitle: F?\nabout: [knobs]\ndate: 2026-12-01\nevidence: measured\nseen_on: [MSFS 2024, "baron, version not recorded"]\n---\n\nYes.\n')
+  assert.deepEqual(note.header["seen_on"], ["MSFS 2024", "baron, version not recorded"])
+  assert.deepEqual(note.problems, [])
+})
+
 test("a list of notes to write, in batches", () => {
   const batches = batchesIn("- notes/findings/one.md: a finding\n\n## Doors\n\nAll from the log.\n\n- notes/findings/two.md: a finding\n- parts/sim/doors.md: the part\n\n## Empty\n\nNothing here.\n")
   assert.deepEqual(batches.map(({ name, files }) => [name, files]), [["notes", ["notes/findings/one.md"]], ["Doors", ["notes/findings/two.md", "parts/sim/doors.md"]]])

@@ -249,7 +249,8 @@ function readHeader(lines: string[], problems: string[]): Record<string, Field> 
     if (!value) header[field] = open = []
     else if (value.startsWith("[")) {
       if (!value.endsWith("]")) problems.push(`\`${field}\`'s list has no \`]\``)
-      header[field] = (value.slice(1, -1).match(/"[^"]*"|'[^']*'|[^,]+/g) ?? [])
+      // An item may be quoted after the space that follows a comma too.
+      header[field] = (value.slice(1, -1).match(/\s*(?:"[^"]*"|'[^']*'|[^,]+)/g) ?? [])
         .map((v) => v.trim())
         .filter(Boolean)
         .map((v) => scalar(v, problems))

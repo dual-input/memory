@@ -85,18 +85,27 @@ export function Items({ memory, place, go, open, heading, within }: Props) {
 
   const all = useMemo(() => [...memory.notes.values()].filter((note) => note.kind === "item" && (!within || projectOf(note) === within.name)).sort(byStatus), [memory, within])
   const matching = useMemo(() => {
-    const picked = filters.map(({ looks, of }) => ({ names: Object.keys(looks).filter((name) => only.has(name)), of }))
+    const picked = filters.map(({ looks, of }) => ({ names: Object.keys(looks).filter((name) => only.has(name)), out: Object.keys(looks).filter((name) => only.has(`-${name}`)), of }))
     const anyStatus = (picked[0]?.names.length ?? 0) > 0
-    return all.filter((note) => (anyStatus || isOpen(note) || ((within || by === "status") && note.header["status"] === "done")) && picked.every(({ names, of }) => names.length === 0 || of(memory, note).some((name) => names.includes(name))))
+    return all.filter((note) => (anyStatus || isOpen(note) || ((within || by === "status") && note.header["status"] === "done")) && picked.every(({ names, out, of }) => (names.length === 0 || of(memory, note).some((name) => names.includes(name))) && !of(memory, note).some((name) => out.includes(name))))
   }, [all, only, by, memory, filters, within])
   const shown = useMemo(() => (hiding ? matching.filter((item) => !isMinor(item)) : matching), [matching, hiding])
   const minors = matching.filter((item) => isMinor(item) && isOpen(item)).length
   const groups = useMemo(() => group(memory, shown, by, layout, only), [memory, shown, by, layout, only])
   const rows = groups.flatMap(({ notes }) => notes)
 
+  /** Picking an option shows only its items, picking it again hides them, and a third time takes it off. */
   const toggle = (name: string) => {
     const next = new Set(only)
-    if (!next.delete(name)) next.add(name)
+    if (next.delete(name)) next.add(`-${name}`)
+    else if (!next.delete(`-${name}`)) next.add(name)
+    go({ only: [...next].join(",") || undefined }, true)
+  }
+  /** Takes a filter off, whichever way it's on. */
+  const drop = (name: string) => {
+    const next = new Set(only)
+    next.delete(name)
+    next.delete(`-${name}`)
     go({ only: [...next].join(",") || undefined }, true)
   }
   const keep = (key: string, to: Partial<Place>, value: string) => {
@@ -109,8 +118,8 @@ export function Items({ memory, place, go, open, heading, within }: Props) {
       <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-2 px-3 py-2 lg:px-4">
         {heading(shown.filter((item) => only.size > 0 || isOpen(item)).length)}
         <Menu icon={ListFilter} label={<span className="max-sm:hidden">Filter</span>} on={only.size > 0}>
-          {() =>
-            filters.map(({ title, looks, of }) => (
+          {() => [
+            ...filters.map(({ title, looks, of }) => (
               <div key={title} className="pb-1.5 last:pb-0">
                 <p className="px-2 pb-1 pt-1.5 text-xs text-faint">{title}</p>
                 {Object.entries(looks).map(([name, look]) => (
@@ -123,12 +132,14 @@ export function Items({ memory, place, go, open, heading, within }: Props) {
                     says={look.says}
                     count={all.filter((item) => (title === "Status" || isOpen(item)) && of(memory, item).includes(name)).length}
                     on={only.has(name)}
+                    hidden={only.has(`-${name}`)}
                     onClick={() => toggle(name)}
                   />
                 ))}
               </div>
-            ))
-          }
+            )),
+            <p key="how" className="border-t border-hairline px-2 pb-1 pt-2.5 text-xs leading-relaxed text-faint">Click once to show only those, twice to hide them.</p>,
+          ]}
         </Menu>
         {minors > 0 && (
           <button
@@ -144,10 +155,10 @@ export function Items({ memory, place, go, open, heading, within }: Props) {
         )}
         {filters.flatMap(({ looks }) => Object.entries(looks)).map(
           ([name, look]) =>
-            only.has(name) && (
-              <button key={name} type="button" onClick={() => toggle(name)} title="Remove this filter" className={`zoom-in ${SECONDARY} pr-2`}>
-                <look.icon className={`size-4 ${look.color}`} strokeWidth={1.75} />
-                {look.name}
+            (only.has(name) || only.has(`-${name}`)) && (
+              <button key={name} type="button" onClick={() => drop(name)} title="Remove this filter" className={`zoom-in ${SECONDARY} pr-2`}>
+                {only.has(name) ? <look.icon className={`size-4 ${look.color}`} strokeWidth={1.75} /> : <EyeOff className="size-4 text-faint" strokeWidth={1.75} />}
+                <span className={only.has(name) ? "" : "text-muted line-through"}>{look.name}</span>
                 <X className="size-3.5 text-faint" strokeWidth={2} />
               </button>
             ),

@@ -1,6 +1,6 @@
 // A button that opens a short list to pick from.
 
-import { Check, type LucideIcon } from "lucide-react"
+import { Check, EyeOff, type LucideIcon } from "lucide-react"
 import { type ReactNode, useState } from "react"
 
 import { OUTLINE } from "./kit.tsx"
@@ -39,7 +39,8 @@ export function Menu({ icon: Icon, label, on, right, children }: { icon: LucideI
   )
 }
 
-export function Option({ icon: Icon, color, name, says, count, on, many, onClick }: { icon?: LucideIcon; color?: string; name: string; says?: string; count?: number; on: boolean; many?: boolean; onClick: () => void }) {
+/** An option to pick. With `hidden`, it's one whose items are left out, as a filter can be told to. */
+export function Option({ icon: Icon, color, name, says, count, on, hidden, many, onClick }: { icon?: LucideIcon; color?: string; name: string; says?: string; count?: number; on: boolean; hidden?: boolean; many?: boolean; onClick: () => void }) {
   return (
     <button
       type="button"
@@ -50,8 +51,9 @@ export function Option({ icon: Icon, color, name, says, count, on, many, onClick
       className="flex h-8 w-full items-center gap-2.5 rounded-2xl px-2 text-left text-[13px] hover:bg-hover"
     >
       {Icon && <Icon className={`size-4 shrink-0 ${color ?? "text-faint"}`} strokeWidth={1.75} />}
-      <span className="min-w-0 flex-1 truncate">{name}</span>
+      <span className={`min-w-0 flex-1 truncate ${hidden ? "text-faint line-through" : ""}`}>{name}</span>
       {on && <Check className="size-3.5 text-primary" strokeWidth={2.25} />}
+      {hidden && <EyeOff aria-label="Hidden" className="size-3.5 text-faint" strokeWidth={2} />}
       {count !== undefined && <span className="w-5 text-right text-xs tabular-nums text-faint">{count}</span>}
     </button>
   )

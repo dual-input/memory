@@ -3,8 +3,9 @@ title: A quoted header value with a comma is split
 about: [project-memory]
 date: 2026-12-17
 type: bug
-status: new
+status: done
 minor: true
+led_to: [2026-12-17-a-quoted-header-item-keeps-its-comma]
 ---
 
 In a note's header, a list item in double quotes that holds a comma is split at the comma, unless it's the list's first item. So `seen_on: [MSFS 2024, "bksq-aircraft-baronpro, version not recorded"]` fails the check with "needs double quotes around it", though it has them, while `seen_on: ["MSFS 2024, version not recorded", bksq-aircraft-baronpro 0.1.1]` passes.
