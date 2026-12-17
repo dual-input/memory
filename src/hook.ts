@@ -1,0 +1,66 @@
+// What Claude Code shows an agent as it opens or edits one of Dual Input's files: the titles of the
+// notes that name the file. tools/memory.ts in Dual Input's repository calls it from its hook.
+//
+// It stays quiet so an agent keeps reading it: each file once in a session, each title once, and
+// nothing for a file no note names.
+
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import os from "node:os"
+import path from "node:path"
+
+import { locate } from "./code.ts"
+import { forFile } from "./find.ts"
+import { load, marked, type Note } from "./notes.ts"
+
+/** The older changes to a file stay out of the list, since a busy file gathers dozens. */
+const CHANGES = 3
+
+export interface Payload {
+  session_id?: string
+  /** A subagent has its own context, so what its parent was shown doesn't count for it. */
+  agent_id?: string
+  source?: string
+  tool_input?: { file_path?: string }
+}
+
+export function onFile(payload: Payload, project: string): string | undefined {
+  const file = payload.tool_input?.file_path
+  if (!file) return undefined
+  const at = locate(path.resolve(file))
+  if (!at || at.main !== locate(path.join(project, "x"))?.main) return undefined
+
+  const kept = keptAt(payload)
+  const seen: { files: string[]; notes: string[] } = existsSync(kept) ? JSON.parse(readFileSync(kept, "utf8")) : { files: [], notes: [] }
+  if (seen.files.includes(at.rel)) return undefined
+
+  const all = forFile(load(), at.rel)
+  const fresh = all.filter((note) => !seen.notes.includes(note.file))
+  const changes = fresh.filter((note) => note.kind === "change")
+  const shown = [...fresh.filter((note) => note.kind !== "change"), ...changes.slice(0, CHANGES)]
+  seen.files.push(at.rel)
+  seen.notes.push(...shown.map((note) => note.file))
+  mkdirSync(path.dirname(kept), { recursive: true })
+  writeFileSync(kept, JSON.stringify(seen))
+  if (shown.length === 0) return undefined
+
+  const more = changes.length - CHANGES
+  return [
+    `Notes in the project memory about ${at.rel}. Each title is the answer as it stands; read the note in ../dualinput-memory/ when you need more:`,
+    ...shown.map((note) => `- ${kindOf(note)}: ${marked(note)} (${note.file})`),
+    ...(more > 0 ? [`- and ${more} older ${more === 1 ? "change" : "changes"}: node tools/memory.ts file ${at.rel}`] : []),
+  ].join("\n")
+}
+
+/** A compacted or cleared session has lost what it was shown, so it's shown again. */
+export function onStart(payload: Payload): void {
+  if (payload.source === "compact" || payload.source === "clear") rmSync(keptAt(payload), { force: true })
+}
+
+function kindOf(note: Note): string {
+  return note.isPart ? `part ${note.name}` : note.kind
+}
+
+function keptAt(payload: Payload): string {
+  const name = [payload.session_id ?? "none", payload.agent_id].filter(Boolean).join("-").replace(/[^\w-]/g, "")
+  return path.join(os.tmpdir(), "dualinput-memory", `${name}.json`)
+}

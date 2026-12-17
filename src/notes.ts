@@ -1,0 +1,255 @@
+// Reads every note and part, with its header, its sections, and the links between them.
+//
+// A note is a Markdown file in notes/, named for the question it answers. A part is a Markdown
+// file in parts/, whose path is the part's name, so parts/sync/engine.md is the part `sync/engine`.
+
+import { existsSync, readdirSync, readFileSync } from "node:fs"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+
+export const KINDS = ["overview", "how it works", "decision", "finding", "item", "change"] as const
+export type Kind = (typeof KINDS)[number]
+
+export const STATES = ["new", "later", "next", "now", "done", "dropped"] as const
+export const TYPES = ["feature", "bug", "upkeep", "question", "check"] as const
+export const EVIDENCE = ["measured", "read in files", "documented", "unverified"] as const
+/** What an item can wait for besides another item. */
+export const WAITS = { sim: "the sim", crew: "a crew member" } as const
+
+export type Field = string | string[]
+
+export interface Note {
+  /** Its name in a header: a note's file name with no ending, or a part's path. */
+  name: string
+  /** Its file from the memory's root, with forward slashes. */
+  file: string
+  isPart: boolean
+  title: string
+  kind: string
+  about: string[]
+  date: string
+  code: string[]
+  /** Everything in the header, as written. */
+  header: Record<string, Field>
+  /** The text between the header and History. */
+  body: string
+  /** The History section's entries, newest first. */
+  history: { date: string; text: string }[]
+  /** The files the text links to, from the memory's root. */
+  links: string[]
+  /** What's wrong with how the file reads, before any rule about what it says. */
+  problems: string[]
+}
+
+export class Memory {
+  readonly notes = new Map<string, Note>()
+  readonly parts = new Map<string, Note>()
+  private readonly byFile = new Map<string, Note>()
+
+  constructor(all: Note[]) {
+    for (const note of all) {
+      ;(note.isPart ? this.parts : this.notes).set(note.name, note)
+      this.byFile.set(note.file, note)
+    }
+  }
+
+  all(): Note[] {
+    return [...this.parts.values(), ...this.notes.values()]
+  }
+
+  at(file: string): Note | undefined {
+    return this.byFile.get(file)
+  }
+
+  /** The parts right below `name`, or the top ones. */
+  below(name?: string): Note[] {
+    return [...this.parts.values()].filter((p) => parentOf(p.name) === name)
+  }
+
+  /** The notes about `part` or any part below it. */
+  under(part: string): Note[] {
+    return [...this.notes.values()].filter((n) => n.about.some((a) => a === part || a.startsWith(`${part}/`)))
+  }
+
+  /** The notes whose header or text points at `note`, each once. */
+  mentions(note: Note): Note[] {
+    return this.all().filter((other) => other !== note && (other.links.includes(note.file) || named(other).includes(note.name)))
+  }
+}
+
+/** The notes a header names by field, such as a decision's findings. */
+export function named(note: Note): string[] {
+  return ["rests_on", "part_of", "needs", "led_to"].flatMap((field) => list(note.header[field])).filter((name) => !(name in WAITS))
+}
+
+export function parentOf(part: string): string | undefined {
+  const cut = part.lastIndexOf("/")
+  return cut < 0 ? undefined : part.slice(0, cut)
+}
+
+export function list(field: Field | undefined): string[] {
+  return field === undefined ? [] : Array.isArray(field) ? field : [field]
+}
+
+export function text(field: Field | undefined): string {
+  return typeof field === "string" ? field : ""
+}
+
+/** Whether the note's answer holds no more: an item dropped, or any other note marked so. */
+export function isDropped(note: Note): boolean {
+  return note.kind === "item" ? note.header["state"] === "dropped" : "dropped" in note.header
+}
+
+export function isOpen(note: Note): boolean {
+  return note.kind === "item" && !["done", "dropped"].includes(text(note.header["state"]))
+}
+
+/** A note's title as every list shows it, with what a reader must not miss beside it. */
+export function marked(note: Note): string {
+  if (note.kind === "item") return `${note.title} [${text(note.header["state"]) || "no state"}]`
+  return isDropped(note) ? `${note.title} [dropped]` : note.title
+}
+
+/** Newest first, and by title within a day. */
+export function newest(a: Note, b: Note): number {
+  return b.date.localeCompare(a.date) || a.title.localeCompare(b.title)
+}
+
+export function load(root = ROOT): Memory {
+  const files = [...markdownIn(root, "parts"), ...markdownIn(root, "notes")]
+  return new Memory(files.map((file) => parse(file, readFileSync(path.join(root, file), "utf8"))))
+}
+
+function markdownIn(root: string, folder: string): string[] {
+  const at = path.join(root, folder)
+  if (!existsSync(at)) return []
+  return readdirSync(at, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
+    .map((entry) => path.relative(root, path.join(entry.parentPath, entry.name)).replaceAll("\\", "/"))
+    .sort()
+}
+
+/** Reads one file. `file` is its path from the memory's root. */
+export function parse(file: string, source: string): Note {
+  const problems: string[] = []
+  const lines = source.replace(/^﻿/, "").replaceAll("\r\n", "\n").split("\n")
+  const isPart = file.startsWith("parts/")
+  const name = file.replace(/^(parts|notes)\//, "").replace(/\.md$/, "")
+
+  let end = -1
+  if (lines[0] === "---") end = lines.indexOf("---", 1)
+  if (end < 0) problems.push("it has no header: the first line is `---`, and another `---` ends the header")
+  const header = end < 0 ? {} : readHeader(lines.slice(1, end), problems)
+  const rest = lines.slice(end + 1)
+
+  const at = outsideCode(rest).findIndex((line) => /^## History\s*$/.test(line))
+  const body = (at < 0 ? rest : rest.slice(0, at)).join("\n").trim()
+  const history = at < 0 ? [] : readHistory(rest.slice(at + 1), problems)
+
+  return {
+    name,
+    file,
+    isPart,
+    title: text(header["title"]),
+    kind: text(header["kind"]),
+    about: isPart ? [name] : list(header["about"]),
+    date: text(header["date"]),
+    code: list(header["code"]),
+    header,
+    body,
+    history,
+    links: linksIn(file, rest),
+    problems,
+  }
+}
+
+/** The lines with everything inside a fenced block emptied, so a `#` in an example is no heading. */
+export function outsideCode(lines: string[]): string[] {
+  let fence = ""
+  return lines.map((line) => {
+    const mark = /^\s*(`{3,}|~{3,})/.exec(line)?.[1]
+    if (fence) {
+      if (mark && mark[0] === fence[0] && mark.length >= fence.length) fence = ""
+      return ""
+    }
+    if (mark) {
+      fence = mark
+      return ""
+    }
+    return line
+  })
+}
+
+/**
+ * Reads a header, the part of YAML every note needs: `field: value`, `field: [one, two]`, and a
+ * list with one `- value` a line. GitHub reads the same header as YAML, so a value that YAML would
+ * read another way, such as a title with `: ` in it, has to be in quotes.
+ */
+function readHeader(lines: string[], problems: string[]): Record<string, Field> {
+  const header: Record<string, Field> = {}
+  let open: string[] | undefined
+  for (const line of lines) {
+    if (!line.trim()) continue
+    const item = /^\s+- (.*)$/.exec(line)
+    if (item) {
+      if (open) open.push(scalar(item[1] ?? "", problems))
+      else problems.push(`\`${line.trim()}\` belongs to no field`)
+      continue
+    }
+    const pair = /^([a-z_]+):(?: (.*))?$/.exec(line)
+    if (!pair) {
+      problems.push(`the header line \`${line}\` isn't \`field: value\``)
+      continue
+    }
+    const [, field = "", raw = ""] = pair
+    if (field in header) problems.push(`the header has \`${field}\` twice`)
+    const value = raw.trim()
+    open = undefined
+    if (!value) header[field] = open = []
+    else if (value.startsWith("[")) {
+      if (!value.endsWith("]")) problems.push(`\`${field}\`'s list has no \`]\``)
+      header[field] = (value.slice(1, -1).match(/"[^"]*"|'[^']*'|[^,]+/g) ?? [])
+        .map((v) => v.trim())
+        .filter(Boolean)
+        .map((v) => scalar(v, problems))
+    } else header[field] = scalar(value, problems)
+  }
+  return header
+}
+
+function scalar(raw: string, problems: string[]): string {
+  const value = raw.trim()
+  if (value.length > 1 && value.startsWith('"') && value.endsWith('"')) return value.slice(1, -1).replaceAll('\\"', '"').replaceAll("\\\\", "\\")
+  if (value.length > 1 && value.startsWith("'") && value.endsWith("'")) return value.slice(1, -1).replaceAll("''", "'")
+  if (/^[`@%&*!|>{}[\],?"'#]|^- |: |:$| #/.test(value)) problems.push(`\`${value}\` needs double quotes around it, since YAML reads it another way`)
+  return value
+}
+
+/** A history entry is `- 2026-12-15: what it said, and why it changed`, over as many lines as it takes. */
+function readHistory(lines: string[], problems: string[]): { date: string; text: string }[] {
+  const entries: { date: string; text: string }[] = []
+  for (const line of lines) {
+    if (!line.trim()) continue
+    const start = /^- (\d{4}-\d{2}-\d{2}): (.*)$/.exec(line)
+    const last = entries.at(-1)
+    if (start) entries.push({ date: start[1] ?? "", text: start[2] ?? "" })
+    else if (/^#/.test(line)) problems.push("History is the last section, and a heading follows it")
+    else if (last && /^\s/.test(line)) last.text += `\n${line.trim()}`
+    else problems.push(`the History line \`${line.trim().slice(0, 60)}\` doesn't start with \`- <date>: \``)
+  }
+  return entries
+}
+
+function linksIn(file: string, lines: string[]): string[] {
+  const found = new Set<string>()
+  for (const line of outsideCode(lines)) {
+    const prose = line.replace(/(`+).*?\1/g, "")
+    for (const [, target = ""] of prose.matchAll(/\]\(([^)\s]+)\)/g)) {
+      if (/^[a-z]+:/i.test(target) || target.startsWith("#")) continue
+      found.add(path.posix.normalize(path.posix.join(path.posix.dirname(file), decodeURIComponent(target.split("#")[0] ?? ""))))
+    }
+  }
+  return [...found]
+}
