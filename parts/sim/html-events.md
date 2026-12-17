@@ -5,13 +5,13 @@ also: ["H:", OnInteractionEvent]
 date: 2026-12-17
 ---
 
-An HTML event is a short message that tells a cockpit's instruments something happened, such as "the ADF radio's SET RST button was pressed". Many instruments in Microsoft Flight Simulator 2024 are web pages written in HTML and JavaScript, and these messages are how the aircraft's buttons talk to them.
+An HTML event is a short message that tells a cockpit's instruments something happened, such as "the ADF radio's SET RST button was pressed". Many instruments in the sim are web pages written in HTML and JavaScript, and these messages are how the aircraft's buttons talk to them.
 
 Notes usually call one an H: event, because [calculator code](../../parts/sim/calculator-code.md), the sim's own scripting language, writes it with `H:` in front. `(>H:adf_SetRst)` is that button press in the Baron 58P. The instrument's JavaScript gets it in a function called `onInteractionEvent`, as `adf_SetRst`, without the `H:`.
 
 An H: event is only a name. It carries no value, and nothing can be read back afterwards. The sim has no list of them either, so people find them in the aircraft's files or by watching what a button sends.
 
-Dual Input keeps two pilots' cockpits the same, so it has to do two things with these events:
+Dual Input has to do two things with these events:
 
 - **Hear one** when a pilot presses a button. Only JavaScript in the cockpit's panels receives H: events, so Dual Input runs a small listener in one panel.
 - **Fire the same one** in the other cockpit. Dual Input's WASM module, a small program inside the sim, does this.

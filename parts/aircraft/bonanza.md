@@ -5,7 +5,7 @@ also: [Bonanza Pro, bksq-aircraft-bonanzapro]
 date: 2026-12-17
 ---
 
-The Bonanza is a light aircraft with one engine. The one we've looked at is the A36 Bonanza Professional, an add-on for Microsoft Flight Simulator 2024 made by Black Square, who also make the [Baron 58P](../../parts/aircraft/baron-58p.md).
+The Bonanza is a light aircraft with one engine. The one we've looked at is the A36 Bonanza Professional, an add-on for the sim made by Black Square, who also make the [Baron 58P](../../parts/aircraft/baron-58p.md).
 
 The add-on's package, `bksq-aircraft-bonanzapro`, has piston, turbocharged, and turbine versions.
 

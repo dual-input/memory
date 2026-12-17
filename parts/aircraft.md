@@ -4,7 +4,7 @@ name: Aircraft
 date: 2026-12-17
 ---
 
-These are the aircraft we've tested Dual Input in or measured for it, each with what's particular to it. Dual Input keeps two pilots' cockpits the same in Microsoft Flight Simulator 2024, and each aircraft has its own way of being read and set.
+These are the aircraft we've tested Dual Input in or measured for it, each with what's particular to it. Every aircraft has its own way of being read and set.
 
 Some take the sim's standard commands. Others run their own systems and ignore those commands, or undo them. What works in one aircraft can therefore fail silently in the next, so each needs a profile, a file that says how to read and write its controls.
 

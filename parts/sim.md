@@ -5,9 +5,9 @@ also: [MSFS, simulator]
 date: 2026-12-17
 ---
 
-The sim is Microsoft Flight Simulator 2024, often shortened to MSFS 2024. Dual Input lets two pilots, each running the sim on their own PC, fly one aircraft together.
+The sim is Microsoft Flight Simulator 2024, often shortened to MSFS 2024.
 
-To do that, Dual Input has to see what a pilot does in one sim and do the same in the other. These notes say how the sim behaves when we try that. Its documentation leaves gaps, and some of its functions didn't work as described, so most of what's here was measured. What's particular to one aircraft is under [aircraft](../parts/aircraft.md).
+Dual Input has to see what a pilot does in one sim and do the same in the other. These notes say how the sim behaves when we try that. Its documentation leaves gaps, and some of its functions didn't work as described, so most of what's here was measured. What's particular to one aircraft is under [aircraft](../parts/aircraft.md).
 
 ## Ways in and out
 

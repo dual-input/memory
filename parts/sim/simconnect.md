@@ -4,7 +4,7 @@ name: SimConnect
 date: 2026-12-17
 ---
 
-SimConnect is the interface Microsoft Flight Simulator offers to programs that run outside it. Through it, a program can read the aircraft's values, set them, send commands, and hear when something happens, such as a switch moving or a flight loading.
+SimConnect is the interface the sim offers to programs that run outside it. Through it, a program can read the aircraft's values, set them, send commands, and hear when something happens, such as a switch moving or a flight loading.
 
 Dual Input's core, the program that runs on each pilot's PC, uses it to see what the pilot does and to set variables to match the other cockpit.
 

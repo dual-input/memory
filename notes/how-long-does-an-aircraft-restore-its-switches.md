@@ -10,7 +10,7 @@ code: [experiments/areas/sync/p01-guided-load.mjs, experiments/areas/sync/p01-ma
 
 Up to about 12 seconds after the pilot clicks Ready to fly, the button that ends the sim's loading. That was the slowest of the six aircraft we measured. The other five were done within 7 seconds.
 
-Many aircraft move their own switches after loading, often to put them back as they were last left. Dual Input, which copies one pilot's switches to the other's cockpit, can't tell such a move from a pilot's, so it has to wait until they stop.
+Many aircraft move their own switches after loading, often to put them back as they were last left. Dual Input can't tell such a move from a pilot's, so it has to wait until they stop.
 
 ## What was measured
 

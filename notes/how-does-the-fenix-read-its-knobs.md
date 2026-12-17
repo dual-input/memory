@@ -10,7 +10,7 @@ code: [experiments/areas/sync/p02-stepped-writes.mjs]
 
 By how far a counter moves, not by its value. Each click of the heading knob adds 1 to a counter, and the Fenix turns the heading by however much the counter changed. A jump of 10 turns it 10°, the same as ten clicks.
 
-The [Fenix A320](../parts/aircraft/fenix-a320.md) is an airliner add-on for Microsoft Flight Simulator. Its systems run in a separate program, `FenixSystem.exe`, which watches these counters.
+The [Fenix A320](../parts/aircraft/fenix-a320.md) is an airliner add-on for the sim. Its systems run in a separate program, `FenixSystem.exe`, which watches these counters.
 
 ## What was measured
 

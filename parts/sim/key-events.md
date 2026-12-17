@@ -5,7 +5,7 @@ also: ["K:", SimConnect event]
 date: 2026-12-17
 ---
 
-A key event is one of the built-in commands of Microsoft Flight Simulator 2024, such as "set the flaps" or "toggle the beacon". The sim has a fixed list of them, the same for every aircraft, and keyboard keys, joystick buttons, and cockpit switches can all send them.
+A key event is one of the sim's built-in commands, such as "set the flaps" or "toggle the beacon". The sim has a fixed list of them, the same for every aircraft, and keyboard keys, joystick buttons, and cockpit switches can all send them.
 
 Notes often call one a K: event, because [calculator code](../../parts/sim/calculator-code.md), the sim's own scripting language, writes it with `K:` in front. `K:HEADING_BUG_SET` sets the autopilot's heading, for example.
 
@@ -13,7 +13,7 @@ Some key events carry values, up to five, always whole numbers. `K:COVER_SET` ta
 
 The list is shared, but what an event does is up to the aircraft. Simple aircraft often leave it to the sim. Airliners with their own systems may ignore an event or undo it.
 
-Dual Input, which keeps two pilots' cockpits the same, uses key events in both directions:
+Dual Input uses key events in both directions:
 
 - **It hears them** through [SimConnect](../../parts/sim/simconnect.md), the sim's interface for outside programs.
 - **It sends them.** Those in a profile, the file that lists an aircraft's controls, go from its own module inside the sim, as calculator code. The author writes `K('COVER_SET', 2, value)`. The few Dual Input sends for itself, such as to change the simulation rate, go other ways.

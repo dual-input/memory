@@ -9,7 +9,7 @@ code: [experiments/areas/sync/p03-double-fire.mjs]
 ---
 
 Yes, often but not always, in the one aircraft we've measured, the A2A PA-24 Comanche.
-An input event is the sim's name for something a cockpit control does, such as a switch being flipped, and Microsoft Flight Simulator 2024 reports each one to programs that ask, such as Dual Input.
+An input event is the sim's name for something a cockpit control does, such as a switch being flipped, and the sim reports each one to programs that ask, such as Dual Input.
 Every second report we timed against the sim's frames had the same value and came exactly one frame after the first.
 
 This matters because Dual Input repeats one pilot's presses in the other pilot's cockpit, so it has to [drop the second report](how-is-an-input-event-reported-twice-filtered.md).

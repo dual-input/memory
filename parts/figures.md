@@ -6,7 +6,7 @@ date: 2026-12-17
 code: [src/features/avatars]
 ---
 
-Figures are simple ball-and-stick people that show where the other pilots are when you fly together in Dual Input, a shared cockpit for Microsoft Flight Simulator 2024. Each pilot has one in their own color.
+Figures are simple ball-and-stick people that show where the other pilots are when you fly together. Each pilot has one in their own color.
 
 A pilot's figure sits in their seat, turns its head as they look around, and reaches for the controls they click, and when they get out of the aircraft, it walks around outside.
 

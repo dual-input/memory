@@ -126,8 +126,9 @@ If you contribute from outside, send the notes as a second pull request here, an
 
 ## Who reads the notes
 
-People who have never seen Dual Input read these notes, and so do developers and AI agents in the middle of a task.
-The first should be able to follow a note from its first sentence, and the second have to be able to trust it.
+People who are new to Dual Input read these notes, and so do developers and AI agents in the middle of a task.
+The first know what Dual Input is, since the memory's front page says it, but not its parts or its words, and should be able to follow a note from its first sentence.
+The second have to be able to trust it.
 
 Everything here is public: no personal details, no home folder paths, and nothing from decompiled code or private files.
 

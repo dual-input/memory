@@ -6,7 +6,7 @@ date: 2026-12-17
 code: [src/apps/profile-extension, src/features/authoring]
 ---
 
-The profile extension, named Dual Input Profiles, is the VS Code extension people use to write profiles, the files that tell Dual Input what to sync in an aircraft. Dual Input is a shared cockpit for Microsoft Flight Simulator 2024, and a profile says which of an aircraft's switches, knobs, and displays to keep the same on every pilot's PC, and how.
+The profile extension, named Dual Input Profiles, is the VS Code extension people use to write profiles, the files that tell Dual Input what to sync in an aircraft. A profile says which of an aircraft's switches, knobs, and displays to keep the same on every pilot's PC, and how.
 
 A profile is a YAML file, and we call the people who write them profile authors. While an author types, the extension completes and checks the profile, and it formats it at each save. With the aircraft loaded and a Dual Input session running, it also works with the sim: it shows live values beside the profile's lines, runs a single entry to see what it does, and records what the author does in the cockpit to play it back as if another pilot had done it. Saving the file reloads the profile for everyone in the session within seconds.
 

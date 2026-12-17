@@ -6,7 +6,7 @@ date: 2026-12-17
 code: [src/platform/efb-shell]
 ---
 
-The EFB app is what pilots use Dual Input through: an app on the EFB, the tablet in Microsoft Flight Simulator 2024's cockpit. Dual Input lets two pilots on two PCs fly one aircraft together, and the app is where they start a shared flight, see who's in it, and change how it works for them.
+The EFB app is what pilots use Dual Input through: an app on the EFB, the tablet in the sim's cockpit. It's where they start a shared flight, see who's in it, and change how Dual Input works for them.
 
 It has five tabs. Session is where a pilot hosts a flight or joins one with an invite code, and where the crew get ready to fly. Traffic and ATC audio share one pilot's AI traffic and air traffic control audio with the others. Figures is about the figures that show the other pilots, and Settings holds the rest. A button to take control of the aircraft stays below the tabs, whichever one is open.
 

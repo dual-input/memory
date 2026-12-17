@@ -8,7 +8,7 @@ code: [src/engines/sync-engine/src/events.rs]
 
 An event entry tells Dual Input to repeat something that happened in one pilot's cockpit, such as a button press, in the other pilot's cockpit.
 
-Dual Input lets two pilots on two PCs fly one aircraft in Microsoft Flight Simulator 2024, and each aircraft has a profile, a file that lists the controls to sync.
+Every aircraft has a profile, a file that lists the controls to sync.
 
 Each control in the profile is an entry, of one of two kinds:
 

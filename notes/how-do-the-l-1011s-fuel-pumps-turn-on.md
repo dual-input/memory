@@ -9,7 +9,7 @@ seen_on: [MSFS 2024 12.2.282174.999, inibuilds-aircraft-l1011 1.0.8]
 
 The aircraft's simulated flight engineer turns them on, after being told that a switch has moved. Clicking a fuel pump switch does two things: it moves the switch, and it sends a message called `H:FUEL`. The pump changes only when the message arrives.
 
-So Dual Input, which copies one pilot's switches to the other's cockpit, has to do both. If it only moves the switch, the switch looks right but the pump doesn't change.
+So Dual Input has to do both. If it only moves the switch, the switch looks right but the pump doesn't change.
 
 ## What was read
 

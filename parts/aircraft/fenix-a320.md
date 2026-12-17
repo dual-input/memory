@@ -5,11 +5,11 @@ also: [Fenix, A320, fnx-aircraft-320]
 date: 2026-12-17
 ---
 
-The Fenix A320 is an Airbus A320 airliner for Microsoft Flight Simulator 2024, made as an add-on by Fenix. Its systems run in a separate program, `FenixSystem.exe`, outside the simulator.
+The Fenix A320 is an Airbus A320 airliner for the sim, made as an add-on by Fenix. Its systems run in a separate program, `FenixSystem.exe`, outside the simulator.
 
 The cockpit's switches and knobs pass what the pilot does to that program through variables in the sim, and it sends back what the lights and displays should show.
 
-For Dual Input, which keeps two pilots' cockpits the same, this means setting the switches and knobs and letting each PC's Fenix work out the rest. The results can come late: when battery 1 was switched on, battery 2's OFF light took 1.2 seconds to come on.
+For Dual Input, this means setting the switches and knobs and letting each PC's Fenix work out the rest. The results can come late: when battery 1 was switched on, battery 2's OFF light took 1.2 seconds to come on.
 
 ## What we've learned from it
 

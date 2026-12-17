@@ -9,7 +9,7 @@ code: [src/platform/sim-variables/src/actions.rs, src/sim-package/wasm-module/]
 
 Because it's the one way we've seen work for all three kinds a profile can send: HTML events, input event presets, and key events. Calculator code is the sim's own scripting language, which aircraft use for their own switches. The SDK's own functions failed or jammed the control. SimConnect, the sim's interface for outside programs, has no way we know of to send two of the kinds, and one aircraft ignored the third when it came that way.
 
-When one pilot moves a control, Dual Input moves the same control in the other cockpits. Many controls move only when something is fired at them, and there are three kinds. Dual Input's module, which runs inside the sim, sends each as a line of calculator code:
+Many controls move only when something is fired at them, and there are three kinds. Dual Input's module, which runs inside the sim, sends each as a line of calculator code:
 
 | Kind | What it is | Example |
 | --- | --- | --- |

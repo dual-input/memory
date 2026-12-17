@@ -6,7 +6,7 @@ date: 2026-12-17
 code: [src/engines/sync-engine/tests/engine.rs, tools/bench/scenarios/state-sync.ts, tools/bench/scenarios/cockpit.ts, tools/sim/state-sync.ts]
 ---
 
-Sync is tested at four levels: its rules alone, whole copies of Dual Input on a simulated sim, the real Microsoft Flight Simulator, and flights between friends on two PCs. The first two run automatically on every pull request that changes code, and must pass before it merges.
+Sync is tested at four levels: its rules alone, whole copies of Dual Input on a simulated sim, the real sim, and flights between friends on two PCs. The first two run automatically on every pull request that changes code, and must pass before it merges.
 
 | Level | What runs | What it's for |
 | --- | --- | --- |

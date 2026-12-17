@@ -10,7 +10,7 @@ code: [experiments/areas/sync/p01-guided-load.mjs]
 
 To the pilot, the flight starts but there's no aircraft in it. To a program listening to the sim, it looks almost like a normal load. The one difference we found in the sim's signals is that it says `AircraftLoaded` twice instead of once.
 
-This is a fault that Microsoft Flight Simulator 2024 sometimes has when a flight starts from the world map. Loading again fixed it. We don't know the cause.
+This is a fault that the sim sometimes has when a flight starts from the world map. Loading again fixed it. We don't know the cause.
 
 ## What was measured
 

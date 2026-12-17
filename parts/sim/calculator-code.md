@@ -5,7 +5,7 @@ also: [RPN, execute_calculator_code]
 date: 2026-12-17
 ---
 
-Calculator code, also called RPN, is the small programming language built into Microsoft Flight Simulator 2024. Aircraft makers write what a cockpit switch does in it, and Dual Input uses it to work the same switches in the other pilot's cockpit.
+Calculator code, also called RPN, is the small programming language built into the sim. Aircraft makers write what a cockpit switch does in it, and Dual Input uses it to work the same switches in the other pilot's cockpit.
 
 Values come first and the action comes last. This line puts the Cessna 172's pitot cover on:
 
