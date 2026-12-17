@@ -131,7 +131,7 @@ They know what Dual Input is, since the memory's front page says it, but not its
 
 Developers and AI agents read them too, in the middle of a task, and have to be able to trust them.
 
-Everything here is public: no personal details, no home folder paths, and nothing from decompiled code or private files.
+Everything here is public: no personal details, no home folder paths, and nothing from our private record.
 
 ## The check
 
