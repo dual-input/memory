@@ -34,7 +34,7 @@ export function Overview({ memory, place, go, open }: { memory: Memory; place: P
         <div className="rise px-5 pb-6 pt-6 lg:px-6 lg:pb-8 lg:pt-7">
           <h1 className="text-2xl font-semibold leading-[1.3] tracking-[-0.017em]">Dual Input</h1>
           <p className="mt-2 text-pretty text-[15px] leading-relaxed text-muted">
-            A shared cockpit for Microsoft Flight Simulator 2024: pilots on their own PCs fly one aircraft together. This is what we know about it: how it works, why it's built this way, what we found out about the sim, and what's open.
+            A shared cockpit for Microsoft Flight Simulator 2024: pilots on their own PCs fly one aircraft together. This is where we write down how it works, why we built it this way, what we've found out about the sim, and what's still open.
           </p>
           <PartList title={OURS} memory={memory} parts={tops(memory, false)} open={open} />
           <PartList title={OUTSIDE} memory={memory} parts={tops(memory, true)} open={open} />

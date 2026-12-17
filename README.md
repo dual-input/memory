@@ -1,6 +1,7 @@
 # Dual Input's project memory
 
-What we know about [Dual Input](https://github.com/dual-input/dualinput), the shared cockpit for Microsoft Flight Simulator 2024: how it works, why it's built this way, what we found out about the sim and its aircraft, what happened, and what's open.
+[Dual Input](https://github.com/dual-input/dualinput) is a shared cockpit for Microsoft Flight Simulator 2024.
+This is where we write down how it works, why we built it this way, what we've found out about the sim and its aircraft, what has changed, and what's still open.
 It's for whoever works on Dual Input next, an agent or a person, who wants to know how something works or to find out months later why we built it.
 
 It's made of small notes, each of which answers one question and always shows today's answer.

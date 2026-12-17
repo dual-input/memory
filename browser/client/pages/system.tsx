@@ -65,7 +65,7 @@ export function SystemPage({ memory, part, place, go, open }: Props) {
         </div>
       </section>
 
-      <section aria-label="What we know about it" className="flex min-w-0 flex-1 flex-col max-lg:shrink-0">
+      <section aria-label="Its notes" className="flex min-w-0 flex-1 flex-col max-lg:shrink-0">
         <header className="flex h-14 shrink-0 items-center overflow-x-auto px-3 [scrollbar-width:none] lg:px-4">
           {groups.length > 1 && (
             <Switch
