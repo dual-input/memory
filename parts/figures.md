@@ -11,7 +11,7 @@ A pilot's figure sits in their seat, turns its head as they look around, and rea
 
 Each PC works out its own pilot's pose from their camera and mouse and sends it to the others. Every PC then draws the figures itself, frame by frame, with a routine called `Figure` in Dual Input's module inside the sim.
 
-A figure needs to know where the seats are, which comes from the aircraft's profile, the file that tells Dual Input what to sync in that aircraft. With a profile that has no seats, pilots inside the aircraft show as floating heads, and with no profile, there are no figures. For a hand to reach what a pilot clicks, Dual Input also has to read the aircraft's 3D model, which it can't do for encrypted Marketplace aircraft.
+A figure needs to know where the seats are, which comes from the aircraft's profile, the file that tells Dual Input what to sync in that aircraft. What the sim itself says about an aircraft's seats is under [seats](sim/seats.md). With a profile that has no seats, pilots inside the aircraft show as floating heads, and with no profile, there are no figures. For a hand to reach what a pilot clicks, Dual Input also has to read the aircraft's 3D model, which it can't do for encrypted Marketplace aircraft.
 
 Figures are off unless a pilot turns them on, because they don't look right yet, and the Figures tab in Dual Input's app says so.
 

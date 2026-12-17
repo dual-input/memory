@@ -17,8 +17,9 @@ Some take the sim's standard commands. Others run their own systems and ignore t
 | [iniBuilds L-1011](aircraft/l-1011.md) | Its simulated flight engineer [turns on the fuel pumps](../notes/findings/how-do-the-l-1011s-fuel-pumps-turn-on.md), and has to be told. |
 | [A2A PA-24 Comanche](aircraft/pa-24.md) | It [reports most switch clicks twice](../notes/findings/does-the-sim-report-an-input-event-twice.md). |
 | [Black Square Bonanza](aircraft/bonanza.md) | Known mostly from its files. A click on its autopilot button can turn on the flight director too. |
+| [PMDG 777](aircraft/777.md) | It [puts its fuel back](../notes/findings/can-a-program-set-the-777s-fuel-and-payload.md) from its own fuel model every frame. |
 
-The PMDG 777 was measured as well, for [how long an aircraft restores its switches](../notes/findings/how-long-does-an-aircraft-restore-its-switches.md), but has no note of its own.
+The FSReborn Phenom 300E and the iniBuilds A380 were measured only for [which seats the sim lists](../notes/findings/which-seats-does-the-sim-list-for-an-aircraft.md), and have no part of their own.
 
 The 58P and the Cessna 172 have full profiles, with copies in `tools/test-profiles/aircraft/`. The others were tried with small test profiles or separate test scripts, so what we know of them covers only a few controls.
 

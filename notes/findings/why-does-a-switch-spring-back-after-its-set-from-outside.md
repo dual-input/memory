@@ -9,7 +9,7 @@ code: [tools/test-profiles/aircraft/asobo-c172sp.yaml]
 
 Because the aircraft thinks nobody is holding it. Some switches return by themselves when a pilot lets go, such as a test switch or the START position of an ignition key. A mouse click tells the aircraft that the switch is held, but a program that only sets its position, as Dual Input does in the other pilot's cockpit, doesn't.
 
-On the Cessna 172's standby battery switch, the fix is to also set the variable that says it's held. Its magneto key, which starts the engine, has no tested fix yet.
+On the Cessna 172's standby battery switch, the fix is to also set the variable that says it's held. Its annunciator switch is synced through what it sets rather than its position, and its gear advisory button through a far-off time to let go. Its magneto key, which starts the engine, has no tested fix yet.
 
 ## The standby battery switch
 
@@ -46,6 +46,66 @@ A pilot's switch stays at ARM without being held, and so does one set to ARM fro
 
 The standby battery uses a template, shared code that Asobo provides for aircraft makers. In it, any switch marked as momentary springs back like this. Each can name its own held variable, and the default is `O:XMLVAR_MomentarySwitch_IsHeld`. We read this in the SDK's `Interactions_Subtemplates.xml`, under `ASOBO_GT_Interaction_LeftSingle_MultiStates_Base_2`, and have tried only the standby battery.
 
+## The annunciator switch
+
+The annunciator switch, in the C172 with round gauges, tests and dims the warning lights. Its input event, `B:SAFETY_Light`, reads 0 at TEST, 1 at bright, and 2 at DIM, and TEST and DIM spring back to bright.
+
+We set it from outside on 2026-11-29:
+
+| What was set | What the switch did |
+| --- | --- |
+| `SAFETY_Light_Set` with 0 or 2, once | Went back to 1 within 293ms to 403ms |
+| 0, every 100ms | Flickered: 0 for 240ms to 375ms, and once for 1.1s, then 1 for 50ms to 110ms |
+| 0, every frame | Stayed at 0 for the 2.3s it was sent, then went back to 1 |
+| The DIM position's own preset, `B:SAFETY_LIGHT_DIM`, every frame | Flickered the lights and played the switch's motion at each write. One of us watched this |
+
+Asobo's 2024 template for a switch like this sets a time to let go at each set, and returns the switch to rest once nobody holds the mouse and the sim's time passes it (SDK 1.8.1, `Interaction_XStates_ParametersFn.xml`). Sending it every frame isn't practical in a profile, as with the magneto key below.
+
+The switch keeps no state of its own, though. For TEST it sends `K:ANNUNCIATOR_SWITCH_ON`, and `K:ANNUNCIATOR_SWITCH_OFF` for the others, and it sets `L:XMLVAR_WarningsAttenuated` to 1 for DIM and to 0 for the others (SDK 1.8.1, `Safety_Subtemplates.xml`, the `TEST_OFF_DIM` switch type). Neither of those springs back. So the profile syncs them as two entries and leaves the switch alone:
+
+```yaml
+annunciator_test:
+  read: A('ANNUNCIATOR SWITCH', 'Bool')
+  write:
+    toggle: K('ANNUNCIATOR_SWITCH_TOGGLE')
+annunciator_dim:
+  read: L('XMLVAR_WarningsAttenuated')
+  write: L('XMLVAR_WarningsAttenuated')
+```
+
+Tried from outside, both turned the test and the dimming on, and held for over 5s, while the switch stayed at 1. So the other pilot's lights test and dim for as long as the first pilot holds the switch, while their own switch stays put.
+
+## The gear advisory button
+
+The C172 on floats has a push button that acknowledges the gear advisory. Its input event is `B:LANDING_GEAR_ADVISORY_ACKNOWLEDGE`. Synced through it, a press reached the other pilot's cockpit, but a hold didn't.
+
+The button is an Asobo momentary push button (SDK 1.8.1, `Interaction_XStates_ParametersFn.xml`). Each set of it writes its time to let go, `XMLVAR_LANDING_GEAR_ADVISORY_ACKNOWLEDGE_Pos_Push_Hold_Timeout`, as the sim's time plus 0.15s, and the button comes up once the sim's time passes that. A pilot holding the mouse keeps renewing it. On a press, the button's own code also sends `H:Generic_Gear_Advisory_Push`, and holds `O:SAFETY_Push_Gear_Advisory` at 1 until it comes up, as [Developer Mode](../../parts/sim/dev-mode.md)'s Behaviors window shows.
+
+So the profile sets the button, and on a press then sets the time to let go so far off that it never comes:
+
+```js
+(value) => {
+  write(B('LANDING_GEAR_ADVISORY_ACKNOWLEDGE_Set', value))
+  if (value == 1) {
+    wait('2 frames')
+    write(
+      O('GEAR_ADVISORY:FLOATERS_BOX_FLOATERS_GEARADVISORY:XMLVAR_LANDING_GEAR_ADVISORY_ACKNOWLEDGE_Pos_Push_Hold_Timeout'),
+      1000000000,
+    )
+  }
+}
+```
+
+It needs the wait because the press lands after the write that follows it, as [do writes to two variables keep their order?](../items/do-writes-to-two-variables-keep-their-order.md) has it. We tried it on 2026-12-05 in the C172SP IFD Passengers Floats:
+
+| What was set | What the button did |
+| --- | --- |
+| The press, then the time to let go right after | Came up after 216ms |
+| The press, 2 frames, then the time | Stayed down for the 3s we watched, with `SAFETY_Push_Gear_Advisory` at 1 |
+| `_Set` with 0 | Came up, with `SAFETY_Push_Gear_Advisory` back at 0 and no second push sent |
+
+We tried only no wait and 2 frames, so whether a shorter wait does is untested. A `wait()` also holds the crew's other changes back [while it waits](../how-it-works/when-does-a-write-wait.md).
+
 ## The magneto key
 
 The key's input event, `B:ENGINE_MAGNETO_1`, reads 0 at OFF, 1 at RIGHT, 2 at LEFT, 3 at BOTH, and 4 at START. START runs the starter, and the key then springs back to BOTH.
@@ -78,4 +138,4 @@ The SDK's `Engine_Subtemplates.xml` names a held variable for the starter, `L:XM
 
 ## Where the measurements are
 
-The readings are in `record/areas/profiles/results/`: `2026-12-03-c172-standby-battery-hold.txt`, `2026-12-03-c172-standby-battery-arm.txt`, and `2026-11-29-c172-magneto-key.txt`.
+The readings are in `experiments/areas/profiles/results/`: `2026-12-03-c172-standby-battery-hold.txt`, `2026-12-03-c172-standby-battery-arm.txt`, `2026-11-29-c172-magneto-key.txt`, and `2026-12-05-c172-gear-advisory-hold.txt`. The annunciator switch's are `p21-held-switch-2026-11-29-17-30-58.txt`, sent every 100ms, and `p21-held-switch-2026-11-29-17-31-32.txt`, sent every frame, from the probe `experiments/areas/profiles/p21-held-switch.mjs`.

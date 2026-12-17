@@ -22,5 +22,11 @@ These are about [input events](input-events.md), an aircraft's own names for its
 - [How soon does a write show in the cockpit?](../../notes/findings/how-soon-does-a-write-show-in-the-cockpit.md) Within 2 frames for a simple value.
 - [Which key events does an aircraft ignore through SimConnect?](../../notes/findings/which-key-events-does-an-aircraft-ignore-through-simconnect.md) Key events are the sim's standard commands.
 - [Why do events and presets go as calculator code?](../../notes/decisions/why-do-events-and-presets-go-as-calculator-code.md)
+- [How does a program reach one component's variable?](../../notes/findings/how-does-a-program-reach-one-components-variable.md) By its path, which SimConnect never refuses.
+
+## What else it can do
+
+- [Can a program load a flight with nobody at the sim?](../../notes/findings/can-a-program-load-a-flight-with-nobody-at-the-sim.md) It can, but the sim crashed on 5 of about 30 loads.
+- [Can a program move the pilot's camera to another seat?](../../notes/findings/can-a-program-move-the-pilots-camera-to-another-seat.md) Through its Camera API, to a seat the aircraft has a view for.
 
 In the code, `src/engines/sim-client` turns what the core wants into SimConnect calls, and `src/platform/sim-service` opens the connections. The other ways in and out are under [the sim](../sim.md).

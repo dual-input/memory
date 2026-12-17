@@ -50,4 +50,6 @@ A tolerance smaller than a write can miss by causes needless put-backs. At 0.1°
 
 Only on an entry that reads a number. A profile with a tolerance on an event, on text, or on a value kept by [counting events](how-does-a-shadow-value-work.md) fails to load.
 
+A tolerance is a number, not a function, because each case so far is closeness on a fixed scale, and a function would run in the sandbox at every reading. A later level of the profile format can take a function in the same field.
+
 Without a tolerance, two values are the same when they're equal as 32-bit floats. The comparison is `same_within` in `src/engines/sync-engine/src/state.rs`, and `reading` in the same file applies it.

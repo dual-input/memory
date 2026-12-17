@@ -25,6 +25,7 @@ A key event is an action, not a state. A toggle sent to a cockpit that's already
 - [Which autopilot events does the A220 take?](../../notes/findings/which-autopilot-events-does-the-a220-take.md) None of the four we tried.
 - [Why do events and presets go as calculator code?](../../notes/decisions/why-do-events-and-presets-go-as-calculator-code.md) It worked in every aircraft we compared.
 - [How soon does the sim show an autopilot event's effect?](../../notes/findings/how-soon-does-the-sim-show-an-autopilot-events-effect.md)
+- [What do the PA-24's switches move?](../../notes/findings/what-do-the-pa-24s-switches-move.md) Its beacon switched off on an event another program had hidden from the programs after it.
 - [What does each form of write send?](../../notes/how-it-works/what-does-each-form-of-write-send.md) How a profile turns a value into key events.
 - [How does an event entry sync?](../../notes/how-it-works/how-does-an-event-entry-sync.md) For a control with no value to read.
 

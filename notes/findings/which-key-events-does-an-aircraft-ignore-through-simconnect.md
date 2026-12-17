@@ -53,7 +53,7 @@ The A350 does this because it [copies its own dial over the sim's heading](what-
 
 ## Events that worked through SimConnect
 
-- **Baron 58P:** 7 breakers and 7 circuit switches moved every time, by both routes (2026-11-27). The breakers' events carry two values, as `K:COVER_SET` does, so two values aren't the problem in themselves.
+- **Baron 58P:** 7 breakers and 7 circuit switches moved every time, by both routes (2026-11-27). The breakers' events carry two values, as `K:COVER_SET` does, so two values aren't the problem in themselves. The avionics relay's breaker moves for `K:ELECTRICAL_BUS_TO_BUS_CONNECTION_TOGGLE` with 3 and 5, as the test profile writes it. FS Copilot's profile writes `K:ELECTRICAL_BUS_TO_CIRCUIT_CONNECTION_TOGGLE` with the same two values, which left the breaker where it was by both routes: that's the wrong event, not one the aircraft ignores.
 - **`K:HEADING_BUG_SET`** worked in the Baron, PA-24, Fenix A320, and PMDG 777.
 - **`K:KOHLSMAN_SET`**, the altimeter setting, worked in those four and in the A220 and A350.
 

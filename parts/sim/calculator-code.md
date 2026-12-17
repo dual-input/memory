@@ -33,3 +33,5 @@ The sim's SDK (1.7.3) marks the function that runs it, `execute_calculator_code`
 - [Which key events does an aircraft ignore through SimConnect?](../../notes/findings/which-key-events-does-an-aircraft-ignore-through-simconnect.md) The Cessna's covers moved only for calculator code.
 - [Why does fsVarsBVarCall jam an input event?](../../notes/findings/why-does-fsvarsbvarcall-jam-an-input-event.md) It's the function calculator code replaced.
 - [How does state sync reach the sim?](../../notes/how-it-works/how-does-state-sync-reach-the-sim.md) It shows what goes as calculator code and what doesn't.
+- [Can a program set the 777's fuel and payload?](../../notes/findings/can-a-program-set-the-777s-fuel-and-payload.md) An `A:` write in calculator code changes nothing without its unit.
+- [Can calculator code reach an input event with `[UID]` in its name?](../../notes/findings/can-calculator-code-reach-an-input-event-with-uid-in-its-name.md) Yes, in either spelling.

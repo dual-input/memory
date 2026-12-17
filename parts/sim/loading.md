@@ -20,6 +20,8 @@ Restarting a flight from the pause menu loads the aircraft again, and the wait s
 
 - [What does a load with no aircraft look like?](../../notes/findings/what-does-a-load-with-no-aircraft-look-like.md) Sometimes the sim starts the flight without one, and the pilot has to load again.
 
+- [Can a program load a flight with nobody at the sim?](../../notes/findings/can-a-program-load-a-flight-with-nobody-at-the-sim.md) It can, but the sim crashed on 5 of about 30 loads.
+
 ## Related
 
 - [How long does loading a profile take?](../../notes/findings/how-long-does-loading-a-profile-take.md) A different kind of loading: Dual Input reading its own file about the aircraft.

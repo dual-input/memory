@@ -25,6 +25,8 @@ It's a KFC 150, which is the [sim's own autopilot](../sim/autopilot.md) behind t
 
 - [What sets the 58P's mixture?](../../notes/findings/what-sets-the-58ps-mixture.md) Its own variables, which overwrite the sim's.
 - [Why does fsVarsBVarCall jam an input event?](../../notes/findings/why-does-fsvarsbvarcall-jam-an-input-event.md) Found on four of the 58P's controls.
+- [Which seats does the sim list for an aircraft?](../../notes/findings/which-seats-does-the-sim-list-for-an-aircraft.md) For the 58P, only the pilot's.
+- [Can a write play a button's press and click?](../../notes/findings/can-a-write-play-a-buttons-press-and-click.md) Its weather radar's range buttons, which only `H:` events reach, did.
 - [How long does loading a profile take?](../../notes/findings/how-long-does-loading-a-profile-take.md) The 58P's takes about a millisecond.
 
 The tests use a copy of the profile, `tools/test-profiles/aircraft/bksq-baronpro.yaml`. [About aircraft](../aircraft.md) lists the other aircraft.
