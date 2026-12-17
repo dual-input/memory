@@ -30,8 +30,9 @@ export function words(source: string): string[] {
 /**
  * Ranks notes for a question. A word counts for more in a title, a file name, or a part's other names
  * than in the answer, for more there than in the rest of the text, and for more when few notes hold it.
+ * With `typing`, the last word may be half typed.
  */
-export function search(memory: Memory, query: string, pick: (note: Note) => boolean = () => true): Note[] {
+export function search(memory: Memory, query: string, pick: (note: Note) => boolean = () => true, typing = false): Note[] {
   const wanted = [...new Set(words(query))]
   if (wanted.length === 0) return []
   const all = memory.all()
@@ -50,15 +51,18 @@ export function search(memory: Memory, query: string, pick: (note: Note) => bool
     add(note.history.map((entry) => entry.text).join(" "), 0.5)
     return { note, weights }
   })
+  const last = typing ? wanted.at(-1) : undefined
+  const weightOf = (weights: Map<string, number>, word: string) =>
+    weights.get(word) ?? (word === last ? Math.max(0, ...[...weights].filter(([held]) => held.startsWith(word) || (held.length > 3 && word.startsWith(held))).map(([, weight]) => weight)) : 0)
   const rarity = wanted.map((word) => {
-    const holding = scored.filter(({ weights }) => weights.has(word)).length
+    const holding = scored.filter(({ weights }) => weightOf(weights, word) > 0).length
     return Math.log(1 + all.length / (holding + 0.5))
   })
   return scored
     .filter(({ note }) => pick(note))
     .map(({ note, weights }) => {
       const hits = wanted.map((word, i) => {
-        const weight = weights.get(word) ?? 0
+        const weight = weightOf(weights, word)
         return (rarity[i] ?? 0) * (weight / (weight + 5))
       })
       const held = hits.filter((hit) => hit > 0).length / wanted.length
@@ -67,6 +71,22 @@ export function search(memory: Memory, query: string, pick: (note: Note) => bool
     .filter(({ score }) => score > 0)
     .sort((x, y) => y.score - x.score)
     .map(({ note }) => note)
+}
+
+/**
+ * What a search box shows while its words are typed. Titles are questions, so one that has the words as
+ * they're typed counts even when they're small, as `what` and `why does` are.
+ */
+export function asTyped(memory: Memory, query: string): Note[] {
+  const typed = query.trim().toLowerCase().replace(/\s+/g, " ")
+  if (!typed) return []
+  const titleOf = (note: Note) => ` ${note.isPart ? text(note.header["name"]) : note.title}`.toLowerCase().replaceAll("`", "")
+  const ranked = search(memory, query, undefined, true)
+  const titled = memory.all().filter((note) => titleOf(note).includes(` ${typed}`))
+  const starts = (note: Note) => titleOf(note).startsWith(` ${typed}`)
+  const unranked = titled.filter((note) => !ranked.includes(note)).sort((x, y) => Number(starts(y)) - Number(starts(x)) || newest(x, y))
+  const whole = typed.includes(" ") ? ranked.filter((note) => titled.includes(note)) : []
+  return [...new Set([...whole, ...(whole.length > 0 ? unranked : []), ...ranked, ...unranked])]
 }
 
 /** The notes whose `code` names a file, what explains it first and what happened to it last. */

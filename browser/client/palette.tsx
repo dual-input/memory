@@ -3,7 +3,7 @@
 import { CornerDownLeft, Search } from "lucide-react"
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react"
 
-import { search } from "../../src/find.ts"
+import { asTyped } from "../../src/find.ts"
 import { answer, type Memory, newest, type Note, text } from "../../src/notes.ts"
 import { KindIcon, Title } from "./kit/kinds.tsx"
 
@@ -11,7 +11,7 @@ export function Palette({ memory, open, close }: { memory: Memory; open: (to: No
   const dialog = useRef<HTMLDialogElement>(null)
   const [query, setQuery] = useState("")
   const [at, setAt] = useState(0)
-  const found = useMemo(() => (query.trim() ? search(memory, query) : [...memory.notes.values()].sort(newest)).slice(0, 30), [memory, query])
+  const found = useMemo(() => (query.trim() ? asTyped(memory, query) : [...memory.notes.values()].sort(newest)).slice(0, 30), [memory, query])
 
   useEffect(() => dialog.current?.showModal(), [])
   useEffect(() => void dialog.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" }), [at, found])
@@ -46,7 +46,7 @@ export function Palette({ memory, open, close }: { memory: Memory; open: (to: No
             setQuery(event.target.value)
             setAt(0)
           }}
-          placeholder="Ask, or type a few words"
+          placeholder="Search"
           className="h-full flex-1 bg-transparent text-[15px] outline-none placeholder:text-faint"
         />
       </label>

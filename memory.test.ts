@@ -10,7 +10,7 @@ import path from "node:path"
 import { after, before, test } from "node:test"
 import { pathToFileURL } from "node:url"
 
-import { search, words } from "./src/find.ts"
+import { asTyped, search, words } from "./src/find.ts"
 import { answer, marked, Memory, names, parse, split } from "./src/notes.ts"
 import { releasesIn } from "./src/releases.ts"
 
@@ -190,6 +190,15 @@ test("search finds a note by another form of its words", () => {
   const memory = new Memory([parse("parts/knobs.md", PART), parse("notes/does-the-knob-turn.md", FINDING), parse("notes/why-turn-the-knob.md", DECISION)])
   assert.deepEqual(words("writes writing write"), ["writ", "writ", "writ"])
   assert.deepEqual(search(memory, "did anything turning break").map((note) => note.name).sort(), ["does-the-knob-turn", "why-turn-the-knob"])
+})
+
+test("a search box finds a title by its small words, and by a half-typed one", () => {
+  const memory = new Memory([parse("parts/knobs.md", PART), parse("notes/does-the-knob-turn.md", FINDING), parse("notes/why-turn-the-knob.md", DECISION)])
+  const found = (query: string) => asTyped(memory, query).map((note) => note.name)
+  assert.deepEqual(found("wh"), ["why-turn-the-knob"])
+  assert.deepEqual(found("does the"), ["does-the-knob-turn"])
+  assert.equal(found("kno").length, 3)
+  assert.deepEqual(found("zebra"), [])
 })
 
 test("the hook sends an agent from an old file to the part that replaced it, once", async () => {
