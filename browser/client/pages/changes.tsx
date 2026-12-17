@@ -29,6 +29,9 @@ function useRoom(): boolean {
 
 type Stop = { version: string; date: string } | { date: string; notes: Note[] }
 
+/** Newest first, and within a day by the commits they landed with. */
+const landedLast = (a: Note, b: Note) => b.date.localeCompare(a.date) || (releases.since[a.file] ?? Infinity) - (releases.since[b.file] ?? Infinity) || newest(a, b)
+
 /** The line's stops: each day with a change, and each release above the first day that has something in it. */
 function stops(changes: Note[]): Stop[] {
   const all: Stop[] = []
@@ -56,7 +59,7 @@ function said(date: string): [name: string, more: string] {
 export function Changes({ memory, place, go, open }: { memory: Memory; place: Place; go: (to: Partial<Place>, replace?: boolean) => void; open: (to: Note) => void }) {
   useArrows()
   const room = useRoom()
-  const all = useMemo(() => stops([...memory.notes.values()].filter((note) => note.kind === "change").sort(newest)), [memory])
+  const all = useMemo(() => stops([...memory.notes.values()].filter((note) => note.kind === "change").sort(landedLast)), [memory])
   const changes = useMemo(() => all.flatMap((stop) => ("notes" in stop ? stop.notes : [])), [all])
   // The picked change stays beside the list while a note one of its links leads to is open over the page.
   const last = useRef<string>(undefined)
@@ -131,7 +134,7 @@ function Landed({ note }: { note: Note }) {
   const version = releases.of[note.file]
   return (
     <p className="flex items-center gap-2.5 text-[13px] text-muted">
-      <time dateTime={note.date}>{`${more}, ${name}`}</time>
+      <time dateTime={note.date}>{/day$/.test(name) ? `${name}, ${more}` : `${more}, ${name}`}</time>
       <span aria-hidden className="h-3.5 w-px bg-line" />
       {version ? (
         <a {...AWAY} href={`${CODE}/releases/tag/${version}`} className="flex items-center gap-1.5 hover:text-primary">

@@ -231,8 +231,9 @@ test("a folder in `code` names the files in it", () => {
 test("the release a change went out in", () => {
   const log = "dddd 2026-12-04 \ncccc 2026-12-03 tag: 0.2.0\nbbbb 2026-12-02 \naaaa 2026-12-01 tag: 0.1.0\n"
   const change = (name: string, date: string, commits: string) => parse(`notes/changes/${name}.md`, `---\ntitle: T\nabout: [knobs]\ndate: ${date}\n${commits}---\n\nIt was.\n`)
-  const { all, of } = releasesIn(log, [change("one", "2026-12-01", "commits: [aaa]\n"), change("both", "2026-12-02", "commits: [aaa, bbb]\n"), change("new", "2026-12-04", "commits: [ccc, ddd]\n"), change("unnamed", "2026-12-02", "")])
+  const { all, of, since } = releasesIn(log, [change("one", "2026-12-01", "commits: [aaa]\n"), change("both", "2026-12-02", "commits: [aaa, bbb]\n"), change("new", "2026-12-04", "commits: [ccc, ddd]\n"), change("unnamed", "2026-12-02", "")])
   assert.deepEqual(all.map(({ version }) => version), ["0.2.0", "0.1.0"])
+  assert.deepEqual(since, { "notes/changes/one.md": 3, "notes/changes/both.md": 2, "notes/changes/new.md": 0 })
   // One with a commit that isn't out yet isn't out, and one that names no commit goes by its date.
   assert.deepEqual(of, { "notes/changes/one.md": "0.1.0", "notes/changes/both.md": "0.2.0", "notes/changes/unnamed.md": "0.2.0" })
 })

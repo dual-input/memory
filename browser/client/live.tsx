@@ -12,7 +12,7 @@ import { still } from "./kit/kit.tsx"
 export const colors = new Map<string, string>()
 
 /** Dual Input's releases, and the one each change went out in, as of the notes shown. */
-export const releases: Releases = { all: [], of: {} }
+export const releases: Releases = { all: [], of: {}, since: {} }
 
 /** When each note that changed while the page was open was written, by its file. */
 export const Written = createContext(new Map<string, number>())
