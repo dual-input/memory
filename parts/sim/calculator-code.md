@@ -1,6 +1,7 @@
 ---
 title: Calculator code is the sim's own expression language, which our WASM module runs to fire a profile's events
 kind: overview
+name: Calculator code
 also: [RPN, execute_calculator_code]
 date: 2026-12-17
 ---

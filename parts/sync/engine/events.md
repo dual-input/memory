@@ -1,6 +1,7 @@
 ---
 title: An event entry fires on the other PCs when it fires on one, and three filters keep one press from applying twice
 kind: overview
+name: Event entries
 also: [event entry, token, ignore, double-fire, pulse]
 date: 2026-12-17
 code: [src/engines/sync-engine/src/events.rs]

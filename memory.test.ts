@@ -17,7 +17,7 @@ const HERE = import.meta.dirname
 let dir: string
 let code: string
 
-const PART = "---\ntitle: A part\nkind: overview\ndate: 2026-12-01\n---\n"
+const PART = "---\ntitle: A part\nkind: overview\nname: Knobs\ndate: 2026-12-01\n---\n"
 const FINDING = "---\ntitle: The knob turns\nkind: finding\nabout: [knobs]\ndate: 2026-12-01\nevidence: measured\nseen_on: [MSFS 2024]\n---\n\nIt does.\n"
 const DECISION = "---\ntitle: We turn the knob\nkind: decision\nabout: [knobs]\ndate: 2026-12-02\nrests_on: [does-the-knob-turn]\ncode: [src/knob.rs]\n---\n\nSince [it turns](does-the-knob-turn.md).\n\n## History\n\n- 2026-12-02: We left it alone, and nothing turned.\n"
 const CHANGE = "---\ntitle: The knob was built\nkind: change\nabout: [knobs]\ndate: 2026-12-01\ncode: [src/gone.rs]\n---\n\nIt was.\n"

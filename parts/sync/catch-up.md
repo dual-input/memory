@@ -1,6 +1,7 @@
 ---
 title: Catch-up brings a cockpit that missed changes to the pilot flying's state, one write for each entry
 kind: overview
+name: Catch-up
 also: [catching up, late join]
 date: 2026-12-17
 ---

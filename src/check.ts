@@ -9,7 +9,7 @@ import { EVIDENCE, isDropped, KINDS, list, type Memory, type Note, outsideCode, 
 
 /** The fields each kind takes beside the ones every note has, and whether it has to have them. */
 const FIELDS: Record<string, Record<string, "needed" | "optional">> = {
-  overview: { also: "optional", code: "optional", dropped: "optional" },
+  overview: { name: "needed", also: "optional", code: "optional", dropped: "optional" },
   "how it works": { code: "optional", dropped: "optional" },
   decision: { rests_on: "needed", code: "optional", dropped: "optional" },
   finding: { evidence: "needed", seen_on: "needed", code: "optional", dropped: "optional" },

@@ -1,6 +1,7 @@
 ---
 title: The sync engine turns a value into the actions the aircraft needs, in its time and order, and checks that it landed
 kind: overview
+name: Writes
 also: [write, stepping write, toggle, write function]
 date: 2026-12-17
 ---

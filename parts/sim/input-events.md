@@ -1,6 +1,7 @@
 ---
 title: "An input event is a control's own name in MSFS 2024, with presets that act on it, written `B:` in calculator code"
 kind: overview
+name: Input events
 also: ["B:", preset, B event]
 date: 2026-12-17
 ---

@@ -43,7 +43,7 @@ export function search(memory: Memory, query: string, pick: (note: Note) => bool
     }
     add(note.title, 8)
     add(note.name, 6)
-    for (const name of note.isPart ? [note.name] : note.about) add([name, ...list(memory.parts.get(name)?.header["also"])].join(" "), note.isPart ? 8 : 2)
+    for (const name of note.isPart ? [note.name] : note.about) add([name, text(memory.parts.get(name)?.header["name"]), ...list(memory.parts.get(name)?.header["also"])].join(" "), note.isPart ? 8 : 2)
     add(note.body, 1)
     add(note.code.join(" "), 1)
     add(list(note.header["commits"]).join(" "), 8)

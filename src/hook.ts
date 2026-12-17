@@ -10,7 +10,7 @@ import path from "node:path"
 
 import { locate } from "./code.ts"
 import { forFile } from "./find.ts"
-import { load, marked, type Note } from "./notes.ts"
+import { load, marked, type Note, ROOT } from "./notes.ts"
 
 /** The older changes to a file stay out of the list, since a busy file gathers dozens. */
 const CHANGES = 3
@@ -45,7 +45,7 @@ export function onFile(payload: Payload, project: string): string | undefined {
 
   const more = changes.length - CHANGES
   return [
-    `Notes in the project memory about ${at.rel}. Each title is the answer as it stands; read the note in ../dualinput-memory/ when you need more:`,
+    `Notes in the project memory about ${at.rel}. Each title is the answer as it stands; read the note when you need more, in ${ROOT}:`,
     ...shown.map((note) => `- ${kindOf(note)}: ${marked(note)} (${note.file})`),
     ...(more > 0 ? [`- and ${more} older ${more === 1 ? "change" : "changes"}: node tools/memory.ts file ${at.rel}`] : []),
   ].join("\n")

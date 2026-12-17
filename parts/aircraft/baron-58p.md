@@ -1,6 +1,7 @@
 ---
 title: Black Square's Baron 58P Professional, the aircraft we've tested most
 kind: overview
+name: Baron 58P
 also: [58P, Baron, bksq-aircraft-baronpro]
 date: 2026-12-17
 ---

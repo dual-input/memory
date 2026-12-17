@@ -1,6 +1,7 @@
 ---
 title: State sync is the feature that joins the sync engine to the sim, the cockpit stream, and the session
 kind: overview
+name: State sync
 also: [state-sync]
 date: 2026-12-17
 code: [src/features/state-sync/]

@@ -1,6 +1,7 @@
 ---
 title: The cockpit stream carries every cockpit message between the crew's PCs in one order they all agree on
 kind: overview
+name: Cockpit stream
 also: [cockpit channel, vector clock, replay]
 date: 2026-12-17
 code: [src/platform/cockpit-stream/, src/engines/messages/src/cockpit.rs]

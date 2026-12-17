@@ -1,6 +1,7 @@
 ---
 title: Microsoft Flight Simulator 2024, as we've found it behaves
 kind: overview
+name: The sim
 also: [MSFS, simulator]
 date: 2026-12-17
 ---

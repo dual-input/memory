@@ -1,6 +1,7 @@
 ---
 title: The sync engine decides what every change in a cockpit means and what to write, for one loaded profile
 kind: overview
+name: Sync engine
 also: [sync-engine]
 date: 2026-12-17
 code: [src/engines/sync-engine/]

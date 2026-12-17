@@ -85,7 +85,7 @@ function home(memory: Memory, url: URL): string {
     <h2>Open items</h2>
     <p>${states.map(([state, count]) => `<a href="/items?state=${state}">${count} ${state}</a>`).join(", ")}. <a href="/items?needs=sim">${items(memory, { needs: "sim" }).length} wait on the sim</a>.</p>
     <h2>Newest</h2>
-    ${rows([...memory.notes.values()].sort(newest).slice(0, 12))}`,
+    ${rows(memory, [...memory.notes.values()].sort(newest).slice(0, 12))}`,
   )
 }
 
@@ -112,12 +112,12 @@ function partPage(memory: Memory, url: URL, part: Note): string {
         ? `<nav class="chips">${chip(undefined, under.length)}${kinds.map(([k, notes]) => chip(k, notes.length)).join("")}</nav>
     ${kinds
       .filter(([k]) => !kind || k === kind)
-      .map(([k, notes]) => `<h2>${MANY[k]}</h2>${k === "item" ? itemRows(memory, notes, part) : rows(notes.sort(newest), part)}`)
+      .map(([k, notes]) => `<h2>${MANY[k]}</h2>${k === "item" ? itemRows(memory, notes, part) : rows(memory, notes.sort(newest), part)}`)
       .join("")}`
         : ""
     }
     ${history(memory, part)}
-    ${mentioned("Mentioned in", memory.mentions(part))}`,
+    ${mentioned(memory, "Mentioned in", memory.mentions(part))}`,
     part,
   )
 }
@@ -135,7 +135,7 @@ function notePage(memory: Memory, url: URL, note: Note): string {
     <h1>${inline(note.title)}</h1>
     ${dropped(note)}
     ${labels([
-      ["About", note.about.map((name) => `<a href="/part/${name}">${esc(name)}</a>`)],
+      ["About", note.about.map((name) => `<a href="/part/${name}">${esc(partName(memory, name))}</a>`)],
       [note.kind === "change" ? "Landed" : "Since", [esc(day(note.date))]],
       ["Evidence", note.header["evidence"] ? [`${esc(text(note.header["evidence"]))}${seen.length > 0 ? `, on ${seen.join(", ")}` : ""}`] : []],
       ["Waits for", refer("needs")],
@@ -145,12 +145,12 @@ function notePage(memory: Memory, url: URL, note: Note): string {
       ["For pilots", note.header["roadmap"] ? [esc(text(note.header["roadmap"]))] : []],
     ])}
     ${markdown(memory, note, note.body)}
-    ${list(note.header["rests_on"]).length > 0 ? `<h2>Rests on</h2>${rows(list(note.header["rests_on"]).flatMap((name) => memory.notes.get(name) ?? []))}` : ""}
+    ${list(note.header["rests_on"]).length > 0 ? `<h2>Rests on</h2>${rows(memory, list(note.header["rests_on"]).flatMap((name) => memory.notes.get(name) ?? []))}` : ""}
     ${note.code.length > 0 ? `<h2>Code</h2>${bare(note.code.map(codeLink))}` : ""}
     ${history(memory, note)}
-    ${mentioned("Smaller items", closer)}
-    ${mentioned(note.kind === "finding" ? "Decisions that rest on this" : "Named by", rests.filter((other) => !closer.includes(other)))}
-    ${mentioned("Mentioned in", links)}`,
+    ${mentioned(memory, "Smaller items", closer)}
+    ${mentioned(memory, note.kind === "finding" ? "Decisions that rest on this" : "Named by", rests.filter((other) => !closer.includes(other)))}
+    ${mentioned(memory, "Mentioned in", links)}`,
     note,
   )
 }
@@ -184,7 +184,7 @@ function itemsPage(memory: Memory, url: URL): string {
       order
         .map((state) => [state, found.filter((note) => note.header["state"] === state)] as const)
         .filter(([, notes]) => notes.length > 0)
-        .map(([state, notes]) => `<h2>${state[0]?.toUpperCase()}${state.slice(1)} <span class="count">${notes.length}</span></h2>${rows(notes)}`)
+        .map(([state, notes]) => `<h2>${state[0]?.toUpperCase()}${state.slice(1)} <span class="count">${notes.length}</span></h2>${rows(memory, notes)}`)
         .join("") || "<p>None.</p>"
     }`,
   )
@@ -197,13 +197,13 @@ function kindPage(memory: Memory, url: URL, kind: string): string {
     .sort(newest)
   // A list by month reads as a story for changes, and is as good a way as any to cut the others.
   const months = Map.groupBy(notes, (note) => new Date(`${note.date}T00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" }))
-  return shell(memory, url, MANY[kind] ?? kind, `<h1>${MANY[kind]}</h1>${[...months].map(([month, group]) => `<h2>${month}</h2>${rows(group)}`).join("")}`)
+  return shell(memory, url, MANY[kind] ?? kind, `<h1>${MANY[kind]}</h1>${[...months].map(([month, group]) => `<h2>${month}</h2>${rows(memory, group)}`).join("")}`)
 }
 
 function searchPage(memory: Memory, url: URL): string {
   const query = url.searchParams.get("q") ?? ""
   const found = search(memory, query)
-  return shell(memory, url, `${query} · search`, `<h1>${found.length === 0 ? "Nothing" : found.length === 1 ? "1 note" : `${found.length} notes`} for “${esc(query)}”</h1>${rows(found.slice(0, 40))}`)
+  return shell(memory, url, `${query} · search`, `<h1>${found.length === 0 ? "Nothing" : found.length === 1 ? "1 note" : `${found.length} notes`} for “${esc(query)}”</h1>${rows(memory, found.slice(0, 40))}`)
 }
 
 // The pieces.
@@ -251,11 +251,11 @@ function crumbs(memory: Memory, part: Note): string {
 }
 
 /** A list of notes: each title, and under it what tells one from another at a glance. */
-function rows(notes: Note[], within?: Note): string {
+function rows(memory: Memory, notes: Note[], within?: Note): string {
   if (notes.length === 0) return ""
   return `<ul class="rows">${notes
     .map((note) => {
-      const where = note.about.filter((name) => name !== within?.name).map((name) => (within && name.startsWith(`${within.name}/`) ? name.slice(within.name.length + 1) : name))
+      const where = note.isPart ? [] : note.about.filter((name) => name !== within?.name).map((name) => partName(memory, name))
       const state = note.kind === "item" ? `<span class="state">${esc(text(note.header["state"]))}</span> ` : isDropped(note) ? '<span class="state">dropped</span> ' : ""
       return `<li class="${slug(note.kind)}"><a href="${hrefOf(note)}">${note.isPart ? esc(shown(note)) : inline(note.title)}</a>
       <small><span class="kind ${slug(note.kind)}">${esc(note.kind)}</span> ${state}${esc(day(note.date))}${where.length > 0 ? ` · ${where.map(esc).join(", ")}` : ""}</small></li>`
@@ -266,11 +266,11 @@ function rows(notes: Note[], within?: Note): string {
 function itemRows(memory: Memory, notes: Note[], part: Note): string {
   const open = items(memory, { part: part.name })
   const closed = notes.filter((note) => !isOpen(note)).sort(newest)
-  return rows(open, part) + (closed.length > 0 ? `<details><summary>${closed.length} closed</summary>${rows(closed, part)}</details>` : "")
+  return rows(memory, open, part) + (closed.length > 0 ? `<details><summary>${closed.length} closed</summary>${rows(memory, closed, part)}</details>` : "")
 }
 
-function mentioned(title: string, notes: Note[]): string {
-  return notes.length > 0 ? `<h2>${title}</h2>${rows(notes)}` : ""
+function mentioned(memory: Memory, title: string, notes: Note[]): string {
+  return notes.length > 0 ? `<h2>${title}</h2>${rows(memory, notes)}` : ""
 }
 
 function labels(pairs: [string, string[]][]): string {
@@ -307,12 +307,14 @@ function hrefOf(note: Note): string {
   return `/${note.isPart ? "part" : "note"}/${note.name}`
 }
 
-/** A part's own name for people: the last word of its path, with its dashes read as spaces. */
+function partName(memory: Memory, name: string): string {
+  const part = memory.parts.get(name)
+  return part ? shown(part) : name
+}
+
+/** A part as people call it. */
 function shown(part: Note): string {
-  const last = part.name.split("/").at(-1) ?? part.name
-  const name = last.replaceAll("-", " ")
-  // Aircraft keep the name their pilots use, the first of the part's other names.
-  return part.name.startsWith("aircraft/") ? (list(part.header["also"])[0] ?? name) : `${name[0]?.toUpperCase()}${name.slice(1)}`
+  return text(part.header["name"]) || part.name
 }
 
 function day(date: string): string {

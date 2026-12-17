@@ -1,6 +1,7 @@
 ---
 title: Of two changes to one entry every PC keeps the same one, and a change a PC may not send is put back
 kind: overview
+name: Who sends
 also: [conflict rule, stamp, put back, owner]
 date: 2026-12-17
 ---
