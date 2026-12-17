@@ -2,11 +2,10 @@
 
 import { FileCode, Folder } from "lucide-react"
 import { Marked, type Token, type Tokens } from "marked"
-import { type MouseEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react"
+import { type MouseEvent, type ReactNode, useMemo, useState } from "react"
 
 import { progress, resting, waiting } from "../../src/find.ts"
 import { from, isDropped, isMinor, isWork, list, type Memory, type Note, text } from "../../src/notes.ts"
-import { CopyButton } from "./copy.tsx"
 import { day, ICON, KindIcon, ONE, STATUS, Title, TYPE, TypeIcon, WAIT } from "./kinds.tsx"
 
 const CODE = "https://github.com/dual-input/dualinput"
@@ -61,30 +60,6 @@ export function Parts({ memory, note, open }: { memory: Memory; note: Note; open
   })
 }
 
-/** A note beside the list it was picked from. */
-export function NotePane({ memory, note, open }: { memory: Memory; note: Note; open: (to: Note) => void }) {
-  const scroller = useRef<HTMLDivElement>(null)
-  useEffect(() => scroller.current?.focus({ preventScroll: true }), [])
-  // The line above the title says these already.
-  const said = ["Kind", "Status", "Type", "About", "Since", "Landed"]
-  return (
-    <div ref={scroller} tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto outline-none">
-      <div className="max-w-[58rem]">
-        <article className="arrive mx-auto max-w-[46rem] px-5 pb-24 pt-2 md:px-10 md:pt-12">
-          <div className="mb-3 flex min-h-8 flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted">
-            <KindIcon note={note} />
-            <span>{isWork(note) ? `${STATUS[text(note.header["status"])]?.name} ${isMinor(note) ? "minor " : ""}${text(note.header["type"]) || note.kind}` : (ONE[note.kind] ?? note.kind)}</span>
-            {!note.isPart && <Parts memory={memory} note={note} open={open} />}
-            <span className="ml-auto text-faint">{note.kind === "change" ? "Landed" : "Since"} {day(note.date)}</span>
-            {isWork(note) && <CopyButton note={note} />}
-          </div>
-          <Reading memory={memory} note={note} open={open} facts={factsOf(memory, note, open).filter(([name]) => !said.includes(name))} />
-        </article>
-      </div>
-    </div>
-  )
-}
-
 /** The title, the text, and everything tied to the note, for whatever frame it's read in. */
 export function Reading({ memory, note, open, facts, factsClass = "" }: { memory: Memory; note: Note; open: (to: Note) => void; facts: Facts; factsClass?: string }) {
   const { rests, links } = useMemo(() => resting(memory, note), [memory, note])
@@ -120,28 +95,34 @@ export function Reading({ memory, note, open, facts, factsClass = "" }: { memory
       <Related title="Its items" notes={items} open={open} />
       <Related title={note.kind === "finding" ? "Decisions that rest on it" : "Named by"} notes={rests.filter((other) => !items.includes(other))} open={open} />
       <Related title="Mentioned in" notes={links} open={open} />
-      {note.code.length > 0 && (
-        <Section title="Code">
-          <ul className="-mx-2.5">
-            {note.code.map((file) => {
-              const cut = file.replace(/\/$/, "").lastIndexOf("/") + 1
-              const Icon = file.endsWith("/") ? Folder : FileCode
-              return (
-                <li key={file}>
-                  <a href={`${CODE}/blob/main/${file}`} className="flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 hover:bg-hover">
-                    <Icon className="size-4 shrink-0 text-faint" strokeWidth={1.75} />
-                    <span className="truncate font-mono text-[12.5px] text-faint">
-                      {file.slice(0, cut)}
-                      <span className="text-foreground">{file.slice(cut)}</span>
-                    </span>
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
-        </Section>
-      )}
+      <CodeFiles note={note} />
     </>
+  )
+}
+
+/** The files of Dual Input's code a note names. */
+export function CodeFiles({ note }: { note: Note }) {
+  if (note.code.length === 0) return null
+  return (
+    <Section title="Code">
+      <ul className="-mx-2.5">
+        {note.code.map((file) => {
+          const cut = file.replace(/\/$/, "").lastIndexOf("/") + 1
+          const Icon = file.endsWith("/") ? Folder : FileCode
+          return (
+            <li key={file}>
+              <a href={`${CODE}/blob/main/${file}`} className="flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 hover:bg-hover">
+                <Icon className="size-4 shrink-0 text-faint" strokeWidth={1.75} />
+                <span className="truncate font-mono text-[12.5px] text-faint">
+                  {file.slice(0, cut)}
+                  <span className="text-foreground">{file.slice(cut)}</span>
+                </span>
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </Section>
   )
 }
 
@@ -161,7 +142,7 @@ function NoteLink({ note, open }: { note: Note; open: (to: Note) => void }) {
     </button>
   )
 }
-function Section({ title, children }: { title: string; children: ReactNode }) {
+export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-9">
       <h2 className="mb-1.5 text-[13px] font-medium text-muted">{title}</h2>

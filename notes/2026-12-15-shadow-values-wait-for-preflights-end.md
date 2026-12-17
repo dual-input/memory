@@ -1,11 +1,13 @@
 ---
-title: A shadow value doesn't count until preflight ends, and every pilot's checklist lists the controls that have one
+title: Shadow values wait for preflight's end
 kind: change
 about: [sync/engine/shadow-values, sync/state-sync]
 date: 2026-12-15
 commits: [02e8afab, 23bd3364]
 code: [src/engines/sync-engine/src/state.rs, src/features/state-sync/core/src/lib.rs]
 ---
+
+A shadow value doesn't count until preflight ends, and every pilot's checklist lists the controls that have one.
 
 A pilot who set a knob to its default during preflight, as the checklist asks, saw it turn back when the flight started.
 The turns had been counted, so the shadow was off by as many steps the other way.

@@ -31,7 +31,7 @@ Where a note and the code disagree, the code is right, and the note needs fixing
 
 **One note for one question.**
 The title is the answer, as a full sentence with no period.
-An item or a project has no answer yet, so its title is a short name, as an issue's is: `Catch-up crawls when writes don't land`, or `Does a reloaded panel keep its name?`.
+An item, a project, or a change has a short name instead, as an issue's is: `Catch-up crawls when writes don't land`, `Does a reloaded panel keep its name?`, or `Entries can have a tolerance`.
 Its text starts with what the name leaves out.
 The file is named for the question, so a link survives the day the answer flips: `why-does-settling-take-30-seconds.md` still fits if it becomes 40.
 
@@ -92,7 +92,7 @@ rests_on: [how-long-does-an-aircraft-restore-its-switches]
 
 | Field | On | Says |
 | --- | --- | --- |
-| `title` | all | The answer, or the short name of an item or a project. Put it in double quotes if it has `: ` in it or starts with a backtick |
+| `title` | all | The answer, or the short name of an item, a project, or a change. Put it in double quotes if it has `: ` in it or starts with a backtick |
 | `kind` | all | One of the seven |
 | `about` | all but overviews | The narrowest parts it's about |
 | `date` | all | The day the answer last changed, or for an item or a project, its status |

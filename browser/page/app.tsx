@@ -1,22 +1,24 @@
-// The page's frame: the parts on the left, the notes of the part or view picked, and the note itself
-// beside them, so reading one never loses the place in the list. The address holds all three.
+// The page's frame: the sidebar, and the page the address names beside it. A note opens over its page,
+// so reading one never loses the place it was found in.
 
-import { ArrowLeft, GitCommitHorizontal, ListTodo, Menu, Search, Sparkles, Target } from "lucide-react"
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { ChevronRight, GitCommitHorizontal, LayoutGrid, ListTodo, Menu, Search, Target } from "lucide-react"
+import { useCallback, useEffect, useRef, useState } from "react"
 
 import { items, projects } from "../../src/find.ts"
-import { isOpen, Memory, newest, type Note, parse, text } from "../../src/notes.ts"
+import { isOpen, Memory, type Note, parse, text } from "../../src/notes.ts"
+import { Changes } from "./changes.tsx"
 import { Items } from "./items.tsx"
-import { Key } from "./kinds.tsx"
-import { List } from "./list.tsx"
-import { NotePane } from "./note.tsx"
+import { Key, tops } from "./kinds.tsx"
+import { Overview } from "./overview.tsx"
 import { Palette } from "./palette.tsx"
 import { ProjectPage, Projects } from "./projects.tsx"
+import { SystemPage } from "./system.tsx"
 import { ThemeSwitch } from "./theme.tsx"
 
 export interface Place {
-  /** `latest`, `items`, `projects`, `changes`, a part as `part/sync/engine`, or a project as `project/its-file`. */
+  /** `overview`, `items`, `projects`, `changes`, a part as `part/sync/engine`, or a project as `project/its-file`. */
   view: string
+  /** The one kind of note a part's page shows. */
   kind?: string
   /** How the items show, and what they're grouped by. */
   as?: "list" | "board"
@@ -33,7 +35,7 @@ function here(): Place {
   const as = query.get("as")
   const minor = query.get("minor")
   return {
-    view: decodeURIComponent(location.pathname.slice(1)) || "latest",
+    view: decodeURIComponent(location.pathname.slice(1)) || "overview",
     kind: query.get("kind") ?? undefined,
     as: as === "list" || as === "board" ? as : undefined,
     by: query.get("by") ?? undefined,
@@ -46,7 +48,7 @@ function here(): Place {
 function address({ view, ...rest }: Place): string {
   const query = new URLSearchParams()
   for (const name of ["kind", "as", "by", "only", "minor", "note"] as const) if (rest[name]) query.set(name, rest[name])
-  return `/${view === "latest" ? "" : view}${query.size > 0 ? `?${query.toString().replaceAll("%2C", ",")}` : ""}`
+  return `/${view === "overview" ? "" : view}${query.size > 0 ? `?${query.toString().replaceAll("%2C", ",")}` : ""}`
 }
 
 function useMemory(): Memory | undefined {
@@ -97,15 +99,12 @@ export function App() {
 
   const part = place.view.startsWith("part/") ? memory?.parts.get(place.view.slice(5)) : undefined
   const project = place.view.startsWith("project/") ? memory?.notes.get(place.view.slice(8)) : undefined
-  // These take the whole width.
-  const wide = Boolean(project) || ["items", "projects"].includes(place.view)
-  const shown = useMemo(() => (memory ? notesIn(memory, place.view) : []), [memory, place.view])
-  const note = (place.note && (memory?.notes.get(place.note) ?? memory?.parts.get(place.note))) || part
+  const note = place.note ? (memory?.notes.get(place.note) ?? memory?.parts.get(place.note)) : undefined
 
   useEffect(() => {
-    const at = note ?? project
+    const at = note ?? project ?? part
     document.title = at ? (at.isPart ? text(at.header["name"]) : at.title.replaceAll("`", "")) : "Project memory"
-  }, [note, project])
+  }, [note, project, part])
 
   if (!memory) return null
   const open = (to: Note) => go(to.isPart ? { view: `part/${to.name}`, kind: undefined, note: undefined } : to.kind === "project" ? { view: `project/${to.name}`, note: undefined } : { note: to.name })
@@ -113,9 +112,7 @@ export function App() {
   const onMenu = <IconButton label="Open the menu" className="lg:hidden" onClick={() => setMenu(true)} icon={Menu} />
 
   return (
-    // On a wide monitor the three columns stay together in the middle, the sidebar's color running on to
-    // the left edge and the note's to the right one, so the wheel scrolls the note from out there too.
-    <div className={`flex h-full bg-panel ${wide ? "" : "lg:pl-[max(0px,calc((100vw-100rem)/2))]"}`}>
+    <div className="flex h-full bg-panel">
       {menu && <button type="button" aria-label="Close the menu" className="fixed inset-0 z-20 bg-black/50 lg:hidden" onClick={() => setMenu(false)} />}
       <nav
         aria-label="Parts and views"
@@ -127,13 +124,15 @@ export function App() {
           <Key>/</Key>
         </button>
         <div className="mt-3 flex shrink-0 flex-col gap-px px-2.5 pb-3">
-          <View icon={Sparkles} name="Latest" on={place.view === "latest"} onClick={() => go({ view: "latest" })} />
+          <View icon={LayoutGrid} name="Overview" on={place.view === "overview"} onClick={() => go({ view: "overview" })} />
           <View icon={ListTodo} name="Items" count={items(memory, {}).length} on={place.view === "items"} onClick={() => go({ view: "items" })} />
           <View icon={Target} name="Projects" count={projects(memory).filter(isOpen).length} on={place.view === "projects" || Boolean(project)} onClick={() => go({ view: "projects" })} />
           <View icon={GitCommitHorizontal} name="Changes" on={place.view === "changes"} onClick={() => go({ view: "changes" })} />
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto border-t border-hairline px-2.5 pb-8 pt-3">
-          <Tree memory={memory} at={place.view} go={go} />
+          <Tree memory={memory} parts={tops(memory, false)} at={place.view} go={go} />
+          <div className="my-3 border-t border-hairline" />
+          <Tree memory={memory} parts={tops(memory, true)} at={place.view} go={go} closed />
         </div>
         <div className="shrink-0 border-t border-hairline px-2.5 py-2.5">
           <ThemeSwitch />
@@ -158,48 +157,14 @@ export function App() {
         <Projects memory={memory} open={open} onMenu={onMenu} />
       ) : project ? (
         <ProjectPage key={project.file} memory={memory} project={project} place={place} go={go} open={open} onMenu={onMenu} />
+      ) : part ? (
+        <SystemPage key={part.file} memory={memory} part={part} place={place} go={go} open={open} onMenu={onMenu} />
+      ) : place.view === "changes" ? (
+        <Changes memory={memory} place={place} go={go} open={open} onMenu={onMenu} />
       ) : (
-        <>
-          <List
-            memory={memory}
-            title={part ? text(part.header["name"]) : (NAMES[place.view] ?? "Latest")}
-            notes={shown}
-            place={place}
-            part={part}
-            selected={place.note}
-            go={go}
-            onMenu={onMenu}
-            hidden={Boolean(place.note)}
-          />
-
-          <main className={`${place.note ? "flex" : "hidden md:flex"} min-w-0 flex-1 flex-col bg-background`}>
-            <div className="flex h-12 shrink-0 items-center px-2 md:hidden">
-              <IconButton label="Back to the list" onClick={() => go({ note: undefined })} icon={ArrowLeft} />
-            </div>
-            {note ? <NotePane key={note.file} memory={memory} note={note} open={open} /> : <Nothing />}
-          </main>
-        </>
+        <Overview memory={memory} place={place} go={go} open={open} onMenu={onMenu} />
       )}
       {searching && <Palette memory={memory} open={open} close={() => setSearching(false)} />}
-    </div>
-  )
-}
-
-const NAMES: Record<string, string> = { latest: "Latest", changes: "Changes" }
-
-function notesIn(memory: Memory, view: string): Note[] {
-  if (view.startsWith("part/")) return memory.under(view.slice(5)).sort(newest)
-  const all = [...memory.notes.values()].sort(newest)
-  return view === "changes" ? all.filter((note) => note.kind === "change") : all
-}
-
-function Nothing() {
-  return (
-    <div className="my-auto flex max-w-[58rem] flex-col items-center gap-3 text-[13px] text-faint">
-      <p>Pick a note to read it here.</p>
-      <p className="flex items-center gap-1.5">
-        <Key>↑</Key> <Key>↓</Key> move through the list, <Key>/</Key> searches
-      </p>
     </div>
   )
 }
@@ -222,38 +187,48 @@ function View({ icon: Icon, name, count, on, onClick }: { icon: typeof Menu; nam
     >
       <Icon className="size-4" strokeWidth={1.75} />
       <span className="flex-1 truncate text-left">{name}</span>
-      {count !== undefined && <span className="text-xs tabular-nums text-faint">{count}</span>}
+      {Boolean(count) && <span className="text-xs tabular-nums text-faint">{count}</span>}
     </button>
   )
 }
 
-/** The parts, each open along the way to the one picked. */
-function Tree({ memory, at, go, from }: { memory: Memory; at: string; go: (to: Partial<Place>) => void; from?: string }) {
-  const here = useRef<HTMLButtonElement>(null)
-  useEffect(() => void here.current?.scrollIntoView({ block: "nearest" }), [at])
+/**
+ * Parts, each with the ones inside it. `closed` ones open when they're picked. After that, another
+ * click closes or opens them, as their arrow does at any time.
+ */
+function Tree({ memory, parts, at, go, closed, deep }: { memory: Memory; parts: Note[]; at: string; go: (to: Partial<Place>) => void; closed?: boolean; deep?: boolean }) {
   return (
-    <ul className={from ? "ml-[17px] border-l border-hairline pl-1.5" : "flex flex-col gap-4"}>
-      {memory.below(from).map((part) => {
-        const on = at === `part/${part.name}`
-        const open = !from || `${at}/`.startsWith(`part/${part.name}/`)
-        const inside = memory.below(part.name).length > 0
-        return (
-          <li key={part.name}>
-            <button
-              ref={on ? here : undefined}
-              type="button"
-              onClick={() => go({ view: `part/${part.name}` })}
-              aria-current={on ? "page" : undefined}
-              title={part.title.replaceAll("`", "")}
-              className={`flex h-[30px] w-full items-center gap-2 rounded-lg px-2.5 text-left text-[13px] ${on ? "bg-selected font-medium text-foreground" : from ? "text-muted hover:bg-hover hover:text-foreground" : "font-medium text-foreground hover:bg-hover"}`}
-            >
-              <span className="flex-1 truncate">{text(part.header["name"])}</span>
-              <span className="text-xs font-normal tabular-nums text-faint">{memory.under(part.name).length}</span>
-            </button>
-            {open && inside && <Tree memory={memory} at={at} go={go} from={part.name} />}
-          </li>
-        )
-      })}
+    <ul className={deep ? "ml-[17px] border-l border-hairline pl-1.5" : `flex flex-col ${closed ? "gap-px" : "gap-4"}`}>
+      {parts.map((part) => (
+        <Branch key={part.name} memory={memory} part={part} at={at} go={go} closed={closed || deep} deep={deep} />
+      ))}
     </ul>
+  )
+}
+
+function Branch({ memory, part, at, go, closed, deep }: { memory: Memory; part: Note; at: string; go: (to: Partial<Place>) => void; closed?: boolean; deep?: boolean }) {
+  const here = useRef<HTMLButtonElement>(null)
+  const on = at === `part/${part.name}`
+  const along = `${at}/`.startsWith(`part/${part.name}/`)
+  const [opened, setOpened] = useState(!closed)
+  const inside = memory.below(part.name)
+  useEffect(() => {
+    if (along) setOpened(true)
+    if (on) void here.current?.scrollIntoView({ block: "nearest" })
+  }, [along, on])
+  return (
+    <li>
+      <div className={`flex h-[30px] items-center rounded-lg text-[13px] ${on ? "bg-selected font-medium text-foreground" : deep ? "text-muted hover:bg-hover hover:text-foreground" : "font-medium text-foreground hover:bg-hover"}`}>
+        <button ref={here} type="button" onClick={() => (on && inside.length > 0 ? setOpened(!opened) : go({ view: `part/${part.name}` }))} aria-current={on ? "page" : undefined} title={part.title.replaceAll("`", "")} className="flex h-full min-w-0 flex-1 items-center rounded-lg px-2.5 text-left">
+          <span className="truncate">{text(part.header["name"])}</span>
+        </button>
+        {inside.length > 0 && (
+          <button type="button" aria-label={`${opened ? "Close" : "Open"} ${text(part.header["name"])}`} aria-expanded={opened} onClick={() => setOpened(!opened)} className="grid size-7 shrink-0 place-items-center rounded-lg text-faint hover:text-foreground">
+            <ChevronRight className={`size-3.5 transition-transform ${opened ? "rotate-90" : ""}`} strokeWidth={2} />
+          </button>
+        )}
+      </div>
+      {opened && inside.length > 0 && <Tree memory={memory} parts={inside} at={at} go={go} deep />}
+    </li>
   )
 }

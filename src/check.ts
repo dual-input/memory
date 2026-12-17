@@ -139,7 +139,8 @@ function checkText(note: Note, memory: Memory, tell: (message: string) => void):
 
 function checkAgainst(old: Note, note: Note, tell: (message: string) => void): void {
   if (old.kind === "change") {
-    if (old.body !== note.body || old.title !== note.title) tell("a change is never rewritten: what came later goes in a note of its own")
+    // Its name can be made clearer, as long as its text keeps everything it said.
+    if (!note.body.includes(old.body) || (old.title !== note.title && !note.body.includes(old.title))) tell("a change is never rewritten: what came later goes in a note of its own, and a name that's made shorter leaves its old one in the text")
     return
   }
   // An item's or a project's title is a name, which can be made clearer, where any other note's is its answer.

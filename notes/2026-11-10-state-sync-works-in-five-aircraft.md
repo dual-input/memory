@@ -1,11 +1,13 @@
 ---
-title: "State sync joins the engine to the sim, and passed its cases in the 58P, L-1011, Fenix A320, A220, and A350"
+title: State sync works in five aircraft
 kind: change
 about: [sync/state-sync]
 date: 2026-11-10
 commits: [6ff68b65]
 code: [src/features/state-sync/]
 ---
+
+State sync joins the engine to the sim, and passed its cases in the 58P, L-1011, Fenix A320, A220, and A350.
 
 What the sim showed, and what changed for it:
 

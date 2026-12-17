@@ -1,11 +1,13 @@
 ---
-title: "Reading and writing the sim by name moved from state sync to the platform's `sim-variables`, for every feature to use"
+title: Reaching the sim moves to `sim-variables`
 kind: change
 about: [sync/state-sync]
 date: 2026-11-23
 commits: [427a6972]
 code: [src/platform/sim-variables/src/lib.rs, src/engines/sync-engine/src/once.rs]
 ---
+
+Reading and writing the sim by name moved from state sync to the platform's `sim-variables`, for every feature to use.
 
 The profile extension needed to show live values and run single writes, through the same routes.
 

@@ -1,11 +1,13 @@
 ---
-title: "Presets go as calculator code, every write that never lands is logged, and the PC taking control writes the pilot flying's entries"
+title: Fixes from the first flight with friends
 kind: change
 about: [sync/engine/writes, sync/engine/who-sends, sync/state-sync]
 date: 2026-11-18
 commits: [ae09135d, def49b64]
 code: [src/engines/sync-engine/src/state.rs]
 ---
+
+Presets go as calculator code, every write that never lands is logged, and the PC taking control writes the pilot flying's entries.
 
 All of it came from [the first flight with friends](what-made-the-58p-drift-after-a-handover.md).
 

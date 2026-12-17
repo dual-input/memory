@@ -9,7 +9,7 @@ import { isOpen, type Memory, type Note, text } from "../../src/notes.ts"
 import type { Place } from "./app.tsx"
 import { CopyButton } from "./copy.tsx"
 import { Items } from "./items.tsx"
-import { day, STATUS, Title } from "./kinds.tsx"
+import { day, plain, STATUS, Title } from "./kinds.tsx"
 import { History, Parts, Prose, Related } from "./note.tsx"
 
 export function Projects({ memory, open, onMenu }: { memory: Memory; open: (to: Note) => void; onMenu: ReactNode }) {
@@ -42,7 +42,7 @@ export function Projects({ memory, open, onMenu }: { memory: Memory; open: (to: 
   )
 }
 
-function ProjectCard({ memory, project, onClick }: { memory: Memory; project: Note; onClick: () => void }) {
+export function ProjectCard({ memory, project, onClick }: { memory: Memory; project: Note; onClick: () => void }) {
   const first = project.body.split(/\n\s*\n/)[0] ?? ""
   return (
     <li>
@@ -51,7 +51,7 @@ function ProjectCard({ memory, project, onClick }: { memory: Memory; project: No
         <span className="mt-2 text-balance text-[17px] font-semibold leading-snug tracking-[-0.012em]">
           <Title>{project.title}</Title>
         </span>
-        <span className="mt-1.5 line-clamp-3 text-pretty text-[13.5px] leading-[1.55] text-muted">{first.replaceAll("\n", " ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[`*]/g, "")}</span>
+        <span className="mt-1.5 line-clamp-3 text-pretty text-[13.5px] leading-[1.55] text-muted">{plain(first)}</span>
         <span className="mt-auto block w-full pt-5">
           <Far memory={memory} project={project} />
         </span>

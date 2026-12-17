@@ -1,11 +1,13 @@
 ---
-title: "The `h-events` module goes to one cockpit panel, where two panels with the same instrument key could both get it"
+title: Only one panel hears `H:` events
 kind: change
 about: [sync/state-sync, sim/html-events]
 date: 2026-11-21
 commits: [4907e12d]
 code: [src/platform/clients/src/panels.rs]
 ---
+
+The `h-events` module goes to one cockpit panel, where two panels with the same instrument key could both get it.
 
 It showed as a bench scenario that failed now and then: it passed whenever neither of the two panels opened first.
 With only those two panels, it failed every time.

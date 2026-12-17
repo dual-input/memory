@@ -5,7 +5,7 @@ import {
   Target, Workflow, Wrench,
 } from "lucide-react"
 
-import { isWork, type Note, text } from "../../src/notes.ts"
+import { isWork, type Memory, type Note, text } from "../../src/notes.ts"
 
 export const ORDER = ["how it works", "decision", "finding", "project", "item", "change"] as const
 
@@ -68,6 +68,26 @@ export function Title({ children }: { children: string }) {
       {children.split(/(`[^`]+`)/).map((piece, i) => (piece.startsWith("`") && piece.length > 1 ? <code key={i}>{piece.slice(1, -1)}</code> : piece))}
     </span>
   )
+}
+
+/** A note's text as plain words, for where its links and code can't show. */
+export function plain(source: string): string {
+  return source
+    .replace(/\s*\(\[[^\]]+\]\([^)]+\)\)/g, "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/`|\*\*/g, "")
+    .replace(/^\s*- /gm, "")
+    .replace(/\s+/g, " ")
+    .trim()
+}
+
+/** The sim and the aircraft, which Dual Input works with and isn't made of. */
+export const isOutside = (part: string) => /^(aircraft|sim)(\/|$)/.test(part)
+
+/** The top parts: Dual Input's own systems, or what it works with, the sim first. */
+export function tops(memory: Memory, outside: boolean): Note[] {
+  const parts = memory.below().filter(({ name }) => isOutside(name) === outside)
+  return outside ? parts.sort((a, b) => b.name.localeCompare(a.name)) : parts
 }
 
 const THIS_YEAR = new Date().getFullYear()

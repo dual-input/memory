@@ -1,11 +1,13 @@
 ---
-title: The sync engine and the cockpit stream exist, with catch-up and replays, and nothing in the sim yet
+title: The sync engine and the cockpit stream are built
 kind: change
 about: [sync/engine, sync/cockpit-stream]
 date: 2026-10-25
 commits: [49349178]
 code: [src/engines/sync-engine/, src/platform/cockpit-stream/]
 ---
+
+The sync engine and the cockpit stream exist, with catch-up and replays, and nothing in the sim yet.
 
 Both were built from the design and tested without the sim: the engine alone, and the stream between bench cores with a test unit in state sync's place.
 

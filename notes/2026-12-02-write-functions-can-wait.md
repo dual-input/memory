@@ -1,11 +1,13 @@
 ---
-title: "A write function can `wait()` between two actions, and readings it passes on the way stay on this PC"
+title: Write functions can `wait()`
 kind: change
 about: [sync/engine/writes, sync/engine/readings]
 date: 2026-12-02
 commits: [a6ac0b88, c13a8f06]
 code: [src/engines/sync-engine/src/state.rs, src/engines/sync-engine/src/runs.rs]
 ---
+
+A write function can `wait()` between two actions, and readings it passes on the way stay on this PC.
 
 For buttons that have to be held, or pressed twice with a gap.
 

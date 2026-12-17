@@ -96,6 +96,12 @@ test("a new answer lists the notes that link to it, and fails nothing", () => {
 
 test("a change that was rewritten", () => assert.match(broken("notes/2026-12-01-the-knob.md", CHANGE.replace("It was.", "It wasn't."), CHANGE), /never rewritten/))
 
+test("a change can get a shorter name if its text keeps the old one", () => {
+  const named = (first: string) => CHANGE.replace("The knob was built", "A knob").replace("It was.", `${first}It was.`)
+  assert.match(broken("notes/2026-12-01-the-knob.md", named("The knob was built.\n\n"), CHANGE), /nothing wrong/)
+  assert.match(broken("notes/2026-12-01-the-knob.md", named(""), CHANGE), /leaves its old one in the text/)
+})
+
 test("a note that was deleted", () => {
   rmSync(path.join(dir, "memory/notes/2026-12-01-the-knob.md"))
   const said = check()

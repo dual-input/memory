@@ -2,15 +2,15 @@
 // A project's page shows its own items the same way.
 
 import { CircleSlash2, Eye, EyeOff, Kanban, Layers2, ListFilter, Rows3, Target, X } from "lucide-react"
-import { type ReactNode, useEffect, useMemo, useRef } from "react"
+import { type ReactNode, useMemo } from "react"
 
 import { byStatus, FIRST, progress, projects, waiting } from "../../src/find.ts"
 import { isMinor, isOpen, type Memory, type Note, text } from "../../src/notes.ts"
 import type { Place } from "./app.tsx"
 import { CopyIcon } from "./copy.tsx"
-import { KindIcon, STATUS, Title, TYPE, TypeIcon, WAIT } from "./kinds.tsx"
+import { isOutside, KindIcon, STATUS, Title, TYPE, TypeIcon, WAIT } from "./kinds.tsx"
 import { Choice, Menu } from "./menu.tsx"
-import { Sheet } from "./sheet.tsx"
+import { Opened, useArrows } from "./rows.tsx"
 
 type Layout = "list" | "board"
 type Grouping = "status" | "type" | "system" | "project" | "waits"
@@ -71,6 +71,7 @@ interface Props {
 }
 
 export function Items({ memory, place, go, open, heading, within }: Props) {
+  useArrows()
   // These stay as they were last picked on this device, each on its own.
   const layout: Layout = place.as ?? (localStorage.getItem("items") === "board" ? "board" : "list")
   const apart = !within && projects(memory).length > 0
@@ -90,13 +91,6 @@ export function Items({ memory, place, go, open, heading, within }: Props) {
   const minors = matching.filter((item) => isMinor(item) && isOpen(item)).length
   const groups = useMemo(() => group(memory, shown, by, layout, only), [memory, shown, by, layout, only])
   const rows = groups.flatMap(({ notes }) => notes)
-  const note = place.note ? (memory.notes.get(place.note) ?? memory.parts.get(place.note)) : undefined
-
-  const last = useRef<string>(undefined)
-  useEffect(() => {
-    if (place.note) last.current = place.note
-    else if (last.current) document.querySelector<HTMLElement>(`[data-item="${last.current}"]`)?.focus()
-  }, [place.note])
 
   const toggle = (name: string) => {
     const next = new Set(only)
@@ -107,20 +101,6 @@ export function Items({ memory, place, go, open, heading, within }: Props) {
     localStorage.setItem(key, value)
     go(to, true)
   }
-  // The arrows move along the rows as Tab does, and Enter opens the one they're on.
-  useEffect(() => {
-    const press = (event: KeyboardEvent) => {
-      const step = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 }[event.key]
-      if (!step || event.ctrlKey || event.metaKey || event.altKey || document.querySelector("dialog[open]")) return
-      const buttons = [...document.querySelectorAll<HTMLElement>("[data-item]")]
-      const at = buttons.indexOf(document.activeElement as HTMLElement)
-      event.preventDefault()
-      buttons[Math.min(buttons.length - 1, Math.max(0, at + step))]?.focus()
-    }
-    addEventListener("keydown", press)
-    return () => removeEventListener("keydown", press)
-  }, [])
-
   const found = { memory, by, groups, apart, open, onPick: (to: Note) => go({ note: to.name }) }
   return (
     <section aria-label="Items" className="flex min-w-0 flex-1 flex-col bg-background">
@@ -211,7 +191,7 @@ export function Items({ memory, place, go, open, heading, within }: Props) {
       ) : (
         <Rows {...found} />
       )}
-      {note && <Sheet memory={memory} note={note} among={rows} open={open} step={(to) => go({ note: to.name }, true)} close={() => go({ note: undefined })} />}
+      <Opened memory={memory} place={place} rows={rows} go={go} open={open} />
     </section>
   )
 }
@@ -388,8 +368,7 @@ export function Progress({ done, all, className = "" }: { done: number; all: num
 const isQuiet = (note: Note) => isMinor(note) || !isOpen(note)
 
 /** The aircraft and the sim aren't systems of ours, so an item about one of them too is under the system. */
-const outside = (part: string) => /^(aircraft|sim)(\/|$)/.test(part)
-const homeOf = (note: Note) => (note.about.find((part) => !outside(part)) ?? note.about[0] ?? "").split("/").slice(0, 2).join("/")
+const homeOf = (note: Note) => (note.about.find((part) => !isOutside(part)) ?? note.about[0] ?? "").split("/").slice(0, 2).join("/")
 const called = (memory: Memory, part: string) => text(memory.parts.get(part)?.header["name"]) || part
 const aircraftOf = (memory: Memory, note: Note) => note.about.filter((part) => part.startsWith("aircraft/")).map((part) => called(memory, part))
 
@@ -430,6 +409,6 @@ function group(memory: Memory, shown: Note[], by: Grouping, layout: Layout, only
       return project ? { ...group, name: project.title, project } : group
     })
   }
-  const homes = [...new Set(shown.map(homeOf))].sort((a, b) => Number(outside(a)) - Number(outside(b)) || a.localeCompare(b))
+  const homes = [...new Set(shown.map(homeOf))].sort((a, b) => Number(isOutside(a)) - Number(isOutside(b)) || a.localeCompare(b))
   return cut(homes, homeOf, (part) => ({ over: part.includes("/") ? called(memory, part.split("/")[0] ?? "") : undefined, name: called(memory, part) }))
 }

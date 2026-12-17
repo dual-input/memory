@@ -94,6 +94,7 @@ code {
 .prose th { text-align: left; font-weight: 500; font-size: 13px; color: var(--muted); padding: 0 18px 8px 0; white-space: nowrap; }
 .prose td { vertical-align: top; padding: 9px 18px 9px 0; border-top: 1px solid var(--hairline); }
 .prose td:last-child, .prose th:last-child { padding-right: 0; }
+.prose td code { overflow-wrap: break-word; }
 .prose td:first-child { color: var(--foreground); }
 
 dialog { color: inherit; }
