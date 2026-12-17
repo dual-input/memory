@@ -1,6 +1,6 @@
 // One note, to read: what it answers, its text, and what it hangs together with.
 
-import { ExternalLink, FileCode, Folder } from "lucide-react"
+import { ExternalLink, FileCode, Folder, GitCommitHorizontal } from "lucide-react"
 import { Marked, type Token, type Tokens } from "marked"
 import { type MouseEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react"
 
@@ -30,12 +30,7 @@ export function factsOf(memory: Memory, note: Note, open: (to: Note) => void): F
     ["Evidence", header("evidence")],
     ["Seen on", header("seen_on")],
     ["Related words", header("also")],
-    ["Commits", header("commits").map((hash) => (
-      <a key={hash} {...AWAY} className="inline-flex items-center gap-1.5 font-mono text-[12.5px] hover:text-primary hover:underline" href={`${CODE}/commit/${hash}`}>
-        {hash}
-        <Away />
-      </a>
-    ))],
+
     [note.kind === "change" ? "Landed" : "Since", [day(note.date)]],
     ["Released", note.kind === "change" && releases.all.length > 0 ? [<Released key="1" version={releases.of[note.file]} />] : []],
   ]
@@ -163,12 +158,25 @@ export function Reading({ memory, note, open, facts, factsClass = "" }: { memory
   )
 }
 
-/** The files of Dual Input's code a note names. */
+/** The commits a change landed in, and the files of Dual Input's code a note names. */
 export function CodeFiles({ note }: { note: Note }) {
-  if (note.code.length === 0) return null
+  const commits = list(note.header["commits"])
+  if (note.code.length + commits.length === 0) return null
   return (
     <Section title="Code">
       <ul className="-mx-2.5">
+        {commits.map((hash) => (
+          <li key={hash}>
+            <a {...AWAY} href={`${CODE}/commit/${hash}`} className="flex items-center gap-2.5 rounded-2xl px-2.5 py-1.5 hover:bg-hover">
+              <GitCommitHorizontal className="size-4 shrink-0 text-faint" strokeWidth={1.75} />
+              <span className="font-mono text-[12.5px]">
+                <span className="text-faint">commit </span>
+                {hash}
+              </span>
+              <Away />
+            </a>
+          </li>
+        ))}
         {note.code.map((file) => {
           const cut = file.replace(/\/$/, "").lastIndexOf("/") + 1
           const Icon = file.endsWith("/") ? Folder : FileCode
