@@ -22,7 +22,7 @@ export function useMemory(): { memory?: Memory; written: Map<string, number> } {
   const held = useRef(new Map<string, string>())
   useEffect(() => {
     const read = async () => {
-      const now = (await (await fetch("/api/notes")).json()) as { files: { file: string; source: string }[]; colors: Record<string, string>; releases: Releases }
+      const now = (await (await fetch("/api/notes.json")).json()) as { files: { file: string; source: string }[]; colors: Record<string, string>; releases: Releases }
       const { files } = now
       Object.assign(releases, now.releases)
       for (const [code, html] of Object.entries(now.colors)) colors.set(code, html)

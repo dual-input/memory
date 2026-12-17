@@ -1,0 +1,11 @@
+// The website at memory.dualinput.app: the files `node memory.ts build` makes, and no script of ours.
+// .github/workflows/deploy.yml deploys it.
+{
+  "name": "dualinput-memory",
+  "compatibility_date": "2026-10-19",
+  // Every address is the one page, which reads from it what to show.
+  "assets": { "directory": "browser/out", "not_found_handling": "single-page-application" },
+  "routes": [{ "pattern": "memory.dualinput.app", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

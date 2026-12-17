@@ -25,7 +25,8 @@ const HELP = `node memory.ts <command>
   check                     what's wrong with the notes
                               --changed for the ones not committed yet, --base <commit>
   serve                     the browser, on http://localhost:5195
-                              --lan to open it from other devices too, --port <port>`
+                              --lan to open it from other devices too, --port <port>
+  build                     the browser as a website, in browser/out, for memory.dualinput.app`
 
 export async function run(args: string[]): Promise<number> {
   const { values, positionals } = parseArgs({
@@ -122,10 +123,11 @@ export async function run(args: string[]): Promise<number> {
       }
       return found.length === 0 ? 0 : 1
     }
-    case "serve": {
+    case "serve":
+    case "build": {
       if (!existsSync(new URL("./node_modules/vite", import.meta.url))) return fail("The browser needs its packages once: run `npm install` in the memory's folder")
-      const { serve } = await import("./browser/server.ts")
-      await serve(Number(values.port ?? 5195), values.lan)
+      const browser = await import("./browser/server.ts")
+      await (command === "build" ? browser.site() : browser.serve(Number(values.port ?? 5195), values.lan))
       return 0
     }
     default:

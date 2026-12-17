@@ -1,8 +1,9 @@
 # Dual Input's project memory
 
-[Dual Input](https://github.com/dual-input/dualinput) is a shared cockpit for Microsoft Flight Simulator 2024.
-This is where we write down how it works, why we built it this way, what we've found out about the sim and its aircraft, what has changed, and what's still open.
-It's for whoever works on Dual Input next, an agent or a person, who wants to know how something works or to find out months later why we built it.
+A repository of knowledge on [Dual Input](https://github.com/dual-input/dualinput), a shared cockpit for Microsoft Flight Simulator 2024, constantly kept up to date by AI agents.
+It contains information about Dual Input and its systems, research results, a log of how it's built, open items, projects being worked on, and more.
+
+For humans, a web interface is available at [memory.dualinput.app](https://memory.dualinput.app).
 
 It's made of small notes, each of which answers one question and always shows today's answer.
 
@@ -21,7 +22,7 @@ node memory.ts search why does a toggle wait
 | `projects` | What bigger work is there, and how far is each? |
 | `rests <note>` | What has to be looked at again if this turns out wrong? |
 | `check` | What's wrong with the notes? |
-| `serve` | All of it in a browser, on http://localhost:5195. `--lan` opens it to your phone and other PCs on your network |
+| `serve` | All of it in a browser, as it is on your PC right now, on http://localhost:5195. `--lan` opens it to your phone and other PCs on your network |
 
 From Dual Input's own repository, and from any worktree of it, it's `node tools/memory.ts <command>`.
 
@@ -146,3 +147,5 @@ git clone -c core.hooksPath=.githooks https://github.com/dual-input/memory duali
 
 The lookups and the check need Node 22.18 or newer, and nothing to install.
 The browser needs its packages once, with `npm install`.
+
+A push to `main` puts the notes on memory.dualinput.app (`.github/workflows/deploy.yml`).

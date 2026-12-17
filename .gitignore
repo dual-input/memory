@@ -1,1 +1,4 @@
 node_modules/
+# The website that `node memory.ts build` makes, and what wrangler keeps while it runs it.
+browser/out/
+.wrangler/

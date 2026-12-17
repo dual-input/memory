@@ -1,5 +1,6 @@
 // Serves the browser: the page through Vite, the notes as they are on disk, and word to every open
-// page when one changes, so a note shows as an agent writes it.
+// page when one changes, so a note shows as an agent writes it. `site` makes a website of the same page,
+// with the notes as they are when it's built, for memory.dualinput.app.
 //
 // The page's own files are in client/, where no address can name one. Vite answers an address with the
 // file of that name, so /items would give items.tsx to a browser that doesn't say it wants a page,
@@ -10,23 +11,33 @@ import path from "node:path"
 
 import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
-import { createServer, type Plugin } from "vite"
+import { build, createServer, type InlineConfig, type Plugin } from "vite"
 
 import { ROOT, sources } from "../src/load.ts"
 import { parse } from "../src/notes.ts"
 import { releases } from "../src/releases.ts"
 import { colored } from "./colors.ts"
 
+/** What the page reads: the notes, the colors of their code, and the releases their changes went out in. */
+async function everything(): Promise<string> {
+  const files = sources()
+  return JSON.stringify({ files, colors: await colored(files), releases: releases(files.map(({ file, source }) => parse(file, source))) })
+}
+
+const NOTES = "api/notes.json"
+
 function notes(): Plugin {
   return {
     name: "notes",
+    async generateBundle() {
+      this.emitFile({ type: "asset", fileName: NOTES, source: await everything() })
+    },
     configureServer(server) {
       // Reading Dual Input's grammar takes a few seconds, so the first page needn't wait for it.
       void colored([])
-      server.middlewares.use("/api/notes", async (_request, response) => {
+      server.middlewares.use(`/${NOTES}`, async (_request, response) => {
         response.setHeader("content-type", "application/json; charset=utf-8")
-        const files = sources()
-        response.end(JSON.stringify({ files, colors: await colored(files), releases: releases(files.map(({ file, source }) => parse(file, source))) }))
+        response.end(await everything())
       })
       const folders = ["notes", "parts"].map((folder) => path.join(ROOT, folder))
       server.watcher.add(folders)
@@ -41,15 +52,24 @@ function notes(): Plugin {
   }
 }
 
+const page = (): InlineConfig => ({
+  root: import.meta.dirname,
+  configFile: false,
+  logLevel: "warn",
+  cacheDir: path.join(ROOT, "node_modules/.vite"),
+  plugins: [react(), tailwindcss(), notes()],
+})
+
+export async function site(): Promise<void> {
+  await build({ ...page(), build: { outDir: "out", emptyOutDir: true } })
+  console.log("The website is in browser/out")
+}
+
 export async function serve(port: number, lan = false): Promise<void> {
   const server = await createServer({
-    root: import.meta.dirname,
-    configFile: false,
-    logLevel: "warn",
+    ...page(),
     // Only this PC can open it, unless it's asked to serve the local network too, such as for a phone.
     server: { host: lan ? "0.0.0.0" : "127.0.0.1", port, strictPort: true, fs: { allow: [ROOT] } },
-    cacheDir: path.join(ROOT, "node_modules/.vite"),
-    plugins: [react(), tailwindcss(), notes()],
   })
   await server.listen()
   console.log(`The project memory is on http://localhost:${port}`)
