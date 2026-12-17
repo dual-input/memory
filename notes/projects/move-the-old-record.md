@@ -41,6 +41,10 @@ What profile authors and their AI tools need comes first, since they're Dual Inp
 24. [Take out the learning course](../items/take-out-the-learning-course.md)
 25. [Take out what's left of the old record](../items/take-out-whats-left-of-the-old-record.md)
 
+## Where its parts go
+
+What Dual Input does, such as Sync or the figures, goes under the top parts in `parts/`, and the sim and the aircraft under `parts/sim/` and `parts/aircraft/`. How it's built goes under `parts/architecture/`: the core, the network and its channels, the platform, the messages, our code inside the sim, recording, and testing. The browser and the index list each of the three under a heading of its own (user, 2026-12-17). Make a part's overview before its notes.
+
 ## How a piece moves
 
 1. **List the notes.** Read everything the old pages say about it, and write down the questions someone would ask today. Each becomes a note.
