@@ -3,6 +3,8 @@
 import { Check, type LucideIcon } from "lucide-react"
 import { type ReactNode, useState } from "react"
 
+import { OUTLINE } from "./kit.tsx"
+
 export function Menu({ icon: Icon, label, on, right, children }: { icon: LucideIcon; label: ReactNode; on?: boolean; right?: boolean; children: (close: () => void) => ReactNode }) {
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
@@ -20,7 +22,7 @@ export function Menu({ icon: Icon, label, on, right, children }: { icon: LucideI
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className={`flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-border px-2.5 text-[13px] hover:border-faint ${open || on ? "text-foreground" : "text-muted hover:text-foreground"}`}
+        className={`${OUTLINE} ${on ? "!text-foreground" : ""}`}
       >
         <Icon className="size-4" strokeWidth={1.75} />
         {label}
@@ -28,7 +30,7 @@ export function Menu({ icon: Icon, label, on, right, children }: { icon: LucideI
       {open && (
         <>
           <button type="button" tabIndex={-1} aria-label="Close" className="fixed inset-0 z-20 cursor-default" onClick={close} />
-          <div role="menu" className={`arrive absolute top-full z-30 ${right ? "right-0" : "left-0"} mt-1.5 max-h-[80vh] w-64 overflow-y-auto rounded-xl border border-border bg-raised p-1.5 shadow-xl shadow-black/20`}>
+          <div role="menu" className={`card pop-in absolute top-full z-30 ${right ? "right-0 origin-top-right" : "left-0 origin-top-left"} mt-1.5 max-h-[80vh] w-64 overflow-y-auto p-1.5 shadow-xl`}>
             {children(close)}
           </div>
         </>
@@ -37,7 +39,7 @@ export function Menu({ icon: Icon, label, on, right, children }: { icon: LucideI
   )
 }
 
-export function Choice({ icon: Icon, color, name, says, count, on, many, onClick }: { icon?: LucideIcon; color?: string; name: string; says?: string; count?: number; on: boolean; many?: boolean; onClick: () => void }) {
+export function Option({ icon: Icon, color, name, says, count, on, many, onClick }: { icon?: LucideIcon; color?: string; name: string; says?: string; count?: number; on: boolean; many?: boolean; onClick: () => void }) {
   return (
     <button
       type="button"
@@ -45,7 +47,7 @@ export function Choice({ icon: Icon, color, name, says, count, on, many, onClick
       aria-checked={on}
       title={says}
       onClick={onClick}
-      className="flex h-8 w-full items-center gap-2.5 rounded-lg px-2 text-left text-[13px] hover:bg-hover"
+      className="flex h-8 w-full items-center gap-2.5 rounded-2xl px-2 text-left text-[13px] hover:bg-hover"
     >
       {Icon && <Icon className={`size-4 shrink-0 ${color ?? "text-faint"}`} strokeWidth={1.75} />}
       <span className="min-w-0 flex-1 truncate">{name}</span>

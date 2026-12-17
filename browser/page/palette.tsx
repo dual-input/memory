@@ -35,7 +35,7 @@ export function Palette({ memory, open, close }: { memory: Memory; open: (to: No
       onClose={close}
       onClick={(event) => event.target === dialog.current && close()}
       onKeyDown={press}
-      className="arrive m-auto mt-[12vh] w-[min(42rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-border bg-raised p-0 shadow-2xl shadow-black/40 max-md:mt-3"
+      className="card pop-in m-auto mt-[12vh] w-[min(42rem,calc(100vw-1.5rem))] origin-top overflow-hidden p-0 shadow-2xl max-md:mt-3"
     >
       <label className="flex h-[52px] items-center gap-3 border-b border-hairline px-4">
         <Search className="size-[18px] text-faint" strokeWidth={1.75} />
@@ -52,7 +52,7 @@ export function Palette({ memory, open, close }: { memory: Memory; open: (to: No
       </label>
       <ul role="listbox" aria-label="Notes" className="max-h-[min(26rem,60vh)] overflow-y-auto p-1.5">
         {found.map((note, i) => (
-          <li key={note.file} role="option" aria-selected={i === at} onMouseMove={() => i !== at && setAt(i)} onClick={() => pick(note)} className={`flex cursor-pointer gap-2.5 rounded-[10px] px-3 py-2 ${i === at ? "bg-selected" : ""}`}>
+          <li key={note.file} role="option" aria-selected={i === at} onMouseMove={() => i !== at && setAt(i)} onClick={() => pick(note)} className={`flex cursor-pointer gap-2.5 rounded-4xl px-3 py-2 ${i === at ? "bg-secondary" : ""}`}>
             <KindIcon note={note} className="mt-[3px]" />
             <span className="min-w-0 flex-1 text-[13.5px] leading-[1.5]">
               {note.isPart && <span className="font-medium">{text(note.header["name"])}. </span>}

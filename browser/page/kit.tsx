@@ -1,0 +1,149 @@
+// What makes these pages look and move like Dual Input's own apps: the card, the buttons, the switch, and
+// the motion of its kit (src/packages/ui in its repository), drawn again here, since the kit is built for
+// the sim's browser and these pages run in a real one.
+//
+// A press or a hover shows at once, and nothing waits on a movement: the new state is there from the
+// first frame and only settles into place, within 200ms. style.css stops all of it for a reader whose
+// system asks for less motion.
+
+import type { LucideIcon } from "lucide-react"
+import { type ReactNode, useId, useLayoutEffect, useRef, useState } from "react"
+
+/** A surface with an edge, as each area of a page is. */
+export const CARD = "card"
+
+const BUTTON = "flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-4xl border px-3 text-[13px] font-medium active:translate-y-px"
+export const OUTLINE = `${BUTTON} border-border text-muted hover:bg-hover hover:text-foreground aria-expanded:bg-secondary aria-expanded:text-foreground`
+export const SECONDARY = `${BUTTON} border-transparent bg-secondary text-foreground hover:bg-secondary-hover`
+
+/** Whether the reader's system asks for less motion, for what a script moves. */
+export const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches
+
+const last = new Map<string, DOMRect>()
+
+/**
+ * The mark of what's picked in a row of choices. It's drawn inside the picked one, and when another is
+ * picked, it slides there from where it was. `name` tells one row's mark from another's.
+ */
+export function Glide({ name, className }: { name: string; className: string }) {
+  const here = useRef<HTMLSpanElement>(null)
+  useLayoutEffect(() => {
+    const mark = here.current
+    if (!mark) return
+    const from = last.get(name)
+    const to = mark.getBoundingClientRect()
+    // It sets off at once and is most of the way there in two frames, since a slow one trails behind the click.
+    if (from?.width && to.width && !still()) {
+      const inset = [from.top - to.top, to.right - from.right, to.bottom - from.bottom, from.left - to.left].map((side) => `${side}px`).join(" ")
+      mark.animate([{ inset }, { inset: "0px" }], { duration: 140, easing: "cubic-bezier(0.1, 0.8, 0.2, 1)" })
+    }
+    return () => void last.set(name, mark.getBoundingClientRect())
+  }, [name])
+  return <span ref={here} aria-hidden className={`absolute inset-0 ${className}`} />
+}
+
+/** A few choices side by side, the picked one under a pill. A choice that's only an icon is named by `says`. */
+export function Switch<T extends string>({ label, value, options, onChange, tight, className = "" }: { label: string; value: T; options: { name: T; words: ReactNode; says?: string }[]; onChange: (to: T) => void; tight?: boolean; className?: string }) {
+  const id = useId()
+  return (
+    <div role="radiogroup" aria-label={label} className={`inline-flex h-8 shrink-0 items-center rounded-full bg-secondary p-0.5 ${className}`}>
+      {options.map(({ name, words, says }) => (
+        <button
+          key={name}
+          type="button"
+          role="radio"
+          aria-checked={name === value}
+          aria-label={says}
+          title={says}
+          onClick={() => onChange(name)}
+          className={`relative flex h-full items-center whitespace-nowrap rounded-full text-[13px] font-medium transition-colors duration-150 ${tight ? "px-2" : "px-3"} ${name === value ? "text-foreground" : "text-muted hover:text-foreground"}`}
+        >
+          {name === value && <Glide name={id} className="rounded-full border border-border bg-pill shadow-sm shadow-black/10" />}
+          <span className="relative flex items-center gap-1.5">{words}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** One area of a page: its name at the top, and what it holds. `at` is its place on the page, so areas arrive in order. */
+export function Area({ icon: Icon, title, says, count, action, at = 0, className = "", children }: { icon?: LucideIcon; title: ReactNode; says?: string; count?: number; action?: ReactNode; at?: number; className?: string; children: ReactNode }) {
+  return (
+    <section style={arriving(at)} className={`rise flex min-h-0 flex-col ${CARD} ${className}`}>
+      <h2 title={says} className="flex h-11 shrink-0 items-center gap-2.5 border-b border-hairline px-4 text-[13px] font-medium">
+        {Icon && <Icon className="size-4 text-faint" strokeWidth={1.75} />}
+        {title}
+        {count !== undefined && <Count value={count} />}
+        {action && <span className="ml-auto font-normal">{action}</span>}
+      </h2>
+      {children}
+    </section>
+  )
+}
+
+/** When the area `at` a place on the page settles, 20ms after the one before it, up to the fifth. */
+export const arriving = (at: number) => ({ animationDelay: `${Math.min(at, 5) * 20}ms` })
+
+/**
+ * Areas side by side, as many as fit at `least` pixels each, every one whole. Each goes under the column
+ * that's shortest so far, by `size`, about how many lines it has, so a wide monitor is filled evenly.
+ */
+export function Columns({ least, areas }: { least: number; areas: { key: string; size: number; area: (at: number) => ReactNode }[] }) {
+  const box = useRef<HTMLDivElement>(null)
+  const [fit, setFit] = useState(1)
+  useLayoutEffect(() => {
+    const measure = () => setFit(Math.max(1, Math.floor(((box.current?.clientWidth ?? 0) + 12) / (least + 12))))
+    measure()
+    const watch = new ResizeObserver(measure)
+    if (box.current) watch.observe(box.current)
+    return () => watch.disconnect()
+  }, [least])
+  const columns = Array.from({ length: Math.min(fit, areas.length) }, () => ({ size: 0, held: [] as ReactNode[] }))
+  for (const [at, { key, size, area }] of areas.entries()) {
+    const shortest = columns.reduce((best, column) => (column.size < best.size ? column : best))
+    shortest.size += size + 3
+    shortest.held.push(<div key={key}>{area(at)}</div>)
+  }
+  return (
+    <div ref={box} className="flex items-start gap-3">
+      {columns.map(({ held }, i) => (
+        <div key={i} className="grid min-w-0 flex-1 gap-3">
+          {held}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/** A count that rolls as it changes, the way a counter's wheel turns. */
+export function Count({ value, className = "" }: { value: number; className?: string }) {
+  const before = useRef(value)
+  const old = before.current
+  useLayoutEffect(() => {
+    before.current = value
+  }, [value])
+  // What it was stays in `old` for this render alone, so a later render for another reason rolls nothing.
+  return (
+    <span className={`relative inline-flex overflow-hidden font-normal tabular-nums text-faint ${className}`}>
+      <span key={value} className={old === value ? "" : "roll-in"}>
+        {value}
+      </span>
+      {old !== value && (
+        <span key={`${old} before`} aria-hidden className="roll-out absolute inset-y-0 right-0">
+          {old}
+        </span>
+      )}
+    </span>
+  )
+}
+
+/** A part that opens and shuts, easing to the height of what it holds. It cuts off what overflows only while it moves or is shut, so a mark can slide in from outside it. */
+export function Room({ open, children }: { open: boolean; children: ReactNode }) {
+  return (
+    <div className={`grid transition-[grid-template-rows] duration-150 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+      <div inert={!open} className={`min-h-0 transition-opacity duration-150 ${open ? "opening opacity-100" : "overflow-hidden opacity-0"}`}>
+        {children}
+      </div>
+    </div>
+  )
+}

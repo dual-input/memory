@@ -4,6 +4,7 @@ import { Check, type LucideIcon, Sparkles, X } from "lucide-react"
 import { useEffect, useState } from "react"
 
 import type { Note } from "../../src/notes.ts"
+import { SECONDARY } from "./kit.tsx"
 
 type Said = "copied" | "failed" | undefined
 
@@ -46,8 +47,8 @@ export function CopyButton({ note }: { note: Note }) {
   const [said, press] = useCopy(note)
   const [Icon, color, words] = LOOK[said ?? ""] ?? [Sparkles, "text-primary", "Copy prompt"]
   return (
-    <button type="button" onClick={press} title="Copies a line to paste to your AI agent, to start on this" className="flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-border bg-raised px-2.5 text-[13px] hover:border-faint">
-      <Icon className={`size-3.5 ${color}`} strokeWidth={1.75} />
+    <button type="button" onClick={press} title="Copies a line to paste to your AI agent, to start on this" className={SECONDARY}>
+      <Icon key={said} className={`size-3.5 ${color} ${said ? "zoom-in" : ""}`} strokeWidth={said ? 2.25 : 1.75} />
       {words}
     </button>
   )
@@ -57,9 +58,9 @@ export function CopyIcon({ note, className }: { note: Note; className: string })
   const [said, press] = useCopy(note)
   const [Icon, color, words] = LOOK[said ?? ""] ?? [Sparkles, "", "Copy prompt"]
   return (
-    <span className={`${className} rounded-lg ${said ? "" : "opacity-0 focus-within:opacity-100 group-hover:opacity-100"}`}>
-      <button type="button" onClick={press} aria-label={words} title={words} className="grid size-7 place-items-center rounded-lg text-muted hover:bg-hover hover:text-foreground">
-        <Icon className={`size-3.5 ${color}`} strokeWidth={1.75} />
+    <span className={`${className} rounded-2xl ${said ? "" : "opacity-0 focus-within:opacity-100 group-hover:opacity-100"}`}>
+      <button type="button" onClick={press} aria-label={words} title={words} className="grid size-7 place-items-center rounded-2xl text-muted hover:bg-hover hover:text-foreground">
+        <Icon key={said} className={`size-3.5 ${color} ${said ? "zoom-in" : ""}`} strokeWidth={said ? 2.25 : 1.75} />
       </button>
     </span>
   )

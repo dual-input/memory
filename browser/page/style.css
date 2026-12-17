@@ -1,21 +1,25 @@
 @import "tailwindcss";
 
 /* Dual Input's own colors, from its kit's palette (src/packages/ui/palette/palette.ts there), dark
-   and light. */
+   and light. A name that differs from the kit's is for something only these pages have. */
 :root {
   color-scheme: light dark;
   --background: light-dark(#ffffff, #0a0a0a);
-  --panel: light-dark(#fafafa, #0f0f0f);
-  --raised: light-dark(#ffffff, #171717);
+  --surface: light-dark(#ffffff, #171717);
+  /* What a board's columns and a note's code are drawn on, between the page and a card. */
+  --panel: light-dark(#f7f7f7, #0f0f0f);
+  --secondary: light-dark(#f5f5f5, #262626);
+  --secondary-hover: light-dark(#ebebeb, #2f2f2f);
   --foreground: light-dark(#0a0a0a, #fafafa);
   --body: light-dark(#333333, #d4d4d4);
   --muted: light-dark(#737373, #a1a1a1);
-  --faint: light-dark(#8f8f8f, #7a7a7a);
+  --faint: light-dark(#8f8f8f, #7d7d7d);
   --primary: light-dark(#0369a1, #74d4ff);
   --hover: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.05));
-  --selected: light-dark(rgb(0 0 0 / 0.065), rgb(255 255 255 / 0.09));
   --border: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
   --hairline: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.07));
+  --pill: light-dark(#ffffff, #414141);
+  --shade: light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.3));
   --info: light-dark(#475569, #bdd7f5);
   --warning: light-dark(#b45309, #f1be4d);
   --trouble: light-dark(#dc2626, #ea7977);
@@ -26,21 +30,31 @@
   --font-sans: "Geist Variable", system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-panel: var(--panel);
-  --color-raised: var(--raised);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
   --color-foreground: var(--foreground);
   --color-body: var(--body);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
   --color-primary: var(--primary);
   --color-hover: var(--hover);
-  --color-selected: var(--selected);
   --color-border: var(--border);
   --color-hairline: var(--hairline);
+  --color-pill: var(--pill);
   --color-info: var(--info);
   --color-warning: var(--warning);
   --color-trouble: var(--trouble);
   --color-success: var(--success);
+  /* The kit's corners: a card's and a button's are 4xl, a row's is 2xl. */
+  --radius-sm: 2.4px;
+  --radius-md: 3.2px;
+  --radius-lg: 4px;
+  --radius-xl: 5.6px;
+  --radius-2xl: 7.2px;
+  --radius-3xl: 8.8px;
+  --radius-4xl: 10.4px;
 }
 
 @layer base {
@@ -50,6 +64,7 @@
     color: var(--foreground);
     font-size: 14px;
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
     overscroll-behavior: none;
   }
   * { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
@@ -57,6 +72,16 @@
   :focus-visible { outline: 2px solid var(--primary); }
   button { cursor: pointer; }
   ::selection { background: color-mix(in oklab, var(--primary) 30%, transparent); }
+}
+
+@layer components {
+  /* A surface with an edge, as each area of a page is. */
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 10.4px;
+    background: var(--surface);
+    box-shadow: 0 4px 6px -1px var(--shade), 0 2px 4px -2px var(--shade);
+  }
 }
 
 code {
@@ -77,8 +102,8 @@ code {
 .prose a { color: var(--foreground); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--primary) 60%, transparent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .prose a:hover { color: var(--primary); text-decoration-color: currentColor; }
 .prose a.missing { color: var(--trouble); text-decoration-style: wavy; }
-.prose :not(pre) > code { background: var(--hover); border-radius: 4px; padding: 0.12em 0.34em; color: var(--foreground); overflow-wrap: anywhere; }
-.prose pre { background: var(--panel); border: 1px solid var(--hairline); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.6; color: var(--body); }
+.prose :not(pre) > code { background: var(--hover); border: 1px solid var(--border); border-radius: 5.6px; padding: 0.08em 0.32em; color: var(--foreground); overflow-wrap: anywhere; }
+.prose pre { background: var(--panel); border: 1px solid var(--border); border-radius: 10.4px; padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.6; color: var(--body); }
 .prose pre code { font-size: inherit; letter-spacing: 0; }
 .prose ul, .prose ol { padding-left: 1.2em; }
 .prose ul { list-style: disc; }
@@ -98,9 +123,42 @@ code {
 .prose td:first-child { color: var(--foreground); }
 
 dialog { color: inherit; }
-dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+dialog::backdrop { background: rgb(0 0 0 / 0.5); animation: fade-in 120ms ease-out; }
+dialog.leaving { animation: pop-out 100ms ease-in forwards; }
+dialog.leaving::backdrop { animation: fade-out 100ms ease-in forwards; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .arrive { animation: arrive 140ms cubic-bezier(0.2, 0, 0, 1); }
-  @keyframes arrive { from { opacity: 0; transform: translateY(3px); } }
+/* The kit's movements (src/packages/ui/palette/palette.ts there), with a few of these pages' own. */
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.97); } }
+@keyframes pop-out { to { opacity: 0; transform: scale(0.97); } }
+/* A page starts dimmed rather than gone, so it can be read from the first frame and never blinks. */
+@keyframes rise-in { from { opacity: 0.35; transform: translateY(5px); } }
+@keyframes zoom-in { from { opacity: 0; transform: scale(0.5); } }
+@keyframes roll-in { from { opacity: 0; transform: translateY(100%); } }
+@keyframes roll-out { to { opacity: 0; transform: translateY(-100%); } }
+@keyframes turn-in { from { opacity: 0; transform: translateY(var(--turn, 6px)); } }
+@keyframes opening { from, to { overflow: hidden; } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes lit { from { background: color-mix(in oklab, var(--primary) 22%, transparent); } }
+
+.pop-in { animation: pop-in 120ms ease-out; }
+.fade-in { animation: fade-in 160ms ease-out; }
+.rise { animation: rise-in 180ms ease-out backwards; }
+.zoom-in { animation: zoom-in 200ms ease-out; }
+.roll-in { animation: roll-in 250ms ease-out; }
+.roll-out { animation: roll-out 250ms ease-in forwards; }
+.turn-in { animation: turn-in 170ms ease-out; }
+.grow { transform-origin: left; transition: width 400ms ease-out; animation: grow 500ms cubic-bezier(0.2, 0, 0, 1) 150ms backwards; }
+.opening { animation: opening 150ms; }
+/* A note an agent wrote while the page was open. */
+.lit { animation: lit 2.6s ease-out; }
+
+/* Only the rows that move are carried (live.tsx), and the rest of the page changes at once. */
+::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(root) { display: none; }
+::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
 }

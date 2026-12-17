@@ -98,5 +98,5 @@ export function day(date: string): string {
 }
 
 export function Key({ children }: { children: string }) {
-  return <kbd className="rounded-[5px] border border-border px-1.5 font-sans text-[11px] leading-[18px] text-faint">{children}</kbd>
+  return <kbd className="rounded-xl border border-border px-1.5 font-sans text-[11px] leading-[18px] text-faint">{children}</kbd>
 }

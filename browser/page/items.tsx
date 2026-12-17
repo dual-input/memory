@@ -9,7 +9,9 @@ import { isMinor, isOpen, type Memory, type Note, text } from "../../src/notes.t
 import type { Place } from "./app.tsx"
 import { CopyIcon } from "./copy.tsx"
 import { isOutside, KindIcon, STATUS, Title, TYPE, TypeIcon, WAIT } from "./kinds.tsx"
-import { Choice, Menu } from "./menu.tsx"
+import { arriving, CARD, Columns, Count, OUTLINE, SECONDARY, Switch } from "./kit.tsx"
+import { JustWritten } from "./live.tsx"
+import { Menu, Option } from "./menu.tsx"
 import { Opened, useArrows } from "./rows.tsx"
 
 type Layout = "list" | "board"
@@ -104,7 +106,7 @@ export function Items({ memory, place, go, open, heading, within }: Props) {
   const found = { memory, by, groups, apart, open, onPick: (to: Note) => go({ note: to.name }) }
   return (
     <section aria-label="Items" className="flex min-w-0 flex-1 flex-col bg-background">
-      <header className="flex shrink-0 flex-wrap items-center gap-2 px-2 pb-3 pt-2 lg:px-5 lg:pt-3">
+      <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-2 px-3 py-2 lg:px-4">
         {heading(shown.filter((item) => only.size > 0 || isOpen(item)).length)}
         <Menu icon={ListFilter} label={<span className="max-sm:hidden">Filter</span>} on={only.size > 0}>
           {() =>
@@ -112,7 +114,7 @@ export function Items({ memory, place, go, open, heading, within }: Props) {
               <div key={title} className="pb-1.5 last:pb-0">
                 <p className="px-2 pb-1 pt-1.5 text-xs text-faint">{title}</p>
                 {Object.entries(looks).map(([name, look]) => (
-                  <Choice
+                  <Option
                     key={name}
                     many
                     icon={look.icon}
@@ -134,7 +136,7 @@ export function Items({ memory, place, go, open, heading, within }: Props) {
             aria-pressed={hiding}
             title="Minor items are the ones no pilot would miss"
             onClick={() => keep("items-minor", { minor: hiding ? "show" : "hide" }, hiding ? "show" : "hide")}
-            className={`flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-[13px] ${hiding ? "border-transparent bg-selected" : "border-border text-muted hover:border-faint hover:text-foreground"}`}
+            className={hiding ? SECONDARY : OUTLINE}
           >
             {hiding ? <EyeOff className="size-4" strokeWidth={1.75} /> : <Eye className="size-4" strokeWidth={1.75} />}
             <span className="max-sm:hidden">{hiding ? `${minors} minor hidden` : "Hide minor"}</span>
@@ -143,7 +145,7 @@ export function Items({ memory, place, go, open, heading, within }: Props) {
         {filters.flatMap(({ looks }) => Object.entries(looks)).map(
           ([name, look]) =>
             only.has(name) && (
-              <button key={name} type="button" onClick={() => toggle(name)} title="Remove this filter" className="flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg bg-selected pl-2.5 pr-2 text-[13px] hover:text-muted">
+              <button key={name} type="button" onClick={() => toggle(name)} title="Remove this filter" className={`zoom-in ${SECONDARY} pr-2`}>
                 <look.icon className={`size-4 ${look.color}`} strokeWidth={1.75} />
                 {look.name}
                 <X className="size-3.5 text-faint" strokeWidth={2} />
@@ -164,7 +166,7 @@ export function Items({ memory, place, go, open, heading, within }: Props) {
         >
           {(close) =>
             groupings.map(([name, called]) => (
-              <Choice
+              <Option
                 key={name}
                 name={called}
                 on={name === by}
@@ -176,13 +178,16 @@ export function Items({ memory, place, go, open, heading, within }: Props) {
             ))
           }
         </Menu>
-        <div role="radiogroup" aria-label="Layout" className="flex h-8 rounded-lg border border-border p-[2px]">
-          {([["list", "List", Rows3], ["board", "Board", Kanban]] as const).map(([name, called, Icon]) => (
-            <button key={name} type="button" role="radio" aria-checked={layout === name} aria-label={called} title={called} onClick={() => keep("items", { as: name }, name)} className={`grid w-8 place-items-center rounded-md ${layout === name ? "bg-selected text-foreground" : "text-faint hover:text-foreground"}`}>
-              <Icon className="size-4" strokeWidth={1.75} />
-            </button>
-          ))}
-        </div>
+        <Switch
+          label="Layout"
+          tight
+          value={layout}
+          onChange={(to) => keep("items", { as: to }, to)}
+          options={[
+            { name: "list", says: "List", words: <Rows3 className="size-4" strokeWidth={1.75} /> },
+            { name: "board", says: "Board", words: <Kanban className="size-4" strokeWidth={1.75} /> },
+          ]}
+        />
       </header>
       {rows.length === 0 ? (
         <p className="m-auto text-[13px] text-faint">Nothing here matches. Take a filter off to see more.</p>
@@ -209,21 +214,26 @@ interface Shown {
 /** One line an item, the groups side by side where the window has room for more than one. */
 function Rows({ groups, ...shared }: Shown) {
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-10 lg:px-3">
-      <div className="gap-x-6" style={{ columns: `38rem ${groups.length}` }}>
-        {groups.map((group) => (
-          <section key={group.key} className="break-inside-avoid pb-4">
-            <h2 title={group.says} className="mb-1 flex h-9 items-center gap-2.5 rounded-lg bg-panel px-3 text-[13px] font-medium">
-              <GroupName memory={shared.memory} group={group} open={shared.open} />
-            </h2>
-            <ul>
-              {group.notes.map((note) => (
-                <Row key={note.file} note={note} {...shared} />
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
+    <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-6 lg:px-4">
+      <Columns
+        least={600}
+        areas={groups.map((group) => ({
+          key: group.key,
+          size: group.notes.length,
+          area: (at) => (
+            <section style={arriving(at)} className={`rise ${CARD}`}>
+              <h2 title={group.says} className="flex h-11 items-center gap-2.5 border-b border-hairline px-4 text-[13px] font-medium">
+                <GroupName memory={shared.memory} group={group} open={shared.open} />
+              </h2>
+              <ul className="p-1.5">
+                {group.notes.map((note) => (
+                  <Row key={note.file} note={note} {...shared} />
+                ))}
+              </ul>
+            </section>
+          ),
+        }))}
+      />
     </div>
   )
 }
@@ -231,7 +241,8 @@ function Rows({ groups, ...shared }: Shown) {
 function Row({ memory, by, apart, note, onPick }: Omit<Shown, "groups"> & { note: Note }) {
   const where = whereOf(memory, note, by)
   return (
-    <li className="group relative flex min-h-8 items-center gap-2.5 rounded-lg px-3 py-1 hover:bg-hover">
+    <li className="group relative flex min-h-8 items-center gap-2.5 rounded-2xl px-2.5 py-1 hover:bg-hover">
+      <JustWritten note={note} />
       {by !== "status" && <KindIcon note={note} />}
       {by !== "type" && <TypeIcon note={note} className={isQuiet(note) ? "opacity-60" : ""} />}
       {/* The button covers the row, and what can be pressed on its own sits above it. */}
@@ -239,7 +250,7 @@ function Row({ memory, by, apart, note, onPick }: Omit<Shown, "groups"> & { note
         type="button"
         data-item={note.name}
         onClick={() => onPick(note)}
-        className={`min-w-0 text-left text-[13.5px] leading-[1.45] after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary sm:truncate ${isQuiet(note) ? "text-muted" : ""}`}
+        className={`min-w-0 text-left text-[13.5px] leading-[1.45] after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary sm:truncate ${isQuiet(note) ? "text-muted" : ""}`}
       >
         <Title>{note.title}</Title>
       </button>
@@ -258,13 +269,13 @@ function Row({ memory, by, apart, note, onPick }: Omit<Shown, "groups"> & { note
  */
 function Board({ groups, ...shared }: Shown) {
   return (
-    <div className="flex min-h-0 flex-1 snap-x snap-mandatory gap-2.5 overflow-x-auto px-2.5 pb-2.5 sm:snap-none lg:gap-3 lg:px-4 lg:pb-4">
-      {groups.map((group) => (
+    <div className="flex min-h-0 flex-1 snap-x snap-mandatory gap-2.5 overflow-x-auto px-3 pb-3 sm:snap-none lg:gap-3 lg:px-4 lg:pb-4">
+      {groups.map((group, i) => (
         <section
           key={group.key}
           aria-label={group.name}
-          style={{ flexGrow: group.notes.length }}
-          className={`flex min-h-0 snap-center flex-col rounded-xl bg-panel ${group.notes.length > 0 ? "shrink-0 basis-[min(19rem,86vw)]" : "min-w-32 basis-[13rem]"}`}
+          style={{ flexGrow: group.notes.length, ...arriving(i) }}
+          className={`rise flex min-h-0 snap-center flex-col rounded-4xl border border-hairline bg-panel ${group.notes.length > 0 ? "min-w-[86vw] basis-[19rem] sm:min-w-[15.5rem]" : "min-w-32 basis-[13rem]"}`}
         >
           <h2 title={group.says} className="flex h-11 shrink-0 items-center gap-2 px-3.5 text-[13px] font-medium">
             <GroupName memory={shared.memory} group={group} open={shared.open} />
@@ -283,12 +294,13 @@ function Board({ groups, ...shared }: Shown) {
 
 function Card({ memory, by, apart, note, onPick }: Omit<Shown, "groups"> & { note: Note }) {
   return (
-    <li className="group relative flex flex-col gap-2 rounded-[10px] border border-border bg-raised px-3 pb-2.5 pt-2.5 hover:border-faint">
+    <li className={`group relative flex flex-col gap-2 px-3 pb-2.5 pt-2.5 hover:border-faint ${CARD}`}>
+      <JustWritten note={note} className="rounded-4xl" />
       <button
         type="button"
         data-item={note.name}
         onClick={() => onPick(note)}
-        className={`text-pretty text-left text-[13.5px] leading-[1.45] after:absolute after:inset-0 after:rounded-[10px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary ${isQuiet(note) ? "text-muted" : ""}`}
+        className={`text-pretty text-left text-[13.5px] leading-[1.45] after:absolute after:inset-0 after:rounded-4xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary ${isQuiet(note) ? "text-muted" : ""}`}
       >
         <Title>{note.title}</Title>
       </button>
@@ -299,7 +311,7 @@ function Card({ memory, by, apart, note, onPick }: Omit<Shown, "groups"> & { not
         <span className="min-w-0 flex-1 truncate">{whereOf(memory, note, by).join(" · ")}</span>
         {by !== "waits" && <Waits memory={memory} note={note} small />}
       </span>
-      <CopyIcon note={note} className="absolute right-1 top-1 z-10 hidden bg-raised [@media(hover:hover)]:block" />
+      <CopyIcon note={note} className="absolute right-1 top-1 z-10 hidden bg-surface [@media(hover:hover)]:block" />
     </li>
   )
 }
@@ -320,7 +332,7 @@ function GroupName({ memory, group, open }: { memory: Memory; group: Group; open
           group.name
         )}
       </span>
-      <span className="font-normal tabular-nums text-faint">{group.notes.length}</span>
+      <Count value={group.notes.length} />
       {project && <Progress done={done} all={all} className="ml-auto" />}
     </>
   )
@@ -356,8 +368,8 @@ function InProject({ memory, note, className = "" }: { memory: Memory; note: Not
 export function Progress({ done, all, className = "" }: { done: number; all: number; className?: string }) {
   return (
     <span className={`flex shrink-0 items-center gap-2 whitespace-nowrap text-xs font-normal tabular-nums text-faint ${className}`}>
-      <span className="h-1 w-14 overflow-hidden rounded-full bg-selected">
-        <span className="block h-full rounded-full bg-success" style={{ width: `${all > 0 ? (done / all) * 100 : 0}%` }} />
+      <span className="h-1 w-14 overflow-hidden rounded-full bg-secondary">
+        <span className="grow block h-full rounded-full bg-success" style={{ width: `${all > 0 ? (done / all) * 100 : 0}%` }} />
       </span>
       {done} of {all} done
     </span>

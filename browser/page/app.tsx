@@ -1,14 +1,16 @@
 // The page's frame: the sidebar, and the page the address names beside it. A note opens over its page,
 // so reading one never loses the place it was found in.
 
-import { ChevronRight, GitCommitHorizontal, LayoutGrid, ListTodo, Menu, Search, Target } from "lucide-react"
+import { BookOpen, Brain, ChevronRight, GitCommitHorizontal, LayoutGrid, ListTodo, type LucideIcon, Search, Target } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 
 import { items, projects } from "../../src/find.ts"
-import { isOpen, Memory, type Note, parse, text } from "../../src/notes.ts"
+import { isOpen, type Memory, type Note, text } from "../../src/notes.ts"
 import { Changes } from "./changes.tsx"
 import { Items } from "./items.tsx"
 import { Key, tops } from "./kinds.tsx"
+import { Count, Glide, Room } from "./kit.tsx"
+import { useMemory, Written } from "./live.tsx"
 import { Overview } from "./overview.tsx"
 import { Palette } from "./palette.tsx"
 import { ProjectPage, Projects } from "./projects.tsx"
@@ -51,21 +53,10 @@ function address({ view, ...rest }: Place): string {
   return `/${view === "overview" ? "" : view}${query.size > 0 ? `?${query.toString().replaceAll("%2C", ",")}` : ""}`
 }
 
-function useMemory(): Memory | undefined {
-  const [memory, setMemory] = useState<Memory>()
-  useEffect(() => {
-    const read = async () => {
-      const files = (await (await fetch("/api/notes")).json()) as { file: string; source: string }[]
-      setMemory(new Memory(files.map(({ file, source }) => parse(file, source))))
-    }
-    void read()
-    import.meta.hot?.on("notes", read)
-  }, [])
-  return memory
-}
+const NAME = "Dual Input Memory"
 
 export function App() {
-  const memory = useMemory()
+  const { memory, written } = useMemory()
   const [place, setPlace] = useState(here)
   const [searching, setSearching] = useState(false)
   const [menu, setMenu] = useState(false)
@@ -103,91 +94,114 @@ export function App() {
 
   useEffect(() => {
     const at = note ?? project ?? part
-    document.title = at ? (at.isPart ? text(at.header["name"]) : at.title.replaceAll("`", "")) : "Project memory"
-  }, [note, project, part])
+    const name = at ? (at.isPart ? text(at.header["name"]) : at.title.replaceAll("`", "")) : VIEWS.find(({ view }) => view === place.view && view !== "overview")?.name
+    document.title = name ? `${name} | ${NAME}` : NAME
+  }, [note, project, part, place.view])
 
   if (!memory) return null
   const open = (to: Note) => go(to.isPart ? { view: `part/${to.name}`, kind: undefined, note: undefined } : to.kind === "project" ? { view: `project/${to.name}`, note: undefined } : { note: to.name })
 
-  const onMenu = <IconButton label="Open the menu" className="lg:hidden" onClick={() => setMenu(true)} icon={Menu} />
+  const counts: Record<string, number> = { items: items(memory, {}).length, projects: projects(memory).filter(isOpen).length }
+  const at = project ? "projects" : place.view
 
   return (
-    <div className="flex h-full bg-panel">
-      {menu && <button type="button" aria-label="Close the menu" className="fixed inset-0 z-20 bg-black/50 lg:hidden" onClick={() => setMenu(false)} />}
-      <nav
-        aria-label="Parts and views"
-        className={`${menu ? "translate-x-0" : "-translate-x-full"} fixed inset-y-0 left-0 z-30 flex w-64 shrink-0 flex-col border-r border-hairline bg-panel pt-3 transition-transform lg:static lg:w-60 lg:translate-x-0`}
-      >
-        <button type="button" onClick={() => setSearching(true)} className="mx-2.5 flex h-9 shrink-0 items-center gap-2 rounded-[10px] border border-border bg-raised px-2.5 text-[13px] text-muted hover:text-foreground">
-          <Search className="size-4" strokeWidth={1.75} />
-          <span className="flex-1 text-left">Search</span>
-          <Key>/</Key>
-        </button>
-        <div className="mt-3 flex shrink-0 flex-col gap-px px-2.5 pb-3">
-          <View icon={LayoutGrid} name="Overview" on={place.view === "overview"} onClick={() => go({ view: "overview" })} />
-          <View icon={ListTodo} name="Items" count={items(memory, {}).length} on={place.view === "items"} onClick={() => go({ view: "items" })} />
-          <View icon={Target} name="Projects" count={projects(memory).filter(isOpen).length} on={place.view === "projects" || Boolean(project)} onClick={() => go({ view: "projects" })} />
-          <View icon={GitCommitHorizontal} name="Changes" on={place.view === "changes"} onClick={() => go({ view: "changes" })} />
-        </div>
-        <div className="min-h-0 flex-1 overflow-y-auto border-t border-hairline px-2.5 pb-8 pt-3">
-          <Tree memory={memory} parts={tops(memory, false)} at={place.view} go={go} />
-          <div className="my-3 border-t border-hairline" />
-          <Tree memory={memory} parts={tops(memory, true)} at={place.view} go={go} closed />
-        </div>
-        <div className="shrink-0 border-t border-hairline px-2.5 py-2.5">
-          <ThemeSwitch />
-        </div>
-      </nav>
+    <Written value={written}>
+      <div className="flex h-full max-lg:flex-col-reverse">
+        <nav aria-label="Pages" className="flex h-[calc(3.5rem+env(safe-area-inset-bottom))] shrink-0 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] lg:hidden">
+          {VIEWS.map(({ view, name, icon }) => (
+            <TabIcon key={view} icon={icon} name={name} on={!menu && at === view} onClick={() => go({ view, note: undefined })} />
+          ))}
+          <TabIcon icon={BookOpen} name="Search and systems" on={menu || at.startsWith("part/")} onClick={() => setMenu(!menu)} />
+        </nav>
+        <button type="button" aria-label="Close the menu" tabIndex={-1} className={`fixed inset-0 z-20 bg-black/50 transition-opacity duration-200 lg:hidden ${menu ? "" : "pointer-events-none opacity-0"}`} onClick={() => setMenu(false)} />
+        <nav
+          aria-label="Parts and views"
+          className={`${menu ? "translate-x-0" : "max-lg:invisible max-lg:-translate-x-full"} fixed inset-y-0 left-0 z-30 flex w-72 shrink-0 flex-col border-r border-hairline bg-background transition-[translate,visibility] duration-200 ease-out lg:static lg:w-60`}
+        >
+          <button type="button" onClick={() => go({ view: "overview", note: undefined })} className="mx-2.5 mb-2 mt-3 flex h-9 shrink-0 items-center gap-2.5 rounded-2xl px-2 text-left text-sm font-semibold">
+            <Brain className="size-[21px] text-primary" strokeWidth={2.1} />
+            {NAME}
+          </button>
+          <button type="button" onClick={() => setSearching(true)} className="mx-2.5 flex h-9 shrink-0 items-center gap-2 rounded-3xl border border-border bg-hover px-2.5 text-[13px] text-muted hover:text-foreground">
+            <Search className="size-4" strokeWidth={1.75} />
+            <span className="flex-1 text-left">Search</span>
+            <Key>/</Key>
+          </button>
+          {/* One list, so nothing cuts off the mark on its way from a page to a system. */}
+          <div className="mt-3 min-h-0 flex-1 overflow-y-auto px-2.5 pb-8">
+            <div className="flex flex-col gap-px">
+              {VIEWS.map(({ view, name, icon: Icon }) => (
+                <button key={view} type="button" onClick={() => go({ view })} aria-current={at === view ? "page" : undefined} className={`relative flex h-8 items-center gap-2.5 rounded-2xl px-2.5 text-[13px] font-medium hover:bg-hover ${at === view ? "text-primary" : "text-muted hover:text-foreground"}`}>
+                  {at === view && <Here />}
+                  <Icon className="size-4" strokeWidth={1.75} />
+                  <span className="flex-1 truncate text-left">{name}</span>
+                  {Boolean(counts[view]) && <Count value={counts[view] ?? 0} className="text-xs" />}
+                </button>
+              ))}
+            </div>
+            <div className="-mx-2.5 my-3 border-t border-hairline" />
+            <Tree memory={memory} parts={tops(memory, false)} at={place.view} go={go} />
+            <div className="-mx-2.5 my-3 border-t border-hairline" />
+            <Tree memory={memory} parts={tops(memory, true)} at={place.view} go={go} closed />
+          </div>
+          <div className="shrink-0 border-t border-hairline px-2.5 py-2.5">
+            <ThemeSwitch />
+          </div>
+        </nav>
 
-      {place.view === "items" ? (
-        <Items
-          memory={memory}
-          place={place}
-          go={go}
-          open={open}
-          heading={(count) => (
-            <>
-              {onMenu}
-              <h1 className="text-[15px] font-semibold tracking-[-0.01em] lg:pl-1">Items</h1>
-              <span className="mr-2 text-[13px] tabular-nums text-faint">{count}</span>
-            </>
+        {/* A page is a new one at each address, so what it holds arrives. */}
+        <main key={place.view} className="flex min-h-0 min-w-0 flex-1">
+          {place.view === "items" ? (
+            <Items memory={memory} place={place} go={go} open={open} heading={(count) => <PageName name="Items" count={count} />} />
+          ) : place.view === "projects" ? (
+            <Projects memory={memory} open={open} />
+          ) : project ? (
+            <ProjectPage memory={memory} project={project} place={place} go={go} open={open} />
+          ) : part ? (
+            <SystemPage memory={memory} part={part} place={place} go={go} open={open} />
+          ) : place.view === "changes" ? (
+            <Changes memory={memory} place={place} go={go} open={open} />
+          ) : (
+            <Overview memory={memory} place={place} go={go} open={open} />
           )}
-        />
-      ) : place.view === "projects" ? (
-        <Projects memory={memory} open={open} onMenu={onMenu} />
-      ) : project ? (
-        <ProjectPage key={project.file} memory={memory} project={project} place={place} go={go} open={open} onMenu={onMenu} />
-      ) : part ? (
-        <SystemPage key={part.file} memory={memory} part={part} place={place} go={go} open={open} onMenu={onMenu} />
-      ) : place.view === "changes" ? (
-        <Changes memory={memory} place={place} go={go} open={open} onMenu={onMenu} />
-      ) : (
-        <Overview memory={memory} place={place} go={go} open={open} onMenu={onMenu} />
+        </main>
+        {searching && <Palette memory={memory} open={open} close={() => setSearching(false)} />}
+      </div>
+    </Written>
+  )
+}
+
+const VIEWS: { view: string; name: string; icon: LucideIcon }[] = [
+  { view: "overview", name: "Overview", icon: LayoutGrid },
+  { view: "items", name: "Items", icon: ListTodo },
+  { view: "projects", name: "Projects", icon: Target },
+  { view: "changes", name: "Changes", icon: GitCommitHorizontal },
+]
+
+export function PageName({ name, count }: { name: string; count: number }) {
+  return (
+    <>
+      <h1 className="pl-1 text-xl font-semibold tracking-[-0.015em]">{name}</h1>
+      <Count value={count} className="mr-2 pt-1 text-[13px]" />
+    </>
+  )
+}
+
+/** Where you are in the sidebar, which slides from one entry to the next, over the hover of the one clicked. */
+function Here() {
+  return <Glide name="sidebar" className="rounded-2xl bg-primary/10" />
+}
+
+/** A page on a phone, as Dual Input's app in the sim has its own: an icon, under a line while it shows. */
+function TabIcon({ icon: Icon, name, on, onClick }: { icon: LucideIcon; name: string; on: boolean; onClick: () => void }) {
+  return (
+    <button type="button" aria-label={name} aria-current={on ? "page" : undefined} onClick={onClick} className={`relative grid flex-1 place-items-center ${on ? "text-primary" : "text-muted"}`}>
+      {on && (
+        <span className="absolute inset-x-4 -top-px h-0.5">
+          <Glide name="tabs" className="rounded-full bg-primary" />
+        </span>
       )}
-      {searching && <Palette memory={memory} open={open} close={() => setSearching(false)} />}
-    </div>
-  )
-}
-
-export function IconButton({ icon: Icon, label, onClick, className = "" }: { icon: typeof Menu; label: string; onClick: () => void; className?: string }) {
-  return (
-    <button type="button" aria-label={label} title={label} onClick={onClick} className={`grid size-9 place-items-center rounded-[10px] text-muted hover:bg-hover hover:text-foreground ${className}`}>
-      <Icon className="size-[18px]" strokeWidth={1.75} />
-    </button>
-  )
-}
-
-function View({ icon: Icon, name, count, on, onClick }: { icon: typeof Menu; name: string; count?: number; on: boolean; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-current={on ? "page" : undefined}
-      className={`flex h-8 items-center gap-2.5 rounded-lg px-2.5 text-[13px] ${on ? "bg-selected font-medium text-foreground" : "text-muted hover:bg-hover hover:text-foreground"}`}
-    >
-      <Icon className="size-4" strokeWidth={1.75} />
-      <span className="flex-1 truncate text-left">{name}</span>
-      {Boolean(count) && <span className="text-xs tabular-nums text-faint">{count}</span>}
+      <Icon className="size-5" strokeWidth={1.75} />
     </button>
   )
 }
@@ -218,17 +232,22 @@ function Branch({ memory, part, at, go, closed, deep }: { memory: Memory; part: 
   }, [along, on])
   return (
     <li>
-      <div className={`flex h-[30px] items-center rounded-lg text-[13px] ${on ? "bg-selected font-medium text-foreground" : deep ? "text-muted hover:bg-hover hover:text-foreground" : "font-medium text-foreground hover:bg-hover"}`}>
-        <button ref={here} type="button" onClick={() => (on && inside.length > 0 ? setOpened(!opened) : go({ view: `part/${part.name}` }))} aria-current={on ? "page" : undefined} title={part.title.replaceAll("`", "")} className="flex h-full min-w-0 flex-1 items-center rounded-lg px-2.5 text-left">
+      <div className={`relative flex h-[30px] items-center rounded-2xl text-[13px] hover:bg-hover ${on ? "font-medium text-primary" : deep ? "text-muted hover:text-foreground" : "font-medium text-foreground"}`}>
+        {on && <Here />}
+        <button ref={here} type="button" onClick={() => (on && inside.length > 0 ? setOpened(!opened) : go({ view: `part/${part.name}` }))} aria-current={on ? "page" : undefined} title={part.title.replaceAll("`", "")} className="relative flex h-full min-w-0 flex-1 items-center rounded-2xl px-2.5 text-left">
           <span className="truncate">{text(part.header["name"])}</span>
         </button>
         {inside.length > 0 && (
-          <button type="button" aria-label={`${opened ? "Close" : "Open"} ${text(part.header["name"])}`} aria-expanded={opened} onClick={() => setOpened(!opened)} className="grid size-7 shrink-0 place-items-center rounded-lg text-faint hover:text-foreground">
-            <ChevronRight className={`size-3.5 transition-transform ${opened ? "rotate-90" : ""}`} strokeWidth={2} />
+          <button type="button" aria-label={`${opened ? "Close" : "Open"} ${text(part.header["name"])}`} aria-expanded={opened} onClick={() => setOpened(!opened)} className="relative grid size-7 shrink-0 place-items-center rounded-2xl text-faint hover:text-foreground">
+            <ChevronRight className={`size-3.5 transition-transform duration-150 ${opened ? "rotate-90" : ""}`} strokeWidth={2} />
           </button>
         )}
       </div>
-      {opened && inside.length > 0 && <Tree memory={memory} parts={inside} at={at} go={go} deep />}
+      {inside.length > 0 && (
+        <Room open={opened}>
+          <Tree memory={memory} parts={inside} at={at} go={go} deep />
+        </Room>
+      )}
     </li>
   )
 }

@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react"
 import { answer, isDropped, isMinor, isWork, type Memory, type Note, text } from "../../src/notes.ts"
 import type { Place } from "./app.tsx"
 import { day, KindIcon, Title } from "./kinds.tsx"
+import { JustWritten } from "./live.tsx"
 import { Sheet } from "./sheet.tsx"
 
 /** The arrows move along the rows as Tab does, and Enter opens the one they're on. */
@@ -44,14 +45,15 @@ export function NoteRow({ memory, note, inside, dated, onPick }: { memory: Memor
   const says = answer(note)
   const where = !isWork(note) ? [] : note.about.filter((name) => name !== inside).map((name) => text(memory.parts.get(name)?.header["name"]) || name)
   return (
-    <li className="relative flex items-start gap-2.5 rounded-lg px-3 py-1.5 hover:bg-hover">
+    <li className="relative flex items-start gap-2.5 rounded-2xl px-3 py-1.5 hover:bg-hover">
+      <JustWritten note={note} />
       {isWork(note) && <KindIcon note={note} className="mt-0.5" />}
       <span className="min-w-0 flex-1 text-pretty text-[13.5px] leading-[1.45]">
         <button
           type="button"
           data-item={note.name}
           onClick={() => onPick(note)}
-          className={`mr-2 text-left after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary ${isDropped(note) ? "text-muted line-through" : isMinor(note) ? "text-muted" : ""}`}
+          className={`mr-2 text-left after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary ${isDropped(note) ? "text-muted line-through" : isMinor(note) ? "text-muted" : ""}`}
         >
           <Title>{note.title}</Title>
         </button>

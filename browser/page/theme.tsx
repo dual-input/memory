@@ -5,6 +5,8 @@
 import { type LucideIcon, Monitor, Moon, Sun } from "lucide-react"
 import { useState } from "react"
 
+import { Switch } from "./kit.tsx"
+
 const THEMES: [string, string, LucideIcon][] = [
   ["light", "Light", Sun],
   ["dark", "Dark", Moon],
@@ -19,22 +21,5 @@ export function ThemeSwitch() {
     else localStorage.setItem("theme", to)
     document.documentElement.style.colorScheme = to === "system" ? "" : to
   }
-  return (
-    <div role="radiogroup" aria-label="Theme" className="inline-flex rounded-full border border-border p-[3px]">
-      {THEMES.map(([name, label, Icon]) => (
-        <button
-          key={name}
-          type="button"
-          role="radio"
-          aria-checked={theme === name}
-          aria-label={label}
-          title={label}
-          onClick={() => pick(name)}
-          className={`grid size-7 place-items-center rounded-full ${theme === name ? "bg-selected text-foreground" : "text-faint hover:text-foreground"}`}
-        >
-          <Icon className="size-4" strokeWidth={1.75} />
-        </button>
-      ))}
-    </div>
-  )
+  return <Switch label="Theme" tight value={theme} onChange={pick} options={THEMES.map(([name, says, Icon]) => ({ name, says, words: <Icon className="size-4" strokeWidth={1.75} /> }))} />
 }

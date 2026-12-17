@@ -75,7 +75,7 @@ export function Reading({ memory, note, open, facts, factsClass = "" }: { memory
           <Title>{note.title}</Title>
         </p>
       )}
-      {!isWork(note) && isDropped(note) && <p className="mt-4 rounded-[10px] bg-warning/12 px-3.5 py-2.5 text-[13.5px] text-warning">Dropped on {day(text(note.header["dropped"]))}, with nothing in its place.</p>}
+      {!isWork(note) && isDropped(note) && <p className="mt-4 rounded-4xl bg-warning/12 px-3.5 py-2.5 text-[13.5px] text-warning">Dropped on {day(text(note.header["dropped"]))}, with nothing in its place.</p>}
       {facts.length > 0 && (
         <dl className={`mt-5 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 text-[13px] ${factsClass}`}>
           {facts.map(([name, values]) => (
@@ -111,7 +111,7 @@ export function CodeFiles({ note }: { note: Note }) {
           const Icon = file.endsWith("/") ? Folder : FileCode
           return (
             <li key={file}>
-              <a href={`${CODE}/blob/main/${file}`} className="flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 hover:bg-hover">
+              <a href={`${CODE}/blob/main/${file}`} className="flex items-center gap-2.5 rounded-2xl px-2.5 py-1.5 hover:bg-hover">
                 <Icon className="size-4 shrink-0 text-faint" strokeWidth={1.75} />
                 <span className="truncate font-mono text-[12.5px] text-faint">
                   {file.slice(0, cut)}
@@ -158,7 +158,7 @@ export function Related({ title, notes, open }: { title: string; notes: Note[]; 
       <ul className="-mx-2.5">
         {notes.map((note) => (
           <li key={note.file}>
-            <button type="button" onClick={() => open(note)} className="flex w-full gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-[13.5px] leading-[1.5] text-body hover:bg-hover hover:text-foreground">
+            <button type="button" onClick={() => open(note)} className="flex w-full gap-2.5 rounded-2xl px-2.5 py-1.5 text-left text-[13.5px] leading-[1.5] text-body hover:bg-hover hover:text-foreground">
               <KindIcon note={note} className="mt-[3px]" />
               {note.isPart ? text(note.header["name"]) : <Title>{note.title}</Title>}
             </button>
@@ -175,7 +175,7 @@ export function History({ memory, note, open }: { memory: Memory; note: Note; op
       <ol className="ml-[3px] mt-3 border-l border-border">
         {note.history.map((entry, i) => (
           <li key={i} className="relative pb-5 pl-5 last:pb-0">
-            <span className="absolute -left-[4.5px] top-[7px] size-2 rounded-full bg-faint ring-4 ring-background" />
+            <span className="absolute -left-[4.5px] top-[7px] size-2 rounded-full bg-faint" />
             <p className="text-[13px] text-faint">Until {day(entry.date)}</p>
             <Prose memory={memory} note={note} source={entry.text} open={open} className="mt-0.5 !text-[14px]" />
           </li>
@@ -230,7 +230,7 @@ export function Prose({ memory, note, source, open, className }: { memory: Memor
         dangerouslySetInnerHTML={{ __html: html }}
       />
       {near && (
-        <div role="tooltip" style={{ left: near.x, top: near.y }} className="arrive pointer-events-none fixed z-40 flex w-80 gap-2.5 rounded-[10px] border border-border bg-raised px-3 py-2.5 text-[13px] leading-[1.45] shadow-lg shadow-black/25 max-md:hidden">
+        <div role="tooltip" style={{ left: near.x, top: near.y }} className="card pop-in pointer-events-none fixed z-40 flex w-80 origin-top-left gap-2.5 px-3 py-2.5 text-[13px] leading-[1.45] max-md:hidden">
           <KindIcon note={near.note} className="mt-0.5" />
           <span className="min-w-0">
             <Title>{near.note.title}</Title>
