@@ -1,12 +1,13 @@
 ---
-title: Of two changes to one entry every PC keeps the same one, and a change a PC may not send is put back
 kind: overview
 name: Who sends
 also: [conflict rule, stamp, put back, owner]
 date: 2026-12-17
 ---
 
-Who sends is the set of rules for whose change to a cockpit control counts. Either pilot can move most controls, and if both move the same one at once, every PC keeps the same change. Some controls, such as the engine levers and the trim, belong to the pilot flying. If anyone else moves one, their PC puts it back and sends nothing.
+Who sends is the set of rules for whose change to a cockpit control counts. Either pilot can move most controls, and if both move the same one at once, every PC keeps the same change.
+
+Some controls, such as the engine levers and the trim, belong to the pilot flying. If anyone else moves one, their PC puts it back and sends nothing.
 
 The aircraft's profile, the file that lists what syncs, says which controls belong to the pilot flying. The rules are part of the [sync engine](../../../parts/sync/engine.md), which decides what each PC sends and writes.
 

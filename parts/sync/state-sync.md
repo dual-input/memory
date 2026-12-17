@@ -1,12 +1,13 @@
 ---
-title: State sync is the feature that joins the sync engine to the sim, the cockpit stream, and the session
 kind: overview
 name: State sync
 date: 2026-12-17
 code: [src/features/state-sync/]
 ---
 
-State sync is the part of Dual Input that makes a switch, knob, or lever one pilot moves also move in the other pilots' cockpits. It connects the parts that do the work:
+State sync is the part of Dual Input that makes a switch, knob, or lever one pilot moves also move in the other pilots' cockpits.
+
+State sync connects the parts that do the work:
 
 - The [sync engine](../../parts/sync/engine.md) decides what to send and what to write, but never touches the sim or the network itself.
 - The sim reports what moved, and takes the writes.

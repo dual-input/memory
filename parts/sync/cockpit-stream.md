@@ -1,5 +1,4 @@
 ---
-title: The cockpit stream carries every cockpit message between the crew's PCs in one order they all agree on
 kind: overview
 name: Cockpit stream
 also: [cockpit channel, vector clock, replay]
@@ -7,7 +6,9 @@ date: 2026-12-17
 code: [src/platform/cockpit-stream/, src/engines/messages/src/cockpit.rs]
 ---
 
-The cockpit stream carries everything the pilots do in the cockpit between their PCs: switches and knobs, one-time events, and presses on displays. Changes of control travel on it too. It keeps them in order, so a press on a display never plays before the key that opened the page. It's part of [Sync](../../parts/sync.md), which keeps the crew's cockpits the same.
+The cockpit stream is the part of Dual Input that carries everything the pilots do in the cockpit between their PCs: switches and knobs, one-time events, and presses on displays. It keeps them in order, so a press on a display never plays before the key that opened the page.
+
+Changes of control travel on the stream too, in order with the rest. It's part of [Sync](../../parts/sync.md), which keeps the crew's cockpits the same.
 
 Each message says which earlier messages its sender had already applied, and every other PC applies those first. The stream also keeps what a disconnected pilot missed, and runs the exchange that brings a late joiner up to date.
 

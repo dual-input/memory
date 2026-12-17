@@ -1,5 +1,4 @@
 ---
-title: A control whose value no variable shows syncs by counting the events that turn it
 kind: overview
 name: Shadow values
 also: [counting entry, counted entry, shadow]

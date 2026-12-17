@@ -1,11 +1,10 @@
 ---
-title: The sim's own autopilot, which several aircraft fly with, keeps flying on a following PC whose aircraft is frozen
 kind: overview
 name: Autopilot
 date: 2026-12-17
 ---
 
-This is the autopilot built into Microsoft Flight Simulator 2024. It holds an aircraft's heading, altitude, or climb rate. Some aircraft fly with it, such as the [Baron 58P](../../parts/aircraft/baron-58p.md). Others bring their own and may ignore the sim's.
+The autopilot built into Microsoft Flight Simulator 2024 holds an aircraft's heading, altitude, or climb rate. Some aircraft fly with it, such as the [Baron 58P](../../parts/aircraft/baron-58p.md), while others bring their own and may ignore the sim's.
 
 In a Dual Input flight, one PC flies the aircraft and the others follow. Dual Input freezes the aircraft on a following PC and places it where the flying one is. The autopilot there doesn't know that: if it's on, it keeps trying to steer an aircraft it can't move, and its effort builds up. When that PC's pilot takes control, the effort is released and the aircraft rolls.
 

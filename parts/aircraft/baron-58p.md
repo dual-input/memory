@@ -1,12 +1,13 @@
 ---
-title: Black Square's Baron 58P Professional, the aircraft we've tested most
 kind: overview
 name: Baron 58P
 also: [58P, Baron, bksq-aircraft-baronpro]
 date: 2026-12-17
 ---
 
-The Baron 58P is a pressurized light aircraft with two piston engines. Dual Input uses the Baron 58P Professional, an add-on for Microsoft Flight Simulator 2024 made by Black Square. It's the aircraft we've tested most, and the one the first version of Dual Input was built around. Two friends flew the first shared flight in it, on 2026-11-11.
+The Baron 58P is a pressurized light aircraft with two piston engines. Dual Input uses the Baron 58P Professional, an add-on for Microsoft Flight Simulator 2024 made by Black Square.
+
+The 58P is the aircraft we've tested most, and the one the first version of Dual Input was built around. Two friends flew the first shared flight in it, on 2026-11-11.
 
 The add-on's package, `bksq-aircraft-baronpro`, holds several versions of the Baron. Dual Input's profile, the file that lists the controls to sync, covers only the 58P, whose folder is `bksq-aircraft-baronpropress`. Both pilots must fly that same version. Our measurements are from package version 0.1.1.
 

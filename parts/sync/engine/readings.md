@@ -1,5 +1,4 @@
 ---
-title: For each reading, the sync engine tells a pilot's own change from a write of ours coming back
 kind: overview
 name: Readings
 also: [echo, read back, pending]

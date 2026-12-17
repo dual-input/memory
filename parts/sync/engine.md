@@ -1,12 +1,13 @@
 ---
-title: The sync engine decides what every change in a cockpit means and what to write, for one loaded profile
 kind: overview
 name: Sync engine
 date: 2026-12-17
 code: [src/engines/sync-engine/]
 ---
 
-The sync engine is the part of Dual Input that decides what every change in a cockpit means and what to write. When a switch moves, it works out whether a pilot moved it or Dual Input did, and whether to send it to the crew. When a crew member's change arrives, it works out how to make the same change here, then checks that it worked if the control can be read.
+The sync engine is the part of Dual Input that decides what every change in a cockpit means, and what to write to the controls to keep the crew's cockpits the same.
+
+When a switch moves, the engine works out whether a pilot moved it or Dual Input did, and whether to send it to the crew. When a crew member's change arrives, it works out how to make the same change here, then checks that it worked if the control can be read.
 
 Each pilot's PC runs its own engine for the loaded profile, the file that says how to read and write an aircraft's controls. The engine only decides. [State sync](../../parts/sync/state-sync.md) connects it to the simulator, and the [cockpit stream](../../parts/sync/cockpit-stream.md) carries changes between the PCs. All three are part of [Sync](../../parts/sync.md).
 

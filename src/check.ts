@@ -52,8 +52,8 @@ export function check(memory: Memory, { only, base = "HEAD" }: { only?: Set<stri
 }
 
 function checkHeader(note: Note, memory: Memory, tell: (message: string) => void, noCode: boolean): void {
-  if (!note.title) tell("it has no `title`")
-  if (note.title.endsWith(".")) tell("its title ends in a period, which no title does")
+  if (!note.title) tell(note.isPart ? "its text doesn't start with what the part is" : "it has no `title`")
+  if (!note.isPart && note.title.endsWith(".")) tell("its title ends in a period, which no title does")
   if (!(KINDS as readonly string[]).includes(note.kind)) return tell(`its \`kind\` is \`${note.kind}\`, not one of ${KINDS.join(", ")}`)
   if (note.isPart !== (note.kind === "overview")) tell(note.isPart ? "a file in parts/ is an overview" : "an overview goes in parts/, where its path is its part's name")
   if (!note.isPart && note.name.includes("/")) tell("a note sits right in notes/, in no folder, so its links never break")
@@ -61,7 +61,7 @@ function checkHeader(note: Note, memory: Memory, tell: (message: string) => void
 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(note.date) || Number.isNaN(Date.parse(note.date))) tell("its `date` isn't a day, as `2026-12-17`")
   const fields = FIELDS[note.kind] ?? {}
-  const every = note.isPart ? ["title", "kind", "date"] : ["title", "kind", "about", "date"]
+  const every = note.isPart ? ["kind", "date"] : ["title", "kind", "about", "date"]
   for (const field of Object.keys(note.header)) {
     if (!every.includes(field) && !(field in fields)) tell(`\`${field}\` is no field of ${a(note.kind)}`)
   }

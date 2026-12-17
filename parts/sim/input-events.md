@@ -1,12 +1,13 @@
 ---
-title: "An input event is a control's own name in MSFS 2024, with presets that act on it, written `B:` in calculator code"
 kind: overview
 name: Input events
 also: ["B:", preset, B event]
 date: 2026-12-17
 ---
 
-An input event is the name an aircraft in Microsoft Flight Simulator 2024 gives one of its own controls, such as a switch or a knob. Calculator code, the sim's own scripting language, writes it with `B:` in front: `(B:ELECTRICAL_Battery_1)` reads the Baron 58P's battery switch.
+An input event is the name an aircraft in Microsoft Flight Simulator 2024 gives one of its own controls, such as a switch or a knob.
+
+Calculator code, the sim's own scripting language, writes an input event with `B:` in front: `(B:ELECTRICAL_Battery_1)` reads the Baron 58P's battery switch.
 
 To move the control, you call one of its presets, named after the input event with an operation added: `(>B:ELECTRICAL_Battery_1_Toggle)` flips that switch. Writing to the bare name did nothing when tried on the 58P.
 

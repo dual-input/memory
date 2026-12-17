@@ -11,13 +11,13 @@ import { after, before, test } from "node:test"
 import { pathToFileURL } from "node:url"
 
 import { search, words } from "./src/find.ts"
-import { answer, marked, Memory, names, parse } from "./src/notes.ts"
+import { answer, marked, Memory, names, parse, split } from "./src/notes.ts"
 
 const HERE = import.meta.dirname
 let dir: string
 let code: string
 
-const PART = "---\ntitle: A part\nkind: overview\nname: Knobs\ndate: 2026-12-01\n---\n"
+const PART = "---\nkind: overview\nname: Knobs\ndate: 2026-12-01\n---\n\nA [knob](../notes/2026-12-01-the-knob.md) is round. It has steps.\n\nMore.\n"
 const FINDING = "---\ntitle: Does the knob turn?\nkind: finding\nabout: [knobs]\ndate: 2026-12-01\nevidence: measured\nseen_on: [MSFS 2024]\n---\n\nIt does.\n"
 const DECISION = "---\ntitle: Why turn the knob?\nkind: decision\nabout: [knobs]\ndate: 2026-12-02\nrests_on: [does-the-knob-turn]\ncode: [src/knob.rs]\n---\n\nSince [it turns](does-the-knob-turn.md).\n\n## History\n\n- 2026-12-02: We left it alone, and nothing turned.\n"
 const CHANGE = "---\ntitle: The knob was built\nkind: change\nabout: [knobs]\ndate: 2026-12-01\ncode: [src/gone.rs]\n---\n\nIt was.\n"
@@ -92,6 +92,13 @@ test("an answer in other words is asked about, and fails nothing", () => {
   assert.match(said, /nothing wrong/)
   assert.match(said, /in other words.*\n.*why-turn-the-knob\.md, which began "Since it turns\."/)
   assert.doesNotMatch(decision("turns](does-the-knob-turn.md).", "turns](does-the-knob-turn.md). It needs oil."), /in other words/)
+})
+
+test("a part is told by its first sentence, and has no title of its own", () => {
+  assert.equal(parse("parts/knobs.md", PART).title, "A knob is round.")
+  assert.deepEqual(split("One.\nTwo.\n\nMore.\n\nEnd."), ["One.\nTwo.", "More.\n\nEnd."])
+  assert.match(broken("parts/knobs.md", PART.replace("kind: overview", "title: Knobs\nkind: overview"), PART), /`title` is no field of an overview/)
+  assert.match(broken("parts/knobs.md", PART.slice(0, PART.indexOf("\n\nA [knob]")) + "\n", PART), /doesn't start with what the part is/)
 })
 
 test("the answer is the first sentence of the text, as a list can show it", () => {

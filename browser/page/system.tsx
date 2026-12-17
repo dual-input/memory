@@ -4,9 +4,9 @@ import { ArrowLeft } from "lucide-react"
 import { useMemo } from "react"
 
 import { byStatus, resting } from "../../src/find.ts"
-import { isOpen, isQuestion, isWork, list, type Memory, newest, type Note, parentOf, text } from "../../src/notes.ts"
+import { isOpen, isQuestion, isWork, list, type Memory, newest, type Note, parentOf, split, text } from "../../src/notes.ts"
 import type { Place } from "./app.tsx"
-import { ICON, isOutside, MANY, ORDER, Title } from "./kinds.tsx"
+import { ICON, isOutside, MANY, ORDER, OURS, OUTSIDE, Title } from "./kinds.tsx"
 import { Area, Columns, Switch } from "./kit.tsx"
 import { CodeFiles, History, Prose, Related, Section } from "./note.tsx"
 import { NoteRow, Opened, useArrows } from "./rows.tsx"
@@ -38,6 +38,7 @@ export function SystemPage({ memory, part, place, go, open }: Props) {
   // The overview's text links to most of the parts inside it, so only the others are listed.
   const inside = memory.below(part.name).filter((below) => !part.links.includes(below.file))
   const also = list(part.header["also"])
+  const [gist, rest] = split(part.body)
   const { links } = resting(memory, part)
   return (
     <div className="flex min-w-0 flex-1 flex-col overflow-y-auto bg-background lg:flex-row lg:overflow-hidden">
@@ -48,18 +49,15 @@ export function SystemPage({ memory, part, place, go, open }: Props) {
               <ArrowLeft className="size-4" strokeWidth={1.75} /> {text(parent.header["name"])}
             </button>
           ) : (
-            <span className="px-2 text-[13px] text-faint">{isOutside(part.name) ? "Outside Dual Input" : "System"}</span>
+            <span className="px-2 text-[13px] text-faint">{isOutside(part.name) ? OUTSIDE : OURS}</span>
           )}
         </header>
         <div className="rise min-h-0 flex-1 px-5 pb-8 pt-2 lg:overflow-y-auto lg:px-6 lg:pb-16">
           <h1 className="text-balance text-2xl font-semibold leading-[1.3] tracking-[-0.017em]">{text(part.header["name"])}</h1>
-          {!part.body && (
-            <p className="mt-1.5 text-pretty text-[15px] leading-relaxed text-muted">
-              <Title>{part.title}</Title>
-            </p>
-          )}
-          {also.length > 0 && <p className="mt-2 text-pretty text-[13px] leading-relaxed text-faint">Also called {also.join(", ")}</p>}
-          {part.body && <Prose memory={memory} note={part} source={part.body} open={open} className="mt-6" />}
+          {also.length > 0 && <p className="mt-2 text-pretty text-[13px] leading-relaxed text-faint">Related words: {also.join(", ")}</p>}
+          {/* What it is, for a reader who only met its name and wants to go back to what they were reading. */}
+          {gist && <Prose memory={memory} note={part} source={gist} open={open} className="mt-4 rounded-4xl bg-primary/10 px-4 py-3 !text-foreground" />}
+          {rest && <Prose memory={memory} note={part} source={rest} open={open} className="mt-5" />}
           <PartList title="Inside it" memory={memory} parts={inside} open={open} />
           <CodeFiles note={part} />
           {part.history.length > 0 && <History memory={memory} note={part} open={open} />}

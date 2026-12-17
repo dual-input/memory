@@ -1,14 +1,13 @@
 ---
-title: A load runs from Fly, through the loading screen, to Ready to fly, and the aircraft goes on changing its own controls for a while after
 kind: overview
 name: Loading
 also: [RTC_END, Ready to fly]
 date: 2026-12-17
 ---
 
-Loading is what Microsoft Flight Simulator does between a pilot choosing a flight and flying it. It starts when they click Fly on the world map, goes through the loading screen, and ends when they click Ready to fly. On the aircraft we timed it usually took 14 to 20 seconds, and once 67.
+Loading is what Microsoft Flight Simulator does between a pilot choosing a flight and flying it. It starts when they click Fly on the world map, goes through the loading screen, and ends when they click Ready to fly.
 
-The aircraft isn't finished at that point. Many go on moving their own switches for several seconds, for example to restore how they were last left. Dual Input, which copies each pilot's switch changes to the other's cockpit, could take those moves for the pilot's. So it waits for the aircraft to settle before it lets the pilot say they're ready.
+On the aircraft we timed, loading usually took 14 to 20 seconds, and once 67. An aircraft isn't finished when loading ends. Many go on moving their own switches for several seconds, for example to restore how they were last left. Dual Input, which copies each pilot's switch changes to the other's cockpit, could take those moves for the pilot's. So it waits for the aircraft to settle before it lets the pilot say they're ready.
 
 Restarting a flight from the pause menu loads the aircraft again, and the wait starts over.
 

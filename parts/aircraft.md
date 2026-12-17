@@ -1,5 +1,4 @@
 ---
-title: The aircraft we've tested Dual Input in, each with what's particular to it
 kind: overview
 name: Aircraft
 date: 2026-12-17

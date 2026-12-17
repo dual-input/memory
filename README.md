@@ -59,7 +59,7 @@ There's no template and no length to aim for.
 
 | `kind` | What it is |
 | --- | --- |
-| `overview` | What a part is and what's in it. Keep it thin: name the pieces and link to them, since detail here goes stale first |
+| `overview` | What a part is and what's in it. Its first paragraph, a sentence or two, says what the part is to someone who only met its name: its page shows that in a box, and lists show the first sentence. Keep the rest thin: name the pieces and link to them, since detail here goes stale first |
 | `how it works` | How one piece works, checked against the code |
 | `decision` | Why it's this way, and what it was chosen over |
 | `finding` | What we learned, and how we know |
@@ -92,13 +92,13 @@ rests_on: [how-long-does-an-aircraft-restore-its-switches]
 
 | Field | On | Says |
 | --- | --- | --- |
-| `title` | all | The question, or the short name of an item, a project, or a change. An overview's is one line on what the part is, for lists. Put it in double quotes if it has `: ` in it or starts with a backtick |
+| `title` | all but overviews | The question, or the short name of an item, a project, or a change. Put it in double quotes if it has `: ` in it or starts with a backtick |
 | `kind` | all | One of the seven |
 | `about` | all but overviews | The narrowest parts it's about |
 | `date` | all | The day the answer last changed, or for an item or a project, its status |
 | `code` | any | The files or folders of Dual Input's code it explains, from that repository's root. An agent that opens one of them is shown this note's question and answer |
 | `name` | overview | What people call the part |
-| `also` | overview | Its other names, which search knows too |
+| `also` | overview | Its other names, and the words for what's in it, which search finds it by |
 | `replaces` | overview | The files of Dual Input's old `record/` this part took the place of. An agent that opens one is sent here |
 | `evidence` | finding | `measured`, `read in files`, `documented`, or `unverified` |
 | `seen_on` | finding | The version of the sim, and of the aircraft, it was seen on |

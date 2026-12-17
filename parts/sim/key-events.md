@@ -1,5 +1,4 @@
 ---
-title: "A key event is one of the sim's built-in commands, written `K:` in calculator code"
 kind: overview
 name: Key events
 also: ["K:", SimConnect event]

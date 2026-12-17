@@ -1,5 +1,4 @@
 ---
-title: The documentation at docs.dualinput.app, for pilots, profile authors, and developers
 kind: overview
 name: Docs
 also: [documentation, docs site]

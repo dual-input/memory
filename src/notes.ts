@@ -23,6 +23,7 @@ export interface Note {
   /** Its file from the memory's root, with forward slashes. */
   file: string
   isPart: boolean
+  /** Its title, or a part's first sentence, which says what the part is wherever it's listed. */
   title: string
   kind: string
   about: string[]
@@ -109,10 +110,19 @@ export function isQuestion(note: Note): boolean {
  * the first two where the first is only a "No."
  */
 export function answer(note: Note): string {
-  if (!isQuestion(note)) return ""
-  const first = (note.body.split(/\n\s*\n/)[0] ?? "").replace(/\s*\n\s*/g, " ").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replaceAll("**", "")
+  return isQuestion(note) ? opening(note.body) : ""
+}
+
+function opening(body: string): string {
+  const first = split(body)[0].replace(/\s*\n\s*/g, " ").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replaceAll("**", "")
   const sentences = first.match(/.+?[.!?]["')]*(?=\s|$)/g) ?? [first]
   return ((sentences[0]?.length ?? 0) < 12 ? sentences.slice(0, 2).join("") : (sentences[0] ?? "")).trim()
+}
+
+/** A text as its first paragraph and the rest. An overview's first paragraph says what its part is, and shows apart. */
+export function split(body: string): [first: string, rest: string] {
+  const at = /\n\s*\n/.exec(body)
+  return at ? [body.slice(0, at.index), body.slice(at.index + at[0].length)] : [body, ""]
 }
 
 /** Whether the note is about work, which has a status, where any other note has an answer. */
@@ -166,7 +176,7 @@ export function parse(file: string, source: string): Note {
     name,
     file,
     isPart,
-    title: text(header["title"]),
+    title: isPart ? opening(body) : text(header["title"]),
     kind: text(header["kind"]),
     about: isPart ? [name] : list(header["about"]),
     date: text(header["date"]),

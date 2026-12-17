@@ -1,5 +1,4 @@
 ---
-title: Sync keeps the crew's cockpits the same, so what one pilot changes also changes in every other cockpit
 kind: overview
 name: Sync
 also: [cockpit sync]

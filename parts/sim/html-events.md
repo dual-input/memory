@@ -1,5 +1,4 @@
 ---
-title: "An HTML event goes to the JavaScript instruments in the cockpit's panels, written `H:` in calculator code"
 kind: overview
 name: HTML events
 also: ["H:", OnInteractionEvent]

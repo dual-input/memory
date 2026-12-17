@@ -1,5 +1,4 @@
 ---
-title: An event entry fires on the other PCs when it fires on one, and four guards keep one press from applying twice
 kind: overview
 name: Event entries
 also: [token, ignore, double-fire, pulse]
@@ -8,7 +7,9 @@ code: [src/engines/sync-engine/src/events.rs]
 ---
 
 An event entry tells Dual Input to repeat something that happened in one pilot's cockpit, such as a button press, in the other pilot's cockpit.
+
 Dual Input lets two pilots on two PCs fly one aircraft in Microsoft Flight Simulator 2024, and each aircraft has a profile, a file that lists the controls to sync.
+
 Each control in the profile is an entry, of one of two kinds:
 
 - A **state entry** has a value, such as a battery switch that's on or off. Dual Input sends the value, and the other PC sets its own switch to match.
