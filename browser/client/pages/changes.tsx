@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { type Memory, newest, type Note, text } from "../../../src/notes.ts"
 import { PageName, type Place } from "../app.tsx"
 import { day, monthAndDay, plain, Title } from "../kit/kinds.tsx"
-import { arriving, CARD, Glide } from "../kit/kit.tsx"
+import { arriving, CARD } from "../kit/kit.tsx"
 import { Opened, opens, useArrows } from "../kit/rows.tsx"
 import { JustWritten, releases } from "../live.tsx"
 import { Away, AWAY, CODE, factsOf, Reading } from "../note/note.tsx"
@@ -149,12 +149,8 @@ function Release({ version, date, at }: { version: string; date: string; at: num
 function Change({ memory, note, picked, onPick, onFocus }: { memory: Memory; note: Note; picked: boolean; onPick: () => void; onFocus: () => void }) {
   return (
     <li onClick={opens(onPick)} className={`relative cursor-pointer px-4 pb-3 pt-2.5 first:rounded-t-[9.4px] last:rounded-b-[9.4px] [&+&]:border-t [&+&]:border-hairline ${picked ? "z-10" : "hover:bg-hover"}`}>
-      {/* The sidebar's mark, over the card's own edge. */}
-      {picked && (
-        <span aria-hidden className="absolute -inset-px">
-          <Glide name="change" className="rounded-4xl bg-picked" />
-        </span>
-      )}
+      {/* The sidebar's mark, over the card's own edge. It doesn't slide as the sidebar's does, since it's as big as a card. */}
+      {picked && <span aria-hidden className="absolute -inset-px rounded-4xl bg-picked" />}
       <JustWritten note={note} className="" />
       <span className="relative flex items-baseline gap-3">
         <button type="button" data-item={note.name} aria-current={picked ? "true" : undefined} onFocus={onFocus} className={`min-w-0 flex-1 text-pretty text-left text-[14px] font-medium leading-[1.45] focus-visible:outline-none ${picked ? "text-primary" : "focus-visible:underline"}`}>
