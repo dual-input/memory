@@ -1,5 +1,4 @@
 ---
-kind: overview
 name: Aircraft
 date: 2026-12-17
 ---
@@ -10,17 +9,17 @@ Some take the sim's standard commands. Others run their own systems and ignore t
 
 | Aircraft | What's particular to it |
 | --- | --- |
-| [Black Square Baron 58P](../parts/aircraft/baron-58p.md) | The most tested. The preset that sets its heading bug [rounds what it's given](../notes/what-does-the-58ps-heading-bug-round-to.md), and its autopilot [keeps working while it follows](../notes/what-happens-to-the-58ps-autopilot-while-it-follows.md). |
-| [Asobo Cessna 172](../parts/aircraft/c172.md) | Its heading indicator [drifts](../notes/how-fast-does-the-c172s-gyro-drift.md), as a real gyro does. |
-| [Fenix A320](../parts/aircraft/fenix-a320.md) | A program outside the sim runs its systems, and [reads its knobs as counters](../notes/how-does-the-fenix-read-its-knobs.md). |
-| [Synaptic A220](../parts/aircraft/a220.md) | It ignored the [standard autopilot events](../notes/which-autopilot-events-does-the-a220-take.md) we sent it. |
-| [iniBuilds A350](../parts/aircraft/a350.md) | It [puts its own heading back](../notes/what-sets-the-a350s-heading.md) over the sim's. |
-| [iniBuilds L-1011](../parts/aircraft/l-1011.md) | Its simulated flight engineer [turns on the fuel pumps](../notes/how-do-the-l-1011s-fuel-pumps-turn-on.md), and has to be told. |
-| [A2A PA-24 Comanche](../parts/aircraft/pa-24.md) | It [reports most switch clicks twice](../notes/does-the-sim-report-an-input-event-twice.md). |
-| [Black Square Bonanza](../parts/aircraft/bonanza.md) | Known mostly from its files. A click on its autopilot button can turn on the flight director too. |
+| [Black Square Baron 58P](aircraft/baron-58p.md) | The most tested. The preset that sets its heading bug [rounds what it's given](../notes/findings/what-does-the-58ps-heading-bug-round-to.md), and its autopilot [keeps working while it follows](../notes/findings/what-happens-to-the-58ps-autopilot-while-it-follows.md). |
+| [Asobo Cessna 172](aircraft/c172.md) | Its heading indicator [drifts](../notes/findings/how-fast-does-the-c172s-gyro-drift.md), as a real gyro does. |
+| [Fenix A320](aircraft/fenix-a320.md) | A program outside the sim runs its systems, and [reads its knobs as counters](../notes/findings/how-does-the-fenix-read-its-knobs.md). |
+| [Synaptic A220](aircraft/a220.md) | It ignored the [standard autopilot events](../notes/findings/which-autopilot-events-does-the-a220-take.md) we sent it. |
+| [iniBuilds A350](aircraft/a350.md) | It [puts its own heading back](../notes/findings/what-sets-the-a350s-heading.md) over the sim's. |
+| [iniBuilds L-1011](aircraft/l-1011.md) | Its simulated flight engineer [turns on the fuel pumps](../notes/findings/how-do-the-l-1011s-fuel-pumps-turn-on.md), and has to be told. |
+| [A2A PA-24 Comanche](aircraft/pa-24.md) | It [reports most switch clicks twice](../notes/findings/does-the-sim-report-an-input-event-twice.md). |
+| [Black Square Bonanza](aircraft/bonanza.md) | Known mostly from its files. A click on its autopilot button can turn on the flight director too. |
 
-The PMDG 777 was measured as well, for [how long an aircraft restores its switches](../notes/how-long-does-an-aircraft-restore-its-switches.md), but has no note of its own.
+The PMDG 777 was measured as well, for [how long an aircraft restores its switches](../notes/findings/how-long-does-an-aircraft-restore-its-switches.md), but has no note of its own.
 
 The 58P and the Cessna 172 have full profiles, with copies in `tools/test-profiles/aircraft/`. The others were tried with small test profiles or separate test scripts, so what we know of them covers only a few controls.
 
-What says something about the sim itself is under [the sim](../parts/sim.md), even if it was measured in only one aircraft, and how changes cross between cockpits is under [Sync](../parts/sync.md).
+What says something about the sim itself is under [the sim](sim.md), even if it was measured in only one aircraft, and how changes cross between cockpits is under [Sync](sync.md).

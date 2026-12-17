@@ -1,5 +1,4 @@
 ---
-kind: overview
 name: EFB app
 also: [EFB, tablet app]
 date: 2026-12-17

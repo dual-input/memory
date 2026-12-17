@@ -1,5 +1,4 @@
 ---
-kind: overview
 name: Docs
 also: [documentation, docs site]
 date: 2026-12-17

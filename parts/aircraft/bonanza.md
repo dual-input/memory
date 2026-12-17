@@ -1,11 +1,10 @@
 ---
-kind: overview
 name: Bonanza
 also: [Bonanza Pro, bksq-aircraft-bonanzapro]
 date: 2026-12-17
 ---
 
-The Bonanza is a light aircraft with one engine. The one we've looked at is the A36 Bonanza Professional, an add-on for the sim made by Black Square, who also make the [Baron 58P](../../parts/aircraft/baron-58p.md).
+The Bonanza is a light aircraft with one engine. The one we've looked at is the A36 Bonanza Professional, an add-on for the sim made by Black Square, who also make the [Baron 58P](baron-58p.md).
 
 The add-on's package, `bksq-aircraft-bonanzapro`, has piston, turbocharged, and turbine versions.
 
@@ -17,6 +16,6 @@ One click on its autopilot switch can send two events. It sends `K:AP_MASTER`, w
 
 If Dual Input passed both on, the other cockpit could end up with its flight director off. The Bonanza's own code turns the director on once the autopilot engages, and the second event could then turn it off again. This comes from reading the files, and hasn't been tried in the sim.
 
-It was the case behind `ignore`, the setting that keeps such a side effect from being sent: [How does ignore work?](../../notes/how-does-ignore-work.md) Whether `ignore` would suit the Bonanza itself is still open. A session that sends `K:AP_MASTER` to a Bonanza with its director off would settle it.
+It was the case behind `ignore`, the setting that keeps such a side effect from being sent: [How does ignore work?](../../notes/how-it-works/how-does-ignore-work.md) Whether `ignore` would suit the Bonanza itself is still open. A session that sends `K:AP_MASTER` to a Bonanza with its director off would settle it.
 
-[About aircraft](../../parts/aircraft.md) lists the other aircraft.
+[About aircraft](../aircraft.md) lists the other aircraft.

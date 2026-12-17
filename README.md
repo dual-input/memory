@@ -57,20 +57,21 @@ There's no template and no length to aim for.
 
 ### Seven kinds
 
-| `kind` | What it is |
-| --- | --- |
-| `overview` | What a part is and what's in it. Its first paragraph, a sentence or two, says what the part is to someone who only met its name: its page shows that in a box, and lists show the first sentence. Keep the rest thin: name the pieces and link to them, since detail here goes stale first |
-| `how it works` | How one piece works, checked against the code |
-| `decision` | Why it's this way, and what it was chosen over |
-| `finding` | What we learned, and how we know |
-| `project` | Work that takes several items and then ends: what it's for, and what's true once it's done. Its items name it, and its page counts them and lists what came of them, so nothing in it has to be kept up |
-| `item` | Anything open, from a typo to a feature |
-| `change` | What happened: one for each piece of work that landed, with why, and what to watch for if something breaks later. It's never rewritten |
+| Kind | Folder | What it is |
+| --- | --- | --- |
+| overview | `parts/` | What a part is and what's in it. Its first paragraph, a sentence or two, says what the part is to someone who only met its name: its page shows that in a box, and lists show the first sentence. Keep the rest thin: name the pieces and link to them, since detail here goes stale first |
+| how it works | `notes/how-it-works/` | How one piece works, checked against the code |
+| decision | `notes/decisions/` | Why it's this way, and what it was chosen over |
+| finding | `notes/findings/` | What we learned, and how we know |
+| project | `notes/projects/` | Work that takes several items and then ends: what it's for, and what's true once it's done. Its items name it, and its page counts them and lists what came of them, so nothing in it has to be kept up |
+| item | `notes/items/` | Anything open, from a typo to a feature |
+| change | `notes/changes/` | What happened: one for each piece of work that landed, with why, and what to watch for if something breaks later. It's never rewritten |
 
 ### Where they go
 
-A note goes in `notes/`, in no folder, so no link to it ever breaks.
-Link to it as `[words](its-file.md)`.
+A note goes in its kind's folder, which is what says its kind, since a note almost never becomes another one.
+Its file's name is its name wherever another note's header refers to it, so no two notes share one.
+Link to it by its path, as `[words](../findings/its-file.md)`, or `[words](its-file.md)` in the same folder.
 
 A part goes in `parts/`, and its path is its name: `parts/sync/engine.md` is the part `sync/engine`, inside `sync`.
 A part exists because that file does, so when a note is about something new, add its overview first.
@@ -83,7 +84,6 @@ Keep parts narrow, and split one whose notes have become a pile.
 ```yaml
 ---
 title: Why does settling take 30 seconds?
-kind: decision
 about: [sync/catch-up, sim/loading]
 date: 2026-10-23
 rests_on: [how-long-does-an-aircraft-restore-its-switches]
@@ -93,7 +93,6 @@ rests_on: [how-long-does-an-aircraft-restore-its-switches]
 | Field | On | Says |
 | --- | --- | --- |
 | `title` | all but overviews | The question, or the short name of an item, a project, or a change. Put it in double quotes if it has `: ` in it or starts with a backtick |
-| `kind` | all | One of the seven |
 | `about` | all but overviews | The narrowest parts it's about |
 | `date` | all | The day the answer last changed, or for an item or a project, its status |
 | `code` | any | The files or folders of Dual Input's code it explains, from that repository's root. An agent that opens one of them is shown this note's question and answer |

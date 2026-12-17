@@ -1,5 +1,4 @@
 ---
-kind: overview
 name: Profile extension
 also: [VS Code extension, Dual Input Profiles]
 date: 2026-12-17

@@ -1,5 +1,4 @@
 ---
-kind: overview
 name: Shadow values
 also: [counting entry, counted entry, shadow]
 date: 2026-12-17
@@ -11,18 +10,18 @@ Most controls don't need one, because their value can be read. A shadow value is
 
 ## How it works
 
-- [How does a shadow value work?](../../../notes/how-does-a-shadow-value-work.md) Start here. It covers what can be counted, where the count starts, and what can go wrong.
-- [What does a pilot see of sync?](../../../notes/what-does-a-pilot-see-of-sync.md) Before a flight, each pilot sets these controls by hand to the value the count starts from.
-- [What comes back after something goes down?](../../../notes/what-comes-back-after-something-goes-down.md) The count is lost if Dual Input crashes, and is copied from the pilot flying.
+- [How does a shadow value work?](../../../notes/how-it-works/how-does-a-shadow-value-work.md) Start here. It covers what can be counted, where the count starts, and what can go wrong.
+- [What does a pilot see of sync?](../../../notes/how-it-works/what-does-a-pilot-see-of-sync.md) Before a flight, each pilot sets these controls by hand to the value the count starts from.
+- [What comes back after something goes down?](../../../notes/how-it-works/what-comes-back-after-something-goes-down.md) The count is lost if Dual Input crashes, and is copied from the pilot flying.
 
 ## Where it might be needed
 
-- [How does the Fenix read its knobs?](../../../notes/how-does-the-fenix-read-its-knobs.md) Its knobs move counters that mean nothing by themselves.
+- [How does the Fenix read its knobs?](../../../notes/findings/how-does-the-fenix-read-its-knobs.md) Its knobs move counters that mean nothing by themselves.
 
 ## Related
 
-- [Why do changes cross as values?](../../../notes/why-do-changes-cross-as-values.md) The reason a count is kept, rather than repeating each turn.
-- [Events](../../../parts/sync/engine/events.md): controls with no value to read or count, only a moment when something happens.
-- [What does a profile entry tell the sync engine?](../../../notes/what-does-a-profile-entry-tell-the-sync-engine.md) Where a count is set up.
+- [Why do changes cross as values?](../../../notes/decisions/why-do-changes-cross-as-values.md) The reason a count is kept, rather than repeating each turn.
+- [Events](events.md): controls with no value to read or count, only a moment when something happens.
+- [What does a profile entry tell the sync engine?](../../../notes/how-it-works/what-does-a-profile-entry-tell-the-sync-engine.md) Where a count is set up.
 
-Shadow values are part of the [sync engine](../../../parts/sync/engine.md), which decides what each PC sends and writes. Its code often says just "shadow", and calls a profile entry that has one a counting or counted entry.
+Shadow values are part of the [sync engine](../engine.md), which decides what each PC sends and writes. Its code often says just "shadow", and calls a profile entry that has one a counting or counted entry.

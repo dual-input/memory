@@ -1,5 +1,4 @@
 ---
-kind: overview
 name: Baron 58P
 also: [58P, Baron, bksq-aircraft-baronpro]
 date: 2026-12-17
@@ -13,17 +12,17 @@ The add-on's package, `bksq-aircraft-baronpro`, holds several versions of the Ba
 
 ## Its autopilot
 
-It's a KFC 150, which is the [sim's own autopilot](../../parts/sim/autopilot.md) behind the aircraft's panel.
+It's a KFC 150, which is the [sim's own autopilot](../sim/autopilot.md) behind the aircraft's panel.
 
-- [What happens to the 58P's autopilot while it follows?](../../notes/what-happens-to-the-58ps-autopilot-while-it-follows.md) It pushes against an aircraft it can't move, and rolls it when control passes.
-- [What made the 58P drift after a handover?](../../notes/what-made-the-58p-drift-after-a-handover.md) A heading bug that Dual Input had jammed, since fixed.
-- [What does the 58P's heading bug round to?](../../notes/what-does-the-58ps-heading-bug-round-to.md)
-- [When does a write wait?](../../notes/when-does-a-write-wait.md) Its altitude hold and vertical speed mode are the example.
-- [How soon does the sim show an autopilot event's effect?](../../notes/how-soon-does-the-sim-show-an-autopilot-events-effect.md)
+- [What happens to the 58P's autopilot while it follows?](../../notes/findings/what-happens-to-the-58ps-autopilot-while-it-follows.md) It pushes against an aircraft it can't move, and rolls it when control passes.
+- [What made the 58P drift after a handover?](../../notes/findings/what-made-the-58p-drift-after-a-handover.md) A heading bug that Dual Input had jammed, since fixed.
+- [What does the 58P's heading bug round to?](../../notes/findings/what-does-the-58ps-heading-bug-round-to.md)
+- [When does a write wait?](../../notes/how-it-works/when-does-a-write-wait.md) Its altitude hold and vertical speed mode are the example.
+- [How soon does the sim show an autopilot event's effect?](../../notes/findings/how-soon-does-the-sim-show-an-autopilot-events-effect.md)
 
 ## Its controls and profile
 
-- [Why does fsVarsBVarCall jam an input event?](../../notes/why-does-fsvarsbvarcall-jam-an-input-event.md) Found on four of the 58P's controls.
-- [How long does loading a profile take?](../../notes/how-long-does-loading-a-profile-take.md) The 58P's takes about a millisecond.
+- [Why does fsVarsBVarCall jam an input event?](../../notes/findings/why-does-fsvarsbvarcall-jam-an-input-event.md) Found on four of the 58P's controls.
+- [How long does loading a profile take?](../../notes/findings/how-long-does-loading-a-profile-take.md) The 58P's takes about a millisecond.
 
-The tests use a copy of the profile, `tools/test-profiles/aircraft/bksq-baronpro.yaml`. [About aircraft](../../parts/aircraft.md) lists the other aircraft.
+The tests use a copy of the profile, `tools/test-profiles/aircraft/bksq-baronpro.yaml`. [About aircraft](../aircraft.md) lists the other aircraft.

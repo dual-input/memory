@@ -1,5 +1,4 @@
 ---
-kind: overview
 name: Figures
 also: [avatars]
 date: 2026-12-17

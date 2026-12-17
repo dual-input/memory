@@ -1,5 +1,4 @@
 ---
-kind: overview
 name: Loading
 also: [RTC_END, Ready to fly]
 date: 2026-12-17
@@ -13,17 +12,17 @@ Restarting a flight from the pause menu loads the aircraft again, and the wait s
 
 ## After Ready to fly
 
-- [How long does an aircraft restore its switches?](../../notes/how-long-does-an-aircraft-restore-its-switches.md) Up to about 12 seconds on the six aircraft measured.
-- [When does an aircraft count as settled?](../../notes/when-does-an-aircraft-count-as-settled.md) 30 seconds after Ready to fly.
-- [Why does settling take 30 seconds?](../../notes/why-does-settling-take-30-seconds.md)
+- [How long does an aircraft restore its switches?](../../notes/findings/how-long-does-an-aircraft-restore-its-switches.md) Up to about 12 seconds on the six aircraft measured.
+- [When does an aircraft count as settled?](../../notes/how-it-works/when-does-an-aircraft-count-as-settled.md) 30 seconds after Ready to fly.
+- [Why does settling take 30 seconds?](../../notes/decisions/why-does-settling-take-30-seconds.md)
 
 ## When it goes wrong
 
-- [What does a load with no aircraft look like?](../../notes/what-does-a-load-with-no-aircraft-look-like.md) Sometimes the sim starts the flight without one, and the pilot has to load again.
+- [What does a load with no aircraft look like?](../../notes/findings/what-does-a-load-with-no-aircraft-look-like.md) Sometimes the sim starts the flight without one, and the pilot has to load again.
 
 ## Related
 
-- [How long does loading a profile take?](../../notes/how-long-does-loading-a-profile-take.md) A different kind of loading: Dual Input reading its own file about the aircraft.
-- [How does a catch-up run?](../../notes/how-does-a-catch-up-run.md) What a pilot who joins late gets once they've loaded.
+- [How long does loading a profile take?](../../notes/findings/how-long-does-loading-a-profile-take.md) A different kind of loading: Dual Input reading its own file about the aircraft.
+- [How does a catch-up run?](../../notes/how-it-works/how-does-a-catch-up-run.md) What a pilot who joins late gets once they've loaded.
 
-Dual Input follows a load through events from [SimConnect](../../parts/sim/simconnect.md), the sim's interface for outside programs. `FlightLoaded` comes at Fly, and `RTC_END` at Ready to fly. The second is a flow event, which the sim's SDK calls `SIMCONNECT_FLOW_EVENT_RTC_END`. The code is in `src/engines/sim-awareness/src/lib.rs`. The other notes on how the sim behaves are under [the sim](../../parts/sim.md).
+Dual Input follows a load through events from [SimConnect](simconnect.md), the sim's interface for outside programs. `FlightLoaded` comes at Fly, and `RTC_END` at Ready to fly. The second is a flow event, which the sim's SDK calls `SIMCONNECT_FLOW_EVENT_RTC_END`. The code is in `src/engines/sim-awareness/src/lib.rs`. The other notes on how the sim behaves are under [the sim](../sim.md).

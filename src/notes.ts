@@ -1,13 +1,16 @@
 // Reads every note and part, with its header, its sections, and the links between them.
 //
-// A note is a Markdown file in notes/, named for the question it answers. A part is a Markdown
-// file in parts/, whose path is the part's name, so parts/sync/engine.md is the part `sync/engine`.
+// A note is a Markdown file named for the question it answers, in its kind's folder in notes/. A part
+// is a Markdown file in parts/, whose path is the part's name, so parts/sync/engine.md is the part
+// `sync/engine`.
 
 //
 // It touches no disk, since the browser's page runs it as it is. load.ts reads the files.
 
 export const KINDS = ["overview", "how it works", "decision", "finding", "project", "item", "change"] as const
 export type Kind = (typeof KINDS)[number]
+/** The folder in notes/ each kind of note is in. An overview is in parts/. */
+export const FOLDERS: Record<string, Kind> = { "how-it-works": "how it works", decisions: "decision", findings: "finding", projects: "project", items: "item", changes: "change" }
 
 export const STATUSES = ["new", "later", "next", "now", "done", "dropped"] as const
 export const TYPES = ["feature", "bug", "upkeep", "question", "test"] as const
@@ -48,7 +51,10 @@ export class Memory {
 
   constructor(all: Note[]) {
     for (const note of all) {
-      ;(note.isPart ? this.parts : this.notes).set(note.name, note)
+      const named = note.isPart ? this.parts : this.notes
+      const twin = named.get(note.name)
+      if (twin) note.problems.push(`its file is named as ${twin.file} is, and a note's name is how others refer to it`)
+      named.set(note.name, note)
       this.byFile.set(note.file, note)
     }
   }
@@ -160,7 +166,7 @@ export function parse(file: string, source: string): Note {
   const problems: string[] = []
   const lines = source.replace(/^﻿/, "").replaceAll("\r\n", "\n").split("\n")
   const isPart = file.startsWith("parts/")
-  const name = file.replace(/^(parts|notes)\//, "").replace(/\.md$/, "")
+  const name = isPart ? file.replace(/^parts\//, "").replace(/\.md$/, "") : file.replace(/^.*\//, "").replace(/\.md$/, "")
 
   let end = -1
   if (lines[0] === "---") end = lines.indexOf("---", 1)
@@ -177,7 +183,7 @@ export function parse(file: string, source: string): Note {
     file,
     isPart,
     title: isPart ? opening(body) : text(header["title"]),
-    kind: text(header["kind"]),
+    kind: isPart ? "overview" : (FOLDERS[/^notes\/([^/]+)\/[^/]+$/.exec(file)?.[1] ?? ""] ?? ""),
     about: isPart ? [name] : list(header["about"]),
     date: text(header["date"]),
     code: list(header["code"]),

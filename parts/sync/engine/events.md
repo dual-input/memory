@@ -1,5 +1,4 @@
 ---
-kind: overview
 name: Event entries
 also: [token, ignore, double-fire, pulse]
 date: 2026-12-17
@@ -24,7 +23,7 @@ ap_master:
   write: K('AP_MASTER')   # what to do in the other cockpit
 ```
 
-[How does an event entry sync?](../../../notes/how-does-an-event-entry-sync.md) follows a press from one cockpit to the other.
+[How does an event entry sync?](../../../notes/how-it-works/how-does-an-event-entry-sync.md) follows a press from one cockpit to the other.
 
 ## Why a press could apply twice
 
@@ -34,12 +33,12 @@ Four things could turn one press into two, and each has its own guard:
 | What could go wrong | What stops it |
 | --- | --- |
 | The same message reaches a PC twice, as it can when a lost connection comes back. | Each sender numbers its messages, and the receiver drops a number it has already applied. |
-| The sim reports one press twice. | The sync engine, the part of Dual Input that decides what to send and write, [drops the second report](../../../notes/how-is-an-input-event-reported-twice-filtered.md). It only does this for input events, the kind [we measured being reported twice](../../../notes/does-the-sim-report-an-input-event-twice.md). |
-| Dual Input repeats a press, the sim reports it, and it goes back to the first pilot as a new press. | Each repeated press leaves a [token](../../../notes/how-does-an-event-entry-sync.md#the-token), which uses up that report. |
-| One press sets off a second event that the profile also syncs. | The entry lists the second event under [`ignore`](../../../notes/how-does-ignore-work.md). |
+| The sim reports one press twice. | The sync engine, the part of Dual Input that decides what to send and write, [drops the second report](../../../notes/how-it-works/how-is-an-input-event-reported-twice-filtered.md). It only does this for input events, the kind [we measured being reported twice](../../../notes/findings/does-the-sim-report-an-input-event-twice.md). |
+| Dual Input repeats a press, the sim reports it, and it goes back to the first pilot as a new press. | Each repeated press leaves a [token](../../../notes/how-it-works/how-does-an-event-entry-sync.md#the-token), which uses up that report. |
+| One press sets off a second event that the profile also syncs. | The entry lists the second event under [`ignore`](../../../notes/how-it-works/how-does-ignore-work.md). |
 
 The sync engine checks a report in the table's order: second report, then token, then `ignore`.
-Whatever is left counts as the pilot's own press and is sent, apart from [a few cases](../../../notes/how-does-an-event-entry-sync.md#when-a-firing-goes-nowhere), such as a press during preflight.
+Whatever is left counts as the pilot's own press and is sent, apart from [a few cases](../../../notes/how-it-works/how-does-an-event-entry-sync.md#when-a-firing-goes-nowhere), such as a press during preflight.
 
 ## What event entries can't do
 

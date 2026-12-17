@@ -1,5 +1,4 @@
 ---
-kind: overview
 name: Flight model
 also: [flight-model sync, aircraft movement, freeze, Lead, Follow]
 date: 2026-12-17
@@ -14,4 +13,4 @@ It needs no profile, the file that tells Dual Input which switches to sync in an
 
 Two routines in Dual Input's module inside the sim do the work each frame: `Lead` reads the aircraft, and `Follow` places it. They're in `src/features/flight-model/routines`, and what decides which one runs is in `src/features/flight-model/core`.
 
-The memory so far holds only what happens to a crew member on foot, and [what an engaged autopilot does at a handover](../notes/what-happens-to-the-58ps-autopilot-while-it-follows.md), when control passes. Everything else about the flight model, such as how it bridges a gap in the connection and how the roles swap, is still in the project's old record, in `record/areas/flight-model`.
+The memory so far holds only what happens to a crew member on foot, and [what an engaged autopilot does at a handover](../notes/findings/what-happens-to-the-58ps-autopilot-while-it-follows.md), when control passes. Everything else about the flight model, such as how it bridges a gap in the connection and how the roles swap, is still in the project's old record, in `record/areas/flight-model`.

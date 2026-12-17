@@ -1,5 +1,4 @@
 ---
-kind: overview
 name: Calculator code
 also: [RPN, execute_calculator_code]
 date: 2026-12-17
@@ -17,9 +16,9 @@ Values come first and the action comes last. This line puts the Cessna 172's pit
 
 The letter before the colon says what kind of name follows. Dual Input sends three kinds this way:
 
-- `K:` is a [key event](../../parts/sim/key-events.md), one of the sim's built-in commands.
-- `B:` is an [input event](../../parts/sim/input-events.md), the aircraft's own name for one of its controls.
-- `H:` is an [HTML event](../../parts/sim/html-events.md), a message to the cockpit's panels.
+- `K:` is a [key event](key-events.md), one of the sim's built-in commands.
+- `B:` is an [input event](input-events.md), the aircraft's own name for one of its controls.
+- `H:` is an [HTML event](html-events.md), a message to the cockpit's panels.
 
 Only code inside the sim can run calculator code, so Dual Input's WASM module, a small program the sim loads, does it. People who write profiles, the files that list an aircraft's controls, never write calculator code. They write `K('COVER_SET', 2, value)`, and the module builds the line.
 
@@ -29,8 +28,8 @@ The sim's SDK (1.7.3) marks the function that runs it, `execute_calculator_code`
 
 ## Notes about it
 
-- [Why do events and presets go as calculator code?](../../notes/why-do-events-and-presets-go-as-calculator-code.md) It's the one way we've seen work for all three kinds.
-- [How does a WASM module fire an H: event?](../../notes/how-does-a-wasm-module-fire-an-h-event.md) Calculator code worked where the SDK's own function didn't.
-- [Which key events does an aircraft ignore through SimConnect?](../../notes/which-key-events-does-an-aircraft-ignore-through-simconnect.md) The Cessna's covers moved only for calculator code.
-- [Why does fsVarsBVarCall jam an input event?](../../notes/why-does-fsvarsbvarcall-jam-an-input-event.md) It's the function calculator code replaced.
-- [How does state sync reach the sim?](../../notes/how-does-state-sync-reach-the-sim.md) It shows what goes as calculator code and what doesn't.
+- [Why do events and presets go as calculator code?](../../notes/decisions/why-do-events-and-presets-go-as-calculator-code.md) It's the one way we've seen work for all three kinds.
+- [How does a WASM module fire an H: event?](../../notes/findings/how-does-a-wasm-module-fire-an-h-event.md) Calculator code worked where the SDK's own function didn't.
+- [Which key events does an aircraft ignore through SimConnect?](../../notes/findings/which-key-events-does-an-aircraft-ignore-through-simconnect.md) The Cessna's covers moved only for calculator code.
+- [Why does fsVarsBVarCall jam an input event?](../../notes/findings/why-does-fsvarsbvarcall-jam-an-input-event.md) It's the function calculator code replaced.
+- [How does state sync reach the sim?](../../notes/how-it-works/how-does-state-sync-reach-the-sim.md) It shows what goes as calculator code and what doesn't.

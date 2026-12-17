@@ -6,7 +6,7 @@ import os from "node:os"
 
 import { codeExists, checkouts } from "./code.ts"
 import { ROOT } from "./load.ts"
-import { EVIDENCE, answer, from, isDropped, isOpen, isQuestion, isWork, KINDS, list, type Memory, type Note, outsideCode, parentOf, parse, plain, slug, STATUSES, text, TYPES, WAITS } from "./notes.ts"
+import { EVIDENCE, answer, from, isDropped, isOpen, isQuestion, isWork, FOLDERS, list, type Memory, type Note, outsideCode, parentOf, parse, plain, slug, STATUSES, text, TYPES, WAITS } from "./notes.ts"
 
 /** The fields each kind takes beside the ones every note has, and whether it has to have them. */
 const FIELDS: Record<string, Record<string, "needed" | "optional">> = {
@@ -46,7 +46,7 @@ export function check(memory: Memory, { only, base = "HEAD" }: { only?: Set<stri
     if (old !== undefined) checkAgainst(parse(note.file, old), note, tell)
   }
   for (const file of before.keys()) {
-    if (!memory.at(file)) say(file, "it's gone, and no note is deleted: one whose answer no longer holds gets a new answer, or `dropped:` with the date")
+    if (!memory.at(file) && !memory.notes.has(file.replace(/^.*\//, "").replace(/\.md$/, ""))) say(file, "it's gone, and no note is deleted: one whose answer no longer holds gets a new answer, or `dropped:` with the date")
   }
   return found
 }
@@ -54,14 +54,12 @@ export function check(memory: Memory, { only, base = "HEAD" }: { only?: Set<stri
 function checkHeader(note: Note, memory: Memory, tell: (message: string) => void, noCode: boolean): void {
   if (!note.title) tell(note.isPart ? "its text doesn't start with what the part is" : "it has no `title`")
   if (!note.isPart && note.title.endsWith(".")) tell("its title ends in a period, which no title does")
-  if (!(KINDS as readonly string[]).includes(note.kind)) return tell(`its \`kind\` is \`${note.kind}\`, not one of ${KINDS.join(", ")}`)
-  if (note.isPart !== (note.kind === "overview")) tell(note.isPart ? "a file in parts/ is an overview" : "an overview goes in parts/, where its path is its part's name")
-  if (!note.isPart && note.name.includes("/")) tell("a note sits right in notes/, in no folder, so its links never break")
+  if (!note.kind) return tell(`it isn't in its kind's folder: ${Object.keys(FOLDERS).map((folder) => `notes/${folder}/`).join(", ")}`)
   if (!/^[a-z0-9-]+(\/[a-z0-9-]+)*$/.test(note.name)) tell("its file name is lowercase words joined by dashes")
 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(note.date) || Number.isNaN(Date.parse(note.date))) tell("its `date` isn't a day, as `2026-12-17`")
   const fields = FIELDS[note.kind] ?? {}
-  const every = note.isPart ? ["kind", "date"] : ["title", "kind", "about", "date"]
+  const every = note.isPart ? ["date"] : ["title", "about", "date"]
   for (const field of Object.keys(note.header)) {
     if (!every.includes(field) && !(field in fields)) tell(`\`${field}\` is no field of ${a(note.kind)}`)
   }
@@ -96,7 +94,7 @@ function checkHeader(note: Note, memory: Memory, tell: (message: string) => void
     for (const name of list(note.header[field])) {
       if (field === "needs" && name in WAITS) continue
       const to = memory.notes.get(name)
-      if (!to) tell(`\`${field}\` names \`${name}\`, and notes/${name}.md doesn't exist`)
+      if (!to) tell(`\`${field}\` names \`${name}\`, and no note has that name`)
       else if (!kinds.includes(to.kind)) tell(`\`${field}\` names \`${name}\`, which is ${a(to.kind)}, not ${kinds.map(a).join(" or ")}`)
     }
   }
@@ -147,8 +145,9 @@ function checkText(note: Note, memory: Memory, tell: (message: string) => void):
 
 function checkAgainst(old: Note, note: Note, tell: (message: string) => void): void {
   if (old.kind === "change") {
-    // Its name can be made clearer, as long as its text keeps everything it said.
-    if (!note.body.includes(old.body) || (old.title !== note.title && !note.body.includes(old.title))) tell("a change is never rewritten: what came later goes in a note of its own, and a name that's made shorter leaves its old one in the text")
+    // Its name can be made clearer, as long as its text keeps everything it said, and a file it links to can move.
+    const said = (body: string) => body.replace(/\]\([^)]*\)/g, "]")
+    if (!said(note.body).includes(said(old.body)) || (old.title !== note.title && !note.body.includes(old.title))) tell("a change is never rewritten: what came later goes in a note of its own, and a name that's made shorter leaves its old one in the text")
     return
   }
   if (isQuestion(note) && old.date !== note.date && note.history.length <= old.history.length) {
