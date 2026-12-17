@@ -180,17 +180,17 @@ function Release({ version, date, at }: { version: string; date: string; at: num
 
 function Change({ memory, note, picked, onPick, onFocus }: { memory: Memory; note: Note; picked: boolean; onPick: () => void; onFocus: () => void }) {
   return (
-    <li onClick={opens(onPick)} className={`group/change relative cursor-pointer px-4 pb-3 pt-2.5 first:rounded-t-[9.4px] last:rounded-b-[9.4px] [&+&]:border-t [&+&]:border-hairline ${picked ? "z-10" : "hover:bg-hover"}`}>
-      {/* The sidebar's mark, over the card's own edge. It doesn't slide as the sidebar's does, since it's as big as a card. */}
-      {picked && <span aria-hidden className="absolute -inset-px bg-picked group-first/change:rounded-t-4xl group-last/change:rounded-b-4xl" />}
+    <li onClick={opens(onPick)} className={`group/change relative cursor-pointer px-4 pb-3 pt-2.5 first:rounded-t-[9.4px] last:rounded-b-[9.4px] [&+&]:border-t [&+&]:border-hairline ${picked ? "" : "hover:bg-hover"}`}>
+      {/* The sidebar's mark, inside the card's edges, with its corners in step with the card's. It doesn't slide as the sidebar's does, since it's as big as a card. */}
+      {picked && <span aria-hidden className="absolute inset-1 rounded-[6.4px] bg-primary/10" />}
       <JustWritten note={note} className="" />
       <span className="relative flex items-baseline gap-3">
         <button type="button" data-item={note.name} aria-current={picked ? "true" : undefined} onFocus={onFocus} className={`min-w-0 flex-1 text-pretty text-left text-[14px] font-medium leading-[1.45] focus-visible:outline-none ${picked ? "text-primary" : "focus-visible:underline"}`}>
           <Title>{note.title}</Title>
         </button>
-        <span className="max-w-[45%] shrink-0 truncate text-xs text-faint max-sm:hidden">{note.about.map((name) => text(memory.parts.get(name)?.header["name"]) || name).join(" · ")}</span>
+        <span className={`max-w-[45%] shrink-0 truncate text-xs max-sm:hidden ${picked ? "text-[color-mix(in_oklab,var(--faint)_65%,var(--primary))]" : "text-faint"}`}>{note.about.map((name) => text(memory.parts.get(name)?.header["name"]) || name).join(" · ")}</span>
       </span>
-      <span className="relative mt-0.5 line-clamp-2 text-pretty text-[13px] leading-[1.5] text-muted">{plain(note.body.split(/\n\s*\n/)[0] ?? "")}</span>
+      <span className={`relative mt-0.5 line-clamp-2 text-pretty text-[13px] leading-[1.5] ${picked ? "text-[color-mix(in_oklab,var(--muted)_65%,var(--primary))]" : "text-muted"}`}>{plain(note.body.split(/\n\s*\n/)[0] ?? "")}</span>
     </li>
   )
 }
