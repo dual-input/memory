@@ -2,7 +2,8 @@
 
 import { ExternalLink, FileCode, Folder, GitCommitHorizontal } from "lucide-react"
 import { Marked, type Token, type Tokens } from "marked"
-import { type MouseEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react"
+import { type MouseEvent, type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import { createPortal } from "react-dom"
 
 import { isOutside, progress, resting, waiting } from "../../../src/find.ts"
 import { answer, from, isDropped, isMinor, isWork, list, type Memory, type Note, slug, text } from "../../../src/notes.ts"
@@ -309,7 +310,9 @@ export function Prose({ memory, note, source, open, className }: { memory: Memor
           if (href.startsWith("#")) return `<a href="${escaped(href)}">${words}</a>`
           if (/^https?:/.test(href)) return `<a href="${escaped(href)}" target="_blank" rel="noreferrer">${words}</a>`
           const to = /^[a-z]+:/i.test(href) ? undefined : memory.at(from(note.file, href))
-          return to ? `<a href="/${to.isPart ? `part/${to.name}` : `?note=${to.name}`}" data-file="${to.file}" data-heading="${escaped(href.split("#")[1] ?? "")}">${words}</a>` : `<a class="missing">${words}</a>`
+          // An item or a project shows its status after its link. Its icon goes in once the text shows.
+          const status = to && isWork(to) ? `&#8288;<span class="status" data-status-of="${to.file}"></span>` : ""
+          return to ? `<a href="/${to.isPart ? `part/${to.name}` : `?note=${to.name}`}" data-file="${to.file}" data-heading="${escaped(href.split("#")[1] ?? "")}">${words}</a>${status}` : `<a class="missing">${words}</a>`
         },
       },
     })
@@ -318,6 +321,8 @@ export function Prose({ memory, note, source, open, className }: { memory: Memor
 
   const shown = useRef<HTMLDivElement>(null)
   const heading = (id: string) => shown.current?.querySelector(`#${CSS.escape(id)}`)
+  const [statuses, setStatuses] = useState<HTMLElement[]>([])
+  useLayoutEffect(() => setStatuses([...(shown.current?.querySelectorAll<HTMLElement>("[data-status-of]") ?? [])]), [html])
   // The note a link opened shows from its top first, so its heading waits a frame.
   useEffect(() => {
     const to = wanted && heading(wanted)
@@ -357,6 +362,10 @@ export function Prose({ memory, note, source, open, className }: { memory: Memor
         dangerouslySetInnerHTML={{ __html: html }}
       />
       {near && <Near {...near} />}
+      {statuses.map((spot, i) => {
+        const to = memory.at(spot.dataset["statusOf"] ?? "")
+        return to && createPortal(<KindIcon note={to} className="!size-[1.05em]" />, spot, `${i}`)
+      })}
     </>
   )
 }

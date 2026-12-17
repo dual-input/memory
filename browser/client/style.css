@@ -108,6 +108,8 @@ code {
 .prose :is(h2, h3, h4) code { background: none; border: 0; padding: 0; }
 .prose :is(h2, h3, h4) code span { color: inherit !important; font-weight: inherit !important; }
 .prose a.missing { color: var(--trouble); text-decoration-style: wavy; }
+/* An item's or a project's status, after its link, which it never wraps away from. */
+.prose .status { display: inline-flex; margin-left: 0.35em; vertical-align: -0.14em; }
 .prose :not(pre) > code { background: var(--hover); border: 1px solid var(--border); border-radius: 5.6px; padding: 0.08em 0.32em; color: var(--foreground); overflow-wrap: anywhere; }
 .prose pre { background: var(--panel); border: 1px solid var(--border); border-radius: 10.4px; padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.6; color: var(--body); }
 .prose pre code { font-size: inherit; letter-spacing: 0; }
