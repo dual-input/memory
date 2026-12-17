@@ -1,11 +1,11 @@
 // What each kind of note looks like: one icon each, and for an item, the circle of its status.
 
 import {
-  BookOpen, Bug, Circle, CircleCheck, CircleDashed, CircleDot, CirclePlay, CircleX, ClipboardCheck, FlaskConical, GitCommitHorizontal, type LucideIcon, MessageCircleQuestionMark, Microscope, Puzzle, Signpost, SquarePlus,
+  BookOpen, Bug, Circle, CircleCheck, CircleDashed, CircleDot, CirclePlay, CircleX, FlaskConical, GitCommitHorizontal, type LucideIcon, MessageCircleQuestionMark, Microscope, Plane, Puzzle, Signpost, SquarePlus,
   Target, Workflow, Wrench,
 } from "lucide-react"
 
-import { isWork, type Memory, type Note, text } from "../../src/notes.ts"
+import { isWork, type Memory, type Note, text } from "../../../src/notes.ts"
 
 export const ORDER = ["how it works", "decision", "finding", "project", "item", "change"] as const
 
@@ -35,13 +35,13 @@ export const TYPE: Record<string, Look> = {
   bug: { icon: Bug, color: "text-trouble", name: "Bug", says: "Something that goes wrong" },
   feature: { icon: SquarePlus, color: "text-primary", name: "Feature", says: "Something new" },
   question: { icon: MessageCircleQuestionMark, color: "text-faint", name: "Question", says: "Something to decide or find out" },
-  check: { icon: ClipboardCheck, color: "text-faint", name: "Check", says: "Something we believe and haven't tested" },
+  test: { icon: FlaskConical, color: "text-faint", name: "Test", says: "Something we believe and haven't tested" },
   upkeep: { icon: Wrench, color: "text-faint", name: "Upkeep", says: "Work nobody outside would notice" },
 }
 
 export const WAIT: Record<string, Look> = {
   nothing: { icon: CirclePlay, color: "text-faint", name: "Can start", says: "Waits for nothing" },
-  testing: { icon: FlaskConical, color: "text-faint", name: "Needs testing", says: "Waits for someone to test it, in the sim or with a second pilot" },
+  sim: { icon: Plane, color: "text-faint", name: "Needs the sim", says: "Waits for someone to try it in the sim, alone or with a second pilot" },
   item: { icon: Puzzle, color: "text-faint", name: "Needs another item", says: "Waits for another item to be done first" },
 }
 
@@ -96,10 +96,10 @@ export function tops(memory: Memory, outside: boolean): Note[] {
 
 const THIS_YEAR = new Date().getFullYear()
 
-export function day(date: string): string {
-  const at = new Date(`${date}T00:00`)
-  return at.toLocaleDateString("en-US", { day: "numeric", month: "short", ...(at.getFullYear() === THIS_YEAR ? {} : { year: "numeric" }) })
-}
+export const monthAndDay = (date: string) => new Date(`${date}T00:00`).toLocaleDateString("en-US", { day: "numeric", month: "short" })
+
+/** A date, with its year unless it's this one. */
+export const day = (date: string) => (date.startsWith(String(THIS_YEAR)) ? monthAndDay(date) : `${monthAndDay(date)}, ${date.slice(0, 4)}`)
 
 export function Key({ children }: { children: string }) {
   return <kbd className="rounded-xl border border-border px-1.5 font-sans text-[11px] leading-[18px] text-faint">{children}</kbd>

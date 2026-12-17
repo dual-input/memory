@@ -1,7 +1,7 @@
 // Serves the browser: the page through Vite, the notes as they are on disk, and word to every open
 // page when one changes, so a note shows as an agent writes it.
 //
-// The page's own files are in page/, where no address can name one. Vite answers an address with the
+// The page's own files are in client/, where no address can name one. Vite answers an address with the
 // file of that name, so /items would give items.tsx to a browser that doesn't say it wants a page,
 // and browsers only say so over https or on localhost.
 
@@ -13,14 +13,20 @@ import react from "@vitejs/plugin-react"
 import { createServer, type Plugin } from "vite"
 
 import { ROOT, sources } from "../src/load.ts"
+import { parse } from "../src/notes.ts"
+import { releases } from "../src/releases.ts"
+import { colored } from "./colors.ts"
 
 function notes(): Plugin {
   return {
     name: "notes",
     configureServer(server) {
-      server.middlewares.use("/api/notes", (_request, response) => {
+      // Reading Dual Input's grammar takes a few seconds, so the first page needn't wait for it.
+      void colored([])
+      server.middlewares.use("/api/notes", async (_request, response) => {
         response.setHeader("content-type", "application/json; charset=utf-8")
-        response.end(JSON.stringify(sources()))
+        const files = sources()
+        response.end(JSON.stringify({ files, colors: await colored(files), releases: releases(files.map(({ file, source }) => parse(file, source))) }))
       })
       const folders = ["notes", "parts"].map((folder) => path.join(ROOT, folder))
       server.watcher.add(folders)

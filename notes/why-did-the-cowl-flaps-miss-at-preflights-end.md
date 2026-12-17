@@ -6,7 +6,7 @@ date: 2026-11-16
 type: question
 status: new
 minor: true
-needs: [testing]
+needs: [sim]
 ---
 
 In the first flight with friends, on 2026-11-11, one pilot's cowl flaps didn't open when Dual Input set them to match the other pilot's. Cowl flaps are the small doors that let cooling air through an engine's housing, and the [Baron 58P](../parts/aircraft/baron-58p.md) has a control for each engine's.

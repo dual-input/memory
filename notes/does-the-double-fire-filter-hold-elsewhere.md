@@ -3,9 +3,9 @@ title: Does the double-fire filter hold in other aircraft?
 kind: item
 about: [sync/engine/events, sim/input-events]
 date: 2026-11-09
-type: check
+type: test
 status: new
-needs: [testing]
+needs: [sim]
 code: [src/engines/sync-engine/src/events.rs]
 ---
 

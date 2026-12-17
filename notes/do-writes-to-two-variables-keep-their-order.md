@@ -3,10 +3,10 @@ title: Do writes to two variables keep their order?
 kind: item
 about: [sim/simconnect, sync/engine/writes]
 date: 2026-11-10
-type: check
+type: test
 status: new
 minor: true
-needs: [testing]
+needs: [sim]
 ---
 
 Dual Input sends its writes to the sim in order, but we haven't tested whether an aircraft sees them in that order in two cases:

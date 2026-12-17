@@ -3,13 +3,13 @@
 import { ArrowLeft } from "lucide-react"
 import { useMemo } from "react"
 
-import { byStatus, resting } from "../../src/find.ts"
-import { isOpen, isQuestion, isWork, list, type Memory, newest, type Note, parentOf, split, text } from "../../src/notes.ts"
-import type { Place } from "./app.tsx"
-import { ICON, isOutside, MANY, ORDER, OURS, OUTSIDE, Title } from "./kinds.tsx"
-import { Area, Columns, Switch } from "./kit.tsx"
-import { CodeFiles, History, Prose, Related, Section } from "./note.tsx"
-import { NoteRow, Opened, useArrows } from "./rows.tsx"
+import { byStatus, resting } from "../../../src/find.ts"
+import { isOpen, isQuestion, isWork, list, type Memory, newest, type Note, parentOf, split, text } from "../../../src/notes.ts"
+import type { Place } from "../app.tsx"
+import { ICON, isOutside, MANY, ORDER, OURS, OUTSIDE, Title } from "../kit/kinds.tsx"
+import { Area, Columns, Switch } from "../kit/kit.tsx"
+import { CodeFiles, History, Prose, Related, Section } from "../note/note.tsx"
+import { NoteRow, Opened, useArrows } from "../kit/rows.tsx"
 
 interface Props {
   memory: Memory

@@ -5,7 +5,7 @@ import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react"
 
 import { search } from "../../src/find.ts"
 import { answer, type Memory, newest, type Note, text } from "../../src/notes.ts"
-import { KindIcon, Title } from "./kinds.tsx"
+import { KindIcon, Title } from "./kit/kinds.tsx"
 
 export function Palette({ memory, open, close }: { memory: Memory; open: (to: Note) => void; close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)

@@ -3,8 +3,8 @@
 import { Check, type LucideIcon, Sparkles, X } from "lucide-react"
 import { useEffect, useState } from "react"
 
-import type { Note } from "../../src/notes.ts"
-import { SECONDARY } from "./kit.tsx"
+import type { Note } from "../../../src/notes.ts"
+import { SECONDARY } from "../kit/kit.tsx"
 
 type Said = "copied" | "failed" | undefined
 

@@ -3,9 +3,9 @@ title: Does a reloaded panel keep its name?
 kind: item
 about: [sync/state-sync, sim/html-events]
 date: 2026-11-21
-type: check
+type: test
 status: new
-needs: [testing]
+needs: [sim]
 code: [src/platform/clients/src/panels.rs]
 ---
 

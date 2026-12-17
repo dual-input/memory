@@ -5,7 +5,7 @@
 import { type LucideIcon, Monitor, Moon, Sun } from "lucide-react"
 import { useState } from "react"
 
-import { Switch } from "./kit.tsx"
+import { Switch } from "./kit/kit.tsx"
 
 const THEMES: [string, string, LucideIcon][] = [
   ["light", "Light", Sun],

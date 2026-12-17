@@ -3,10 +3,10 @@ title: Does any aircraft fail quietly when caught up out of order?
 kind: item
 about: [sync/catch-up]
 date: 2026-11-09
-type: check
+type: test
 status: new
 minor: true
-needs: [testing]
+needs: [sim]
 ---
 
 We're looking for a control that does nothing if it's set before another one, but still reads as set. An example would be an APU master switch that tries to start the APU once, as it's switched on, and needs the battery for it. Set before the battery, the switch would read "on" while the APU stayed off.

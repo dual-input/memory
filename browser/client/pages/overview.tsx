@@ -4,13 +4,13 @@
 import { ArrowRight, CirclePlay, GitCommitHorizontal, ListTodo } from "lucide-react"
 import { useMemo } from "react"
 
-import { items, projects } from "../../src/find.ts"
-import { isMinor, type Memory, newest, type Note, text } from "../../src/notes.ts"
-import type { Place } from "./app.tsx"
-import { OURS, OUTSIDE, tops } from "./kinds.tsx"
-import { Area } from "./kit.tsx"
+import { items, projects } from "../../../src/find.ts"
+import { isMinor, type Memory, newest, type Note, text } from "../../../src/notes.ts"
+import type { Place } from "../app.tsx"
+import { OURS, OUTSIDE, tops } from "../kit/kinds.tsx"
+import { Area } from "../kit/kit.tsx"
 import { ProjectCard } from "./projects.tsx"
-import { NoteRow, Opened, useArrows } from "./rows.tsx"
+import { NoteRow, Opened, useArrows } from "../kit/rows.tsx"
 import { PartList } from "./system.tsx"
 
 /** How many changes the page shows before it sends you to all of them. */
@@ -46,13 +46,13 @@ export function Overview({ memory, place, go, open }: { memory: Memory; place: P
       >
         <Panel at={0} icon={CirclePlay} title="Being worked on" className="lg:max-h-[60vh] min-[110rem]:max-h-none">
           {going.length > 0 && (
-            <ul className="grid gap-2 p-2">
+            <ul className="grid gap-2 px-2 py-0.5">
               {going.map((project) => (
                 <ProjectCard key={project.file} memory={memory} project={project} onClick={() => open(project)} />
               ))}
             </ul>
           )}
-          <ul className="px-1.5 empty:hidden">
+          <ul className="px-1.5 empty:hidden not-first:pt-1.5">
             {work.map((note) => (
               <NoteRow key={note.file} memory={memory} note={note} onPick={open} />
             ))}

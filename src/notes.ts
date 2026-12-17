@@ -10,10 +10,10 @@ export const KINDS = ["overview", "how it works", "decision", "finding", "projec
 export type Kind = (typeof KINDS)[number]
 
 export const STATUSES = ["new", "later", "next", "now", "done", "dropped"] as const
-export const TYPES = ["feature", "bug", "upkeep", "question", "check"] as const
+export const TYPES = ["feature", "bug", "upkeep", "question", "test"] as const
 export const EVIDENCE = ["measured", "read in files", "documented", "unverified"] as const
-/** What an item can wait for besides another item. Testing is whatever takes a person: the sim, a second pilot, another PC. */
-export const WAITS = { testing: "testing" } as const
+/** What an item can wait for besides another item. `sim` is whatever takes someone in the sim, alone or with a second pilot on another PC. */
+export const WAITS = { sim: "the sim" } as const
 
 export type Field = string | string[]
 
@@ -188,6 +188,15 @@ export function parse(file: string, source: string): Note {
     problems,
   }
 }
+
+/** What a link calls a heading after its `#`, as GitHub makes it from the heading's words. */
+export const slug = (heading: string) =>
+  heading
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s_-]/gu, "")
+    .trim()
+    .replace(/\s/g, "-")
 
 /** The lines with everything inside a fenced block emptied, so a `#` in an example is no heading. */
 export function outsideCode(lines: string[]): string[] {

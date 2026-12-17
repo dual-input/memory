@@ -6,7 +6,7 @@ date: 2026-12-17
 type: question
 status: later
 project: better-figures
-needs: [testing]
+needs: [sim]
 ---
 
 The figures that show the other pilots have faults we've never written down in full, so this comes before the rest of the project. The user looks at them in the sim, we write down everything that looks wrong, and we decide on a fix for each before building any of them.

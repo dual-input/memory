@@ -8,12 +8,12 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon.png" />
     <script>
-      // The theme picked on this device (page/theme.tsx).
+      // The theme picked on this device (client/theme.tsx).
       document.documentElement.style.colorScheme = localStorage.getItem("theme") ?? ""
     </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/page/main.tsx"></script>
+    <script type="module" src="/client/main.tsx"></script>
   </body>
 </html>

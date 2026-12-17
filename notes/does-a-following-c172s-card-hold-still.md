@@ -3,9 +3,9 @@ title: Does a following C172's heading card hold still?
 kind: item
 about: [aircraft/c172, sync/engine/readings]
 date: 2026-11-30
-type: check
+type: test
 status: new
-needs: [testing]
+needs: [sim]
 ---
 
 We don't know whether the card turns with the aircraft on a PC that follows. The card is the compass dial of the heading indicator in a [Cessna 172](../parts/aircraft/c172.md) with round gauges. On a following PC, Dual Input freezes the aircraft and sets its heading to match the pilot flying's, so the sim may not turn the card as it would in normal flight.

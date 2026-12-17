@@ -12,6 +12,7 @@ import { pathToFileURL } from "node:url"
 
 import { search, words } from "./src/find.ts"
 import { answer, marked, Memory, names, parse, split } from "./src/notes.ts"
+import { releasesIn } from "./src/releases.ts"
 
 const HERE = import.meta.dirname
 let dir: string
@@ -74,6 +75,10 @@ test("a name that doesn't exist", () => {
 })
 
 test("a broken link", () => assert.match(decision("(does-the-knob-turn.md)", "(does-it.md)"), /links to `notes\/does-it\.md`, which doesn't exist/))
+
+test("a link to a heading that isn't there", () => {
+  assert.match(decision("(does-the-knob-turn.md)", "(does-the-knob-turn.md#how-far)"), /links to `#how-far`, and notes\/does-the-knob-turn\.md has no such heading/)
+})
 
 test("a code path that isn't there, except in a change, which is never rewritten", () => {
   assert.match(decision("src/knob.rs", "src/knobs.rs"), /`src\/knobs\.rs` isn't in Dual Input's code/)
@@ -203,4 +208,13 @@ test("the hook sends an agent from an old file to the part that replaced it, onc
 test("a folder in `code` names the files in it", () => {
   assert.ok(names("src/engine/", "src/engine/lib.rs"))
   assert.ok(!names("src/engine/", "src/engines/lib.rs"))
+})
+
+test("the release a change went out in", () => {
+  const log = "dddd 2026-12-04 \ncccc 2026-12-03 tag: 0.2.0\nbbbb 2026-12-02 \naaaa 2026-12-01 tag: 0.1.0\n"
+  const change = (name: string, date: string, commits: string) => parse(`notes/${name}.md`, `---\ntitle: T\nkind: change\nabout: [knobs]\ndate: ${date}\n${commits}---\n\nIt was.\n`)
+  const { all, of } = releasesIn(log, [change("one", "2026-12-01", "commits: [aaa]\n"), change("both", "2026-12-02", "commits: [aaa, bbb]\n"), change("new", "2026-12-04", "commits: [ccc, ddd]\n"), change("unnamed", "2026-12-02", "")])
+  assert.deepEqual(all.map(({ version }) => version), ["0.2.0", "0.1.0"])
+  // One with a commit that isn't out yet isn't out, and one that names no commit goes by its date.
+  assert.deepEqual(of, { "notes/one.md": "0.1.0", "notes/both.md": "0.2.0", "notes/unnamed.md": "0.2.0" })
 })

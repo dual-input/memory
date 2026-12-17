@@ -16,7 +16,7 @@ node memory.ts search why does a toggle wait
 | `search <words>` | Which notes answer this? `--kind` and `--part` narrow it |
 | `part`, or `part <name>` | What parts are there, and what's known about one? |
 | `file <path>` | Which notes are about this file of Dual Input's code? |
-| `items` | What's open? `--status`, `--type`, `--part`, `--project`, and `--needs testing` for what waits on a test |
+| `items` | What's open? `--status`, `--type`, `--part`, `--project`, and `--needs sim` for what waits for someone in the sim |
 | `projects` | What bigger work is there, and how far is each? |
 | `rests <note>` | What has to be looked at again if this turns out wrong? |
 | `check` | What's wrong with the notes? |
@@ -103,14 +103,14 @@ rests_on: [how-long-does-an-aircraft-restore-its-switches]
 | `evidence` | finding | `measured`, `read in files`, `documented`, or `unverified` |
 | `seen_on` | finding | The version of the sim, and of the aircraft, it was seen on |
 | `rests_on` | decision | The findings behind it, or `[]` |
-| `type` | item | `feature`, `bug`, `upkeep`, `question`, or `check` |
+| `type` | item | `feature`, `bug`, `upkeep`, `question`, or `test` |
 | `status` | item, project | `new`, `later`, `next`, `now`, `done`, or `dropped` |
 | `minor` | item | `true` when no pilot would miss it if it were never done. It's about the item alone, not its place in a queue, so it stays right as other items come and go |
 | `project` | item | The project it belongs to, if any. A part says where the work is, and a project what it's for |
-| `needs` | item | What it waits for: another item, or `testing`, for anything that takes a person in the sim, a second pilot, or another PC. The text says what to test and with what |
+| `needs` | item | What it waits for: another item, or `sim`, for anything that takes someone in the sim, alone or with a second pilot on another PC. The text says what to try and with what |
 | `led_to` | item | What came of it, once it's done |
 | `roadmap` | item | A line for pilots. Without one, the item never shows in public |
-| `commits` | change | Its commits in Dual Input's repository |
+| `commits` | change | Its commits in Dual Input's repository. The release it went out in comes from them, so nothing marks it as released |
 | `dropped` | any but items and changes | The day it was dropped with nothing in its place |
 
 File anything open as a `new` item.

@@ -19,7 +19,7 @@ const HELP = `node memory.ts <command>
   part [<part>]             every part, or what's under one
   file <path>               the notes that name a file of Dual Input's code
   items                     the open items
-                              --status, --type, --part, --project, --needs <testing, or an item>
+                              --status, --type, --part, --project, --needs <sim, or an item>
   projects                  the projects, and how far each is
   rests <note>              what to look at again if a note turns out wrong
   check                     what's wrong with the notes

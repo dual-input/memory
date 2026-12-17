@@ -5,7 +5,14 @@ import { createContext, useContext, useEffect, useRef, useState } from "react"
 import { flushSync } from "react-dom"
 
 import { isWork, Memory, type Note, parse, text } from "../../src/notes.ts"
-import { still } from "./kit.tsx"
+import type { Releases } from "../../src/releases.ts"
+import { still } from "./kit/kit.tsx"
+
+/** The notes' code that has colors, as HTML, by its text. It comes with the notes, so they never show without it. */
+export const colors = new Map<string, string>()
+
+/** Dual Input's releases, and the one each change went out in, as of the notes shown. */
+export const releases: Releases = { all: [], of: {} }
 
 /** When each note that changed while the page was open was written, by its file. */
 export const Written = createContext(new Map<string, number>())
@@ -15,7 +22,10 @@ export function useMemory(): { memory?: Memory; written: Map<string, number> } {
   const held = useRef(new Map<string, string>())
   useEffect(() => {
     const read = async () => {
-      const files = (await (await fetch("/api/notes")).json()) as { file: string; source: string }[]
+      const now = (await (await fetch("/api/notes")).json()) as { files: { file: string; source: string }[]; colors: Record<string, string>; releases: Releases }
+      const { files } = now
+      Object.assign(releases, now.releases)
+      for (const [code, html] of Object.entries(now.colors)) colors.set(code, html)
       const before = held.current
       held.current = new Map(files.map(({ file, source }) => [file, source]))
       const memory = new Memory(files.map(({ file, source }) => parse(file, source)))

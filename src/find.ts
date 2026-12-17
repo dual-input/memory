@@ -107,7 +107,7 @@ export function items(memory: Memory, filter: ItemFilter): Note[] {
     .sort(byStatus)
 }
 
-/** What an item waits for: `testing`, or `item` while another it needs is open. Nothing means it can be started. */
+/** What an item waits for: `sim`, or `item` while another it needs is open. Nothing means it can be started. */
 export function waiting(memory: Memory, note: Note): string[] {
   const needs = list(note.header["needs"]).flatMap((name) => {
     if (name in WAITS) return name

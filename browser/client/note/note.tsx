@@ -1,14 +1,20 @@
 // One note, to read: what it answers, its text, and what it hangs together with.
 
-import { FileCode, Folder } from "lucide-react"
+import { ExternalLink, FileCode, Folder } from "lucide-react"
 import { Marked, type Token, type Tokens } from "marked"
-import { type MouseEvent, type ReactNode, useMemo, useState } from "react"
+import { type MouseEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react"
 
-import { progress, resting, waiting } from "../../src/find.ts"
-import { answer, from, isDropped, isMinor, isWork, list, type Memory, type Note, text } from "../../src/notes.ts"
-import { day, ICON, isOutside, KindIcon, ONE, STATUS, Title, TypeIcon, WAIT } from "./kinds.tsx"
+import { progress, resting, waiting } from "../../../src/find.ts"
+import { answer, from, isDropped, isMinor, isWork, list, type Memory, type Note, slug, text } from "../../../src/notes.ts"
+import { day, ICON, isOutside, KindIcon, ONE, STATUS, Title, TypeIcon, WAIT } from "../kit/kinds.tsx"
+import { still } from "../kit/kit.tsx"
+import { colors, releases } from "../live.tsx"
 
-const CODE = "https://github.com/dual-input/dualinput"
+export const CODE = "https://github.com/dual-input/dualinput"
+
+/** A link to GitHub, the only kind that leaves the memory, opens beside it and has a mark that says so. */
+export const AWAY = { target: "_blank", rel: "noreferrer" }
+export const Away = () => <ExternalLink aria-label="Opens on GitHub" className="relative -top-px size-3.5 shrink-0 text-faint" strokeWidth={1.75} />
 
 type Facts = [name: string, values: ReactNode[]][]
 
@@ -18,16 +24,37 @@ export function factsOf(memory: Memory, note: Note, open: (to: Note) => void): F
   const links = (names: string[], of: Map<string, Note>) => names.flatMap((name) => of.get(name) ?? []).map((to) => <NoteLink key={to.file} note={to} open={open} />)
   const facts: Facts = [
     [isWork(note) ? "Status" : "Kind", [<WithIcon key="1" icon={<KindIcon note={note} />}>{isWork(note) ? (STATUS[text(note.header["status"])]?.name ?? "") : (ONE[note.kind] ?? note.kind)}</WithIcon>]],
-    ["Waits for", [...(waiting(memory, note).includes("testing") ? [<span key="testing">{WAIT["testing"]?.says.replace("Waits for s", "S")}</span>] : []), ...links(header("needs"), memory.notes)]],
+    ["Waits for", [...(waiting(memory, note).includes("sim") ? [<span key="sim">{WAIT["sim"]?.says.replace("Waits for s", "S")}</span>] : []), ...links(header("needs"), memory.notes)]],
     ["Project", links(header("project"), memory.notes)],
     ["Led to", links(header("led_to"), memory.notes)],
     ["Evidence", header("evidence")],
     ["Seen on", header("seen_on")],
     ["Related words", header("also")],
-    ["Commits", header("commits").map((hash) => <a key={hash} className="font-mono text-[12.5px] hover:text-primary hover:underline" href={`${CODE}/commit/${hash}`}>{hash}</a>)],
+    ["Commits", header("commits").map((hash) => (
+      <a key={hash} {...AWAY} className="inline-flex items-center gap-1.5 font-mono text-[12.5px] hover:text-primary hover:underline" href={`${CODE}/commit/${hash}`}>
+        {hash}
+        <Away />
+      </a>
+    ))],
     [note.kind === "change" ? "Landed" : "Since", [day(note.date)]],
+    ["Released", note.kind === "change" && releases.all.length > 0 ? [<Released key="1" version={releases.of[note.file]} />] : []],
   ]
   return facts.filter(([, values]) => values.length > 0)
+}
+
+/** The release a change went out in, and when. */
+function Released({ version }: { version: string | undefined }) {
+  const release = releases.all.find((one) => one.version === version)
+  if (!release) return "Not yet"
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      <a {...AWAY} href={`${CODE}/releases/tag/${release.version}`} className="inline-flex items-center gap-1.5 hover:text-primary hover:underline">
+        {release.version}
+        <Away />
+      </a>
+      on {day(release.date)}
+    </span>
+  )
 }
 
 function WithIcon({ icon, children }: { icon: ReactNode; children: ReactNode }) {
@@ -45,7 +72,7 @@ function PartIcon() {
 }
 
 /** How a sentence goes from what an item is to the part it's in. */
-const TO: Record<string, string> = { bug: "Bug in", feature: "Feature for", question: "Question about", check: "Check on", upkeep: "Upkeep of" }
+const TO: Record<string, string> = { bug: "Bug in", feature: "Feature for", question: "Question about", test: "Test of", upkeep: "Upkeep of" }
 
 /**
  * What a note is about, as a sentence under its title, so a reader who opens one out of nowhere knows
@@ -147,12 +174,13 @@ export function CodeFiles({ note }: { note: Note }) {
           const Icon = file.endsWith("/") ? Folder : FileCode
           return (
             <li key={file}>
-              <a href={`${CODE}/blob/main/${file}`} className="flex items-center gap-2.5 rounded-2xl px-2.5 py-1.5 hover:bg-hover">
+              <a {...AWAY} href={`${CODE}/blob/main/${file}`} className="flex items-center gap-2.5 rounded-2xl px-2.5 py-1.5 hover:bg-hover">
                 <Icon className="size-4 shrink-0 text-faint" strokeWidth={1.75} />
                 <span className="truncate font-mono text-[12.5px] text-faint">
                   {file.slice(0, cut)}
                   <span className="text-foreground">{file.slice(cut)}</span>
                 </span>
+                <Away />
               </a>
             </li>
           )
@@ -252,6 +280,9 @@ function Near({ note, x, y }: Spot) {
 
 const escaped = (source: string) => source.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;")
 
+/** The heading a link leads to in the note it opens, until that note shows. */
+let wanted = ""
+
 /** A note's text. Its links to other notes open here, and any HTML in it shows as text, since anyone can send a note. */
 export function Prose({ memory, note, source, open, className }: { memory: Memory; note: Note; source: string; open: (to: Note) => void; className?: string }) {
   const [near, setNear] = useState<Spot>()
@@ -260,16 +291,32 @@ export function Prose({ memory, note, source, open, className }: { memory: Memor
     marked.use({
       renderer: {
         html: ({ text }: Tokens.HTML | Tokens.Tag) => escaped(text),
+        heading({ tokens, text, depth }: Tokens.Heading) {
+          return `<h${depth} id="${slug(text)}">${this.parser.parseInline(tokens)}</h${depth}>`
+        },
+        code: ({ text }: Tokens.Code) => `<pre><code>${colors.get(text) ?? escaped(text)}</code></pre>`,
+        codespan: ({ text }: Tokens.Codespan) => `<code>${colors.get(text) ?? escaped(text)}</code>`,
         link({ href, tokens }: Tokens.Link) {
           const words = this.parser.parseInline(tokens as Token[])
+          if (href.startsWith("#")) return `<a href="${escaped(href)}">${words}</a>`
           if (/^https?:/.test(href)) return `<a href="${escaped(href)}" target="_blank" rel="noreferrer">${words}</a>`
           const to = /^[a-z]+:/i.test(href) ? undefined : memory.at(from(note.file, href))
-          return to ? `<a href="/${to.isPart ? `part/${to.name}` : `?note=${to.name}`}" data-file="${to.file}">${words}</a>` : `<a class="missing">${words}</a>`
+          return to ? `<a href="/${to.isPart ? `part/${to.name}` : `?note=${to.name}`}" data-file="${to.file}" data-heading="${escaped(href.split("#")[1] ?? "")}">${words}</a>` : `<a class="missing">${words}</a>`
         },
       },
     })
     return (marked.parse(source) as string).replaceAll("<table>", '<div class="table"><table>').replaceAll("</table>", "</table></div>")
   }, [memory, note, source])
+
+  const shown = useRef<HTMLDivElement>(null)
+  const heading = (id: string) => shown.current?.querySelector(`#${CSS.escape(id)}`)
+  // The note a link opened shows from its top first, so its heading waits a frame.
+  useEffect(() => {
+    const to = wanted && heading(wanted)
+    if (!to) return
+    wanted = ""
+    requestAnimationFrame(() => to.scrollIntoView())
+  }, [html])
 
   const linked = (event: MouseEvent) => {
     const link = (event.target as HTMLElement).closest<HTMLElement>("a[data-file]")
@@ -278,12 +325,20 @@ export function Prose({ memory, note, source, open, className }: { memory: Memor
   return (
     <>
       <div
+        ref={shown}
         className={`prose ${className ?? ""}`}
         onClick={(event) => {
-          const to = linked(event)?.to
-          if (!to || event.ctrlKey || event.metaKey || event.shiftKey) return
+          if (event.ctrlKey || event.metaKey || event.shiftKey) return
+          const within = (event.target as HTMLElement).closest('a[href^="#"]')?.getAttribute("href")?.slice(1)
+          if (within) {
+            event.preventDefault()
+            return heading(within)?.scrollIntoView({ behavior: still() ? "auto" : "smooth" })
+          }
+          const found = linked(event)
+          if (!found?.to) return
           event.preventDefault()
-          open(to)
+          wanted = found.link.dataset["heading"] ?? ""
+          open(found.to)
         }}
         onMouseOver={(event) => {
           const found = linked(event)

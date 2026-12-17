@@ -3,15 +3,15 @@
 
 import { ArrowLeft } from "lucide-react"
 
-import { progress, projects, resting } from "../../src/find.ts"
-import { isOpen, type Memory, type Note, text } from "../../src/notes.ts"
-import { PageName, type Place } from "./app.tsx"
-import { CopyButton } from "./copy.tsx"
+import { progress, projects, resting } from "../../../src/find.ts"
+import { isOpen, type Memory, type Note, text } from "../../../src/notes.ts"
+import { PageName, type Place } from "../app.tsx"
+import { CopyButton } from "../note/copy.tsx"
 import { Items } from "./items.tsx"
-import { day, plain, STATUS, Title } from "./kinds.tsx"
-import { arriving, CARD } from "./kit.tsx"
-import { JustWritten } from "./live.tsx"
-import { History, Parts, Prose, Related } from "./note.tsx"
+import { day, plain, STATUS, Title } from "../kit/kinds.tsx"
+import { arriving, CARD } from "../kit/kit.tsx"
+import { JustWritten } from "../live.tsx"
+import { History, Parts, Prose, Related } from "../note/note.tsx"
 
 export function Projects({ memory, open }: { memory: Memory; open: (to: Note) => void }) {
   const all = projects(memory)
@@ -45,7 +45,7 @@ export function ProjectCard({ memory, project, at = 0, onClick }: { memory: Memo
   const first = project.body.split(/\n\s*\n/)[0] ?? ""
   return (
     <li style={arriving(at)} className="rise relative">
-      <button type="button" onClick={onClick} className={`relative flex size-full flex-col px-5 pb-4 pt-4 text-left hover:border-faint ${CARD}`}>
+      <button type="button" onClick={onClick} className={`relative flex size-full flex-col px-5 pb-4 pt-5 text-left hover:border-faint ${CARD}`}>
         <JustWritten note={project} className="rounded-4xl" />
         <Status project={project} />
         <span className="mt-2 text-balance text-[17px] font-semibold leading-snug tracking-[-0.012em]">

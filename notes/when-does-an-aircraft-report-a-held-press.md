@@ -3,10 +3,10 @@ title: When does the C172's autopilot report a held press?
 kind: item
 about: [aircraft/c172, sync/engine/events]
 date: 2026-12-02
-type: check
+type: test
 status: new
 minor: true
-needs: [testing]
+needs: [sim]
 ---
 
 We don't know whether the autopilot reports a long press while the button is still held, or only when it's let go. This is about the BARO button on the KAP 140, the autopilot in the [Cessna 172](../parts/aircraft/c172.md)s with round gauges. Holding it fires the event `H:KAP140_Long_Push_BARO`.

@@ -6,7 +6,7 @@ import os from "node:os"
 
 import { codeExists, checkouts } from "./code.ts"
 import { ROOT } from "./load.ts"
-import { EVIDENCE, answer, isDropped, isOpen, isQuestion, isWork, KINDS, list, type Memory, type Note, outsideCode, parentOf, parse, plain, STATUSES, text, TYPES, WAITS } from "./notes.ts"
+import { EVIDENCE, answer, from, isDropped, isOpen, isQuestion, isWork, KINDS, list, type Memory, type Note, outsideCode, parentOf, parse, plain, slug, STATUSES, text, TYPES, WAITS } from "./notes.ts"
 
 /** The fields each kind takes beside the ones every note has, and whether it has to have them. */
 const FIELDS: Record<string, Record<string, "needed" | "optional">> = {
@@ -132,7 +132,12 @@ function checkText(note: Note, memory: Memory, tell: (message: string) => void):
     if (target.startsWith("../")) tell(`it links to \`${target}\`, outside the memory: name the file in code format, or link to its page on GitHub`)
     else if (/^(notes|parts)\//.test(target) && !memory.at(target)) tell(`it links to \`${target}\`, which doesn't exist`)
   }
-  if (outsideCode(note.body.split("\n")).some((line) => /^# /.test(line))) tell("its text has a `# ` heading, where the title is the header's")
+  const lines = outsideCode(note.body.split("\n"))
+  for (const [, file = "", heading = ""] of lines.join("\n").matchAll(/\]\(([^)#\s]*)#([^)\s]+)\)/g)) {
+    const to = /^https?:/.test(file) ? undefined : file ? memory.at(from(note.file, file)) : note
+    if (to && !outsideCode(to.body.split("\n")).some((line) => /^#{2,} /.test(line) && slug(line.replace(/^#+ /, "")) === heading)) tell(`it links to \`#${heading}\`, and ${to.file} has no such heading`)
+  }
+  if (lines.some((line) => /^# /.test(line))) tell("its text has a `# ` heading, where the title is the header's")
   if (note.kind !== "change" && note.history.some((entry) => note.date && entry.date > note.date)) tell("History has an entry newer than its `date`, which is when its answer last changed")
   if (note.history.some((entry, i) => i > 0 && entry.date > (note.history[i - 1]?.date ?? ""))) tell("History runs newest first")
   const whole = [note.title, note.body, ...note.history.map((entry) => entry.text)].join("\n")

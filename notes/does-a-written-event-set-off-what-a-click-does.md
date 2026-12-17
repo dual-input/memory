@@ -3,10 +3,10 @@ title: Does a written event set off what a click does?
 kind: item
 about: [sync/engine/events, sim/key-events, aircraft/bonanza]
 date: 2026-12-13
-type: check
+type: test
 status: new
 minor: true
-needs: [testing]
+needs: [sim]
 ---
 
 One click in a cockpit can fire several of the sim's events. When Dual Input repeats that click in the other cockpit, it sends only the event the aircraft's profile names. We don't know whether that sets off the others too.

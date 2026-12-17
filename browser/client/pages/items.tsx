@@ -4,15 +4,15 @@
 import { CircleSlash2, Eye, EyeOff, Kanban, Layers2, ListFilter, Rows3, Target, X } from "lucide-react"
 import { type ReactNode, useMemo } from "react"
 
-import { byStatus, FIRST, progress, projects, waiting } from "../../src/find.ts"
-import { isMinor, isOpen, type Memory, type Note, text } from "../../src/notes.ts"
-import type { Place } from "./app.tsx"
-import { CopyIcon } from "./copy.tsx"
-import { isOutside, KindIcon, STATUS, Title, TYPE, TypeIcon, WAIT } from "./kinds.tsx"
-import { arriving, CARD, Columns, Count, OUTLINE, SECONDARY, Switch } from "./kit.tsx"
-import { JustWritten } from "./live.tsx"
-import { Menu, Option } from "./menu.tsx"
-import { Opened, useArrows } from "./rows.tsx"
+import { byStatus, FIRST, progress, projects, waiting } from "../../../src/find.ts"
+import { isMinor, isOpen, type Memory, type Note, text } from "../../../src/notes.ts"
+import type { Place } from "../app.tsx"
+import { CopyIcon } from "../note/copy.tsx"
+import { isOutside, KindIcon, STATUS, Title, TYPE, TypeIcon, WAIT } from "../kit/kinds.tsx"
+import { arriving, CARD, Columns, Count, OUTLINE, SECONDARY, Switch } from "../kit/kit.tsx"
+import { JustWritten } from "../live.tsx"
+import { Menu, Option } from "../kit/menu.tsx"
+import { Opened, opens, useArrows } from "../kit/rows.tsx"
 
 type Layout = "list" | "board"
 type Grouping = "status" | "type" | "system" | "project" | "waits"
@@ -241,28 +241,26 @@ function Rows({ groups, ...shared }: Shown) {
 function Row({ memory, by, apart, note, onPick }: Omit<Shown, "groups"> & { note: Note }) {
   const where = whereOf(memory, note, by)
   return (
-    <li className="row group relative flex min-h-8 items-center gap-2.5 rounded-2xl px-2.5 py-1 hover:bg-hover">
+    <li onClick={opens(() => onPick(note))} className="row group relative flex cursor-pointer min-h-8 items-center gap-2.5 rounded-2xl px-2.5 py-1 hover:bg-hover">
       <JustWritten note={note} />
       {by !== "status" && <KindIcon note={note} />}
       {by !== "type" && <TypeIcon note={note} className={isQuiet(note) ? "opacity-60" : ""} />}
-      {/* The button covers the row, and what can be pressed on its own sits above it. */}
       <span className="fades flex min-w-0 flex-1 items-center gap-2.5">
         <button
           type="button"
           data-item={note.name}
-          onClick={() => onPick(note)}
           className={`min-w-0 text-left text-[13.5px] leading-[1.45] after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary ${isQuiet(note) ? "text-muted" : ""}`}
         >
           <Title>{note.title}</Title>
         </button>
         {apart && by !== "project" && <InProject memory={memory} note={note} className="shrink-[99] max-sm:hidden" />}
         <span className="shrink-[99] truncate text-xs text-faint max-sm:hidden">{where.join(" · ")}</span>
+        {by !== "waits" && waiting(memory, note).length > 0 && (
+          <span className="ml-auto flex gap-2.5">
+            <Waits memory={memory} note={note} />
+          </span>
+        )}
       </span>
-      {by !== "waits" && waiting(memory, note).length > 0 && (
-        <span className="slides relative z-10 flex gap-2.5">
-          <Waits memory={memory} note={note} />
-        </span>
-      )}
       <CopyIcon note={note} className="absolute right-1.5 top-1/2 z-10 hidden -translate-y-1/2 [@media(hover:hover)]:block" />
     </li>
   )
@@ -299,12 +297,11 @@ function Board({ groups, ...shared }: Shown) {
 
 function Card({ memory, by, apart, note, onPick }: Omit<Shown, "groups"> & { note: Note }) {
   return (
-    <li className={`group relative flex flex-col gap-2 px-3 pb-2.5 pt-2.5 hover:border-faint ${CARD}`}>
+    <li onClick={opens(() => onPick(note))} className={`group relative flex cursor-pointer flex-col gap-2 px-3 pb-2.5 pt-2.5 hover:border-faint ${CARD}`}>
       <JustWritten note={note} className="rounded-4xl" />
       <button
         type="button"
         data-item={note.name}
-        onClick={() => onPick(note)}
         className={`text-pretty text-left text-[13.5px] leading-[1.45] after:absolute after:inset-0 after:rounded-4xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary ${isQuiet(note) ? "text-muted" : ""}`}
       >
         <Title>{note.title}</Title>
@@ -416,7 +413,7 @@ function group(memory: Memory, shown: Note[], by: Grouping, layout: Layout, only
     // What's tested in one aircraft is together, since one flight can settle it all.
     const groups = filled(cut(Object.keys(WAIT), (note) => waits(memory, note)[0] ?? "", looks(WAIT)))
     const aircraft = (note: Note) => aircraftOf(memory, note)[0] ?? ""
-    return groups.map((group) => (group.key === "testing" ? { ...group, notes: group.notes.toSorted((a, b) => aircraft(a).localeCompare(aircraft(b))) } : group))
+    return groups.map((group) => (group.key === "sim" ? { ...group, notes: group.notes.toSorted((a, b) => aircraft(a).localeCompare(aircraft(b))) } : group))
   }
   if (by === "project") {
     const { looks: from, of } = inProjects(memory)
