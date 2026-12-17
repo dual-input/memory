@@ -41,7 +41,7 @@ Writing the old pilot's trim [as control passes](what-happens-to-the-pilot-flyin
 
 ## It can also change the flying pilot's target
 
-When vertical speed mode came on in a following 58P, its autopilot set a target of its own, 100 and then 400 feet per minute. Dual Input sent each to the flying pilot's PC as if a pilot had chosen it. This was found in the recordings of the 2026-11-11 flight, and is a known limit.
+Vertical speed mode came on twice in a following 58P, and each time its autopilot set a target of its own: 100 feet per minute, then 400. Dual Input sent each to the flying pilot's PC as if a pilot had chosen it. This was found in the recordings of the 2026-11-11 flight, and is a known limit.
 
 ## What's being done
 

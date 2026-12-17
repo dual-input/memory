@@ -9,11 +9,15 @@ minor: true
 code: [src/engines/sync-engine/src/state.rs]
 ---
 
-A catch-up takes about 1.5s more for each write that never lands with a toggle, steps, or a function behind it.
-Each write that decides from readings [waits out the check](when-does-a-write-wait.md) of one that never lands before it.
-A catch-up whose 33 writes all missed took 24.6s and 26.1s, with a stand-in sim that takes none of the 58P's writes.
-On the bench, a catch-up whose writes all land ends in about a third of a second.
+A [catch-up](../parts/sync/catch-up.md), which sets one pilot's controls to match the pilot flying's, can take many seconds when the aircraft ignores some of what it's told. Until it ends, that pilot can't normally take control, and any synced control they move is put back.
 
-In a real aircraft it takes a run of writes that don't land, such as behind a dead electrical bus.
+Some writes have to look at the cockpit first: a toggle, a knob turned in steps, or a write function, which is a small script in the profile. Each of them [waits until the writes before it have shown](when-does-a-write-wait.md) in the cockpit, and everything after it waits too. A write that never lands is given up on only after 1.5 seconds, so each one with such a write behind it adds about that much. Writes to controls that belong to the pilot flying, such as the trim, hold up nothing.
 
-The user took this as a known limit on 2026-11-23.
+| Catch-up | Time |
+| --- | --- |
+| On the test bench, with every write landing | about a third of a second |
+| With a stand-in for the sim that took none of the Baron 58P's writes, in two runs | 24.6 and 26.1 seconds |
+
+In a real aircraft, it would take several controls in a row that ignore their writes, perhaps because their electrical bus has no power. We haven't seen that happen.
+
+We accepted this as a known limit on 2026-11-23. The waiting is there because writes sent too early [undid each other](why-do-writes-that-read-the-cockpit-wait-in-the-engine.md), so a fix has to keep that from coming back. The code is `write` and `release` in `src/engines/sync-engine/src/state.rs`, and the two slow runs are in `record/areas/sync/results/2026-11-23-catch-up-behind-writes-that-never-land.txt`. The test bench's time is in `record/areas/sync/log.md`, under 2026-11-23.

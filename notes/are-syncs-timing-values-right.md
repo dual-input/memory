@@ -9,13 +9,14 @@ minor: true
 code: [src/platform/cockpit-stream/src/lib.rs, src/platform/cockpit-stream/src/order.rs, src/engines/sync-engine/src/events.rs]
 ---
 
-The 50ms hold, the 2s gap, and the 3s and 30s of the driven-entry test are still the first guesses.
+Three timing rules in sync still use the values we first guessed. None has been tuned against real flights.
 
-| Value | Where | What it trades |
-| --- | --- | --- |
-| 50ms between sends of one entry | `HOLD_FOR` | Smoothness of a lever against messages |
-| 2s at most between two replayed messages | `GAP_CAP` | Time for a cockpit to catch up with itself against the length of a replay |
-| 3s windows for 30s | `DRIVEN_EVERY`, `DRIVEN_WINDOWS` | How fast a bad entry is stopped against stopping a good one |
+| Rule | Value | What it trades | In the code |
+| --- | --- | --- | --- |
+| A control that keeps moving, such as a lever, [is sent at most this often](how-are-cockpit-messages-spaced.md#how-often-a-pc-sends) | Every 50ms | Smooth movement in the other cockpit against the number of messages | `HOLD_FOR` |
+| When missed changes are [replayed after a lost connection](how-does-a-replay-after-a-cut-link-work.md), the pauses between them are cut to this | 2s at most | Giving the aircraft time to react to each change against a short replay | `GAP_CAP` |
+| A control that [the aircraft keeps changing by itself](why-does-an-entry-the-aircraft-drives-stop-syncing.md) stops syncing after this | A change in every 3s window for 30s, if another PC's change to it also arrived in that time | Stopping a bad profile entry soon against stopping a good one by mistake | `DRIVEN_EVERY`, `DRIVEN_WINDOWS` |
 
-Recordings of real flights would tune all three.
-How often a pilot flying changes shared entries during a cut decides how long its replay takes, and nobody has looked.
+Recordings of real flights would help tune all three. For the 2 seconds, the thing to look at is how often a pilot flying changes shared controls, such as switches, while the connection is down. That decides how long the replay takes, and nobody has looked yet. Runs of changes to the pilot flying's own controls, such as the engine levers, matter less, since a replay mostly skips to the last of each run.
+
+`HOLD_FOR` is in `src/platform/cockpit-stream/src/lib.rs`, `GAP_CAP` in `order.rs` beside it, and the other two in `src/engines/sync-engine/src/events.rs`.

@@ -7,9 +7,10 @@ type: feature
 status: later
 ---
 
-The order, the conflict rule, and replays were designed for any number of PCs, and the stream's order is tested with three.
-What's left open for a bigger crew:
+The first version of Dual Input is for two pilots. Much of sync was designed for any number: [the order changes are applied in](how-does-the-cockpit-stream-keep-order.md), [which of two changes wins](which-of-two-changes-to-one-entry-wins.md), and [the replay after a lost connection](how-does-a-replay-after-a-cut-link-work.md). The order is also tested with three simulated PCs. A bigger crew still needs an answer to three questions:
 
-- who replays a message when its sender has left and others kept it
-- which pilot gets control when the one flying leaves, if some are still catching up
-- two restarted cores and a third pilot, where [the rule for two](why-does-a-crashed-core-come-back-as-a-late-joiner.md) needs another look
+- **Who replays a change when its sender has left?** Say pilot A's change reached B but not C, and then A leaves. B's PC still has the change, but nothing tells it to send it to C. C's PC would also hold back any later change made by someone who had seen the missing one.
+- **Who gets control when the pilot flying leaves?** Their PC passes it to the first other pilot it finds in the flight, without checking whether that pilot is still [catching up](../parts/sync/catch-up.md). Everyone would then follow a cockpit that's behind. With several pilots to choose from, it should go to one who's up to date.
+- **What if Dual Input restarts on two PCs while a third keeps running?** With two pilots, a restarted PC that hears from the other one, and isn't told who's flying, can assume nobody is, so [it claims control](why-does-a-crashed-core-come-back-as-a-late-joiner.md#when-theres-nobody-to-catch-up-from). With three, it might hear first from the other restarted PC, while the third still knows who's flying.
+
+The code for the first is `link_up` in `src/platform/cockpit-stream/src/lib.rs`. The other two are `pass_on` and `make_after_restart` in `src/platform/session/src/control.rs`.

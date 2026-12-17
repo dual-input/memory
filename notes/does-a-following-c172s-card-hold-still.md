@@ -8,12 +8,24 @@ status: new
 needs: [testing]
 ---
 
-Check whether it holds still while we write the aircraft's heading.
+We don't know whether the card turns with the aircraft on a PC that follows. The card is the compass dial of the heading indicator in a [Cessna 172](../parts/aircraft/c172.md) with round gauges. On a following PC, Dual Input freezes the aircraft and sets its heading to match the pilot flying's, so the sim may not turn the card as it would in normal flight.
 
-Cold and dark, the card stayed put while the heading moved, so the drift changed by as much.
-A following card that does the same would be put back at each step of the pilot flying's turn.
+If the card holds still, it would move in jumps of about 1° through every turn the pilot flying makes, rather than smoothly. Dual Input syncs [the gyro's drift](how-fast-does-the-c172s-gyro-drift.md), the difference between the card and the aircraft's magnetic heading. With a still card, every turn would look like drift, and the card would be put back again and again until the turn ended.
 
-With the engine running, read `A:GYRO DRIFT ERROR:0` every frame while the C172 is frozen and its heading is written through a turn.
-Then send one `K:GYRO_DRIFT_SET` of 5, and count the frames until it shows.
+One reading suggests that it could. With the aircraft cold and dark, the card stayed put while the heading moved, and the drift changed by as much. But the heading moved by less than 0.01°, and the gyro wasn't running.
 
-Left over from the work on tolerance, with two more checks for the same flight: the heading indicator is sent only as its drift passes the tolerance, and one detent of its knob arrives as one change.
+## What to test
+
+With the engine running, so that the gyro spins:
+
+1. Freeze the C172 and write its heading through a turn, as Dual Input does on a following PC. Read `A:GYRO DRIFT ERROR:0` every frame. If it stays about the same, the card turns with the aircraft.
+2. With the aircraft still frozen, send `K:GYRO_DRIFT_SET` once with a value of 5, and count the frames until the drift shows it.
+
+The script for this hasn't been written.
+
+Two more checks are left from the work on [tolerance](how-does-a-tolerance-work.md), the small difference that Dual Input overlooks, which is 0.5° for this control. They fit the same flight, with the C172 as the aircraft being flown and a second pilot connected:
+
+- The heading indicator is sent only when its drift passes the tolerance.
+- One click of its knob, which is 1°, reaches the other pilot as one change.
+
+A related bug, [the card being put back over and over](a-following-c172-keeps-putting-its-heading-card-back.md), comes from rounding and doesn't need a turn.
