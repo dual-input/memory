@@ -7,7 +7,7 @@ status: later
 needs: [sim]
 ---
 
-We want to know whether an AI that has never heard of Dual Input can help write a profile, the file that says how to sync an aircraft's controls, with only what an author's AI gets: our docs, this memory, and the tools of our MCP server. Our Cessna 172 profile already works, so we know the right answers.
+We want to know whether an AI that has never heard of Dual Input can help write a profile, the file that says how to sync an aircraft's controls, with only what an author's AI gets: our docs, this memory, and the tools of our MCP server. Our Cessna 172 profile already works, so we know nearly all the right answers.
 
 Start a fresh session with no introduction beyond "I want you to help me build a Dual Input profile, and I want you to help me sync this control". When it says it's done, compare its entries with ours, and look at how it got there: what it read, what it tried in the sim, and where it got stuck. Ours are in `dual-input/profiles`, in `aircraft/asobo-c172sp.yaml` and the modules it imports.
 
@@ -18,7 +18,7 @@ These test whether it can work a control out by itself:
 | Control | What's hard about it |
 | --- | --- |
 | The ADF's FRQ/FLT/ET window | Only the instrument's own code knows which window is up, and what a press does depends on that |
-| Magneto key | It springs back from START after about 2.7 seconds, so it matters which pilot owns it |
+| Magneto key | It [springs back from START](../findings/why-does-a-switch-spring-back-after-its-set-from-outside.md) after about 2.7 seconds. Our own profile hasn't solved this one |
 | ELT switch | Each position has an event of its own |
 | NAV/GPS and APR buttons | Their event flips them, so a write must first check whether there's anything to do |
 | Fuel in the tanks | It changes all flight long without anyone touching it |

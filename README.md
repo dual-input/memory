@@ -125,6 +125,9 @@ Move an item on when they say so, and close it once its work has landed, since t
 
 If you contribute from outside, send the notes as a second pull request here, and link the two.
 
+For many notes at once, such as a piece of the old record, `node memory.ts write <folder>` has fresh agents write them and others check them.
+How to use it is at the top of `src/write.ts`.
+
 ## Who reads the notes
 
 Developers and AI agents read these notes in the middle of a task, and have to be able to trust them.

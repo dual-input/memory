@@ -1,0 +1,143 @@
+// Has fresh agents write many notes at once, and others check what they wrote. It's for moving a piece of the
+// old record: an agent that has read everything writes for itself, and one that has only the sources and who
+// reads the notes writes for the reader. A fresh writer gets facts wrong too, so nothing it writes goes
+// unchecked.
+//
+// It works in a folder of its own, outside any repository, so the agents see no instructions but these:
+//
+//   list.md     what to write, which you make. A `## ` heading starts a batch, about five notes for one agent,
+//               and each note is a line: `- notes/findings/its-name.md: a finding, about [sim/loading], from ...`
+//   sources/    Dual Input as its main branch is now, which this makes
+//   memory/     the memory as it is now, with the new notes in it as they're written
+//   before/     each new note as its writer left it
+//   reports/    what each checker changed, and what it couldn't confirm
+//
+// Read the reports, then copy the notes here yourself. Run again, it goes on where it stopped.
+
+import { execFileSync, spawn } from "node:child_process"
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:fs"
+import path from "node:path"
+
+import { checkouts } from "./code.ts"
+import { ROOT } from "./load.ts"
+
+const MODEL = "claude-opus-5-5"
+const AT_ONCE = 2
+
+/** Dual Input's folders an agent may need, without the experiments' raw logs and pictures. */
+const SOURCES = ["src", "tools", "docs", "record", "experiments", ".claude", ":(exclude)*.ndjson*", ":(exclude)*.png", ":(exclude)*.webp", ":(exclude)*.jpg", ":(exclude)*.wav"]
+
+interface Batch {
+  name: string
+  /** The batch's lines of the list, as they are. */
+  list: string
+  files: string[]
+}
+
+export async function write(folder: string): Promise<number> {
+  const at = (...names: string[]) => path.join(path.resolve(folder), ...names)
+  const code = checkouts()[0]
+  if (!code) throw new Error("the agents read Dual Input's code, so it has to be checked out beside the memory")
+  if (!existsSync(at("list.md"))) throw new Error(`${at("list.md")} isn't there. src/write.ts says what goes in it`)
+  const batches = batchesIn(readFileSync(at("list.md"), "utf8"))
+  if (batches.length === 0) throw new Error("list.md names no note, as `- notes/findings/its-name.md: ...`")
+
+  if (!existsSync(at("sources"))) {
+    mkdirSync(at("sources"), { recursive: true })
+    execFileSync("git", ["archive", "-o", at("sources.tar"), "main", "--", ...SOURCES], { cwd: code })
+    execFileSync("tar", ["-xf", at("sources.tar"), "-C", at("sources")])
+    rmSync(at("sources.tar"))
+  }
+  if (!existsSync(at("memory"))) for (const part of ["README.md", "parts", "notes"]) cpSync(path.join(ROOT, part), at("memory", part), { recursive: true })
+  for (const made of ["before", "reports"]) mkdirSync(at(made), { recursive: true })
+
+  const system = `# Who reads the project memory\n\n${readers()}`
+  const each = async (work: (batch: Batch, number: number) => Promise<void>) => {
+    const waiting = batches.map((batch, i) => [batch, i + 1] as const)
+    await Promise.all(Array.from({ length: AT_ONCE }, async () => { for (let next; (next = waiting.shift()); ) await work(...next) }))
+  }
+
+  await each(async (batch, number) => {
+    const kept = (file: string) => at("before", file.replaceAll("/", "--"))
+    if (batch.files.every((file) => existsSync(kept(file)))) return
+    console.log(await agent(`write ${number} (${batch.name})`, writing(batch), system, at()))
+    for (const file of batch.files) if (existsSync(at("memory", file))) cpSync(at("memory", file), kept(file))
+  })
+  const missing = batches.flatMap(({ files }) => files).filter((file) => !existsSync(at("memory", file)))
+  if (missing.length > 0) {
+    console.log(`\nNot written, so nothing is checked yet. Run this again for them:\n${missing.map((file) => `  ${file}`).join("\n")}`)
+    return 1
+  }
+  await each(async (batch, number) => {
+    if (existsSync(at("reports", `${number}.md`))) return
+    console.log(await agent(`check ${number} (${batch.name})`, checking(batch, number), system, at()))
+  })
+  const unchecked = batches.filter((_batch, i) => !existsSync(at("reports", `${i + 1}.md`)))
+  console.log(unchecked.length > 0 ? `\nNot checked: ${unchecked.map(({ name }) => name).join(", ")}. Run this again for them.` : `\nAll written and checked. Read ${at("reports")}, then copy the notes from ${at("memory")}.`)
+  return unchecked.length > 0 ? 1 : 0
+}
+
+export function batchesIn(list: string): Batch[] {
+  return list
+    .replaceAll("\r\n", "\n")
+    .split(/^## /m)
+    .map((part, i) => ({ name: i === 0 ? "notes" : (part.split("\n")[0] ?? "").trim(), list: (i === 0 ? part : part.slice(part.indexOf("\n") + 1)).trim() }))
+    .map((batch) => ({ ...batch, files: [...batch.list.matchAll(/^- ((?:notes|parts)\/\S+\.md)/gm)].map(([, file = ""]) => file) }))
+    .filter(({ files }) => files.length > 0)
+}
+
+/** What the README says about who reads the notes, which is all a writer is told about how to write. */
+function readers(): string {
+  const said = /^## Who reads the notes\n\n([\s\S]*?)(?=\n## )/m.exec(readFileSync(path.join(ROOT, "README.md"), "utf8").replaceAll("\r\n", "\n"))?.[1]
+  if (!said) throw new Error("README.md has no section `Who reads the notes`, which the writers are given")
+  return said.trim()
+}
+
+const ABOUT = "memory/ holds Dual Input's project memory: small notes on how it works, why, what we found out, what changed, and what's open. memory/README.md says what each kind of note is and what its header holds."
+
+const where = () =>
+  `sources/ holds Dual Input as it is today: the code (src, tools), the docs, the old record (record), which these notes replace, and the experiments. Where something disagrees with the code, the code is right. Today is ${new Date().toLocaleDateString("sv")}.`
+
+const writing = ({ list }: Batch) => `${ABOUT}
+
+Write these, in memory/:
+
+${list}
+
+${where()} Before you write, read what each one names, and the code it's about. "The user" in the record is the person who runs the project; write "we" for decisions. Link to the notes that are already there where they help.
+
+The file names are fixed, and the titles are yours. Reply with one line when all are written.`
+
+const checking = ({ list }: Batch, number: number) => `${ABOUT}
+
+These were just written by someone who had read the sources:
+
+${list}
+
+Find out whether what they say is true, and correct what isn't, in the files. ${where()} Check how something works, numbers, dates, names in the code, what was measured and in which aircraft, what a pilot or a profile's author would see, and what a text says about the notes it links to. Check the headers too: the parts in \`about\`, the dates, and that each path in \`code\` exists.
+
+- Change what's wrong, and only that. Keep each text's shape and its way of speaking.
+- The texts are public: take out a person's name, a PC's name, a home folder, and anything from a private record.
+
+Then write reports/${number}.md: for each file, what was wrong, quoted, with the file and line that shows it and what you changed it to, and what you couldn't confirm. Reply with one line when it's written.`
+
+/** Runs one agent in the folder, which can read and write files there and nothing else, and says how it went. */
+function agent(name: string, prompt: string, system: string, cwd: string): Promise<string> {
+  const args = ["-p", "--model", MODEL, "--setting-sources", "project", "--strict-mcp-config", "--disable-slash-commands", "--tools", "Read,Grep,Glob,Edit,Write", "--permission-mode", "acceptEdits", "--no-session-persistence", "--output-format", "json", "--append-system-prompt", system]
+  return new Promise((resolve) => {
+    const child = spawn("claude", args, { cwd, stdio: ["pipe", "pipe", "pipe"], windowsHide: true })
+    let out = ""
+    child.stdout.on("data", (chunk) => (out += chunk))
+    child.stderr.on("data", (chunk) => (out += chunk))
+    child.on("error", (error) => resolve(`${name}: ${error.message}`))
+    child.on("close", () => {
+      try {
+        const { total_cost_usd: cost, duration_ms: took, result } = JSON.parse(out) as { total_cost_usd: number; duration_ms: number; result: string }
+        resolve(`${name}: $${cost.toFixed(2)}, ${(took / 60_000).toFixed(1)} min: ${result.slice(0, 200)}`)
+      } catch {
+        resolve(`${name}: ${out.slice(0, 400)}`)
+      }
+    })
+    child.stdin.end(prompt)
+  })
+}

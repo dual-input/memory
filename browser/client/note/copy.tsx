@@ -3,12 +3,15 @@
 import { Check, type LucideIcon, Sparkles, X } from "lucide-react"
 import { useEffect, useState } from "react"
 
-import type { Note } from "../../../src/notes.ts"
+import { type Note, text } from "../../../src/notes.ts"
 import { SECONDARY } from "../kit/kit.tsx"
 
 type Said = "copied" | "failed" | undefined
 
-/** Puts on the clipboard what to paste to an agent to start on an item, and says for a moment how it went. */
+/**
+ * Puts on the clipboard what to paste to an agent to start on an item, and says for a moment how it went. An
+ * item's project says how its work is done, so it's named too.
+ */
 function useCopy(note: Note): [Said, () => void] {
   const [said, setSaid] = useState<Said>()
   useEffect(() => {
@@ -19,7 +22,8 @@ function useCopy(note: Note): [Said, () => void] {
   return [
     said,
     () => {
-      const words = `${note.kind === "project" ? "Let's work on this project" : "Let's tackle this"}: ${note.title.replaceAll("`", "")}\n(${note.file} in the project memory)`
+      const project = text(note.header["project"])
+      const words = `${note.kind === "project" ? "Let's work on this project" : "Let's tackle this"}: ${note.title.replaceAll("`", "")}\n(${note.file} in the project memory${project ? `, part of notes/projects/${project}.md, so read that first` : ""})`
       void copy(words).then((done) => setSaid(done ? "copied" : "failed"))
     },
   ]

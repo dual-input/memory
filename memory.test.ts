@@ -14,6 +14,7 @@ import { plainText } from "./browser/plain-text.ts"
 import { asTyped, search, words } from "./src/find.ts"
 import { answer, FOLDERS, marked, Memory, names, parse, split } from "./src/notes.ts"
 import { releasesIn } from "./src/releases.ts"
+import { batchesIn } from "./src/write.ts"
 
 const HERE = import.meta.dirname
 let dir: string
@@ -246,6 +247,12 @@ test("an AI tool finds every part from the index, and every note from its part's
   for (const file of ["parts/knobs/steps.md", "notes/findings/does-the-knob-turn.md", "notes/decisions/why-turn-the-knob.md", "notes/items/open.md"]) assert.ok(page.includes(`](/${file})`), file)
   assert.ok(!page.includes("notes/items/done.md"))
   assert.equal(served.get("notes/findings/does-the-knob-turn.md"), FINDING)
+})
+
+test("a list of notes to write, in batches", () => {
+  const batches = batchesIn("- notes/findings/one.md: a finding\n\n## Doors\n\nAll from the log.\n\n- notes/findings/two.md: a finding\n- parts/sim/doors.md: the part\n\n## Empty\n\nNothing here.\n")
+  assert.deepEqual(batches.map(({ name, files }) => [name, files]), [["notes", ["notes/findings/one.md"]], ["Doors", ["notes/findings/two.md", "parts/sim/doors.md"]]])
+  assert.match(batches[1]?.list ?? "", /^All from the log\./)
 })
 
 test("the release a change went out in", () => {

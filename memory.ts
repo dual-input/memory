@@ -26,7 +26,9 @@ const HELP = `node memory.ts <command>
                               --changed for the ones not committed yet, --base <commit>
   serve                     the browser, on http://localhost:5195
                               --lan to open it from other devices too, --port <port>
-  build                     the browser as a website, in browser/out, for memory.dualinput.app`
+  build                     the browser as a website, in browser/out, for memory.dualinput.app
+  write <folder>            has fresh agents write many notes at once, and others check them
+                              (src/write.ts says how)`
 
 export async function run(args: string[]): Promise<number> {
   const { values, positionals } = parseArgs({
@@ -129,6 +131,11 @@ export async function run(args: string[]): Promise<number> {
       const browser = await import("./browser/server.ts")
       await (command === "build" ? browser.site() : browser.serve(Number(values.port ?? 5195), values.lan))
       return 0
+    }
+    case "write": {
+      if (!rest[0]) return fail("write takes a folder of your own with a list.md in it. src/write.ts says what goes in it")
+      const { write } = await import("./src/write.ts")
+      return write(rest[0])
     }
     default:
       console.log(HELP)
