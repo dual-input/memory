@@ -4,7 +4,7 @@
 import { ArrowRight, CirclePlay, GitCommitHorizontal, ListTodo } from "lucide-react"
 import { useMemo } from "react"
 
-import { items, OURS, OUTSIDE, projects, tops } from "../../../src/find.ts"
+import { GROUPS, items, projects, tops } from "../../../src/find.ts"
 import { isMinor, type Memory, newest, type Note, text } from "../../../src/notes.ts"
 import type { Place } from "../app.tsx"
 import { Area } from "../kit/kit.tsx"
@@ -37,8 +37,9 @@ export function Overview({ memory, place, go, open }: { memory: Memory; place: P
           <p className="mt-2 text-pretty text-[15px] leading-relaxed text-muted">
             A shared cockpit for Microsoft Flight Simulator 2024: pilots on their own PCs fly one aircraft together. This is a repository of knowledge on it, constantly kept up to date by AI agents.
           </p>
-          <PartList title={OURS} memory={memory} parts={tops(memory, false)} open={open} />
-          <PartList title={OUTSIDE} memory={memory} parts={tops(memory, true)} open={open} />
+          {GROUPS.map(({ group, name }) => (
+            <PartList key={group} title={name} memory={memory} parts={tops(memory, group)} open={open} />
+          ))}
         </div>
       </section>
 

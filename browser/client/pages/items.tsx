@@ -4,7 +4,7 @@
 import { CircleSlash2, Eye, EyeOff, Kanban, Layers2, ListFilter, Rows3, Target, X } from "lucide-react"
 import { type ReactNode, useMemo } from "react"
 
-import { byStatus, FIRST, isOutside, progress, projects, waiting } from "../../../src/find.ts"
+import { byStatus, FIRST, isOutside, progress, projects, rank, waiting } from "../../../src/find.ts"
 import { isMinor, isOpen, type Memory, type Note, text } from "../../../src/notes.ts"
 import type { Place } from "../app.tsx"
 import { CopyIcon } from "../note/copy.tsx"
@@ -434,6 +434,6 @@ function group(memory: Memory, shown: Note[], by: Grouping, layout: Layout, only
       return project ? { ...group, name: project.title, project } : group
     })
   }
-  const homes = [...new Set(shown.map(homeOf))].sort((a, b) => Number(isOutside(a)) - Number(isOutside(b)) || a.localeCompare(b))
+  const homes = [...new Set(shown.map(homeOf))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))
   return cut(homes, homeOf, (part) => ({ over: part.includes("/") ? called(memory, part.split("/")[0] ?? "") : undefined, name: called(memory, part) }))
 }

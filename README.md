@@ -78,7 +78,7 @@ Link to it by its path, as `[words](../findings/its-file.md)`, or `[words](its-f
 A part goes in `parts/`, and its path is its name: `parts/sync/engine.md` is the part `sync/engine`, inside `sync`.
 A part exists because that file does, so when a note is about something new, add its overview first.
 Anyone can, but look at `part` before you do, since it may be there under another name.
-The aircraft and the sim's own features are parts too.
+Its folder decides the heading it's listed under: what Dual Input does goes at the top of `parts/`, how it's built in `parts/architecture/`, and the sim's own features and the aircraft, which are parts too, in `parts/sim/` and `parts/aircraft/`.
 Keep parts narrow, and split one whose notes have become a pile.
 
 ### The header

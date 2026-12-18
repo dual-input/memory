@@ -6,7 +6,7 @@
 // Both lists are made here from the notes, at each build. Neither is in the repository, so neither can fall
 // behind it.
 
-import { byStatus, OURS, OUTSIDE, tops } from "../src/find.ts"
+import { byStatus, GROUPS, tops } from "../src/find.ts"
 import { isDropped, isOpen, Memory, newest, type Note, parse, text } from "../src/notes.ts"
 
 interface File {
@@ -18,7 +18,7 @@ const ABOUT = `# Dual Input's project memory
 
 > A repository of knowledge on Dual Input, constantly kept up to date by AI agents.
 
-These are the parts of Dual Input and of what it works with, each with the parts inside it. Open a part to read what it is and to see every note about it. A note answers one question, with how we know the answer and what nobody has checked yet.
+These are the parts the notes are about, each with the parts inside it. Open a part to read what it is and to see every note about it. A note answers one question, with how we know the answer and what nobody has checked yet.
 
 Where a note and [the code](https://github.com/dual-input/dualinput) disagree, the code is right.`
 
@@ -37,7 +37,10 @@ export function plainText(files: File[]): File[] {
 
 function index(memory: Memory): string {
   const lines = (parts: Note[], depth = 0): string[] => parts.flatMap((part) => [`${"  ".repeat(depth)}${named(part)}`, ...lines(memory.below(part.name), depth + 1)])
-  return `${ABOUT}\n\n## ${OURS}\n\n${lines(tops(memory, false)).join("\n")}\n\n## ${OUTSIDE}\n\n${lines(tops(memory, true)).join("\n")}\n`
+  // Architecture's own overview, which says how its parts fit together, comes before them.
+  const overview = (group: string) => (group === "architecture" && memory.parts.get("architecture")) || undefined
+  const groups = GROUPS.map(({ group, name }) => ({ group, name, parts: tops(memory, group) })).filter(({ parts }) => parts.length > 0)
+  return `${ABOUT}\n${groups.map(({ group, name, parts }) => `\n## ${name}\n\n${[...[overview(group)].filter((part) => part !== undefined).map(named), ...lines(parts)].join("\n")}\n`).join("")}`
 }
 
 /** The lists at the end of a part's page: the parts inside it, and every note about it that holds today. */

@@ -3,7 +3,7 @@
 import { ArrowLeft } from "lucide-react"
 import { useMemo } from "react"
 
-import { byStatus, isOutside, OURS, OUTSIDE, resting } from "../../../src/find.ts"
+import { byStatus, GROUPS, rank, resting } from "../../../src/find.ts"
 import { isOpen, isQuestion, isWork, list, type Memory, newest, type Note, parentOf, split, text } from "../../../src/notes.ts"
 import type { Place } from "../app.tsx"
 import { ICON, MANY, ORDER, Title } from "../kit/kinds.tsx"
@@ -35,6 +35,7 @@ export function SystemPage({ memory, part, place, go, open }: Props) {
   const shown = place.kind ? groups.filter(({ kind }) => kind === place.kind) : groups
   const rows = shown.flatMap(({ notes }) => notes)
   const parent = memory.parts.get(parentOf(part.name) ?? "")
+  const group = GROUPS[rank(part.name)]?.name
   // The overview's text links to most of the parts inside it, so only the others are listed.
   const inside = memory.below(part.name).filter((below) => !part.links.includes(below.file))
   const also = list(part.header["also"])
@@ -49,7 +50,8 @@ export function SystemPage({ memory, part, place, go, open }: Props) {
               <ArrowLeft className="size-4" strokeWidth={1.75} /> {text(parent.header["name"])}
             </button>
           ) : (
-            <span className="px-2 text-[13px] text-faint">{isOutside(part.name) ? OUTSIDE : OURS}</span>
+            // Architecture's own page is named for its group already.
+            group !== text(part.header["name"]) && <span className="px-2 text-[13px] text-faint">{group}</span>
           )}
         </header>
         <div className="rise min-h-0 flex-1 px-5 pb-8 pt-2 lg:overflow-y-auto lg:px-6 lg:pb-16">

@@ -4,7 +4,7 @@
 import { BookOpen, Brain, ChevronRight, GitCommitHorizontal, LayoutGrid, ListTodo, type LucideIcon, Search, Target } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 
-import { items, OURS, OUTSIDE, projects, tops } from "../../src/find.ts"
+import { GROUPS, items, projects, tops } from "../../src/find.ts"
 import { isOpen, type Memory, type Note, text } from "../../src/notes.ts"
 import { Changes } from "./pages/changes.tsx"
 import { Items } from "./pages/items.tsx"
@@ -140,10 +140,15 @@ export function App() {
               ))}
             </div>
             <div className="-mx-2.5 my-3 border-t border-hairline" />
-            <h2 className="px-2.5 pb-1.5 pt-1 text-xs text-faint">{OURS}</h2>
-            <Tree memory={memory} parts={tops(memory, false)} at={place.view} go={go} />
-            <h2 className="px-2.5 pb-1.5 pt-6 text-xs text-faint">{OUTSIDE}</h2>
-            <Tree memory={memory} parts={tops(memory, true)} at={place.view} go={go} closed />
+            {GROUPS.map(({ group, name }) => ({ group, name, parts: tops(memory, group) }))
+              .filter(({ parts }) => parts.length > 0)
+              .map(({ group, name, parts }, i) => (
+                <div key={group}>
+                  <h2 className={`px-2.5 pb-1.5 text-xs text-faint ${i === 0 ? "pt-1" : "pt-6"}`}>{name}</h2>
+                  {/* What it works with is long, and the parts of ours are what most come for. */}
+                  <Tree memory={memory} parts={parts} at={place.view} go={go} closed={group === "outside"} />
+                </div>
+              ))}
           </div>
           <div className="shrink-0 border-t border-hairline px-2.5 py-2.5">
             <ThemeSwitch />

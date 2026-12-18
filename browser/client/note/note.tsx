@@ -5,7 +5,7 @@ import { Marked, type Token, type Tokens } from "marked"
 import { type MouseEvent, type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 
-import { isOutside, progress, resting, waiting } from "../../../src/find.ts"
+import { progress, rank, resting, waiting } from "../../../src/find.ts"
 import { answer, from, isDropped, isMinor, isWork, list, type Memory, type Note, slug, text } from "../../../src/notes.ts"
 import { day, ICON, KindIcon, ONE, STATUS, Title, TypeIcon, WAIT } from "../kit/kinds.tsx"
 import { still } from "../kit/kit.tsx"
@@ -75,7 +75,7 @@ const TO: Record<string, string> = { bug: "Bug in", feature: "Feature for", ques
  * where they are before they read it. Dual Input's own parts come before the sim and the aircraft.
  */
 function Context({ memory, note, open }: { memory: Memory; note: Note; open: (to: Note) => void }) {
-  const parts = note.about.toSorted((a, b) => Number(isOutside(a)) - Number(isOutside(b))).flatMap((name) => memory.parts.get(name) ?? [])
+  const parts = note.about.toSorted((a, b) => rank(a) - rank(b)).flatMap((name) => memory.parts.get(name) ?? [])
   if (parts.length === 0) return null
   const words = note.kind === "item" ? (TO[text(note.header["type"])] ?? "About") : note.kind === "change" ? "Change to" : "About"
   return (
