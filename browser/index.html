@@ -11,11 +11,19 @@
     <script>
       // The theme picked on this device (client/theme.tsx).
       document.documentElement.style.colorScheme = localStorage.getItem("theme") ?? ""
+      // What #root holds until the page runs is for AI tools, which read HTML without running it.
+      document.documentElement.classList.add("runs")
     </script>
+    <style>.runs #root > .plain { display: none }</style>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>This page needs JavaScript. An AI tool can read the same notes as plain text, from <a href="/llms.txt">https://memory.dualinput.app/llms.txt</a>.</noscript>
+    <div id="root">
+      <div class="plain">
+        <h1>Dual Input Memory</h1>
+        <p>A repository of knowledge on Dual Input, a shared cockpit for Microsoft Flight Simulator 2024, constantly kept up to date by AI agents.</p>
+        <p>This page runs in a browser. Every note is also plain text, for AI tools and anyone reading without JavaScript: start at <a href="https://memory.dualinput.app/llms.txt">https://memory.dualinput.app/llms.txt</a>, which lists every part of Dual Input with a link to each part's notes.</p>
+      </div>
+    </div>
     <script type="module" src="/client/main.tsx"></script>
   </body>
 </html>

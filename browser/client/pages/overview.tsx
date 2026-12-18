@@ -1,13 +1,14 @@
 // The page to start from: what Dual Input is and its systems on the left, and what's going on beside
 // them, from what's being worked on to what landed.
 
-import { ArrowRight, CirclePlay, GitCommitHorizontal, ListTodo } from "lucide-react"
+import { ArrowRight, Check, CirclePlay, Copy, GitCommitHorizontal, ListTodo, Sparkles, X } from "lucide-react"
 import { useMemo } from "react"
 
 import { GROUPS, items, projects, tops } from "../../../src/find.ts"
 import { isMinor, type Memory, newest, type Note, text } from "../../../src/notes.ts"
 import type { Place } from "../app.tsx"
 import { Area } from "../kit/kit.tsx"
+import { useCopy } from "../note/copy.tsx"
 import { ProjectCard } from "./projects.tsx"
 import { NoteRow, Opened, useArrows } from "../kit/rows.tsx"
 import { PartList } from "./system.tsx"
@@ -36,8 +37,9 @@ export function Overview({ memory, place, go, open }: { memory: Memory; place: P
         <div className="rise px-5 pb-6 pt-6 lg:px-6 lg:pb-8 lg:pt-7">
           <h1 className="text-2xl font-semibold leading-[1.3] tracking-[-0.017em]">Dual Input</h1>
           <p className="mt-2 text-pretty text-[15px] leading-relaxed text-muted">
-            A shared cockpit for Microsoft Flight Simulator 2024: pilots on their own PCs fly one aircraft together. This is a repository of knowledge on it, constantly kept up to date by AI agents.
+            A shared cockpit for Microsoft Flight Simulator 2024: pilots on their own PCs fly one aircraft together. This is a repository of knowledge on it, constantly kept up to date by AI agents. Even if you're not a developer, feel free to look around.
           </p>
+          <AskAnAi />
           {GROUPS.map(({ group, name }) => (
             <PartList key={group} title={name} memory={memory} parts={tops(memory, group)} overview={group === "architecture" ? memory.parts.get("architecture") : undefined} open={open} />
           ))}
@@ -110,5 +112,27 @@ function Panel({ more, onMore, children, className = "", ...area }: { more?: str
     >
       <div className="min-h-0 flex-1 overflow-y-auto py-1.5">{children}</div>
     </Area>
+  )
+}
+
+/**
+ * For a reader who'd rather ask than read. An AI tool can't run this page, so the page's HTML sends it to
+ * llms.txt, where it reads the same notes as plain text.
+ */
+function AskAnAi() {
+  const [said, press] = useCopy()
+  const Icon = said === "copied" ? Check : said === "failed" ? X : Copy
+  return (
+    <div className="mt-5 flex gap-3 rounded-2xl border border-border bg-surface px-4 py-3 text-[13.5px] leading-relaxed">
+      <Sparkles className="mt-[3px] size-4 shrink-0 text-primary" strokeWidth={1.75} />
+      <p className="text-pretty text-muted">
+        <span className="font-medium text-foreground">Ask an AI about it.</span> This page has an index for AI tools, so if you give yours{" "}
+        <button type="button" onClick={() => press("https://memory.dualinput.app")} title={said === "copied" ? "Copied" : said === "failed" ? "Couldn't copy" : "Copy the address"} className="inline-flex items-baseline gap-1 rounded-lg bg-hover px-1.5 text-foreground hover:bg-border">
+          memory.dualinput.app
+          <Icon key={said} className={`size-3 self-center ${said === "copied" ? "text-success" : said === "failed" ? "text-trouble" : "text-faint"} ${said ? "zoom-in" : ""}`} strokeWidth={said ? 2.25 : 1.75} />
+        </button>
+        , it can explain anything here.
+      </p>
+    </div>
   )
 }

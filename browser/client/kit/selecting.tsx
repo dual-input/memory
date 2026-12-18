@@ -96,10 +96,11 @@ export function SelectBox({ note, children }: { note: Note; children: ReactNode 
       tabIndex={-1}
       onMouseDown={(event) => event.preventDefault()}
       onClick={(event) => selecting.toggle(note, event.shiftKey)}
-      // Above the title's button, which covers its whole row so a press anywhere on it opens the item.
-      className="relative z-10 grid shrink-0 select-none place-items-center"
+      // Above the title's button, which covers its whole row so a press anywhere on it opens the item. What it takes
+      // a press on is as big as a row's copy button, so a quick click a little off the box still selects.
+      className="relative z-10 grid shrink-0 select-none place-items-center before:absolute before:left-1/2 before:top-1/2 before:size-7 before:-translate-1/2 before:rounded-2xl hover:before:bg-hover"
     >
-      <span className={`grid place-items-center ${boxes ? "invisible" : "[@media(hover:hover)]:group-hover:invisible"}`}>{children}</span>
+      <span className={`relative grid place-items-center ${boxes ? "invisible" : "[@media(hover:hover)]:group-hover:invisible"}`}>{children}</span>
       <span className={`absolute inset-0 grid place-items-center ${boxes ? "" : "invisible [@media(hover:hover)]:group-hover:visible"}`}>
         <Box on={on} />
       </span>

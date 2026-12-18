@@ -2,9 +2,10 @@
 // left and what its header says on the right.
 
 import { ArrowLeft, ChevronDown, ChevronUp, type LucideIcon, X } from "lucide-react"
-import { type CSSProperties, useEffect, useRef } from "react"
+import { type CSSProperties, useEffect, useRef, useState } from "react"
 
-import { isWork, type Memory, type Note } from "../../../src/notes.ts"
+import { isWork, type Memory, type Note, text } from "../../../src/notes.ts"
+import { Title } from "../kit/kinds.tsx"
 import { CopyButton } from "./copy.tsx"
 import { still } from "../kit/kit.tsx"
 import { SelectButton, useSelecting } from "../kit/selecting.tsx"
@@ -27,6 +28,15 @@ export function Sheet({ memory, note, among, open, step, close }: Props) {
   useEffect(() => {
     void scroller.current?.scrollTo(0, 0)
     scroller.current?.focus({ preventScroll: true })
+  }, [note.file])
+  // Once the title has scrolled away, the header says it, so a reader halfway down still knows what they're reading.
+  const [titled, setTitled] = useState(false)
+  useEffect(() => {
+    const title = scroller.current?.querySelector("h1")
+    if (!title) return
+    const watch = new IntersectionObserver(([seen]) => setTitled(seen ? !seen.isIntersecting : false), { root: scroller.current })
+    watch.observe(title)
+    return () => watch.disconnect()
   }, [note.file])
 
   const at = among.findIndex((other) => other.file === note.file)
@@ -77,7 +87,9 @@ export function Sheet({ memory, note, among, open, step, close }: Props) {
           ) : (
             <Steps at={at} of={among.length} by={by} />
           )}
-          <span className="flex-1" />
+          <span aria-hidden={!titled} className={`min-w-0 flex-1 truncate px-3 text-[13px] font-medium transition-[opacity,translate] duration-150 ${titled ? "" : "translate-y-1 opacity-0"}`}>
+            <Title>{note.isPart ? text(note.header["name"]) : note.title}</Title>
+          </span>
           <SelectButton note={note} />
           {/* While items are selected, the prompt is for all of them, this one or not. */}
           {selected.length > 0 ? <CopyButton notes={selected} label={`Copy prompt for ${selected.length}`} title="Copies a prompt to paste to your AI agent, to start on all the items selected" /> : isWork(note) && <CopyButton notes={[note]} />}

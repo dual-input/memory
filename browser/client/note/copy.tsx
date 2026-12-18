@@ -33,7 +33,7 @@ export function promptFor(notes: Note[]): string {
 }
 
 /** Puts words on the clipboard, and says for a moment how it went. */
-function useCopy(): [Said, (words: string) => void] {
+export function useCopy(): [Said, (words: string) => void] {
   const [said, setSaid] = useState<Said>()
   useEffect(() => {
     if (!said) return

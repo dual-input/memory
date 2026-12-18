@@ -1,7 +1,7 @@
 // The page's frame: the sidebar, and the page the address names beside it. A note opens over its page,
 // so reading one never loses the place it was found in.
 
-import { Blocks, BookOpen, Brain, ChevronRight, GitCommitHorizontal, Layers, LayoutGrid, ListTodo, type LucideIcon, Plane, Search, Target } from "lucide-react"
+import { Blocks, BookOpen, BookText, Brain, ChevronRight, GitCommitHorizontal, Layers, LayoutGrid, ListTodo, type LucideIcon, Plane, Search, Target } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 
 import { type Group, GROUPS, items, projects, tops } from "../../src/find.ts"
@@ -162,8 +162,16 @@ export function App() {
                 )
               })}
           </div>
-          <div className="shrink-0 border-t border-hairline px-2.5 py-2.5">
+          <div className="flex shrink-0 items-center border-t border-hairline px-2.5 py-2.5">
             <ThemeSwitch />
+            {/* What's beyond the memory opens in a tab of its own, so the page you're on stays. */}
+            <a href="https://docs.dualinput.app" target="_blank" rel="noreferrer" title="Opens docs.dualinput.app in a new tab" className="ml-auto flex h-8 items-center gap-1.5 rounded-2xl px-2.5 text-xs font-medium text-muted hover:bg-hover hover:text-foreground">
+              <BookText className="size-3.5" strokeWidth={1.75} />
+              Docs
+            </a>
+            <a href="https://github.com/dual-input" target="_blank" rel="noreferrer" aria-label="GitHub" title="Opens Dual Input on GitHub in a new tab" className="grid size-8 place-items-center rounded-2xl text-muted hover:bg-hover hover:text-foreground">
+              <GitHubMark className="size-4" />
+            </a>
           </div>
         </nav>
 
@@ -199,6 +207,15 @@ const VIEWS: { view: string; name: string; icon: LucideIcon }[] = [
   { view: "projects", name: "Projects", icon: Target },
   { view: "changes", name: "Changes", icon: GitCommitHorizontal },
 ]
+
+/** GitHub's mark, from its Octicons, since Lucide draws no brands. */
+function GitHubMark({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+    </svg>
+  )
+}
 
 export function PageName({ name, count }: { name: string; count: number }) {
   return (
