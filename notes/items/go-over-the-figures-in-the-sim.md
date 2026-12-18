@@ -18,4 +18,4 @@ Three fixes from 2026-12-06 still need checking with a second pilot:
 - A figure standing at a wheel's chock stands there on both PCs.
 - A pilot on foot stays where they are while the other one taxis away.
 
-What's already known to be limited is in `record/areas/avatars/01-avatars.md`, under "Known limits".
+What's already known to be limited is in [What are the figures' known limits?](../how-it-works/what-are-the-figures-known-limits.md)

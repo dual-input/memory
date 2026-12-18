@@ -1,12 +1,15 @@
 ---
 title: Move how the figures work
 about: [project-memory, figures]
-date: 2026-12-17
+date: 2026-12-18
 type: upkeep
-status: later
+status: done
 project: move-the-old-record
+led_to: [what-does-a-pilots-pc-send-for-their-figure, where-does-a-pilots-figure-sit-or-stand, why-does-a-pilots-own-core-work-out-their-figure, why-does-the-nearest-eye-take-a-seat, what-do-the-figures-do-when-a-pc-cant-read-the-aircrafts-model, how-does-each-pc-draw-the-figures, why-does-each-pc-draw-every-figure-itself, what-does-a-figure-show-when-its-pilot-cant-be-reached, how-does-a-figure-move-on-foot, what-does-a-figure-look-like, how-does-dual-input-find-the-spot-a-pilot-clicked, which-presses-bring-a-figures-hand, which-hand-reaches-and-when-does-it-go-back, why-does-the-ray-start-from-the-camera-in-the-aircrafts-frame, why-does-a-hand-go-where-the-pilot-clicks, how-does-a-figures-hand-hold-the-yoke, when-does-a-change-without-a-click-bring-the-hand, why-do-the-hands-follow-a-pilots-habits, why-does-a-drag-glide-inside-and-follow-a-fresh-cast-outside, why-does-a-change-without-a-click-bring-the-hand-only-after-100ms, why-does-a-switch-move-before-the-hand-arrives, how-does-dual-input-find-an-aircrafts-model-files, how-does-dual-input-pose-an-aircrafts-model, how-does-a-ray-meet-the-aircraft-model, why-is-the-aircraft-model-four-engines-of-our-own, why-is-the-model-posed-only-from-the-aircrafts-own-code, how-does-a-pilot-hide-the-sims-own-avatar, what-are-the-figures-known-limits, the-figures-dont-know-when-a-pilot-is-in-vr, a-click-on-a-window-over-the-sim-brings-a-hand, the-figures-cant-reach-in-a-modular-aircrafts-cockpit, a-click-on-the-58ps-nose-gear-brings-no-hand, do-a-figures-variables-survive-a-reset-of-the-sims]
 ---
 
 How a figure sits, looks, walks, and reaches for a control. [Better figures](../projects/better-figures.md) starts from this.
 
-Read `record/areas/avatars/01-avatars.md` and `decisions.md`, and decision 004.
+It's 28 notes and five items now, under [the figures](../../parts/figures.md) and two new parts inside it, [hands](../../parts/figures/hands.md) and [the aircraft model](../../parts/figures/aircraft-model.md). The figures' design, `record/areas/avatars/01-avatars.md`, and their tentative decisions, `decisions.md` beside it, are gone, and so are decision 004 and the five sections of `record/areas/architecture/decisions.md` on the figures: the core working out the hand, the pilot's own core working out the figure, the nearest eye taking a seat, the aircraft model's four engines, and a change made without a click. The rules for taking a seat moved from [how a profile places the figures](../how-it-works/how-does-a-profile-place-the-figures.md) to [where a figure sits or stands](../how-it-works/where-does-a-pilots-figure-sit-or-stand.md), and the known limits got a note of their own, which the open items now link to. The figures' log stays for the next piece, and the notes name its entries by date where they rest on one. Its one raw result these notes name, the aircraft-model research of 2026-10-17, moved to `experiments/areas/avatars/results/`, and the code's links to the pages that went are gone.
+
+The checkers corrected 42 mistakes and added seven missing links. Among the mistakes were which hand swaps onto the yoke, the A220's maker, colors the research found unsigned, and a time our test pilot was said to settle on that was only the probe's setting. Before the pages went, an agent compared them with the notes, and found nothing that neither a note nor a comment in the code says.

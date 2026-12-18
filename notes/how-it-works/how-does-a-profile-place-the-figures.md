@@ -50,15 +50,11 @@ A variant with a different cabin gets seats of its own, under keys of their own,
 
 A seat's hand rules say which hand holds the yoke and which reaches for what, since a pilot in the right seat flies with their right hand on the yoke. The profile has no field for them. The side of the centerline a seat's hip is on decides: a hip with x above 0 is left of the centerline, the pilot's side, and picks the left seat's rules and the yoke in front of it (`Place::left` in `src/features/avatars/core/src/seats.rs`). Any other hip gets the right seat's.
 
-## Taking and leaving a seat
+## Taking a seat
 
-What the profile gives is each seat's eye and its `take_radius`. While a pilot's camera is inside the aircraft:
+What the profile gives for taking a seat is each seat's eye and its `take_radius`: a pilot's camera inside the aircraft takes the seat whose eye is nearest, of those whose `take_radius` holds it. Where two radii overlap, the border is halfway between the eyes, so no check limits how large a radius is. The hip matters too, since a camera more than 0.8m behind it gives the seat up. With a profile that has no seats, pilots inside the aircraft show as floating heads.
 
-- **Taking.** The camera takes the seat whose eye is nearest, of those whose `take_radius` holds it and that no other pilot holds. Where two radii overlap, the border is halfway between the eyes, so no check limits how large a radius is.
-- **Keeping.** A seat has no radius for leaving. A pilot keeps their seat until they take another, go on foot, or move their camera more than 0.8m behind its hip along its facing, a constant.
-- **Two pilots in one seat.** When both took it at about the same moment, the pilot flying keeps it, or else the pilot with the lower ID, and the other gives it up.
-
-With a profile that has no seats, pilots inside the aircraft show as floating heads. On a PC that can't read the aircraft's 3D model, the camera counts as inside while it's within a box around every seat's eye, grown by 1m. With no seats at all, every camera counts as inside.
+How a camera takes, keeps, and gives up a seat, and what happens when two pilots take one, is in [Where does a pilot's figure sit or stand?](where-does-a-pilots-figure-sit-or-stand.md).
 
 ## Placing seats
 

@@ -11,4 +11,4 @@ It's for later, after the preview's release to profile developers. We built the 
 
 It's done when the figures' faults are fixed, the warning is gone from the Figures tab, and figures are on from the start, both inside the aircraft and on foot.
 
-The plan has it as stage 30 in `record/areas/build/plan.md`. How the figures work, and their known limits, are in `record/areas/avatars/01-avatars.md`.
+The plan has it as stage 30 in `record/areas/build/plan.md`. How the figures work is under [figures](../../parts/figures.md), and their known limits are in [What are the figures' known limits?](../how-it-works/what-are-the-figures-known-limits.md)
