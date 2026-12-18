@@ -279,7 +279,8 @@ function Row({ memory, by, apart, note, onPick }: Omit<Shown, "groups"> & { note
           </span>
         )}
       </span>
-      <CopyIcon note={note} className="absolute right-1.5 top-1/2 z-10 hidden -translate-y-1/2 [@media(hover:hover)]:block" />
+      {/* As far from the row's end as from its top and bottom, 2px each in a row of one line. */}
+      <CopyIcon note={note} className="absolute right-0.5 top-1/2 z-10 hidden -translate-y-1/2 [@media(hover:hover)]:block" />
     </li>
   )
 }
