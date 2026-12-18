@@ -22,7 +22,7 @@ The profile author tool, `tools/profile-author`, runs from Dual Input's reposito
 
 ## What it leaves out
 
-**An author on macOS or Linux.** They get no extension, since the builder inside it is a Windows program, as Dual Input is. Today they also have no way to send a change. Submitting is a button in the extension ([Submit your profile](https://docs.dualinput.app/profile-authors/submit-your-profile)). And in the profiles' repository, `dual-input/profiles`, the submission bot closes any pull request that changes a profile or a module unless it comes from the bot or the core team. It leaves a comment pointing to the extension (`pull` in `src/bot/src/webhooks.ts`).
+**An author on macOS or Linux.** We don't support writing profiles there, since MSFS 2024 runs on Windows, and an author tries a profile in the sim (user, 2026-12-18). They get no extension, since the builder inside it is a Windows program, as Dual Input is, and they have no way to send a change. Submitting is a button in the extension ([Submit your profile](https://docs.dualinput.app/profile-authors/submit-your-profile)). And in the profiles' repository, `dual-input/profiles`, the submission bot closes any pull request that changes a profile or a module unless it comes from the bot or the core team. It leaves a comment pointing to the extension (`pull` in `src/bot/src/webhooks.ts`).
 
 ## History
 
