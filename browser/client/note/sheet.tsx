@@ -7,6 +7,7 @@ import { type CSSProperties, useEffect, useRef } from "react"
 import { isWork, type Memory, type Note } from "../../../src/notes.ts"
 import { CopyButton } from "./copy.tsx"
 import { still } from "../kit/kit.tsx"
+import { SelectButton, useSelecting } from "../kit/selecting.tsx"
 import { factsOf, Reading } from "./note.tsx"
 
 interface Props {
@@ -43,6 +44,8 @@ export function Sheet({ memory, note, among, open, step, close }: Props) {
     setTimeout(close, 100)
   }
   const facts = factsOf(memory, note, open)
+  const selecting = useSelecting()
+  const selected = selecting?.notes ?? []
   return (
     <dialog
       ref={dialog}
@@ -55,6 +58,11 @@ export function Sheet({ memory, note, among, open, step, close }: Props) {
       onClick={(event) => event.target === dialog.current && leave()}
       onKeyDown={(event) => {
         if (event.ctrlKey || event.metaKey || event.altKey) return
+        // Space and x select the item being read, as they do a row, so a list can be read through and chosen from here.
+        if ((event.key === " " || event.key === "x") && selecting && note.kind === "item") {
+          event.preventDefault()
+          return selecting.toggle(note)
+        }
         const steps = { j: 1, ArrowDown: 1, ArrowRight: 1, k: -1, ArrowUp: -1, ArrowLeft: -1 }[event.key]
         if (!steps || at < 0) return
         event.preventDefault()
@@ -70,7 +78,9 @@ export function Sheet({ memory, note, among, open, step, close }: Props) {
             <Steps at={at} of={among.length} by={by} />
           )}
           <span className="flex-1" />
-          {isWork(note) && <CopyButton note={note} />}
+          <SelectButton note={note} />
+          {/* While items are selected, the prompt is for all of them, this one or not. */}
+          {selected.length > 0 ? <CopyButton notes={selected} label={`Copy prompt for ${selected.length}`} title="Copies a prompt to paste to your AI agent, to start on all the items selected" /> : isWork(note) && <CopyButton notes={[note]} />}
           <Press icon={X} label="Close (Esc)" onClick={leave} />
         </header>
         <div className="flex min-h-0 flex-1">

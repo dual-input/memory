@@ -105,7 +105,7 @@ export function ProjectPage({ memory, project, place, go, open }: { memory: Memo
             <ArrowLeft className="size-4" strokeWidth={1.75} /> Projects
           </button>
           <span className="ml-auto" />
-          <CopyButton note={project} />
+          <CopyButton notes={[project]} />
         </header>
         <div className="rise min-h-0 flex-1 px-5 pb-8 pt-3 lg:overflow-y-auto lg:px-6 lg:pb-16">
           <Status project={project} />

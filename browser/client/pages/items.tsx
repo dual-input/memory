@@ -8,6 +8,7 @@ import { byStatus, FIRST, isOutside, progress, projects, rank, waiting } from ".
 import { isMinor, isOpen, type Memory, type Note, text } from "../../../src/notes.ts"
 import type { Place } from "../app.tsx"
 import { CopyIcon } from "../note/copy.tsx"
+import { SelectBox, SelectedBar, SelectingKeys, useSelection } from "../kit/selecting.tsx"
 import { KindIcon, STATUS, Title, TYPE, TypeIcon, WAIT } from "../kit/kinds.tsx"
 import { arriving, CARD, Columns, Count, OUTLINE, SECONDARY, Switch } from "../kit/kit.tsx"
 import { JustWritten } from "../live.tsx"
@@ -92,7 +93,8 @@ export function Items({ memory, place, go, open, heading, within }: Props) {
   const shown = useMemo(() => (hiding ? matching.filter((item) => !isMinor(item)) : matching), [matching, hiding])
   const minors = matching.filter((item) => isMinor(item) && isOpen(item)).length
   const groups = useMemo(() => group(memory, shown, by, layout, only), [memory, shown, by, layout, only])
-  const rows = groups.flatMap(({ notes }) => notes)
+  const rows = useMemo(() => groups.flatMap(({ notes }) => notes), [groups])
+  const selecting = useSelection(rows)
 
   /** Picking an option shows only its items, picking it again hides them, and a third time takes it off. */
   const toggle = (name: string) => {
@@ -114,101 +116,104 @@ export function Items({ memory, place, go, open, heading, within }: Props) {
   }
   const found = { memory, by, groups, apart, open, onPick: (to: Note) => go({ note: to.name }) }
   return (
-    <section aria-label="Items" className="flex min-w-0 flex-1 flex-col bg-background">
-      <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-2 px-3 py-2 lg:px-4">
-        {heading(shown.filter((item) => only.size > 0 || isOpen(item)).length)}
-        <Menu icon={ListFilter} label={<span className="max-sm:hidden">Filter</span>} on={only.size > 0}>
-          {() => [
-            ...filters.map(({ title, looks, of }) => (
-              <div key={title} className="pb-1.5 last:pb-0">
-                <p className="px-2 pb-1 pt-1.5 text-xs text-faint">{title}</p>
-                {Object.entries(looks).map(([name, look]) => (
-                  <Option
-                    key={name}
-                    many
-                    icon={look.icon}
-                    color={look.color}
-                    name={look.name}
-                    says={look.says}
-                    count={all.filter((item) => (title === "Status" || isOpen(item)) && of(memory, item).includes(name)).length}
-                    on={only.has(name)}
-                    hidden={only.has(`-${name}`)}
-                    onClick={() => toggle(name)}
-                  />
-                ))}
-              </div>
-            )),
-            <p key="how" className="border-t border-hairline px-2 pb-1 pt-2.5 text-xs leading-relaxed text-faint">Click once to show only those, twice to hide them.</p>,
-          ]}
-        </Menu>
-        {minors > 0 && (
-          <button
-            type="button"
-            aria-pressed={hiding}
-            title="Minor items are the ones no pilot would miss"
-            onClick={() => keep("items-minor", { minor: hiding ? "show" : "hide" }, hiding ? "show" : "hide")}
-            className={hiding ? SECONDARY : OUTLINE}
+    <SelectingKeys selecting={selecting} rows={rows}>
+      <section aria-label="Items" className="flex min-w-0 flex-1 flex-col bg-background">
+        <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-2 px-3 py-2 lg:px-4">
+          {heading(shown.filter((item) => only.size > 0 || isOpen(item)).length)}
+          <Menu icon={ListFilter} label={<span className="max-sm:hidden">Filter</span>} on={only.size > 0}>
+            {() => [
+              ...filters.map(({ title, looks, of }) => (
+                <div key={title} className="pb-1.5 last:pb-0">
+                  <p className="px-2 pb-1 pt-1.5 text-xs text-faint">{title}</p>
+                  {Object.entries(looks).map(([name, look]) => (
+                    <Option
+                      key={name}
+                      many
+                      icon={look.icon}
+                      color={look.color}
+                      name={look.name}
+                      says={look.says}
+                      count={all.filter((item) => (title === "Status" || isOpen(item)) && of(memory, item).includes(name)).length}
+                      on={only.has(name)}
+                      hidden={only.has(`-${name}`)}
+                      onClick={() => toggle(name)}
+                    />
+                  ))}
+                </div>
+              )),
+              <p key="how" className="border-t border-hairline px-2 pb-1 pt-2.5 text-xs leading-relaxed text-faint">Click once to show only those, twice to hide them.</p>,
+            ]}
+          </Menu>
+          {minors > 0 && (
+            <button
+              type="button"
+              aria-pressed={hiding}
+              title="Minor items are the ones no pilot would miss"
+              onClick={() => keep("items-minor", { minor: hiding ? "show" : "hide" }, hiding ? "show" : "hide")}
+              className={hiding ? SECONDARY : OUTLINE}
+            >
+              {hiding ? <EyeOff className="size-4" strokeWidth={1.75} /> : <Eye className="size-4" strokeWidth={1.75} />}
+              <span className="max-sm:hidden">{hiding ? `${minors} minor hidden` : "Hide minor"}</span>
+            </button>
+          )}
+          {filters.flatMap(({ looks }) => Object.entries(looks)).map(
+            ([name, look]) =>
+              (only.has(name) || only.has(`-${name}`)) && (
+                <button key={name} type="button" onClick={() => drop(name)} title="Remove this filter" className={`zoom-in ${SECONDARY} pr-2`}>
+                  {only.has(name) ? <look.icon className={`size-4 ${look.color}`} strokeWidth={1.75} /> : <EyeOff className="size-4 text-faint" strokeWidth={1.75} />}
+                  <span className={only.has(name) ? "" : "text-muted line-through"}>{look.name}</span>
+                  <X className="size-3.5 text-faint" strokeWidth={2} />
+                </button>
+              ),
+          )}
+          <span className="ml-auto" />
+          <Menu
+            icon={Layers2}
+            right
+            label={
+              <span className="max-sm:hidden">
+                <span className="text-faint">Grouped by </span>
+                {groupings.find(([name]) => name === by)?.[1].toLowerCase()}
+              </span>
+            }
+            on
           >
-            {hiding ? <EyeOff className="size-4" strokeWidth={1.75} /> : <Eye className="size-4" strokeWidth={1.75} />}
-            <span className="max-sm:hidden">{hiding ? `${minors} minor hidden` : "Hide minor"}</span>
-          </button>
+            {(close) =>
+              groupings.map(([name, called]) => (
+                <Option
+                  key={name}
+                  name={called}
+                  on={name === by}
+                  onClick={() => {
+                    keep("items-by", { by: name }, name)
+                    close()
+                  }}
+                />
+              ))
+            }
+          </Menu>
+          <Switch
+            label="Layout"
+            tight
+            value={layout}
+            onChange={(to) => keep("items", { as: to }, to)}
+            options={[
+              { name: "list", says: "List", words: <Rows3 className="size-4" strokeWidth={1.75} /> },
+              { name: "board", says: "Board", words: <Kanban className="size-4" strokeWidth={1.75} /> },
+            ]}
+          />
+        </header>
+        {rows.length === 0 ? (
+          <p className="m-auto text-[13px] text-faint">Nothing here matches. Take a filter off to see more.</p>
+        ) : layout === "board" ? (
+          <Board {...found} />
+        ) : (
+          <Rows {...found} />
         )}
-        {filters.flatMap(({ looks }) => Object.entries(looks)).map(
-          ([name, look]) =>
-            (only.has(name) || only.has(`-${name}`)) && (
-              <button key={name} type="button" onClick={() => drop(name)} title="Remove this filter" className={`zoom-in ${SECONDARY} pr-2`}>
-                {only.has(name) ? <look.icon className={`size-4 ${look.color}`} strokeWidth={1.75} /> : <EyeOff className="size-4 text-faint" strokeWidth={1.75} />}
-                <span className={only.has(name) ? "" : "text-muted line-through"}>{look.name}</span>
-                <X className="size-3.5 text-faint" strokeWidth={2} />
-              </button>
-            ),
-        )}
-        <span className="ml-auto" />
-        <Menu
-          icon={Layers2}
-          right
-          label={
-            <span className="max-sm:hidden">
-              <span className="text-faint">Grouped by </span>
-              {groupings.find(([name]) => name === by)?.[1].toLowerCase()}
-            </span>
-          }
-          on
-        >
-          {(close) =>
-            groupings.map(([name, called]) => (
-              <Option
-                key={name}
-                name={called}
-                on={name === by}
-                onClick={() => {
-                  keep("items-by", { by: name }, name)
-                  close()
-                }}
-              />
-            ))
-          }
-        </Menu>
-        <Switch
-          label="Layout"
-          tight
-          value={layout}
-          onChange={(to) => keep("items", { as: to }, to)}
-          options={[
-            { name: "list", says: "List", words: <Rows3 className="size-4" strokeWidth={1.75} /> },
-            { name: "board", says: "Board", words: <Kanban className="size-4" strokeWidth={1.75} /> },
-          ]}
-        />
-      </header>
-      {rows.length === 0 ? (
-        <p className="m-auto text-[13px] text-faint">Nothing here matches. Take a filter off to see more.</p>
-      ) : layout === "board" ? (
-        <Board {...found} />
-      ) : (
-        <Rows {...found} />
-      )}
-      <Opened memory={memory} place={place} rows={rows} go={go} open={open} />
-    </section>
+        <Opened memory={memory} place={place} rows={rows} go={go} open={open} />
+        <SelectedBar shown={rows} />
+      </section>
+    </SelectingKeys>
   )
 }
 
@@ -254,8 +259,7 @@ function Row({ memory, by, apart, note, onPick }: Omit<Shown, "groups"> & { note
   return (
     <li onClick={opens(() => onPick(note))} className="row group relative flex cursor-pointer min-h-8 items-center gap-2.5 rounded-2xl px-2.5 py-1 hover:bg-hover">
       <JustWritten note={note} />
-      {by !== "status" && <KindIcon note={note} />}
-      {by !== "type" && <TypeIcon note={note} className={isQuiet(note) ? "opacity-60" : ""} />}
+      <Icons note={note} by={by} />
       <span className="fades flex min-w-0 flex-1 items-center gap-2.5">
         <button
           type="button"
@@ -319,13 +323,27 @@ function Card({ memory, by, apart, note, onPick }: Omit<Shown, "groups"> & { not
       </button>
       {apart && by !== "project" && <InProject memory={memory} note={note} />}
       <span className="mt-auto flex h-5 items-center gap-2 text-xs text-faint">
-        {by !== "status" && <KindIcon note={note} />}
-        {by !== "type" && <TypeIcon note={note} className={isQuiet(note) ? "opacity-60" : ""} />}
+        <Icons note={note} by={by} />
         <span className="min-w-0 flex-1 truncate">{whereOf(memory, note, by).join(" · ")}</span>
         {by !== "waits" && <Waits memory={memory} note={note} small />}
       </span>
       <CopyIcon note={note} className="absolute right-1 top-1 z-10 hidden bg-surface [@media(hover:hover)]:block" />
     </li>
+  )
+}
+
+/** An item's status and type, short of what its group says already. The first turns into its box for selecting it. */
+function Icons({ note, by }: { note: Note; by: Grouping }) {
+  const type = <TypeIcon note={note} className={isQuiet(note) ? "opacity-60" : ""} />
+  return by === "status" ? (
+    <SelectBox note={note}>{type}</SelectBox>
+  ) : (
+    <>
+      <SelectBox note={note}>
+        <KindIcon note={note} />
+      </SelectBox>
+      {by !== "type" && type}
+    </>
   )
 }
 
