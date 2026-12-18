@@ -20,7 +20,7 @@ The checklist's rows come from the core, Dual Input's program on the pilot's PC,
 
 An item can name the aircraft's variants it applies to, and one for another variant stays off. An item is anything pilots should do before they start flying, for the best experience in the aircraft, not only what syncing needs. The subtitle still says "Check these before you click Ready, so every cockpit starts in sync.", since most items will be about syncing well, and the words nudge pilots to do them.
 
-The counted controls were the pilot flying's alone until 2026-12-15, when every pilot got the whole checklist ([controls set during preflight stay put](../changes/2026-12-15-shadow-values-wait-for-preflights-end.md)): each PC steps a counted control from its own count, so one pilot's knob at its default says nothing about another's. With no rows at all, the checklist doesn't show.
+The counted controls were the pilot flying's alone until 2026-12-15, when every pilot got the whole checklist ([every pilot gets the Preflight Checklist](../changes/2026-12-15-every-pilot-gets-the-preflight-checklist.md)): each PC steps a counted control from its own count, so one pilot's knob at its default says nothing about another's. With no rows at all, the checklist doesn't show.
 
 State sync's part of the app draws it (`src/features/state-sync/efb/part.tsx`), through the slot every feature has under the card in preflight ([how a feature shows itself in the EFB app](../how-it-works/how-does-a-feature-show-itself-in-the-efb-app.md)). To a pilot whose checklist has a row, the banner's preflight summary says "Your preflight checklist is in Dual Input's EFB app".
 

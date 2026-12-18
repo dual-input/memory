@@ -67,7 +67,7 @@ There's no template and no length to aim for.
 | finding | `notes/findings/` | What we learned, and how we know |
 | project | `notes/projects/` | Work that takes several items and then ends: what it's for, and what's true once it's done. Its items name it, and its page counts them and lists what came of them, so nothing in it has to be kept up |
 | item | `notes/items/` | Anything open, from a typo to a feature |
-| change | `notes/changes/` | What happened: one for each piece of work that landed, with why, and what to watch for if something breaks later. It's never rewritten |
+| change | `notes/changes/` | What happened: one for each change someone would notice on its own, a feature or a fix, with why, and what to watch for if something breaks later. Two that land together are two changes, since each is a line in a release's notes, and a feature built over several commits is one. It's never rewritten |
 
 ### Where they go
 
