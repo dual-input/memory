@@ -1,15 +1,15 @@
 // The page's frame: the sidebar, and the page the address names beside it. A note opens over its page,
 // so reading one never loses the place it was found in.
 
-import { Blocks, BookOpen, BookText, Brain, ChevronRight, GitCommitHorizontal, Layers, LayoutGrid, ListTodo, type LucideIcon, Plane, Search, Target } from "lucide-react"
-import { useCallback, useEffect, useRef, useState } from "react"
+import { ArrowUpRight, Blocks, BookOpen, BookText, Brain, ChevronRight, GitCommitHorizontal, Layers, LayoutGrid, ListTodo, type LucideIcon, Plane, Search, Target } from "lucide-react"
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react"
 
 import { type Group, GROUPS, items, projects, tops } from "../../src/find.ts"
 import { isOpen, type Memory, type Note, text } from "../../src/notes.ts"
 import { Changes } from "./pages/changes.tsx"
 import { Items } from "./pages/items.tsx"
 import { Key } from "./kit/kinds.tsx"
-import { Count, Glide, Room } from "./kit/kit.tsx"
+import { Count, FAINT_PICKED, Glide, Room } from "./kit/kit.tsx"
 import { useMemory, Written } from "./live.tsx"
 import { Overview } from "./pages/overview.tsx"
 import { Palette } from "./palette.tsx"
@@ -137,7 +137,7 @@ export function App() {
           <div className="mt-3 min-h-0 flex-1 overflow-y-auto px-2.5 pb-8">
             <div className="flex flex-col gap-px">
               {VIEWS.map(({ view, name, icon: Icon }) => (
-                <button key={view} type="button" onClick={() => go({ view })} aria-current={at === view ? "page" : undefined} className={`relative flex h-8 items-center gap-2.5 rounded-2xl px-2.5 text-[13px] font-medium hover:bg-hover ${at === view ? "text-primary" : "text-muted hover:text-foreground"}`}>
+                <button key={view} type="button" onClick={() => go({ view })} aria-current={at === view ? "page" : undefined} className={`relative flex h-8 items-center gap-2.5 rounded-2xl px-2.5 text-[13px] font-medium transition-[color] duration-150 ${at === view ? `text-primary ${FAINT_PICKED}` : "text-muted hover:bg-hover hover:text-foreground"}`}>
                   {at === view && <Here />}
                   <Icon className="size-4" strokeWidth={1.75} />
                   <span className="flex-1 truncate text-left">{name}</span>
@@ -162,16 +162,18 @@ export function App() {
                 )
               })}
           </div>
-          <div className="flex shrink-0 items-center border-t border-hairline px-2.5 py-2.5">
+          {/* What's beyond the memory stays at the bottom, and opens in a tab of its own, so the page you're on stays. */}
+          <div className="flex shrink-0 flex-col gap-px px-2.5 pb-2 pt-1">
+            {OUTSIDE.map(({ href, name, says, icon: Icon }) => (
+              <a key={href} href={href} target="_blank" rel="noreferrer" title={says} className="group flex h-8 items-center gap-2.5 rounded-2xl px-2.5 text-[13px] font-medium text-muted hover:bg-hover hover:text-foreground">
+                <Icon className="size-4" strokeWidth={1.75} />
+                <span className="flex-1 truncate">{name}</span>
+                <ArrowUpRight className="size-3.5 text-faint group-hover:text-muted" strokeWidth={1.75} />
+              </a>
+            ))}
+          </div>
+          <div className="flex shrink-0 items-center px-2.5 pb-2.5">
             <ThemeSwitch />
-            {/* What's beyond the memory opens in a tab of its own, so the page you're on stays. */}
-            <a href="https://docs.dualinput.app" target="_blank" rel="noreferrer" title="Opens docs.dualinput.app in a new tab" className="ml-auto flex h-8 items-center gap-1.5 rounded-2xl px-2.5 text-xs font-medium text-muted hover:bg-hover hover:text-foreground">
-              <BookText className="size-3.5" strokeWidth={1.75} />
-              Docs
-            </a>
-            <a href="https://github.com/dual-input" target="_blank" rel="noreferrer" aria-label="GitHub" title="Opens Dual Input on GitHub in a new tab" className="grid size-8 place-items-center rounded-2xl text-muted hover:bg-hover hover:text-foreground">
-              <GitHubMark className="size-4" />
-            </a>
           </div>
         </nav>
 
@@ -206,6 +208,12 @@ const VIEWS: { view: string; name: string; icon: LucideIcon }[] = [
   { view: "items", name: "Items", icon: ListTodo },
   { view: "projects", name: "Projects", icon: Target },
   { view: "changes", name: "Changes", icon: GitCommitHorizontal },
+]
+
+/** What's beyond the memory, at the bottom of the sidebar. */
+const OUTSIDE: { href: string; name: string; says: string; icon: (props: { className: string; strokeWidth: number }) => ReactNode }[] = [
+  { href: "https://docs.dualinput.app", name: "Docs", says: "Opens docs.dualinput.app in a new tab", icon: BookText },
+  { href: "https://github.com/dual-input", name: "GitHub", says: "Opens Dual Input on GitHub in a new tab", icon: GitHubMark },
 ]
 
 /** GitHub's mark, from its Octicons, since Lucide draws no brands. */
@@ -273,7 +281,7 @@ function Branch({ memory, part, name, alone, at, go, closed, deep }: { memory: M
   }, [along, on])
   return (
     <li>
-      <div className={`relative flex h-[30px] items-center rounded-2xl text-[13px] hover:bg-hover ${on ? "font-medium text-primary" : deep ? "text-muted hover:text-foreground" : "font-medium text-muted hover:text-foreground"}`}>
+      <div className={`relative flex h-[30px] items-center rounded-2xl text-[13px] transition-[color] duration-150 ${on ? "font-medium text-primary" : deep ? "text-muted hover:bg-hover hover:text-foreground" : "font-medium text-muted hover:bg-hover hover:text-foreground"}`}>
         {on && <Here />}
         <button ref={here} type="button" onClick={() => (on && inside.length > 0 ? setOpened(!opened) : go({ view: `part/${part.name}` }))} aria-current={on ? "page" : undefined} title={part.title.replaceAll("`", "")} className="relative flex h-full min-w-0 flex-1 items-center rounded-2xl px-2.5 text-left">
           <span className="truncate">{name ?? text(part.header["name"])}</span>

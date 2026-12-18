@@ -19,7 +19,6 @@
   --border: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
   --hairline: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.07));
   --line: light-dark(rgb(0 0 0 / 0.16), rgb(255 255 255 / 0.18));
-  --pill: light-dark(#ffffff, #414141);
   --shade: light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.3));
   --info: light-dark(#475569, #bdd7f5);
   --warning: light-dark(#b45309, #f1be4d);
@@ -44,7 +43,6 @@
   --color-border: var(--border);
   --color-hairline: var(--hairline);
   --color-line: var(--line);
-  --color-pill: var(--pill);
   --color-info: var(--info);
   --color-warning: var(--warning);
   --color-trouble: var(--trouble);

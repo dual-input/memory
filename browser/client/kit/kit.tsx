@@ -1,6 +1,6 @@
-// What makes these pages look and move like Dual Input's own apps: the card, the buttons, the switch, and
-// the motion of its kit (src/packages/ui in its repository), drawn again here, since the kit is built for
-// the sim's browser and these pages run in a real one.
+// What makes these pages look and move like Dual Input's own apps: the card, the buttons, and the motion of
+// its kit (src/packages/ui in its repository), drawn again here, since the kit is built for the sim's
+// browser and these pages run in a real one. The switch is the memory's own: an outline, with the picked choice marked as its sidebar marks a page.
 //
 // A press or a hover shows at once, and nothing waits on a movement: the new state is there from the
 // first frame and only settles into place, within 200ms. style.css stops all of it for a reader whose
@@ -42,26 +42,52 @@ export function Glide({ name, className }: { name: string; className: string }) 
   return <span ref={here} aria-hidden className={`absolute inset-0 ${className}`} />
 }
 
-/** A few choices side by side, the picked one under a pill. A choice that's only an icon is named by `says`. */
+/**
+ * What's faint in a picked choice, such as its count, takes on the mark's blue, so no gray sits inside it. The sidebar
+ * marks the page you're on with it too.
+ */
+export const FAINT_PICKED = "[&_.text-faint]:text-[color-mix(in_oklab,var(--faint)_50%,var(--primary))]"
+
+/** The corners of what's inside a switch's outline: the outline's, less its border and padding. */
+const INSIDE = "rounded-[calc(var(--radius-3xl)-4px)]"
+
+/**
+ * A few choices side by side in one outline, as the outline buttons beside them have, so they read as one control. The
+ * picked one is tinted as the sidebar marks the page you're on, and the tint slides to the next one picked. A choice
+ * that's only an icon is named by `says`.
+ *
+ * Each choice takes a press across the outline's whole height, its border included, and the first and last out to its
+ * ends, as a button does. What shows of a choice, its hover or its tint, sits 3px inside the outline and 1px from the
+ * choice beside it. A picked choice shows no hover, and only its color eases, since a hover fading out under the tint
+ * sliding in flashed brighter than either.
+ */
 export function Switch<T extends string>({ label, value, options, onChange, tight, className = "" }: { label: string; value: T; options: { name: T; words: ReactNode; says?: string }[]; onChange: (to: T) => void; tight?: boolean; className?: string }) {
   const id = useId()
   return (
-    <div role="radiogroup" aria-label={label} className={`inline-flex h-8 shrink-0 items-center rounded-full bg-secondary p-0.5 ${className}`}>
-      {options.map(({ name, words, says }) => (
-        <button
-          key={name}
-          type="button"
-          role="radio"
-          aria-checked={name === value}
-          aria-label={says}
-          title={says}
-          onClick={() => onChange(name)}
-          className={`relative flex h-full items-center whitespace-nowrap rounded-full text-[13px] font-medium transition-colors duration-150 ${tight ? "px-2" : "px-3"} ${name === value ? "text-foreground" : "text-muted hover:text-foreground"}`}
-        >
-          {name === value && <Glide name={id} className="rounded-full border border-border bg-pill shadow-sm shadow-black/10" />}
-          <span className="relative flex items-center gap-1.5">{words}</span>
-        </button>
-      ))}
+    <div role="radiogroup" aria-label={label} className={`inline-flex h-8 shrink-0 items-stretch rounded-3xl border border-border ${className}`}>
+      {options.map(({ name, words, says }, i) => {
+        const picked = name === value
+        const first = i === 0
+        const last = i === options.length - 1
+        const room = tight ? [first ? "pl-[11px]" : "pl-[9px]", last ? "pr-[11px]" : "pr-[9px]"] : [first ? "pl-[13px]" : "pl-[11px]", last ? "pr-[13px]" : "pr-[11px]"]
+        return (
+          <button
+            key={name}
+            type="button"
+            role="radio"
+            aria-checked={picked}
+            aria-label={says}
+            title={says}
+            onClick={() => onChange(name)}
+            className={`group/choice relative flex items-center whitespace-nowrap text-[13px] font-medium transition-[color] duration-150 before:absolute before:-inset-y-px ${first ? "before:-left-px" : "before:left-0"} ${last ? "before:-right-px" : "before:right-0"} ${room.join(" ")} ${picked ? `text-primary ${FAINT_PICKED}` : "text-muted hover:text-foreground"}`}
+          >
+            <span className={`absolute inset-y-[3px] ${first ? "left-[3px]" : "left-px"} ${last ? "right-[3px]" : "right-px"} ${INSIDE} ${picked ? "" : "group-hover/choice:bg-hover"}`}>
+              {picked && <Glide name={id} className={`${INSIDE} bg-primary/10`} />}
+            </span>
+            <span className="relative flex items-center gap-1.5">{words}</span>
+          </button>
+        )
+      })}
     </div>
   )
 }

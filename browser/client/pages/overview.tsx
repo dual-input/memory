@@ -123,16 +123,14 @@ function AskAnAi() {
   const [said, press] = useCopy()
   const Icon = said === "copied" ? Check : said === "failed" ? X : Copy
   return (
-    <div className="mt-5 flex gap-3 rounded-2xl border border-border bg-surface px-4 py-3 text-[13.5px] leading-relaxed">
-      <Sparkles className="mt-[3px] size-4 shrink-0 text-primary" strokeWidth={1.75} />
-      <p className="text-pretty text-muted">
-        <span className="font-medium text-foreground">Ask an AI about it.</span> This page has an index for AI tools, so if you give yours{" "}
-        <button type="button" onClick={() => press("https://memory.dualinput.app")} title={said === "copied" ? "Copied" : said === "failed" ? "Couldn't copy" : "Copy the address"} className="inline-flex items-baseline gap-1 rounded-lg bg-hover px-1.5 text-foreground hover:bg-border">
-          memory.dualinput.app
-          <Icon key={said} className={`size-3 self-center ${said === "copied" ? "text-success" : said === "failed" ? "text-trouble" : "text-faint"} ${said ? "zoom-in" : ""}`} strokeWidth={said ? 2.25 : 1.75} />
-        </button>
-        , it can explain anything here.
-      </p>
-    </div>
+    <p className="mt-3 text-pretty text-[15px] leading-relaxed text-muted">
+      <Sparkles className="mr-1.5 inline size-4 -translate-y-px text-primary" strokeWidth={1.75} />
+      <span className="font-medium text-foreground">Ask an AI about it.</span> This page has an index for AI tools, so if you give one{" "}
+      <button type="button" onClick={() => press("https://memory.dualinput.app")} title={said === "copied" ? "Copied" : said === "failed" ? "Couldn't copy" : "Copy the address"} className="inline-flex items-baseline gap-1 rounded-lg bg-hover px-1.5 hover:bg-border hover:text-foreground">
+        memory.dualinput.app
+        <Icon key={said} className={`size-3 self-center ${said === "copied" ? "text-success" : said === "failed" ? "text-trouble" : "text-faint"} ${said ? "zoom-in" : ""}`} strokeWidth={said ? 2.25 : 1.75} />
+      </button>
+      , it can answer your questions.
+    </p>
   )
 }
