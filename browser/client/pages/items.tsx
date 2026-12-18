@@ -238,9 +238,12 @@ function Rows({ groups, ...shared }: Shown) {
           size: group.notes.length,
           area: (at) => (
             <section style={arriving(at)} className={`rise ${CARD}`}>
-              <h2 title={group.says} className="sticky top-0 z-20 flex h-11 items-center gap-2.5 rounded-t-[9.4px] border-b border-hairline bg-surface px-4 text-[13px] font-medium">
-                <GroupName memory={shared.memory} group={group} open={shared.open} />
-              </h2>
+              {/* Its name stays at the top while its items scroll, and draws the card's top edge itself, corners and all, so a card scrolled into stays a card rather than a cut. Behind its corners is the page. */}
+              <div className="sticky top-0 z-20 -mx-px -mt-px bg-background">
+                <h2 title={group.says} className="flex h-[45px] items-center gap-2.5 rounded-t-[10.4px] border border-border border-b-hairline bg-surface px-4 text-[13px] font-medium">
+                  <GroupName memory={shared.memory} group={group} open={shared.open} />
+                </h2>
+              </div>
               <ul className="p-1.5">
                 {group.notes.map((note) => (
                   <Row key={note.file} note={note} {...shared} />
