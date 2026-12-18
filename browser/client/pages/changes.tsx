@@ -183,7 +183,7 @@ function Release({ version, date, at }: { version: string; date: string; at: num
         {version}
         <Away />
       </a>
-      {latest && <span className="flex h-5 items-center rounded-3xl bg-primary/15 px-2 text-[11px] font-medium text-primary">Latest</span>}
+      {latest && <span className="flex h-5 items-center rounded-3xl bg-primary/15 px-2 text-[11px] font-medium text-primary">Latest release</span>}
       <span className="text-xs text-faint">Released {day(date)}</span>
       <span className="h-px flex-1 bg-hairline" />
     </li>
