@@ -43,7 +43,7 @@ export function check(memory: Memory, { only, base = "HEAD" }: { only?: Set<stri
     if (note.title && twin) tell(`its title is also ${twin.file}'s`)
     titles.set(note.title.toLowerCase(), note)
     const old = before.get(note.file)
-    if (old !== undefined) checkAgainst(parse(note.file, old), note, memory, tell)
+    if (old !== undefined) checkAgainst(parse(note.file, old), note, tell)
   }
   for (const file of before.keys()) {
     if (!memory.at(file) && !memory.notes.has(file.replace(/^.*\//, "").replace(/\.md$/, ""))) say(file, "it's gone, and no note is deleted: one whose answer no longer holds gets a new answer, or `dropped:` with the date")
@@ -144,14 +144,11 @@ function checkText(note: Note, memory: Memory, tell: (message: string) => void):
   if (new RegExp(`Users[\\\\/]${user}\\b`, "i").test(whole)) tell("it names this PC's home folder, and these notes are public")
 }
 
-function checkAgainst(old: Note, note: Note, memory: Memory, tell: (message: string) => void): void {
+function checkAgainst(old: Note, note: Note, tell: (message: string) => void): void {
   if (old.kind === "change") {
     // Its name can be made clearer, as long as its text keeps everything it said, and a file it links to can move.
     const said = (body: string) => body.replace(/\]\([^)]*\)/g, "]")
-    // A note that held two changes is split: the commits it gives up are another change's now, which says what it said of them.
-    const gave = list(old.header["commits"]).filter((hash) => !list(note.header["commits"]).includes(hash))
-    const split = gave.length > 0 && [...memory.notes.values()].some((other) => other.kind === "change" && other.file !== note.file && gave.every((hash) => list(other.header["commits"]).includes(hash)))
-    if (!split && (!said(note.body).includes(said(old.body)) || (old.title !== note.title && !note.body.includes(old.title)))) tell("a change is never rewritten: what came later goes in a note of its own, and a name that's made shorter leaves its old one in the text")
+    if (!said(note.body).includes(said(old.body)) || (old.title !== note.title && !note.body.includes(old.title))) tell("a change is never rewritten: what came later goes in a note of its own, and a name that's made shorter leaves its old one in the text")
     return
   }
   if (isQuestion(note) && old.date !== note.date && note.history.length <= old.history.length) {
