@@ -125,12 +125,12 @@ function AskAnAi() {
   return (
     <p className="mt-3 text-pretty text-[15px] leading-relaxed text-muted">
       <Sparkles className="mr-1.5 inline size-4 -translate-y-px text-primary" strokeWidth={1.75} />
-      <span className="font-medium text-foreground">Ask an AI about it.</span> This page has an index for AI tools, so if you give one{" "}
+      <span className="font-medium text-foreground">Ask an AI about it.</span> This page has an index for AI tools. Try pasting{" "}
       <button type="button" onClick={() => press("https://memory.dualinput.app")} title={said === "copied" ? "Copied" : said === "failed" ? "Couldn't copy" : "Copy the address"} className="inline-flex items-baseline gap-1 rounded-lg bg-hover px-1.5 hover:bg-border hover:text-foreground">
         memory.dualinput.app
         <Icon key={said} className={`size-3 self-center ${said === "copied" ? "text-success" : said === "failed" ? "text-trouble" : "text-faint"} ${said ? "zoom-in" : ""}`} strokeWidth={said ? 2.25 : 1.75} />
-      </button>
-      , it can answer your questions.
+      </button>{" "}
+      and asking a question.
     </p>
   )
 }
