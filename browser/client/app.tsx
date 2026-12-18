@@ -156,8 +156,8 @@ export function App() {
                       <Icon className="size-3.5" strokeWidth={1.75} />
                       {name}
                     </h2>
-                    {/* What it works with is long, and the parts of ours are what most come for. */}
-                    <Tree memory={memory} parts={parts} overview={group === "architecture" ? memory.parts.get("architecture") : undefined} at={place.view} go={go} closed={group === "outside"} />
+                    {/* Every part starts closed, since there are many, and opens on the way to the page that's open. */}
+                    <Tree memory={memory} parts={parts} overview={group === "architecture" ? memory.parts.get("architecture") : undefined} at={place.view} go={go} closed />
                   </div>
                 )
               })}
@@ -256,7 +256,7 @@ function Branch({ memory, part, name, alone, at, go, closed, deep }: { memory: M
   }, [along, on])
   return (
     <li>
-      <div className={`relative flex h-[30px] items-center rounded-2xl text-[13px] hover:bg-hover ${on ? "font-medium text-primary" : deep ? "text-muted hover:text-foreground" : "font-medium text-foreground"}`}>
+      <div className={`relative flex h-[30px] items-center rounded-2xl text-[13px] hover:bg-hover ${on ? "font-medium text-primary" : deep ? "text-muted hover:text-foreground" : "font-medium text-muted hover:text-foreground"}`}>
         {on && <Here />}
         <button ref={here} type="button" onClick={() => (on && inside.length > 0 ? setOpened(!opened) : go({ view: `part/${part.name}` }))} aria-current={on ? "page" : undefined} title={part.title.replaceAll("`", "")} className="relative flex h-full min-w-0 flex-1 items-center rounded-2xl px-2.5 text-left">
           <span className="truncate">{name ?? text(part.header["name"])}</span>
