@@ -10,6 +10,8 @@ At the center is the core, a program on each pilot's PC that runs out of sight a
 
 ## Its parts
 
+- [The core](architecture/core.md) runs on each pilot's PC and does a session's work, with the [clients](architecture/core/clients.md) that connect to it and [the core helper](architecture/core/helper.md) it starts for the pilot's input and sound.
 - [The network](architecture/network.md) connects the crew's PCs, and the servers it runs help them find each other.
+- [Recording](architecture/recording.md) keeps every input a core takes in, so we can replay a pilot's run and find a bug.
 
 The rest of how Dual Input is built is still in its old record, in `record/areas/architecture/`, until [it moves here](../notes/projects/move-the-old-record.md).

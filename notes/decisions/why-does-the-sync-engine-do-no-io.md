@@ -14,15 +14,13 @@ The sync engine does no input or output (io) so that the same code can run anywh
 
 The engine follows two rules we agreed to for the whole project on 2026-10-14. The engine's own design followed on 2026-10-16.
 
-1. **The core runs as one loop.** The core is the program on each pilot's PC. It takes every input from one queue, stamped with its time, and the code that handles an input does no io and reads no clock. Replaying a recorded queue through the same build then repeats the whole run, so a bug report's recording can reproduce the bug on our PC.
+1. **The core runs as one loop.** The core is the program on each pilot's PC. It takes every input from one queue, stamped with its time, and the code that handles an input does no io and reads no clock. Replaying a recorded queue through the same build then repeats the whole run, so a bug report's recording can reproduce the bug on our PC ([why the core runs everything on one loop](why-does-the-core-run-everything-on-one-loop.md)).
 2. **An engine is a library that knows nothing of the app.** It has to build and run outside the core, so that a tool for writing profiles can use it too.
 
 ## What it was chosen over
 
-These were weighed for those two rules. The record has no separate comparison for the sync engine.
+These were weighed for those two rules. The record has no separate comparison for the sync engine. What the loop was weighed against, such as a task of its own for each feature, is in [why the core runs everything on one loop](why-does-the-core-run-everything-on-one-loop.md).
 
-- **A task of its own for each feature, all running at once.** The order between them would be up to the scheduler. Two features could write to the sim in either order, and a replay would need every message between them recorded too.
-- **Simulating the world around the code.** Some test tools replace the network and the clock with pretend ones. They can repeat a made-up run, but not one that happened on a pilot's PC.
 - **A second copy of the rules in the profile tool.** An earlier project of ours, fsc-editor, copied eight functions from the program it worked with. Its first version had bugs that were found only by rereading, not by any check.
 
 ## What it gives us

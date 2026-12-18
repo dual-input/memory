@@ -1,6 +1,6 @@
 ---
 title: Does a reloaded panel keep its name?
-about: [sync/state-sync, sim/html-events]
+about: [sync/state-sync, sim/html-events, architecture/core/clients]
 date: 2026-11-21
 type: test
 status: new

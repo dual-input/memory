@@ -8,7 +8,7 @@ code: [src/platform/network/, src/engines/transport/, src/engines/messages/src/n
 
 So that replaying a recording repeats every decision the network made. The network crate decides everything on the core's loop: each link's state and timers, every dial and close, which of two connections stays, whether a first message passes, each sender's clock offset, and what goes out to whom. The transport, which runs iroh, keeps only what turns on real time and bytes, which a replay can't repeat anyway.
 
-The core is the Dual Input program on each pilot's PC. Its loop takes every input from one queue, each stamped with its time, and the code that handles an input does no I/O and reads no clock. Replaying a recorded queue through the same build then repeats the run, so a bug report's recording can reproduce a bug on our PC ([the loop's rules](why-does-the-sync-engine-do-no-io.md)). A replay repeats only what the loop decides.
+The core is the Dual Input program on each pilot's PC. Its loop takes every input from one queue, each stamped with its time, and the code that handles an input does no I/O and reads no clock. Replaying a recorded queue through the same build then repeats the run, so a bug report's recording can reproduce a bug on our PC ([the loop's rules](why-does-the-core-run-everything-on-one-loop.md)). A replay repeats only what the loop decides.
 
 ## What runs where
 
