@@ -15,6 +15,7 @@ For Dual Input, this means setting the switches and knobs and letting each PC's 
 - [How does the Fenix read its knobs?](../../notes/findings/how-does-the-fenix-read-its-knobs.md) As counters: what matters is how far one moves, not its value.
 - [What do the Fenix A320's lights show?](../../notes/findings/what-do-the-fenix-a320s-lights-show.md) What the systems make of a switch, not where the switch is.
 - [How long does an aircraft restore its switches?](../../notes/findings/how-long-does-an-aircraft-restore-its-switches.md) The Fenix took the longest of the six aircraft measured.
+- [Why won't Steam start the sim after it closes?](../../notes/findings/why-wont-steam-start-the-sim-after-it-closes.md) A program Fenix's package has the sim start can outlive the sim.
 
 ## Which version
 

@@ -32,5 +32,6 @@ These are about [input events](input-events.md), an aircraft's own names for its
 
 - [Can a program load a flight with nobody at the sim?](../../notes/findings/can-a-program-load-a-flight-with-nobody-at-the-sim.md) It can, but the sim crashed on 5 of about 30 loads.
 - [Can a program move the pilot's camera to another seat?](../../notes/findings/can-a-program-move-the-pilots-camera-to-another-seat.md) Through its Camera API, to a seat the aircraft has a view for.
+- [Does SimConnect text show the pilot anything?](../../notes/findings/does-simconnect-text-show-the-pilot-anything.md) Nothing they noticed, though the sim answered that it did.
 
 In the code, `src/engines/sim-client` turns what the core wants into SimConnect calls, and `src/platform/sim-service` opens the connections. The other ways in and out are under [the sim](../sim.md).

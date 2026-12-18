@@ -2,7 +2,7 @@
 title: Why do our screens draw with React and a kit of our own?
 about: [efb-app/kit]
 date: 2026-11-01
-rests_on: []
+rests_on: [does-react-run-in-the-sims-efb, can-the-msfs-avionics-framework-run-outside-the-sim]
 code: [src/packages/ui, src/platform/efb-shell/src/register.ts]
 ---
 

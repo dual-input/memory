@@ -2,7 +2,7 @@
 title: Why does the EFB app scale with zoom?
 about: [efb-app]
 date: 2026-12-17
-rests_on: []
+rests_on: [what-does-zoom-do-to-a-page-in-coherent-gt, what-size-is-an-efb-apps-page]
 code: [src/platform/efb-shell/src/view.ts, src/packages/ui/src/lib/root.tsx, src/platform/efb-shell/src/frame.tsx]
 ---
 

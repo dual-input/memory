@@ -2,7 +2,7 @@
 title: Why does the EFB app touch the sim's framework only to register?
 about: [efb-app]
 date: 2026-11-01
-rests_on: []
+rests_on: [how-does-an-app-join-the-sims-efb, can-the-msfs-avionics-framework-run-outside-the-sim]
 code: [src/platform/efb-shell/src/register.ts, src/sim-package/pages/efb.tsx]
 ---
 

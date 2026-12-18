@@ -27,6 +27,14 @@ Dual Input has to see what a pilot does in one sim and do the same in the other.
 - [Model behaviors](sim/model-behaviors.md): the code behind each button and switch, made of components and mostly built from Asobo's templates.
 - [Developer Mode](sim/dev-mode.md): the sim's tools for the people who make aircraft, whose Behaviors window shows a cockpit's components.
 
+## Its pages
+
+- [Pages](sim/pages.md): every screen the sim draws with HTML, from its menu to a cockpit's instruments, and what each can reach.
+- [Coherent GT](sim/coherent-gt.md): the browser engine those pages run in, which draws a page unlike any browser.
+- [The EFB](sim/efb.md): the tablet in every flight, and what an app on it gets.
+- [The menu](sim/menu.md): the main menu and the world map, which code in the menu's page can drive.
+- [In-game panels](sim/in-game-panels.md): the windows the toolbar opens over a flight, such as Dual Input's banner.
+
 ## What else it does
 
 - [Loading](sim/loading.md): what happens between choosing a flight and flying it.
@@ -37,5 +45,7 @@ Dual Input has to see what a pilot does in one sim and do the same in the other.
 - [Seats](sim/seats.md): the objects it places at an aircraft's seats, where a pilot's avatar sits.
 - [The camera](sim/camera.md): what a pilot sees through, which Dual Input reads and doesn't move.
 - [How soon does a write show in the cockpit?](../notes/findings/how-soon-does-a-write-show-in-the-cockpit.md)
+- [Why does a picture of the sim read too bright?](../notes/findings/why-does-a-picture-of-the-sim-read-too-bright.md) The sim's HDR, which a probe that reads colors needs off.
+- [Why won't Steam start the sim after it closes?](../notes/findings/why-wont-steam-start-the-sim-after-it-closes.md) A program the sim started outlived it.
 
 Most measurements were made from September to December 2026, many of them on version 12.2.282174.999. A sim update can change any of this, so check the date in a note before relying on it.

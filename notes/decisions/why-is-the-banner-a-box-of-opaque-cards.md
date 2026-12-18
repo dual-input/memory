@@ -2,7 +2,7 @@
 title: Why is the banner a box of opaque cards?
 about: [efb-app/banner]
 date: 2026-11-02
-rests_on: []
+rests_on: [how-big-can-an-in-game-panel-be, what-does-an-in-game-panel-do-to-the-cockpit-behind-it]
 code: [src/platform/banner/src/stack.tsx, src/platform/banner/src/placing.ts, src/platform/banner/src/note.ts, src/platform/banner/src/note-card.tsx, src/platform/banner/src/preflight-card.tsx, src/platform/banner/src/banner.tsx, src/sim-package/panel/InGamePanels/dualinput-banner.xml, src/sim-package/pages/banner.html, src/engines/messages/src/clients.rs]
 ---
 

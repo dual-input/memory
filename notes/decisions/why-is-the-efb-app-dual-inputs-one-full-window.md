@@ -2,7 +2,7 @@
 title: Why is the EFB app Dual Input's one full window?
 about: [efb-app]
 date: 2026-10-25
-rests_on: []
+rests_on: [what-does-an-efb-app-get-from-the-mouse-and-keyboard, which-of-the-sims-pages-can-make-the-world-maps-requests]
 code: [src/platform/efb-shell/src/frame.tsx, src/platform/efb-shell/src/settings, src/platform/desktop-shell/src/window.tsx, src/apps/desktop/src/jobs/core.rs, src/engines/messages/src/clients.rs]
 ---
 

@@ -24,6 +24,11 @@ The Behaviors window, under Tools, shows an aircraft's [model behaviors](model-b
 
 `experiments/tools/devmode.mjs` reads Dev Mode's windows and clicks and types in them, with the sim behind another window. Its `export <folder>` saves every model of the aircraft that's loaded. It needs Dev Mode on and a flight loaded.
 
+## Building a package in a running sim
+
+- [What does Build and Mount reload without a restart?](../../notes/findings/what-does-build-and-mount-reload-without-a-restart.md) A package's module, its models, and a toolbar script, in about a minute.
+- [How does a package ship a texture of its own?](../../notes/findings/how-does-a-package-ship-a-texture-of-its-own.md) Build and Mount left our PNG out.
+
 ## Where else it shows up
 
 - [How does a program reach one component's variable?](../../notes/findings/how-does-a-program-reach-one-components-variable.md) The paths found here, and how Dual Input checks the ones a profile names.

@@ -2,7 +2,7 @@
 title: Why does the kit use Tailwind 3 through a preset of our own?
 about: [efb-app/kit]
 date: 2026-10-25
-rests_on: []
+rests_on: [how-much-of-tailwind-3s-output-does-coherent-gt-keep]
 code: [src/packages/ui/palette/palette.ts, tools/lib/css.ts, tools/css.test.ts]
 ---
 

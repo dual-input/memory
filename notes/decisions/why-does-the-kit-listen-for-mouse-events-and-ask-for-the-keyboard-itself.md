@@ -2,7 +2,7 @@
 title: Why does the kit listen for mouse events and ask for the keyboard itself?
 about: [efb-app/kit]
 date: 2026-11-02
-rests_on: []
+rests_on: [what-does-an-efb-app-get-from-the-mouse-and-keyboard, how-often-does-the-efbs-page-draw, what-do-the-sims-stylesheets-set-around-our-pages, how-does-an-app-join-the-sims-efb]
 code: [src/packages/ui/src/lib/press.ts, src/packages/ui/src/lib/field.ts, src/packages/ui/src/lib/sim.ts, src/packages/ui/src/kit.css, src/platform/efb-shell/src/register.ts]
 ---
 

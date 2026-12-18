@@ -2,7 +2,7 @@
 title: Why do the apps look the way they do?
 about: [efb-app/kit]
 date: 2026-11-26
-rests_on: []
+rests_on: [what-does-the-efbs-stylesheet-offer-an-app]
 code: [src/packages/ui/palette/palette.ts, src/packages/ui/src/kit.css, src/packages/ui/fonts]
 ---
 

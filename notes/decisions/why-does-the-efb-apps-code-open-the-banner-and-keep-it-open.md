@@ -2,7 +2,7 @@
 title: Why does the EFB app's code open the banner, and keep it open?
 about: [efb-app/banner]
 date: 2026-10-18
-rests_on: []
+rests_on: [how-does-code-open-an-in-game-panel, how-does-an-add-on-get-a-script-into-the-toolbars-page, how-does-an-app-join-the-sims-efb, what-does-an-in-game-panel-do-to-the-cockpit-behind-it]
 code: [src/platform/efb-shell/src/banner-panel.ts, src/platform/efb-shell/src/sim-window.ts, src/platform/banner/src/banner.tsx, src/platform/clients/src/apps.rs]
 ---
 

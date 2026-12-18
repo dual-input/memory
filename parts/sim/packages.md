@@ -28,5 +28,13 @@ An aircraft package holds one or more aircraft folders under `SimObjects\Airplan
 - [Which versions does the C172 come in?](../../notes/findings/which-versions-does-the-c172-come-in.md)
 - [Can the sim list an aircraft's versions before one loads?](../../notes/findings/can-the-sim-list-an-aircrafts-versions-before-one-loads.md)
 - [Can a package add a camera view to an aircraft?](../../notes/findings/can-a-package-add-a-camera-view-to-an-aircraft.md)
+- [How does a package ship a texture of its own?](../../notes/findings/how-does-a-package-ship-a-texture-of-its-own.md) As an uncompressed DDS, past the sim's conversion.
+- [Does the sim read a texture file again after it changes?](../../notes/findings/does-the-sim-read-a-texture-file-again-after-it-changes.md) Not while it holds the texture.
+- [How does a package get a script into the sim's menu?](../../notes/findings/how-does-a-package-get-a-script-into-the-sims-menu.md) By shipping its own copy of one of the menu's components.
+
+What Dual Input ships, and what it won't change:
+
+- [Why does our package ship a copy of the sim's BlurPage?](../../notes/decisions/why-does-our-package-ship-a-copy-of-the-sims-blurpage.md)
+- [Does Dual Input ever change another developer's package?](../../notes/decisions/does-dual-input-ever-change-another-developers-package.md) Not from its own features, and only ever on the pilot's PC.
 
 `src/platform/sim-service/src/aircraft.rs` finds the loaded aircraft's package and reads its version, and `tools/lib/package.ts` lays out Dual Input's own. The other notes on how the sim behaves are under [the sim](../sim.md).

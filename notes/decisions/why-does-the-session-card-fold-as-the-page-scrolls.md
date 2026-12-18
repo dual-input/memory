@@ -2,7 +2,7 @@
 title: Why does the session card fold as the page scrolls?
 about: [efb-app/session-tab]
 date: 2026-12-17
-rests_on: []
+rests_on: [where-does-coherent-gt-lay-out-a-page-unlike-a-browser, what-does-zoom-do-to-a-page-in-coherent-gt]
 code: [src/platform/efb-shell/src/session/fold.ts, src/platform/efb-shell/src/session/use-card-fold.ts, src/platform/efb-shell/src/session/fold-room.ts, src/platform/efb-shell/src/session/session-tab.tsx]
 ---
 

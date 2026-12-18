@@ -32,6 +32,12 @@ Dual Input's module inside the sim reads and writes `A:`, `L:`, and `Z:` through
 - [Can a write play a button's press and click?](../../notes/findings/can-a-write-play-a-buttons-press-and-click.md) Yes, through the button's `O:` variable.
 - [Why does a switch spring back after it's set from outside?](../../notes/findings/why-does-a-switch-spring-back-after-its-set-from-outside.md) The standby battery's fix sets an `L:` variable that says the switch is held, and the gear advisory button's sets its `O:` time to let go.
 
+What a page in the sim can do with an `L:` variable:
+
+- [Which of the sim's pages can read an `L:` variable?](../../notes/findings/which-of-the-sims-pages-can-read-an-l-variable.md) Those with `SimVar`, which leaves out the menu's.
+- [Does a flight load reset an `L:` variable?](../../notes/findings/does-a-flight-load-reset-an-l-variable.md) Yes, to 0, so anything relied on has to be written again.
+- [How large a number can an `L:` variable hold?](../../notes/findings/how-large-a-number-can-an-l-variable-hold.md) At least 123,456, and a time in milliseconds read back 0.
+
 Where an aircraft keeps a control in its own `L:` variables rather than the sim's `A:` ones:
 
 - [What sets the 58P's mixture?](../../notes/findings/what-sets-the-58ps-mixture.md)
