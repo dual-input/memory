@@ -1,7 +1,7 @@
 // Serves the browser: the page through Vite, the notes as they are on disk, and word to every open
 // page when one changes, so a note shows as an agent writes it. `site` makes a website of the same page,
 // with the notes as they are when it's built, for memory.dualinput.app. It holds them as plain text too, for
-// AI tools.
+// AI tools, and what each change's commits did to the code.
 //
 // The page's own files are in client/, where no address can name one. Vite answers an address with the
 // file of that name, so /items would give items.tsx to a browser that doesn't say it wants a page,
@@ -15,9 +15,10 @@ import react from "@vitejs/plugin-react"
 import { build, createServer, type InlineConfig, type Plugin } from "vite"
 
 import { ROOT, sources } from "../src/load.ts"
-import { parse } from "../src/notes.ts"
+import { list, parse } from "../src/notes.ts"
 import { releases } from "../src/releases.ts"
 import { colored } from "./colors.ts"
+import { commit } from "./commits.ts"
 import { plainText } from "./plain-text.ts"
 
 /** What the page reads: the notes, the colors of their code, and the releases their changes went out in. */
@@ -27,6 +28,7 @@ async function everything(): Promise<string> {
 }
 
 const NOTES = "api/notes.json"
+const COMMITS = "api/commits"
 
 function notes(): Plugin {
   return {
@@ -34,6 +36,11 @@ function notes(): Plugin {
     async generateBundle() {
       this.emitFile({ type: "asset", fileName: NOTES, source: await everything() })
       for (const { file, source } of plainText(sources())) this.emitFile({ type: "asset", fileName: file, source })
+      const hashes = new Set(sources().flatMap(({ file, source }) => list(parse(file, source).header["commits"])))
+      for (const hash of hashes) {
+        const found = await commit(hash)
+        if (found) this.emitFile({ type: "asset", fileName: `${COMMITS}/${hash}.json`, source: JSON.stringify(found) })
+      }
     },
     configureServer(server) {
       // Reading Dual Input's grammar takes a few seconds, so the first page needn't wait for it.
@@ -41,6 +48,12 @@ function notes(): Plugin {
       server.middlewares.use(`/${NOTES}`, async (_request, response) => {
         response.setHeader("content-type", "application/json; charset=utf-8")
         response.end(await everything())
+      })
+      server.middlewares.use(`/${COMMITS}/`, async (request, response) => {
+        const found = await commit(/^\/([0-9a-f]+)\.json$/.exec(request.url ?? "")?.[1] ?? "")
+        response.statusCode = found ? 200 : 404
+        response.setHeader("content-type", "application/json; charset=utf-8")
+        response.end(JSON.stringify(found ?? null))
       })
       const folders = ["notes", "parts"].map((folder) => path.join(ROOT, folder))
       server.watcher.add(folders)

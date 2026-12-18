@@ -40,17 +40,17 @@ function index(memory: Memory): string {
   // Architecture's own overview, which says how its parts fit together, comes before them.
   const overview = (group: string) => (group === "architecture" && memory.parts.get("architecture")) || undefined
   const groups = GROUPS.map(({ group, name }) => ({ group, name, parts: tops(memory, group) })).filter(({ parts }) => parts.length > 0)
-  return `${ABOUT}\n${groups.map(({ group, name, parts }) => `\n## ${name}\n\n${[...[overview(group)].filter((part) => part !== undefined).map(named), ...lines(parts)].join("\n")}\n`).join("")}`
+  return `${ABOUT}\n${groups.map(({ group, name, parts }) => `\n## ${name}\n\n${[...[overview(group)].filter((part) => part !== undefined).map((part) => named(part, "Overview")), ...lines(parts)].join("\n")}\n`).join("")}`
 }
 
 /** The lists at the end of a part's page: the parts inside it, and every note about it that holds today. */
 function notesOf(memory: Memory, part: Note): string {
   const about = [...memory.notes.values()].filter((note) => note.about.includes(part.name) && !isDropped(note))
   const lists = LISTS.map(({ name, of }) => ({ name, lines: about.filter(of).sort(name === "What's still open" ? byStatus : newest).map((note) => `- [${note.title}](/${note.file})`) }))
-  return [{ name: "The parts inside it", lines: memory.below(part.name).map(named) }, ...lists]
+  return [{ name: "The parts inside it", lines: memory.below(part.name).map((part) => named(part)) }, ...lists]
     .filter(({ lines }) => lines.length > 0)
     .map(({ name, lines }) => `\n\n## ${name}\n\n${lines.join("\n")}`)
     .join("") + "\n"
 }
 
-const named = (part: Note) => `- [${text(part.header["name"])}](/${part.file}): ${part.title}`
+const named = (part: Note, name = text(part.header["name"])) => `- [${name}](/${part.file}): ${part.title}`

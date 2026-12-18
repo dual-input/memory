@@ -38,7 +38,7 @@ export function Overview({ memory, place, go, open }: { memory: Memory; place: P
             A shared cockpit for Microsoft Flight Simulator 2024: pilots on their own PCs fly one aircraft together. This is a repository of knowledge on it, constantly kept up to date by AI agents.
           </p>
           {GROUPS.map(({ group, name }) => (
-            <PartList key={group} title={name} memory={memory} parts={tops(memory, group)} open={open} />
+            <PartList key={group} title={name} memory={memory} parts={tops(memory, group)} overview={group === "architecture" ? memory.parts.get("architecture") : undefined} open={open} />
           ))}
         </div>
       </section>

@@ -114,15 +114,15 @@ export function SystemPage({ memory, part, place, go, open }: Props) {
 }
 
 /** Parts by name, each with what it is and how many notes it has. */
-export function PartList({ title, memory, parts, open }: { title: string; memory: Memory; parts: Note[]; open: (to: Note) => void }) {
+export function PartList({ title, memory, parts, overview, open }: { title: string; memory: Memory; parts: Note[]; overview?: Note; open: (to: Note) => void }) {
   if (parts.length === 0) return null
   return (
     <Section title={title}>
       <ul className="-mx-2.5">
-        {parts.map((part) => (
+        {(overview ? [overview, ...parts] : parts).map((part) => (
           <li key={part.name}>
             <button type="button" onClick={() => open(part)} className="flex w-full items-baseline gap-3 rounded-2xl px-2.5 py-1.5 text-left text-[13.5px] leading-[1.5] hover:bg-hover">
-              <span className="w-28 shrink-0 font-medium">{text(part.header["name"])}</span>
+              <span className="w-28 shrink-0 font-medium">{part === overview ? "Overview" : text(part.header["name"])}</span>
               <span className="min-w-0 flex-1 text-pretty text-muted">
                 <Title>{part.title}</Title>
               </span>

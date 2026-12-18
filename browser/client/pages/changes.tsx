@@ -5,12 +5,13 @@
 import { Tag } from "lucide-react"
 import { useEffect, useMemo, useRef, useState } from "react"
 
-import { type Memory, newest, type Note, text } from "../../../src/notes.ts"
+import { list, type Memory, newest, type Note, text } from "../../../src/notes.ts"
 import { PageName, type Place } from "../app.tsx"
 import { day, monthAndDay, plain, Title } from "../kit/kinds.tsx"
 import { arriving, CARD } from "../kit/kit.tsx"
 import { Opened, opens, useArrows } from "../kit/rows.tsx"
 import { JustWritten, releases } from "../live.tsx"
+import { Diffs } from "../note/diffs.tsx"
 import { Away, AWAY, CODE, Reading } from "../note/note.tsx"
 import { Steps } from "../note/sheet.tsx"
 
@@ -77,6 +78,9 @@ export function Changes({ memory, place, go, open }: { memory: Memory; place: Pl
     const to = beside && changes[changes.indexOf(beside) + by]
     if (to) rowOf(to)?.focus()
   }
+  // What a change did to the code has a pane of its own beside it where the window is wide enough.
+  const split = beside !== undefined && list(beside.header["commits"]).length > 0
+  const wide = (classes: string) => (split ? classes : "")
   // A page opened on a change further down shows it in the list too.
   useEffect(() => {
     if (room && named) rowOf(named)?.closest("li")?.scrollIntoView({ block: "center" })
@@ -107,19 +111,27 @@ export function Changes({ memory, place, go, open }: { memory: Memory; place: Pl
         </div>
       </div>
       {beside && (
-        <div key={beside.file} className="@container min-w-0 flex-1 overflow-y-auto px-6 pb-16">
-          {/* Where there's room beside it, there's room above it too, down to the first day's card. */}
-          <div className="mx-auto max-w-[43rem] pt-[clamp(0px,calc((100cqw-43rem)/2),6.5rem)]">
-            {/* It stays at the top while the text scrolls under it. */}
-            <header className="sticky top-0 z-20 flex h-14 items-center gap-1 bg-background">
-              <Landed note={beside} />
-              <span className="-mr-[7px] ml-auto flex items-center gap-1 [&>span]:order-first [&>span]:mr-1.5">
-                <Steps at={changes.indexOf(beside)} of={changes.length} by={step} />
-              </span>
-            </header>
-            <div className="turn-in pt-2">
-              <Reading memory={memory} note={beside} open={open} facts={[]} />
+        <div key={beside.file} className="@container flex min-w-0 flex-1">
+          {/* Where the window is wide, the code's pane is beside the text, and each scrolls by itself. Elsewhere the code is below the text, in one scroll, and wider than the text, since code reads better with fewer lines wrapped and text worse with more on each. */}
+          <div className={`flex min-w-0 flex-1 flex-col overflow-y-auto px-6 pb-16 ${wide("@[88rem]:flex-row @[88rem]:overflow-hidden @[88rem]:p-0")}`}>
+            {/* Where there's room beside it, there's room above it too, down to the first day's card, unless the code's pane has that room. */}
+            <div className={`mx-auto w-full max-w-[43rem] shrink-0 pt-[clamp(0px,calc((100cqw-46rem)/2),6.5rem)] ${wide("@[88rem]:m-0 @[88rem]:w-[46rem] @[88rem]:max-w-none @[88rem]:overflow-y-auto @[88rem]:px-6 @[88rem]:pb-16 @[88rem]:pt-0")}`}>
+              {/* It stays at the top while the text scrolls under it. */}
+              <header className="sticky top-0 z-20 flex h-14 items-center gap-1 bg-background">
+                <Landed note={beside} />
+                <span className="-mr-[7px] ml-auto flex items-center gap-1 [&>span]:order-first [&>span]:mr-1.5">
+                  <Steps at={changes.indexOf(beside)} of={changes.length} by={step} />
+                </span>
+              </header>
+              <div className="turn-in pt-2">
+                <Reading memory={memory} note={beside} open={open} facts={[]} />
+              </div>
             </div>
+            {split && (
+              <div aria-label="What it changed in the code" className="mx-auto mt-10 w-full max-w-[60rem] @[88rem]:m-0 @[88rem]:flex @[88rem]:min-h-0 @[88rem]:max-w-none @[88rem]:flex-1 @[88rem]:flex-col @[88rem]:border-l @[88rem]:border-hairline @[88rem]:px-4 @[88rem]:pb-4">
+                <Diffs note={beside} className="turn-in" />
+              </div>
+            )}
           </div>
         </div>
       )}

@@ -1,10 +1,10 @@
 // The page's frame: the sidebar, and the page the address names beside it. A note opens over its page,
 // so reading one never loses the place it was found in.
 
-import { BookOpen, Brain, ChevronRight, GitCommitHorizontal, LayoutGrid, ListTodo, type LucideIcon, Search, Target } from "lucide-react"
+import { Blocks, BookOpen, Brain, ChevronRight, GitCommitHorizontal, Layers, LayoutGrid, ListTodo, type LucideIcon, Plane, Search, Target } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 
-import { GROUPS, items, projects, tops } from "../../src/find.ts"
+import { type Group, GROUPS, items, projects, tops } from "../../src/find.ts"
 import { isOpen, type Memory, type Note, text } from "../../src/notes.ts"
 import { Changes } from "./pages/changes.tsx"
 import { Items } from "./pages/items.tsx"
@@ -142,13 +142,19 @@ export function App() {
             <div className="-mx-2.5 my-3 border-t border-hairline" />
             {GROUPS.map(({ group, name }) => ({ group, name, parts: tops(memory, group) }))
               .filter(({ parts }) => parts.length > 0)
-              .map(({ group, name, parts }, i) => (
-                <div key={group}>
-                  <h2 className={`px-2.5 pb-1.5 text-xs text-faint ${i === 0 ? "pt-1" : "pt-6"}`}>{name}</h2>
-                  {/* What it works with is long, and the parts of ours are what most come for. */}
-                  <Tree memory={memory} parts={parts} at={place.view} go={go} closed={group === "outside"} />
-                </div>
-              ))}
+              .map(({ group, name, parts }, i) => {
+                const Icon = GROUP_ICON[group]
+                return (
+                  <div key={group}>
+                    <h2 className={`flex items-center gap-2 px-2.5 pb-1.5 text-xs text-faint ${i === 0 ? "pt-1" : "pt-6"}`}>
+                      <Icon className="size-3.5" strokeWidth={1.75} />
+                      {name}
+                    </h2>
+                    {/* What it works with is long, and the parts of ours are what most come for. */}
+                    <Tree memory={memory} parts={parts} overview={group === "architecture" ? memory.parts.get("architecture") : undefined} at={place.view} go={go} closed={group === "outside"} />
+                  </div>
+                )
+              })}
           </div>
           <div className="shrink-0 border-t border-hairline px-2.5 py-2.5">
             <ThemeSwitch />
@@ -176,6 +182,8 @@ export function App() {
     </Written>
   )
 }
+
+const GROUP_ICON: Record<Group, LucideIcon> = { ours: Blocks, architecture: Layers, outside: Plane }
 
 const VIEWS: { view: string; name: string; icon: LucideIcon }[] = [
   { view: "overview", name: "Overview", icon: LayoutGrid },
@@ -216,9 +224,11 @@ function TabIcon({ icon: Icon, name, on, onClick }: { icon: LucideIcon; name: st
  * Parts, each with the ones inside it. `closed` ones open when they're picked. After that, another
  * click closes or opens them, as their arrow does at any time.
  */
-function Tree({ memory, parts, at, go, closed, deep }: { memory: Memory; parts: Note[]; at: string; go: (to: Partial<Place>) => void; closed?: boolean; deep?: boolean }) {
+function Tree({ memory, parts, overview, at, go, closed, deep }: { memory: Memory; parts: Note[]; overview?: Note; at: string; go: (to: Partial<Place>) => void; closed?: boolean; deep?: boolean }) {
   return (
     <ul className={deep ? "ml-[17px] border-l border-hairline pl-1.5" : "flex flex-col gap-px"}>
+      {/* A group's own overview, which says how its parts fit together, comes before them, alone. */}
+      {overview && <Branch memory={memory} part={overview} name="Overview" alone at={at} go={go} />}
       {parts.map((part) => (
         <Branch key={part.name} memory={memory} part={part} at={at} go={go} closed={closed || deep} deep={deep} />
       ))}
@@ -226,12 +236,12 @@ function Tree({ memory, parts, at, go, closed, deep }: { memory: Memory; parts: 
   )
 }
 
-function Branch({ memory, part, at, go, closed, deep }: { memory: Memory; part: Note; at: string; go: (to: Partial<Place>) => void; closed?: boolean; deep?: boolean }) {
+function Branch({ memory, part, name, alone, at, go, closed, deep }: { memory: Memory; part: Note; name?: string; alone?: boolean; at: string; go: (to: Partial<Place>) => void; closed?: boolean; deep?: boolean }) {
   const here = useRef<HTMLButtonElement>(null)
   const on = at === `part/${part.name}`
   const along = `${at}/`.startsWith(`part/${part.name}/`)
   const [opened, setOpened] = useState(!closed)
-  const inside = memory.below(part.name)
+  const inside = alone ? [] : memory.below(part.name)
   useEffect(() => {
     if (along) setOpened(true)
     if (on) void here.current?.scrollIntoView({ block: "nearest" })
@@ -241,7 +251,7 @@ function Branch({ memory, part, at, go, closed, deep }: { memory: Memory; part: 
       <div className={`relative flex h-[30px] items-center rounded-2xl text-[13px] hover:bg-hover ${on ? "font-medium text-primary" : deep ? "text-muted hover:text-foreground" : "font-medium text-foreground"}`}>
         {on && <Here />}
         <button ref={here} type="button" onClick={() => (on && inside.length > 0 ? setOpened(!opened) : go({ view: `part/${part.name}` }))} aria-current={on ? "page" : undefined} title={part.title.replaceAll("`", "")} className="relative flex h-full min-w-0 flex-1 items-center rounded-2xl px-2.5 text-left">
-          <span className="truncate">{text(part.header["name"])}</span>
+          <span className="truncate">{name ?? text(part.header["name"])}</span>
         </button>
         {inside.length > 0 && (
           <button type="button" aria-label={`${opened ? "Close" : "Open"} ${text(part.header["name"])}`} aria-expanded={opened} onClick={() => setOpened(!opened)} className="relative grid size-7 shrink-0 place-items-center rounded-2xl text-faint hover:text-foreground">
