@@ -1,12 +1,17 @@
 ---
 title: Move the EFB app and the banner
 about: [project-memory, efb-app]
-date: 2026-12-17
+date: 2026-12-18
 type: upkeep
-status: later
+status: done
 project: move-the-old-record
+led_to: [why-is-the-efb-app-dual-inputs-one-full-window, why-does-the-efb-app-talk-to-the-tray-app-directly, how-does-a-feature-show-itself-in-the-efb-app, why-does-the-efb-app-touch-the-sims-framework-only-to-register, why-does-the-efb-app-scale-with-zoom, what-happens-when-a-part-of-the-efb-app-crashes, why-does-the-header-show-only-what-needs-the-pilot, why-does-first-time-setup-ask-only-for-a-name-and-color, what-does-the-efb-app-show-without-the-core, what-does-the-settings-tab-hold, what-do-the-traffic-and-atc-audio-tabs-show, what-does-the-figures-tab-show, what-rules-do-the-apps-words-follow, how-does-the-app-draw-and-move-the-pilots-figures, what-does-reduce-motion-change, what-does-the-session-tab-show-before-a-session, why-are-the-authors-notes-a-handwritten-slip, how-does-the-aircraft-picker-load-an-aircraft, what-does-the-session-card-show, what-does-the-session-tab-show-in-preflight, why-does-the-session-card-fold-as-the-page-scrolls, how-does-the-checklist-show-an-authors-entries, how-does-the-banners-panel-open-and-close, why-does-the-efb-apps-code-open-the-banner-and-keep-it-open, which-notifications-show-on-the-banner, where-does-a-click-on-the-banner-open-the-app, why-is-the-banner-a-box-of-opaque-cards, why-do-our-screens-draw-with-react-and-a-kit-of-our-own, why-is-the-kit-a-package-in-this-repository, why-does-the-kit-use-tailwind-3-through-a-preset-of-our-own, why-do-the-apps-look-the-way-they-do, why-does-dual-inputs-icon-look-the-way-it-does, why-does-the-kit-listen-for-mouse-events-and-ask-for-the-keyboard-itself, how-does-the-app-confirm-a-dangerous-action, how-do-the-apps-pages-move, a-crash-in-the-banners-page-blanks-it, the-dimmed-checklist-ignores-keyboard-focus]
 ---
 
-Every screen of the app was designed with the user, and the old record says why each is the way it is. [Going over the app](go-over-the-efb-app.md) leans on that.
+Every screen of the app was designed with the user, and the old record said why each is the way it is. [Going over the app](go-over-the-efb-app.md) leans on that, and finds it in the notes now.
 
-Read `record/areas/interface/01-apps.md` and `decisions.md`, and decisions 012, 029, 052, 053, 056, and 067.
+The [EFB app](../../parts/efb-app.md) has three parts inside it: the [Session tab](../../parts/efb-app/session-tab.md), the [banner](../../parts/efb-app/banner.md), and the [kit](../../parts/efb-app/kit.md) every screen draws with. 35 notes came from the old pages: why the app is Dual Input's one full window and how a feature shows itself in it, the header, setup, and each tab, what it shows without the core and when a part of it crashes, the banner's panel, its cards, and their clicks, and the kit's look, motion, words, and rules, with Dual Input's icon. Two items came with them, since the old pages had left them out: [the banner has no crash guard](a-crash-in-the-banners-page-blanks-it.md), and [the dimmed checklist ignores keyboard focus](the-dimmed-checklist-ignores-keyboard-focus.md).
+
+`record/areas/interface/01-apps.md` is gone, and so are decisions 012, 029, 052, 053, 056, and 067. The interface area's `decisions.md` keeps only its decisions about other parts of Dual Input, with a line at its top saying where the rest went: Go to and Join, traffic, the tray app's own screens, the core's log, take control and the cockpit's locks, the Coherent GT check, and the profile format. The interface log stays whole, for [what we found in the sim's EFB and menu](move-what-we-found-in-the-sims-efb-and-menu.md). About 100 links in the code's comments went, and nine docs pages and the glossary name the notes in their sources.
+
+The checks corrected 32 claims, most of them small: a count of presses, which run measured what, where a reset of `L:` variables was seen, and words the code has that the record didn't. The comparison with the old pages found one thing no note says, why Join offers Set up only, which stays in `decisions.md`'s section on Join for [control and the session](move-control-and-the-session.md).
