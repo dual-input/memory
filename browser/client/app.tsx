@@ -30,6 +30,8 @@ export interface Place {
   /** Whether the items leave out the minor ones. */
   minor?: "hide" | "show"
   note?: string
+  /** The release the Changes page opens at, such as `0.2.0`, so a link can point at what went out in one. */
+  release?: string
 }
 
 function here(): Place {
@@ -44,12 +46,13 @@ function here(): Place {
     only: query.get("only") ?? undefined,
     minor: minor === "hide" || minor === "show" ? minor : undefined,
     note: query.get("note") ?? undefined,
+    release: query.get("release") ?? undefined,
   }
 }
 
-function address({ view, ...rest }: Place): string {
+export function address({ view, ...rest }: Place): string {
   const query = new URLSearchParams()
-  for (const name of ["kind", "as", "by", "only", "minor", "note"] as const) if (rest[name]) query.set(name, rest[name])
+  for (const name of ["kind", "as", "by", "only", "minor", "note", "release"] as const) if (rest[name]) query.set(name, rest[name])
   return `/${view === "overview" ? "" : view}${query.size > 0 ? `?${query.toString().replaceAll("%2C", ",")}` : ""}`
 }
 

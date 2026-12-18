@@ -3,10 +3,10 @@
 // beside the list, so the arrow keys walk through the days.
 
 import { Tag } from "lucide-react"
-import { useEffect, useMemo, useRef, useState } from "react"
+import { type MouseEvent, useEffect, useMemo, useRef, useState } from "react"
 
 import { list, type Memory, newest, type Note, text } from "../../../src/notes.ts"
-import { PageName, type Place } from "../app.tsx"
+import { address, PageName, type Place } from "../app.tsx"
 import { day, monthAndDay, plain, Title } from "../kit/kinds.tsx"
 import { arriving, CARD } from "../kit/kit.tsx"
 import { Opened, opens, useArrows } from "../kit/rows.tsx"
@@ -71,12 +71,14 @@ export function Changes({ memory, place, go, open }: { memory: Memory; place: Pl
   const last = useRef<string>(undefined)
   const named = changes.find((note) => note.name === place.note)
   if (named) last.current = named.name
-  const beside = room ? (named ?? changes.find((note) => note.name === last.current) ?? changes[0]) : undefined
+  // A link to a release opens at it, with the first change that went out in it beside the list.
+  const opening = place.release ? changes.find((note) => releases.of[note.file] === place.release) : undefined
+  const beside = room ? (named ?? opening ?? changes.find((note) => note.name === last.current) ?? changes[0]) : undefined
   // The picked one's row has the focus, so the arrow keys go on from it.
   const rowOf = (note: Note) => document.querySelector<HTMLElement>(`[data-item="${CSS.escape(note.name)}"]`)
   const pick = (note: Note) => {
     if (!room) return open(note)
-    go({ note: note.name }, true)
+    go({ note: note.name, release: undefined }, true)
     rowOf(note)?.focus({ preventScroll: true })
   }
   const step = (by: number) => {
@@ -86,10 +88,14 @@ export function Changes({ memory, place, go, open }: { memory: Memory; place: Pl
   // What a change did to the code has a pane of its own beside it where the window is wide enough.
   const split = beside !== undefined && list(beside.header["commits"]).length > 0
   const wide = (classes: string) => (split ? classes : "")
-  // A page opened on a change further down shows it in the list too.
+  // A page opened on a change further down shows it in the list too, and one opened at a release starts the list at it.
   useEffect(() => {
     if (room && named) rowOf(named)?.closest("li")?.scrollIntoView({ block: "center" })
   }, [])
+  useEffect(() => {
+    if (place.release) document.querySelector(`[data-release="${CSS.escape(place.release)}"]`)?.scrollIntoView({ block: "start" })
+  }, [place.release])
+  const toRelease = (version: string) => go({ release: version, note: undefined })
   return (
     <section aria-label="Changes" className="flex min-w-0 flex-1 bg-background">
       <div className="flex min-w-0 flex-1 flex-col border-hairline xl:w-[clamp(34rem,38vw,48rem)] xl:flex-none xl:border-r">
@@ -100,7 +106,7 @@ export function Changes({ memory, place, go, open }: { memory: Memory; place: Pl
           <ol className="relative grid gap-2.5 before:absolute before:bottom-8 before:left-[78px] before:top-6 before:w-px before:bg-line max-sm:before:left-[62px]">
             {all.map((stop, i) =>
               "version" in stop ? (
-                <Release key={stop.version} {...stop} at={i} />
+                <Release key={stop.version} {...stop} at={i} pick={toRelease} />
               ) : "upcoming" in stop ? (
                 <Upcoming key="upcoming" count={stop.upcoming} at={i} />
               ) : (
@@ -108,7 +114,7 @@ export function Changes({ memory, place, go, open }: { memory: Memory; place: Pl
                   <Day date={stop.date} picked={beside !== undefined && stop.notes.includes(beside)} />
                   <ul className={CARD}>
                     {stop.notes.map((note) => (
-                      <Change key={note.file} memory={memory} note={note} picked={note === beside} onPick={() => pick(note)} onFocus={() => room && note !== beside && go({ note: note.name }, true)} />
+                      <Change key={note.file} memory={memory} note={note} picked={note === beside} onPick={() => pick(note)} onFocus={() => room && note !== beside && go({ note: note.name, release: undefined }, true)} />
                     ))}
                   </ul>
                 </li>
@@ -125,7 +131,7 @@ export function Changes({ memory, place, go, open }: { memory: Memory; place: Pl
             <div className={`mx-auto w-full max-w-[43rem] shrink-0 pt-[clamp(0px,calc((100cqw-46rem)/2),6.5rem)] ${wide("@[88rem]:m-0 @[88rem]:w-[46rem] @[88rem]:max-w-none @[88rem]:overflow-y-auto @[88rem]:px-6 @[88rem]:pb-16 @[88rem]:pt-0")}`}>
               {/* It stays at the top while the text scrolls under it. */}
               <header className="sticky top-0 z-20 flex h-14 items-center gap-1 bg-background">
-                <Landed note={beside} />
+                <Landed note={beside} pick={toRelease} />
                 <span className="-mr-[7px] ml-auto flex items-center gap-1 [&>span]:order-first [&>span]:mr-1.5">
                   <Steps at={changes.indexOf(beside)} of={changes.length} by={step} />
                 </span>
@@ -147,8 +153,18 @@ export function Changes({ memory, place, go, open }: { memory: Memory; place: Pl
   )
 }
 
+/** A release's own address on this page, which a link to it can give. */
+const releaseAddress = (version: string) => address({ view: "changes", release: version })
+
+/** Goes to a release in the list, from a link that a middle click or a copy still finds the address of. */
+const toward = (version: string, pick: (version: string) => void) => (event: MouseEvent<HTMLAnchorElement>) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return
+  event.preventDefault()
+  pick(version)
+}
+
 /** When a change landed, and the release it went out in. */
-function Landed({ note }: { note: Note }) {
+function Landed({ note, pick }: { note: Note; pick: (version: string) => void }) {
   const [name, more] = said(note.date)
   const version = releases.of[note.file]
   return (
@@ -156,7 +172,7 @@ function Landed({ note }: { note: Note }) {
       <time dateTime={note.date}>{/day$/.test(name) ? `${name}, ${more}` : `${more}, ${name}`}</time>
       <span aria-hidden className="h-3.5 w-px bg-line" />
       {version ? (
-        <a {...AWAY} href={`${CODE}/releases/tag/${version}`} className="flex items-center gap-1.5 hover:text-primary">
+        <a href={releaseAddress(version)} onClick={toward(version, pick)} title="Show this release in the list" className="flex items-center gap-1.5 hover:text-primary">
           <Tag className="size-3.5" strokeWidth={1.75} />
           {version}
         </a>
@@ -181,18 +197,25 @@ function Day({ date, picked }: { date: string; picked: boolean }) {
   )
 }
 
-/** A release, across the line, above the days whose changes went out in it. */
-function Release({ version, date, at }: { version: string; date: string; at: number }) {
+/**
+ * A release, across the line, above the days whose changes went out in it. Its number links here, so a link to
+ * what went out in a release can be shared, and its notes on GitHub are a click beside it.
+ */
+function Release({ version, date, at, pick }: { version: string; date: string; at: number; pick: (version: string) => void }) {
   const latest = version === releases.all[0]?.version
   return (
-    <li style={arriving(at)} className="rise relative flex h-11 items-center gap-3 pl-[96px] text-[13px] max-sm:pl-[78px]">
+    <li data-release={version} style={arriving(at)} className="rise relative flex h-11 scroll-mt-1 items-center gap-3 pl-[96px] text-[13px] max-sm:pl-[78px]">
       <span className="absolute left-[78.5px] grid size-7 -translate-x-1/2 place-items-center rounded-full bg-background max-sm:left-[62.5px]">
         <Tag className={`size-4 ${latest ? "text-primary" : "text-muted"}`} strokeWidth={1.75} />
       </span>
-      <a {...AWAY} href={`${CODE}/releases/tag/${version}`} className={`flex items-center gap-1.5 font-semibold hover:text-primary ${latest ? "text-primary" : ""}`}>
-        {version}
-        <Away />
-      </a>
+      <span className="flex items-center gap-1.5">
+        <a href={releaseAddress(version)} onClick={toward(version, pick)} title="Link to this release" className={`font-semibold underline-offset-4 hover:underline ${latest ? "text-primary" : ""}`}>
+          {version}
+        </a>
+        <a {...AWAY} href={`${CODE}/releases/tag/${version}`} title="Its notes on GitHub" className="grid place-items-center hover:[&_svg]:text-foreground">
+          <Away />
+        </a>
+      </span>
       {latest && <span className="flex h-5 items-center rounded-3xl bg-primary/15 px-2 text-[11px] font-medium text-primary">Latest release</span>}
       <span className="text-xs text-faint">Released {day(date)}</span>
       <span className="h-px flex-1 bg-hairline" />
