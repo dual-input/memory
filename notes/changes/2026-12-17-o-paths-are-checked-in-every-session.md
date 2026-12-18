@@ -1,6 +1,7 @@
 ---
 title: "`O()` paths are checked in every session"
 about: [profile-extension]
+for: [profile authors]
 date: 2026-12-17
 commits: [668351f2]
 code: [src/features/authoring/core/src/lib.rs, src/features/authoring/core/src/paths.rs]

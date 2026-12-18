@@ -1,6 +1,7 @@
 ---
 title: Linked autopilot modes no longer undo each other
 about: [sync/engine/writes]
+for: [pilots]
 date: 2026-11-19
 commits: [927c2f7c]
 code: [src/engines/sync-engine/src/state.rs]

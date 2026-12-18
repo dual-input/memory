@@ -1,6 +1,7 @@
 ---
 title: A write can convert its value on one line
 about: [sync/engine/writes]
+for: [profile authors]
 date: 2026-11-29
 commits: [5b5837da]
 code: [src/engines/sync-engine/src/script.rs, src/engines/sync-engine/src/runs.rs]

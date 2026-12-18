@@ -1,6 +1,7 @@
 ---
 title: Only one panel hears `H:` events
 about: [sync/state-sync, sim/html-events]
+for: [pilots]
 date: 2026-11-21
 commits: [4907e12d]
 code: [src/platform/clients/src/panels.rs]

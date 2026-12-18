@@ -1,6 +1,7 @@
 ---
 title: The Sync log shows each decision
 about: [sync/engine]
+for: [profile authors]
 date: 2026-11-26
 commits: [82c0d5c0]
 code: [src/engines/sync-engine/src/lib.rs, src/engines/messages/src/sync.rs]

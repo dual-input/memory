@@ -1,6 +1,7 @@
 ---
 title: AI tools are told to read about sync first
 about: [profile-extension, sync]
+for: [profile authors]
 date: 2026-12-17
 commits: [80360104]
 code: [src/apps/mcp-server/src/tools.rs]

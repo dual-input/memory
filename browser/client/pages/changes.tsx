@@ -31,7 +31,7 @@ function useRoom(): boolean {
 type Stop = { version: string; date: string } | { upcoming: number } | { date: string; notes: Note[] }
 
 /** Newest first, and within a day by the commits they landed with. */
-const landedLast = (a: Note, b: Note) => b.date.localeCompare(a.date) || (releases.since[a.file] ?? Infinity) - (releases.since[b.file] ?? Infinity) || newest(a, b)
+export const landedLast = (a: Note, b: Note) => b.date.localeCompare(a.date) || (releases.since[a.file] ?? Infinity) - (releases.since[b.file] ?? Infinity) || newest(a, b)
 
 /**
  * The line's stops: each day with a change, and each release above the first day that has something in it. What
@@ -96,6 +96,7 @@ export function Changes({ memory, place, go, open }: { memory: Memory; place: Pl
     if (place.release) document.querySelector(`[data-release="${CSS.escape(place.release)}"]`)?.scrollIntoView({ block: "start" })
   }, [place.release])
   const toRelease = (version: string) => go({ release: version, note: undefined })
+  const toNotes = (version: string) => go({ view: `releases/${version}` })
   return (
     <section aria-label="Changes" className="flex min-w-0 flex-1 bg-background">
       <div className="flex min-w-0 flex-1 flex-col border-hairline xl:w-[clamp(34rem,38vw,48rem)] xl:flex-none xl:border-r">
@@ -106,9 +107,9 @@ export function Changes({ memory, place, go, open }: { memory: Memory; place: Pl
           <ol className="relative grid gap-2.5 before:absolute before:bottom-8 before:left-[78px] before:top-6 before:w-px before:bg-line max-sm:before:left-[62px]">
             {all.map((stop, i) =>
               "version" in stop ? (
-                <Release key={stop.version} {...stop} at={i} pick={toRelease} />
+                <Release key={stop.version} {...stop} at={i} pick={toRelease} notes={toNotes} />
               ) : "upcoming" in stop ? (
-                <Upcoming key="upcoming" count={stop.upcoming} at={i} />
+                <Upcoming key="upcoming" count={stop.upcoming} at={i} notes={toNotes} />
               ) : (
                 <li key={`${stop.date} ${stop.notes[0]?.file}`} style={arriving(i)} className="rise relative pl-[96px] max-sm:pl-[78px]">
                   <Day date={stop.date} picked={beside !== undefined && stop.notes.includes(beside)} />
@@ -201,7 +202,7 @@ function Day({ date, picked }: { date: string; picked: boolean }) {
  * A release, across the line, above the days whose changes went out in it. Its number links here, so a link to
  * what went out in a release can be shared, and its notes on GitHub are a click beside it.
  */
-function Release({ version, date, at, pick }: { version: string; date: string; at: number; pick: (version: string) => void }) {
+function Release({ version, date, at, pick, notes }: { version: string; date: string; at: number; pick: (version: string) => void; notes: (version: string) => void }) {
   const latest = version === releases.all[0]?.version
   return (
     <li data-release={version} style={arriving(at)} className="rise relative flex h-11 scroll-mt-1 items-center gap-3 pl-[96px] text-[13px] max-sm:pl-[78px]">
@@ -219,12 +220,15 @@ function Release({ version, date, at, pick }: { version: string; date: string; a
       {latest && <span className="flex h-5 items-center rounded-3xl bg-primary/15 px-2 text-[11px] font-medium text-primary">Latest release</span>}
       <span className="text-xs text-faint">Released {day(date)}</span>
       <span className="h-px flex-1 bg-hairline" />
+      <a href={address({ view: `releases/${version}` })} onClick={toward(version, notes)} className="text-xs text-muted hover:text-foreground">
+        Release notes
+      </a>
     </li>
   )
 }
 
 /** Above what hasn't gone out yet, as a release is above what went out in it, with its line still to be drawn. */
-function Upcoming({ count, at }: { count: number; at: number }) {
+function Upcoming({ count, at, notes }: { count: number; at: number; notes: (version: string) => void }) {
   return (
     <li style={arriving(at)} className="rise relative flex h-11 items-center gap-3 pl-[96px] text-[13px] max-sm:pl-[78px]">
       <span className="absolute left-[78.5px] grid size-7 -translate-x-1/2 place-items-center rounded-full bg-background max-sm:left-[62.5px]">
@@ -233,6 +237,9 @@ function Upcoming({ count, at }: { count: number; at: number }) {
       <span className="font-semibold text-muted">Upcoming release</span>
       <span className="text-xs text-faint">{count === 1 ? "1 change so far" : `${count} changes so far`}</span>
       <span className="flex-1 border-t border-dashed border-line" />
+      <a href={address({ view: "releases/upcoming" })} onClick={toward("upcoming", notes)} className="text-xs text-muted hover:text-foreground">
+        What's coming
+      </a>
     </li>
   )
 }

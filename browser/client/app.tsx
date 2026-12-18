@@ -15,6 +15,7 @@ import { Overview } from "./pages/overview.tsx"
 import { Palette } from "./palette.tsx"
 import { ProjectPage, Projects } from "./pages/projects.tsx"
 import { SystemPage } from "./pages/system.tsx"
+import { ReleasePage } from "./pages/release.tsx"
 import { ThemeSwitch } from "./theme.tsx"
 
 export interface Place {
@@ -93,13 +94,15 @@ export function App() {
 
   const part = place.view.startsWith("part/") ? memory?.parts.get(place.view.slice(5)) : undefined
   const project = place.view.startsWith("project/") ? memory?.notes.get(place.view.slice(8)) : undefined
+  // A release's own page reads as release notes, for a link from GitHub, so it has nothing beside it.
+  const release = place.view.startsWith("releases/") ? place.view.slice(9) : undefined
   const note = place.note ? (memory?.notes.get(place.note) ?? memory?.parts.get(place.note)) : undefined
 
   useEffect(() => {
     const at = note ?? project ?? part
-    const name = at ? (at.isPart ? text(at.header["name"]) : at.title.replaceAll("`", "")) : VIEWS.find(({ view }) => view === place.view && view !== "overview")?.name
+    const name = at ? (at.isPart ? text(at.header["name"]) : at.title.replaceAll("`", "")) : release ? (release === "upcoming" ? "The upcoming release" : `Dual Input ${release}`) : VIEWS.find(({ view }) => view === place.view && view !== "overview")?.name
     document.title = name ? `${name} | ${NAME}` : NAME
-  }, [note, project, part, place.view])
+  }, [note, project, part, place.view, release])
 
   if (!memory) return null
   const open = (to: Note) => go(to.isPart ? { view: `part/${to.name}`, kind: undefined, note: undefined } : to.kind === "project" ? { view: `project/${to.name}`, note: undefined } : { note: to.name })
@@ -110,7 +113,7 @@ export function App() {
   return (
     <Written value={written}>
       <div className="flex h-full max-lg:flex-col-reverse">
-        <nav aria-label="Pages" className="flex h-[calc(3.5rem+env(safe-area-inset-bottom))] shrink-0 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] lg:hidden">
+        <nav aria-label="Pages" className={`${release ? "!hidden" : ""} flex h-[calc(3.5rem+env(safe-area-inset-bottom))] shrink-0 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] lg:hidden`}>
           {VIEWS.map(({ view, name, icon }) => (
             <TabIcon key={view} icon={icon} name={name} on={!menu && at === view} onClick={() => go({ view, note: undefined })} />
           ))}
@@ -119,7 +122,7 @@ export function App() {
         <button type="button" aria-label="Close the menu" tabIndex={-1} className={`fixed inset-0 z-20 bg-black/50 transition-opacity duration-200 lg:hidden ${menu ? "" : "pointer-events-none opacity-0"}`} onClick={() => setMenu(false)} />
         <nav
           aria-label="Parts and views"
-          className={`${menu ? "translate-x-0" : "max-lg:invisible max-lg:-translate-x-full"} fixed inset-y-0 left-0 z-30 flex w-72 shrink-0 flex-col border-r border-hairline bg-background transition-[translate,visibility] duration-200 ease-out lg:static lg:w-60`}
+          className={`${release ? "!hidden" : ""} ${menu ? "translate-x-0" : "max-lg:invisible max-lg:-translate-x-full"} fixed inset-y-0 left-0 z-30 flex w-72 shrink-0 flex-col border-r border-hairline bg-background transition-[translate,visibility] duration-200 ease-out lg:static lg:w-60`}
         >
           <button type="button" onClick={() => go({ view: "overview", note: undefined })} className="mx-2.5 mb-2 mt-3 flex h-9 shrink-0 items-center gap-2.5 rounded-2xl px-2 text-left text-sm font-semibold">
             <Brain className="size-[21px] text-primary" strokeWidth={2.1} />
@@ -176,6 +179,8 @@ export function App() {
             <SystemPage memory={memory} part={part} place={place} go={go} open={open} />
           ) : place.view === "changes" ? (
             <Changes memory={memory} place={place} go={go} open={open} />
+          ) : release ? (
+            <ReleasePage memory={memory} version={release} place={place} go={go} open={open} />
           ) : (
             <Overview memory={memory} place={place} go={go} open={open} />
           )}

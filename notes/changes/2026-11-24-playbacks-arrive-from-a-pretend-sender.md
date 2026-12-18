@@ -1,6 +1,7 @@
 ---
 title: Recorded cockpit changes can be played back
 about: [sync/cockpit-stream]
+for: [profile authors]
 date: 2026-11-24
 commits: [5e9b57a8]
 code: [src/platform/cockpit-stream/src/lib.rs, src/platform/cockpit-stream/src/hooks.rs]

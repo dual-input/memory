@@ -1,6 +1,7 @@
 ---
 title: Every feature can read and write the sim by name
 about: [sync/state-sync]
+for: [profile authors]
 date: 2026-11-23
 commits: [427a6972]
 code: [src/platform/sim-variables/src/lib.rs, src/engines/sync-engine/src/once.rs]

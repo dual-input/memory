@@ -1,6 +1,7 @@
 ---
 title: AI tools find the docs by themselves
 about: [profile-extension, docs]
+for: [profile authors]
 date: 2026-12-17
 commits: [b7335858]
 code: [src/apps/mcp-server/src/tools.rs]

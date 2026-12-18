@@ -1,6 +1,7 @@
 ---
 title: "`ignore` holds on every PC"
 about: [sync/engine/events]
+for: [pilots, profile authors]
 date: 2026-12-13
 commits: [e8db19bd]
 code: [src/engines/sync-engine/src/events.rs, src/engines/sync-engine/src/runs.rs]

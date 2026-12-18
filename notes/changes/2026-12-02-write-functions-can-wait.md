@@ -1,6 +1,7 @@
 ---
 title: Write functions can `wait()`
 about: [sync/engine/writes, sync/engine/readings]
+for: [profile authors]
 date: 2026-12-02
 commits: [a6ac0b88, c13a8f06]
 code: [src/engines/sync-engine/src/state.rs, src/engines/sync-engine/src/runs.rs]

@@ -1,6 +1,7 @@
 ---
 title: Profiles credit everyone who wrote them
 about: [efb-app, profile-extension, docs]
+for: [pilots, profile authors]
 date: 2026-12-16
 commits: [108ea4ff, 6bfc2250, 59595e6e, 064d278d]
 code: [tools/profile-builder/src/credits.rs, src/packages/signature, src/platform/efb-shell/src/session/signatures.tsx, src/bot/src/people.ts, src/docs-site/lib/aircraft.ts]

@@ -1,6 +1,7 @@
 ---
 title: A crew member on foot can walk and sees the controls move
 about: [flight-model, sim/simconnect]
+for: [pilots]
 date: 2026-12-17
 commits: [8ddcea6e]
 code: [src/sim-package/wasm-module/src/aircraft.rs, src/sim-package/wasm-module/src/connection.rs]

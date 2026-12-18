@@ -6,7 +6,7 @@ import os from "node:os"
 
 import { codeExists, checkouts } from "./code.ts"
 import { ROOT } from "./load.ts"
-import { EVIDENCE, answer, from, isDropped, isOpen, isQuestion, isWork, FOLDERS, list, type Memory, type Note, outsideCode, parentOf, parse, plain, slug, STATUSES, text, TYPES, WAITS } from "./notes.ts"
+import { EVIDENCE, READERS, answer, from, isDropped, isOpen, isQuestion, isWork, FOLDERS, list, type Memory, type Note, outsideCode, parentOf, parse, plain, slug, STATUSES, text, TYPES, WAITS } from "./notes.ts"
 
 /** The fields each kind takes beside the ones every note has, and whether it has to have them. */
 const FIELDS: Record<string, Record<string, "needed" | "optional">> = {
@@ -16,7 +16,7 @@ const FIELDS: Record<string, Record<string, "needed" | "optional">> = {
   finding: { evidence: "needed", seen_on: "needed", code: "optional", dropped: "optional" },
   item: { type: "needed", status: "needed", minor: "optional", project: "optional", needs: "optional", roadmap: "optional", led_to: "optional", code: "optional" },
   project: { status: "needed", roadmap: "optional" },
-  change: { commits: "optional", code: "optional" },
+  change: { commits: "optional", for: "optional", code: "optional" },
 }
 
 export interface Finding {
@@ -107,6 +107,7 @@ function checkHeader(note: Note, memory: Memory, tell: (message: string) => void
     const evidence = text(note.header["evidence"])
     if (evidence && !(EVIDENCE as readonly string[]).includes(evidence)) tell(`its \`evidence\` is \`${evidence}\`, not one of ${EVIDENCE.join(", ")}`)
   }
+  for (const reader of list(note.header["for"])) if (!(READERS as readonly string[]).includes(reader)) tell(`its \`for\` has \`${reader}\`, not one of ${READERS.join(", ")}`)
   if (isWork(note)) checkWork(note, memory, tell)
 }
 

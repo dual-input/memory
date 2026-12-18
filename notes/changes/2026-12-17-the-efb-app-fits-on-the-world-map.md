@@ -1,6 +1,7 @@
 ---
 title: The EFB app fits the tablet on the world map
 about: [efb-app]
+for: [pilots]
 date: 2026-12-17
 commits: [5b46a931]
 code: [src/platform/efb-shell/src/view.ts]

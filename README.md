@@ -112,6 +112,7 @@ rests_on: [how-long-does-an-aircraft-restore-its-switches]
 | `led_to` | item | What came of it, once it's done |
 | `roadmap` | item | A line for pilots. Without one, the item never shows in public |
 | `commits` | change | Its commits in Dual Input's repository. The release it went out in comes from them, so nothing marks it as released |
+| `for` | change | Who would notice it: `pilots`, `profile authors`, or both. Leave it out when neither would, such as for a refactor, a test, or our servers' insides. A release's page lists its changes by it, as its release notes |
 | `dropped` | any but items and changes | The day it was dropped with nothing in its place |
 
 File anything open as a `new` item.

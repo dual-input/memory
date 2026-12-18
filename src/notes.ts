@@ -15,6 +15,8 @@ export const FOLDERS: Record<string, Kind> = { "how-it-works": "how it works", d
 export const STATUSES = ["new", "later", "next", "now", "done", "dropped"] as const
 export const TYPES = ["feature", "bug", "upkeep", "question", "test"] as const
 export const EVIDENCE = ["measured", "read in files", "documented", "unverified"] as const
+/** Who would notice a change, of the people its release notes are for. A change neither would notice names none. */
+export const READERS = ["pilots", "profile authors"] as const
 /** What an item can wait for besides another item. `sim` is whatever takes someone in the sim, alone or with a second pilot on another PC. */
 export const WAITS = { sim: "the sim" } as const
 

@@ -1,6 +1,7 @@
 ---
 title: Fixes from the first flight with friends
 about: [sync/engine/writes, sync/engine/who-sends, sync/state-sync]
+for: [pilots]
 date: 2026-11-18
 commits: [ae09135d, def49b64]
 code: [src/engines/sync-engine/src/state.rs]

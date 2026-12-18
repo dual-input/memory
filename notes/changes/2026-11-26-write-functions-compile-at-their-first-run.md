@@ -1,6 +1,7 @@
 ---
 title: Write functions compile at their first run
 about: [sync/state-sync, sync/engine/writes]
+for: [pilots]
 date: 2026-11-26
 commits: [c575691e]
 code: [src/engines/sync-engine/src/script.rs, src/features/state-sync/core/src/lib.rs]

@@ -1,6 +1,7 @@
 ---
 title: Controls set during preflight stay put
 about: [sync/engine/shadow-values, sync/state-sync]
+for: [pilots]
 date: 2026-12-15
 commits: [02e8afab, 23bd3364]
 code: [src/engines/sync-engine/src/state.rs, src/features/state-sync/core/src/lib.rs]

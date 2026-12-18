@@ -1,6 +1,7 @@
 ---
 title: A shorter jolt at a new color with Reduce motion on
 about: [efb-app]
+for: [pilots]
 date: 2026-12-17
 commits: [4b8b5103]
 code: [src/platform/efb-shell/src/figure/choreography.ts]

@@ -1,6 +1,7 @@
 ---
 title: "`K:` events go as calculator code"
 about: [sync/state-sync, sim/key-events]
+for: [pilots, profile authors]
 date: 2026-11-27
 commits: [d6fd4871]
 code: [src/platform/sim-variables/src/actions.rs]

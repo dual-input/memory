@@ -1,6 +1,7 @@
 ---
 title: Entries can have a tolerance
 about: [sync/engine/readings]
+for: [profile authors]
 date: 2026-11-30
 commits: [739101b3]
 code: [src/engines/sync-engine/src/state.rs]

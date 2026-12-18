@@ -1,6 +1,7 @@
 ---
 title: State sync works in five aircraft
 about: [sync/state-sync]
+for: [pilots]
 date: 2026-11-10
 commits: [6ff68b65]
 code: [src/features/state-sync/]

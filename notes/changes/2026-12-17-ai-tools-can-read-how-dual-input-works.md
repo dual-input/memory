@@ -1,6 +1,7 @@
 ---
 title: AI tools can read how Dual Input works
 about: [profile-extension]
+for: [profile authors]
 date: 2026-12-17
 commits: [c3534b6b]
 code: [src/apps/mcp-server/src/tools.rs]

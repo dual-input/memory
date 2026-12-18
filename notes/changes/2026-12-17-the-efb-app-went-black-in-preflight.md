@@ -1,6 +1,7 @@
 ---
 title: The EFB app no longer goes black in preflight
 about: [efb-app]
+for: [pilots]
 date: 2026-12-17
 commits: [1ac45faa]
 code: [src/platform/efb-shell/src/session/fold-room.ts, src/platform/efb-shell/src/session/use-card-fold.ts, src/platform/efb-shell/src/session/session-tab.tsx]

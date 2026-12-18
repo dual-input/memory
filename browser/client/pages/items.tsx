@@ -238,7 +238,7 @@ function Rows({ groups, ...shared }: Shown) {
           size: group.notes.length,
           area: (at) => (
             <section style={arriving(at)} className={`rise ${CARD}`}>
-              <h2 title={group.says} className="flex h-11 items-center gap-2.5 border-b border-hairline px-4 text-[13px] font-medium">
+              <h2 title={group.says} className="sticky top-0 z-20 flex h-11 items-center gap-2.5 rounded-t-[9.4px] border-b border-hairline bg-surface px-4 text-[13px] font-medium">
                 <GroupName memory={shared.memory} group={group} open={shared.open} />
               </h2>
               <ul className="p-1.5">

@@ -1,6 +1,7 @@
 ---
 title: A crash in the EFB app stays in its tab
 about: [efb-app]
+for: [pilots]
 date: 2026-12-17
 commits: [4fcedb99]
 code: [src/platform/efb-shell/src/redraws.tsx, src/platform/efb-shell/src/frame.tsx, src/platform/clients/src/apps.rs]
