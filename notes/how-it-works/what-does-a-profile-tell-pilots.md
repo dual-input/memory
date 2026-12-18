@@ -58,7 +58,7 @@ What pilots should know before they fly together, such as what doesn't sync yet.
 
 - Only that page shows them, since a pilot reads them about once. Nothing shows them during a session, and the slip fades as one starts.
 - The notes look foreign to Dual Input on purpose, so a pilot knows before reading that they're the authors' words, not ours.
-- An author with their editor connected sees their own build's notes, updated within about a second of each save.
+- An author with their editor connected sees their own build's notes, updated within about a second of each save. So VS Code shows no preview of the slip: it would be a second copy, which could drift from the real one (user, 2026-12-16).
 - A profile with no notes for the aircraft shows no slip, and so no signatures.
 
 Only a profile has a `notes` block. A module's entries' notes show with the profile's.

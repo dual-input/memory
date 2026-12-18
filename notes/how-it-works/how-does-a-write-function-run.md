@@ -48,7 +48,7 @@ It may have to [wait its turn](when-does-a-write-wait.md) first. It never runs a
 | `wait('500ms')` | Leaves a gap before the next write. The function itself doesn't pause. A wait with no write after it is dropped. |
 | `expect(reading)` | Says what the control will read afterwards, if that isn't the value given. Allowed once in a run. |
 
-Both `.every()` and `wait()` take frames of the sim or milliseconds. Frames keep coming in active pause, so the writes keep going out then too.
+Both `.every()` and `wait()` take frames of the sim or milliseconds. Frames keep coming in active pause, so the writes keep going out then too. In a script, a pace takes only its strict spellings, `1 frame`, `<n> frames`, and `<n>ms`, which level 1's declarations give as its type (`Pace` in `src/engines/profile-engine/src/levels.rs`), so any other is TypeScript's error as it's typed. A YAML field's `pace: 40 ms` or `2 frame` loads, and the formatter writes it `40ms` or `2 frames`, but it never reads a script's paces, so `wait('40 ms')` stays an error until the author fixes it.
 
 What the function returns is ignored. It has no access to files, the network, the clock, or random numbers, so [replaying a recording](how-is-sync-tested.md) gives the same result as the flight did.
 

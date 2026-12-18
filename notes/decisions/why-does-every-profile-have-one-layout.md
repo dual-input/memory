@@ -8,7 +8,7 @@ code: [src/engines/profile-engine/src/blocks.rs, src/engines/profile-language/sr
 
 So that every profile reads the same way, and a change to one shows only what changed. A profile is the YAML file that tells Dual Input what to sync in one aircraft, and many authors edit the same files. A reviewer who knows where each part goes can read any of them, and a diff holds no reshuffled lines.
 
-Nobody lays a profile out by hand. The profile extension formats each profile and module as it's saved, and the CI of the profiles' repository, `dual-input/profiles`, fails a file in `aircraft/` or `modules/` that isn't in this layout. Bundles, the files pilots download, follow the same order. The profile authors' docs say this in "The layout", in `docs/profile-authors/whats-in-a-profile.mdx`.
+Nobody lays a profile out by hand. The profile extension's [formatter](../../parts/profile-extension/formatter.md) formats each profile and module as it's saved, and the CI of the profiles' repository, `dual-input/profiles`, fails a file in `aircraft/` or `modules/` that isn't in this layout. Bundles, the files pilots download, follow the same order. The profile authors' docs say this in "The layout", in `docs/profile-authors/whats-in-a-profile.mdx`.
 
 ## The order of the parts
 

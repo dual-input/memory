@@ -65,7 +65,7 @@ The profile engine, in `src/engines/profile-engine`, holds the format: its block
 
 - **The core**, Dual Input's main program, which reads and checks each bundle before it loads it.
 - **The builder**, in `tools/profile-builder`, which checks each profile, type-checks its scripts with TypeScript, and builds its bundle, for authors and for the profiles' CI.
-- **The profile extension's language server**, the same builder program run as `dualinput-profile-builder serve`, which completes, checks, and formats a profile as it's typed.
+- **The profile extension's [language server](profile-extension/language-server.md)**, the same builder program run as `dualinput-profile-builder serve`, which completes, checks, and formats a profile as it's typed.
 
 The engine reads no file and runs no TypeScript, so the core links it alone, and TypeScript never ships to pilots. It reads YAML with saphyr: [why does the profile engine read a profile's YAML with saphyr?](../notes/decisions/why-does-the-profile-engine-parse-yaml-with-saphyr.md)
 
