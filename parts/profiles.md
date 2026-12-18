@@ -3,7 +3,6 @@ name: Profiles
 also: [profile format, module, profile engine, entry, state entry, event entry, profile author, bundle, dual-input/profiles, test profiles]
 date: 2026-12-18
 code: [src/engines/profile-engine, tools/test-profiles]
-replaces: [record/areas/profiles/01-format-and-delivery.md]
 ---
 
 A profile is the file that tells Dual Input what to sync in one aircraft: which switches, knobs, and screens to keep the same in every pilot's cockpit, and how to read and set each one. It's YAML, with a little JavaScript wherever it names or writes something in the sim, and the people who write profiles are profile authors.
@@ -46,6 +45,10 @@ Most of a profile is its entries. [What does a profile entry tell the sync engin
 
 - [Variants](profiles/variants.md): one profile for every version of an aircraft.
 - [Modules](profiles/modules.md): the files profiles import.
+- [Bundles](profiles/bundles.md): a profile built into the one file pilots load, and the builder that makes it.
+- [Publishing](profiles/publishing.md): how a profile reaches every pilot, from the profiles' site.
+- [Profile loader](profiles/loader.md): how a pilot's PC gets a profile, picks the session's, and loads it, an author's test builds included.
+- [Sandbox](profiles/sandbox.md): where a profile's scripts run, and what they're held to.
 
 ## Why the format is the way it is
 
@@ -58,13 +61,13 @@ Most of a profile is its entries. [What does a profile entry tell the sync engin
 
 ## The profile engine
 
-The profile engine, in `src/engines/profile-engine`, holds the format: its blocks and fields, the checker, the format's levels, and how a bundle's bytes are laid out. A bundle is the one file the core loads, a profile with its modules merged in. Three programs share the engine, so a profile that checks in one checks the same in the others:
+The profile engine, in `src/engines/profile-engine`, holds the format: its blocks and fields, the checker, the format's levels, and how a bundle's bytes are laid out. A [bundle](profiles/bundles.md) is the one file the core loads, a profile with its modules merged in. Three programs share the engine, so a profile that checks in one checks the same in the others:
 
 - **The core**, Dual Input's main program, which reads and checks each bundle before it loads it.
 - **The builder**, in `tools/profile-builder`, which checks each profile, type-checks its scripts with TypeScript, and builds its bundle, for authors and for the profiles' CI.
 - **The profile extension's language server**, the same builder program run as `dualinput-profile-builder serve`, which completes, checks, and formats a profile as it's typed.
 
-The engine reads no file and runs no TypeScript, so the core links it alone, and TypeScript never ships to pilots.
+The engine reads no file and runs no TypeScript, so the core links it alone, and TypeScript never ships to pilots. It reads YAML with saphyr: [why does the profile engine read a profile's YAML with saphyr?](../notes/decisions/why-does-the-profile-engine-parse-yaml-with-saphyr.md)
 
 ## For authors
 

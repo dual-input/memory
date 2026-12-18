@@ -24,7 +24,7 @@ The checker is the profile engine, `src/engines/profile-engine`. The same code r
 
 A bundle is one profile with its modules merged in and its scripts compiled, which is what pilots download. Since the builder reads its own bundle back as a core would, a bundle that CI publishes is one that a core of that level loads. If it isn't, the builder reports `bundle`, a fault of the builder's own.
 
-An older core reads only its own level. A block or field a later release added fails there as `unknown-block` or `unknown-field`. The index of published profiles gives each core a bundle at its own level, so in practice an older core never gets one it would refuse.
+An older core reads only its own level. A block or field a later release added fails there as `unknown-block` or `unknown-field`. From Dual Input 1.0, the index of published profiles gives each core a bundle at its own level, so an older core never gets one it would refuse. Until then every release is at level 1, so an older core can be given one ([when can a live profile use what a new release adds?](when-can-a-live-profile-use-what-a-new-release-adds.md)).
 
 Some checks look only at the files an author writes, and not at a bundle: quotes, scripts written as `|` blocks, test notes, unit spellings, and the markup of notes. A bundle that holds an `import` fails with `import`, since its modules are already merged in.
 

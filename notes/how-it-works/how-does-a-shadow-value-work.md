@@ -7,7 +7,7 @@ code: [src/engines/sync-engine/src/state.rs]
 
 Dual Input starts from a known value and counts every turn of the control from there. The running count is the shadow value, and it's what the pilots' PCs send each other. It's for a control whose real value the aircraft never shows, such as a speed knob that only says "one click up" or "one click down".
 
-Nothing can check the count against the aircraft, so it's a last resort. As of 2026-12-15, no live profile used one, so it has been tested only without the sim. A profile is the file that says how to sync an aircraft's controls.
+Nothing can check the count against the aircraft, so it's a last resort. As of 2026-12-15, no live profile used one, so it has been tested only without the sim. A profile is the file that says how to sync an aircraft's controls. The format has counting anyway, from its first design on 2026-10-12, so that the first aircraft with such a control doesn't have to wait for a release of Dual Input before its profile can be written.
 
 ## An example
 
