@@ -1,12 +1,17 @@
 ---
 title: Move the network
 about: [project-memory]
-date: 2026-12-17
+date: 2026-12-18
 type: upkeep
-status: later
+status: done
 project: move-the-old-record
+led_to: [how-do-the-pilots-pcs-connect, why-does-dual-input-connect-through-iroh, when-does-a-link-count-as-lost-and-how-does-it-come-back, which-connection-stays-when-both-pcs-dial-at-once, how-does-a-core-tell-a-pilot-who-left-from-a-lost-link, what-does-a-connections-first-message-check, what-keeps-strangers-out-of-a-session, why-does-the-network-decide-on-the-loop, why-are-irohs-versions-pinned-exactly, why-are-messages-between-pcs-packed-with-postcard, how-does-a-pilot-join-a-session, why-does-no-running-session-wait-on-the-backend, how-does-the-backend-stop-someone-guessing-a-code, why-is-the-backend-a-cloudflare-worker-on-d1, why-do-our-relays-run-iroh-relay-unmodified, why-do-we-run-one-relay-in-frankfurt, how-is-a-relay-deployed, which-relay-carries-a-relayed-connection, what-channels-carry-a-session, why-does-a-channel-declare-only-its-delivery-and-priority, why-is-the-cockpit-stream-the-only-channel-replayed, how-does-a-core-send-what-matters-first, do-the-newest-only-slots-change-when-packets-arrive, how-often-do-two-home-pcs-connect-directly, how-late-do-packets-run-through-the-relay-on-a-lossy-connection, how-fast-does-a-connection-move-to-the-relay-when-its-direct-path-dies, how-soon-does-data-flow-again-after-an-outage, how-does-a-core-estimate-another-pcs-clock, how-far-apart-do-two-pcs-clocks-drift, what-does-the-network-show-the-pilot, how-is-the-network-tested, why-do-we-check-our-servers-with-a-bot-of-our-own, how-much-cpu-does-the-network-take, does-one-small-droplet-carry-the-relay-on-a-busy-evening, tune-the-network-from-real-sessions]
 ---
 
 How the pilots' PCs find each other, what goes through our relay, how it holds up on a bad connection, and the servers we run.
 
-Read `record/areas/network/` and decisions 032 to 035, 038, 058, 069, and 070.
+It's 33 notes now, under [the network](../../parts/architecture/network.md) and its [channels](../../parts/architecture/network/channels.md), [relay](../../parts/architecture/network/relay.md), and [backend](../../parts/architecture/network/backend.md), the first parts of [how Dual Input is built](../../parts/architecture.md). They run from how two PCs connect and why through iroh, through a link's states, the first message, joining, the backend, and the relay, to the channels and what goes out first, clock offsets, what the network shows the pilot, how it's tested, and the bot that checks our servers. Eight are findings, from our probes across home networks and between our droplets, and the bench's runs at stage 7. Two items came of it: whether [one small droplet carries the relay](does-one-small-droplet-carry-the-relay-on-a-busy-evening.md) on a busy evening, and [tuning the network](tune-the-network-from-real-sessions.md) from real sessions.
+
+`record/areas/network/02-units.md` and the network's log are gone whole, with decisions 032 to 035, 038, 058, 069, and 070, and the twelve sections of `record/areas/architecture/decisions.md` about the network. `01-between-machines.md` keeps only what the session, the flight model, and the apps hold, for their own moves: the session channel's keys and their stamps, how control travels, what a session does while a link is lost, what a leaving pilot flying does, a session file after a long outage, and softening a short gap. The raw results moved to `experiments/areas/network/results/`, and the code's 81 links to the pages that went are gone.
+
+Before the pages went, an agent compared them with the notes. It found three things no note had: what the network costs in CPU under the busiest traffic, which is a finding of its own now, how soon a restarted core links again, and that nobody has shown redialing beats waiting for a pair who reach each other only through the relay. The last two are in [how soon data flows again after an outage](../findings/how-soon-does-data-flow-again-after-an-outage.md), and the open question is in the tuning item too.
