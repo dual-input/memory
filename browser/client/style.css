@@ -26,6 +26,14 @@
   --success: light-dark(#15803d, #6fd58d);
 }
 
+/*
+ * The theme picked on this device (theme.tsx), as an attribute that a rule turns into a color-scheme. The site's build
+ * turns each light-dark() pair into variables that only a color-scheme declared in CSS moves, so a script setting the
+ * page's color-scheme itself changed nothing there.
+ */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
 @theme inline {
   --font-sans: "Geist Variable", system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;

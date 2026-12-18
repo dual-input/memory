@@ -10,7 +10,8 @@
     <link rel="apple-touch-icon" href="/icon.png" />
     <script>
       // The theme picked on this device (client/theme.tsx).
-      document.documentElement.style.colorScheme = localStorage.getItem("theme") ?? ""
+      const theme = localStorage.getItem("theme")
+      if (theme) document.documentElement.dataset.theme = theme
       // What #root holds until the page runs is for AI tools, which read HTML without running it.
       document.documentElement.classList.add("runs")
     </script>
