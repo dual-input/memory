@@ -70,12 +70,15 @@ export function Switch<T extends string>({ label, value, options, onChange, tigh
 export function Area({ icon: Icon, title, says, count, action, at = 0, className = "", children }: { icon?: LucideIcon; title: ReactNode; says?: string; count?: number; action?: ReactNode; at?: number; className?: string; children: ReactNode }) {
   return (
     <section style={arriving(at)} className={`rise flex min-h-0 flex-col ${CARD} ${className}`}>
-      <h2 title={says} className="flex h-11 shrink-0 items-center gap-2.5 border-b border-hairline px-4 text-[13px] font-medium">
-        {Icon && <Icon className="size-4 text-faint" strokeWidth={1.75} />}
-        {title}
-        {count !== undefined && <Count value={count} />}
-        {action && <span className="ml-auto font-normal">{action}</span>}
-      </h2>
+      {/* Where the page scrolls past it, its name stays at the top while what it holds scrolls, and draws the card's top edge itself, corners and all, so it stays a card rather than a cut. Behind its corners is the page. */}
+      <div className="sticky top-0 z-20 -mx-px -mt-px shrink-0 bg-background">
+        <h2 title={says} className="flex h-[45px] items-center gap-2.5 rounded-t-[10.4px] border border-border border-b-hairline bg-surface px-4 text-[13px] font-medium">
+          {Icon && <Icon className="size-4 text-faint" strokeWidth={1.75} />}
+          {title}
+          {count !== undefined && <Count value={count} />}
+          {action && <span className="ml-auto font-normal">{action}</span>}
+        </h2>
+      </div>
       {children}
     </section>
   )
