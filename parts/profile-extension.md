@@ -13,4 +13,4 @@ It also gets authors the existing profiles and sends their changes to us, so the
 
 The part VS Code runs is in `src/apps/profile-extension`. The completion and checks come from a language server in `tools/profile-builder`, and what needs the sim goes through `src/features/authoring` in the core, Dual Input's main program.
 
-The memory so far holds only the open work on the extension. Everything else about it, and about the profiles' format, is still in the project's old record, in `record/areas/profiles`.
+What a profile holds, and why its format is the way it is, is under [Profiles](profiles.md). On the extension itself, the memory so far holds a few decisions and changes, and its open work. Everything else about it is still in the project's old record, in `record/areas/profiles`.

@@ -72,4 +72,4 @@ Some fields are for other parts of Dual Input:
 
 The fields are listed in `src/engines/profile-engine/src/blocks.rs`, and their types are in `format.rs` beside it. `location` and `deadband` are in `features/avatars.rs` there. The engine takes each entry in with `add_state` in `src/engines/sync-engine/src/state.rs` or `add_event` in `events.rs`. The example is from `tools/test-profiles/aircraft/bksq-baronpro.yaml`.
 
-Older design documents call both `read` and `on` `watch`, and put the two kinds of entry in separate blocks. Today both kinds go under `state:`.
+Older design documents call both `read` and `on` `watch`, and put the two kinds of entry in separate blocks. Today both kinds go under `state:`, for the reasons in [why state and event entries share one block](../decisions/why-do-state-and-event-entries-share-one-block.md).
