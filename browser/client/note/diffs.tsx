@@ -169,20 +169,32 @@ function Lines({ patch, colored, colors }: { patch: string; colored?: (Shown[] |
     if (kind !== "removed") after++
     return [row]
   })
+  const tint = (kind: string) => (kind === "added" ? "bg-success/10" : kind === "removed" ? "bg-trouble/10" : kind === "hunk" ? "bg-hover text-faint" : "")
+  // Wide enough for the longest line number, so every row's numbers line up.
+  const number = { width: `calc(${Math.max(...rows.map(({ old, now }) => Math.max(old.length, now.length)), 1)}ch + 1rem)` }
   return (
-    <div className="mx-3 mb-2 mt-0.5 overflow-hidden rounded-xl border border-hairline font-mono text-[12px] leading-[1.6]">
-      <table className="w-full border-collapse">
-        <tbody>
-          {rows.map(({ key, kind, text, old, now }) => (
-            <tr key={key} className={kind === "added" ? "bg-success/10" : kind === "removed" ? "bg-trouble/10" : kind === "hunk" ? "bg-hover text-faint" : ""}>
-              <td className="w-px select-none whitespace-nowrap px-2 align-top text-right text-faint/70">{old}</td>
-              <td className="w-px select-none whitespace-nowrap px-2 align-top text-right text-faint/70">{now}</td>
-              <td className={`w-px select-none pr-1 align-top ${kind === "added" ? "text-success" : kind === "removed" ? "text-trouble" : "text-transparent"}`}>{kind === "added" ? "+" : kind === "removed" ? "−" : " "}</td>
-              <td className="whitespace-pre-wrap pr-4 [overflow-wrap:anywhere]">{kind === "hunk" ? text || " " : colored?.[key] ? <Colored pieces={colored[key]} colors={colors} /> : text}</td>
-            </tr>
+    // A line stays whole, as in an editor, since wrapped code is hard to read. Only the code scrolls sideways: its line
+    // numbers stay, in a column of their own, which lines up with the code's since every line is one row high.
+    <div className="mx-3 mb-2 mt-0.5 flex overflow-hidden rounded-xl border border-hairline font-mono text-[12px] leading-[1.6]">
+      <div className="shrink-0 select-none">
+        {rows.map(({ key, kind, old, now }) => (
+          <div key={key} className={`flex h-[1.6em] ${tint(kind)}`}>
+            <span style={number} className="px-2 text-right text-faint/70">{old}</span>
+            <span style={number} className="px-2 text-right text-faint/70">{now}</span>
+            <span className={`w-[calc(1ch+0.25rem)] pr-1 ${kind === "added" ? "text-success" : kind === "removed" ? "text-trouble" : ""}`}>{kind === "added" ? "+" : kind === "removed" ? "−" : ""}</span>
+          </div>
+        ))}
+      </div>
+      {/* No width of its own, so its longest line never widens the file, the card, or the page: it scrolls instead. */}
+      <div className="w-0 min-w-0 flex-1 overflow-x-auto">
+        <div className="w-max min-w-full">
+          {rows.map(({ key, kind, text }) => (
+            <div key={key} className={`h-[1.6em] whitespace-pre pr-4 ${tint(kind)}`}>
+              {kind === "hunk" ? text || " " : colored?.[key] ? <Colored pieces={colored[key]} colors={colors} /> : text}
+            </div>
           ))}
-        </tbody>
-      </table>
+        </div>
+      </div>
     </div>
   )
 }
