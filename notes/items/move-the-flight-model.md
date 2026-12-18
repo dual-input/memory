@@ -1,12 +1,15 @@
 ---
 title: Move the flight model
 about: [project-memory, flight-model]
-date: 2026-12-17
+date: 2026-12-18
 type: upkeep
-status: later
+status: done
 project: move-the-old-record
+led_to: [when-does-a-pc-lead-and-when-does-it-follow, what-does-a-flight-model-sample-carry, how-does-the-flying-pc-read-its-aircraft, how-does-our-module-know-the-cores-time, what-does-a-following-pc-do-with-a-sample, how-does-a-following-pc-draw-the-aircraft, what-does-a-following-pc-do-when-the-samples-stop, what-does-the-aircraft-do-as-control-passes, where-does-a-joiners-aircraft-go-as-they-enter-the-flight, why-does-our-module-write-the-following-aircraft, why-is-a-time-in-a-message-microseconds-on-the-senders-clock, why-does-a-following-aircraft-trail-by-400ms-and-ease-over-3s, how-closely-does-a-following-58p-keep-to-the-flying-aircraft, how-long-does-our-modules-update-take-with-lead-or-follow, does-a-following-aircraft-move-smoothly-between-two-real-pcs, what-does-a-frozen-aircraft-still-compute, does-a-frozen-aircraft-know-its-on-the-ground, what-does-the-58p-do-by-itself-while-its-frozen-and-moved, how-does-the-58ps-toe-brake-read-a-brake-axis-event, can-a-program-keep-the-pilots-own-controls-out-of-the-sim, how-does-a-program-get-its-mask-ahead-of-an-aircrafts, at-which-priority-does-a-sent-back-input-reach-the-aircraft, does-masking-hold-back-a-lever-spad-next-drives, how-late-can-a-pilots-own-pitch-and-roll-input-be, why-does-the-sims-autopilot-wind-up-in-a-frozen-aircraft, what-happens-to-the-c172s-autopilot-through-quick-handovers, what-does-each-of-the-sims-pauses-do, can-a-program-turn-active-pause-on-and-off, can-a-program-set-the-sims-rate-time-and-date]
 ---
 
 How every pilot's aircraft stays in the same place and moves the same way, and what the sim does when another PC moves its aircraft.
 
-Read `record/areas/flight-model/`, `record/areas/flight-controls/`, `record/areas/environment/`, and decisions 005 and 024.
+It's 29 notes now, under the [flight model](../../parts/flight-model.md) and three new parts of [the sim](../../parts/sim.md): [freezing](../../parts/sim/freezing.md), [time and pause](../../parts/sim/time-and-pause.md), and [masking](../../parts/sim/simconnect/masking.md), under SimConnect. The flight model's design and log are gone, and so are the logs of the probes on flight controls and on the sim's pause, rate, and time, decisions 005 and 024, and the four sections of `record/areas/architecture/decisions.md` on the following aircraft, the module's clock, drawing 400ms behind, and a time in a message. The raw results moved to `experiments/areas/flight-model/results/`, and the code's links to the pages that went are gone.
+
+The checkers corrected 25 mistakes, such as a brake mapping written backwards and a module's clock that was a cockpit panel's. Before the pages went, an agent compared them with the notes and found one thing no note had: Working Title's avionics turn the sim's bank and pitch holds back on in the next frame, which a fix that resets them in the C172 has to get around. It's in [the 58P's item](the-58p-banks-and-trims-by-itself-after-a-handover.md) and the [note on the autopilot's wind-up](../findings/why-does-the-sims-autopilot-wind-up-in-a-frozen-aircraft.md) now.

@@ -1,6 +1,6 @@
 ---
 name: SimConnect
-date: 2026-12-17
+date: 2026-12-18
 ---
 
 SimConnect is the interface the sim offers to programs that run outside it. Through it, a program can read the aircraft's values, set them, send commands, and hear when something happens, such as a switch moving or a flight loading.
@@ -23,6 +23,10 @@ These are about [input events](input-events.md), an aircraft's own names for its
 - [Which key events does an aircraft ignore through SimConnect?](../../notes/findings/which-key-events-does-an-aircraft-ignore-through-simconnect.md) Key events are the sim's standard commands.
 - [Why do events and presets go as calculator code?](../../notes/decisions/why-do-events-and-presets-go-as-calculator-code.md)
 - [How does a program reach one component's variable?](../../notes/findings/how-does-a-program-reach-one-components-variable.md) By its path, which SimConnect never refuses.
+
+## Catching an event first
+
+- [Masking](simconnect/masking.md): how a program stops a key event before the aircraft acts on it, such as the pilot's own yoke.
 
 ## What else it can do
 

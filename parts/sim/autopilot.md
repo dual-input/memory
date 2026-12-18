@@ -1,6 +1,6 @@
 ---
 name: Autopilot
-date: 2026-12-17
+date: 2026-12-18
 ---
 
 The autopilot built into the sim holds an aircraft's heading, altitude, or climb rate. Some aircraft fly with it, such as the [Baron 58P](../aircraft/baron-58p.md), while others bring their own and may ignore the sim's.
@@ -11,7 +11,9 @@ In a Dual Input flight, one PC flies the aircraft and the others follow. Dual In
 
 ## While a PC follows
 
+- [Why does the sim's autopilot wind up in a frozen aircraft?](../../notes/findings/why-does-the-sims-autopilot-wind-up-in-a-frozen-aircraft.md) How its controllers build up their effort, and what resets them.
 - [What happens to the 58P's autopilot while it follows?](../../notes/findings/what-happens-to-the-58ps-autopilot-while-it-follows.md) Start here for the measurements.
+- [What happens to the C172's autopilot through quick handovers?](../../notes/findings/what-happens-to-the-c172s-autopilot-through-quick-handovers.md) The push grew with each one, until the aircraft rolled into the water.
 - [What happens to the pilot flying's entries when control passes?](../../notes/how-it-works/what-happens-to-the-pilot-flyings-entries-when-control-passes.md) Dual Input sets the trim to the old pilot's value, but an engaged autopilot moves it away again.
 - [Why does a following machine not warn about the pilot flying's entries?](../../notes/decisions/why-does-a-following-machine-not-warn-about-the-pilot-flyings-entries.md) Its own autopilot moves the trim.
 

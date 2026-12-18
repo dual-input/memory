@@ -18,7 +18,7 @@ We accepted this as a known limit on 2026-11-19. On 2026-12-05, quick handovers 
 None of these has been tested:
 
 - **Keep the effort from building up.** While a PC follows, set the bank and pitch its autopilot aims for to what the aircraft is doing, in every frame. The sim may overwrite those values, and the 58P's modes set targets of their own.
-- **Reset only the autopilot's bank and pitch holds.** Turn them off for 10 frames as control passes, with the autopilot itself left on. On the 58P, its controllers should then start from the aircraft as it is.
+- **Reset only the autopilot's bank and pitch holds.** Turn them off for 10 frames as control passes, with the autopilot itself left on. On the 58P, its controllers should then start from the aircraft as it is. An aircraft whose avionics are built on Working Title's framework, such as the [C172](../findings/what-happens-to-the-c172s-autopilot-through-quick-handovers.md) G1000, turns the holds back on in the next frame, so this needs a way to keep them off for all 10 frames (read in Microsoft's msfs-avionics-mirror, `src/sdk/autopilot/AutopilotDriver.ts`). The C172's reset mode is unread, so a reset there may keep the effort anyway.
 - **Turn the autopilot off for more than 10 frames as control passes, and on again in the same modes.** This resets the controllers too. On the 58P, turning it off also clears the flight director and the modes, so they'd have to be set again. It's our last resort, because the disengage tone would alarm a pilot who doesn't know why it sounds.
 
 We ruled out keeping a following PC's autopilot off, because its pilot would see that.

@@ -53,5 +53,5 @@ A different fault, a stuck heading bug, [made the 58P drift](what-made-the-58p-d
 ## Where to check
 
 - The two runs: `p40-handover-autopilot-2026-11-19-*` in `experiments/areas/flight-model/results/`
-- The two-pilot flight: `record/areas/flight-model/results/2026-11-11-flight-with-friends-trim-at-handovers.txt`
-- The analysis: the entries of 2026-11-19 and 2026-12-06 in `record/areas/flight-model/log.md`
+- The two-pilot flight: `experiments/areas/flight-model/results/2026-11-11-flight-with-friends-trim-at-handovers.txt`
+- Why it builds up: [why does the sim's autopilot wind up in a frozen aircraft?](why-does-the-sims-autopilot-wind-up-in-a-frozen-aircraft.md), and the C172's quick handovers: [what happens to the C172's autopilot through quick handovers?](what-happens-to-the-c172s-autopilot-through-quick-handovers.md)

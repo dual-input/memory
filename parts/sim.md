@@ -1,7 +1,7 @@
 ---
 name: The sim
 also: [MSFS, simulator]
-date: 2026-12-17
+date: 2026-12-18
 ---
 
 The sim is Microsoft Flight Simulator 2024, often shortened to MSFS 2024.
@@ -30,7 +30,9 @@ Dual Input has to see what a pilot does in one sim and do the same in the other.
 ## What else it does
 
 - [Loading](sim/loading.md): what happens between choosing a flight and flying it.
+- [Freezing](sim/freezing.md): how a program holds an aircraft still, and what the sim goes on computing in it.
 - [Autopilot](sim/autopilot.md): it keeps flying even when Dual Input holds the aircraft still.
+- [Time and pause](sim/time-and-pause.md): the sim's pauses, its simulation rate, and its time of day and date.
 - [Packages](sim/packages.md): how its content is installed, and where an aircraft's files and version are.
 - [Seats](sim/seats.md): the objects it places at an aircraft's seats, where a pilot's avatar sits.
 - [The camera](sim/camera.md): what a pilot sees through, which Dual Input reads and doesn't move.
