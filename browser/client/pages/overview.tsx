@@ -12,11 +12,14 @@ import { ProjectCard } from "./projects.tsx"
 import { NoteRow, Opened, useArrows } from "../kit/rows.tsx"
 import { PartList } from "./system.tsx"
 
+/** How far back Landed lately goes, by whole days, so a busy day is never cut in half. */
+const LATELY_DAYS = 30
 
 export function Overview({ memory, place, go, open }: { memory: Memory; place: Place; go: (to: Partial<Place>, replace?: boolean) => void; open: (to: Note) => void }) {
   useArrows()
   const { going, later, work, waiting, minor, landed } = useMemo(() => {
     const now = (note: Note) => ["now", "next"].includes(text(note.header["status"]))
+    const since = new Date(Date.now() - LATELY_DAYS * 24 * 60 * 60 * 1000).toLocaleDateString("en-CA")
     const changes = [...memory.notes.values()].filter((note) => note.kind === "change")
     const going = projects(memory).filter(now)
     // What comes after them, so the page says where the work goes next.
@@ -24,7 +27,7 @@ export function Overview({ memory, place, go, open }: { memory: Memory; place: P
     // A project's card speaks for its items.
     const all = items(memory, {}).filter((note) => !going.some((project) => project.name === note.header["project"]))
     const rest = all.filter((note) => !now(note))
-    return { going, later, work: all.filter(now), waiting: rest.filter((note) => !isMinor(note)), minor: rest.filter(isMinor).length, landed: changes.sort(newest) }
+    return { going, later, work: all.filter(now), waiting: rest.filter((note) => !isMinor(note)), minor: rest.filter(isMinor).length, landed: changes.filter((note) => note.date >= since).sort(newest) }
   }, [memory])
   const busy = going.length + work.length > 0
   return (
@@ -77,12 +80,13 @@ export function Overview({ memory, place, go, open }: { memory: Memory; place: P
           </ul>
           {minor > 0 && <p className="px-4 pb-2 pt-1.5 text-[13px] text-faint">And {minor} minor</p>}
         </Panel>
-        <Panel at={2} icon={GitCommitHorizontal} title="Landed lately" more="All changes" onMore={() => go({ view: "changes" })} className="lg:col-start-2 lg:row-span-2 lg:row-start-1 min-[110rem]:col-start-3 min-[110rem]:row-span-1">
-          <ul className="px-1.5">
+        <Panel at={2} icon={GitCommitHorizontal} title="Landed lately" says={`In the last ${LATELY_DAYS} days`} more="All changes" onMore={() => go({ view: "changes" })} className="lg:col-start-2 lg:row-span-2 lg:row-start-1 min-[110rem]:col-start-3 min-[110rem]:row-span-1">
+          <ul className="px-1.5 empty:hidden">
             {landed.map((note) => (
               <NoteRow key={note.file} memory={memory} note={note} dated onPick={open} />
             ))}
           </ul>
+          {landed.length === 0 && <p className="px-4 py-1.5 text-[13px] text-faint">Nothing in the last {LATELY_DAYS} days</p>}
         </Panel>
       </div>
       <Opened memory={memory} place={place} rows={[...work, ...waiting, ...landed]} go={go} open={open} />
