@@ -28,18 +28,23 @@ function useRoom(): boolean {
   return room
 }
 
-type Stop = { version: string; date: string } | { date: string; notes: Note[] }
+type Stop = { version: string; date: string } | { upcoming: number } | { date: string; notes: Note[] }
 
 /** Newest first, and within a day by the commits they landed with. */
 const landedLast = (a: Note, b: Note) => b.date.localeCompare(a.date) || (releases.since[a.file] ?? Infinity) - (releases.since[b.file] ?? Infinity) || newest(a, b)
 
-/** The line's stops: each day with a change, and each release above the first day that has something in it. */
+/**
+ * The line's stops: each day with a change, and each release above the first day that has something in it. What
+ * hasn't gone out yet is under the release it will go out in, which has no number until it's made.
+ */
 function stops(changes: Note[]): Stop[] {
   const all: Stop[] = []
   const add = (notes: Note[]) => {
     for (const date of new Set(notes.map((note) => note.date))) all.push({ date, notes: notes.filter((note) => note.date === date) })
   }
-  add(changes.filter((note) => !releases.of[note.file]))
+  const waiting = changes.filter((note) => !releases.of[note.file])
+  if (waiting.length > 0) all.push({ upcoming: waiting.length })
+  add(waiting)
   for (const release of releases.all) {
     all.push(release)
     add(changes.filter((note) => releases.of[note.file] === release.version))
@@ -96,6 +101,8 @@ export function Changes({ memory, place, go, open }: { memory: Memory; place: Pl
             {all.map((stop, i) =>
               "version" in stop ? (
                 <Release key={stop.version} {...stop} at={i} />
+              ) : "upcoming" in stop ? (
+                <Upcoming key="upcoming" count={stop.upcoming} at={i} />
               ) : (
                 <li key={`${stop.date} ${stop.notes[0]?.file}`} style={arriving(i)} className="rise relative pl-[96px] max-sm:pl-[78px]">
                   <Day date={stop.date} picked={beside !== undefined && stop.notes.includes(beside)} />
@@ -154,7 +161,7 @@ function Landed({ note }: { note: Note }) {
           {version}
         </a>
       ) : (
-        "Not released yet"
+        "In the upcoming release"
       )}
     </p>
   )
@@ -163,10 +170,13 @@ function Landed({ note }: { note: Note }) {
 function Day({ date, picked }: { date: string; picked: boolean }) {
   const [name, more] = said(date)
   return (
-    <time dateTime={date} className="absolute left-0 top-0 flex h-full w-[64px] flex-col pl-1 pt-3 text-xs tabular-nums leading-[1.45] max-sm:w-[50px]">
-      <span className={`whitespace-nowrap ${picked ? "text-primary" : "text-muted"}`}>{name}</span>
-      <span className="text-[11px] text-faint">{more}</span>
-      <span className={`absolute -right-[18px] top-[17px] size-[7px] rounded-full ring-4 ring-background max-sm:-right-4 ${picked ? "bg-primary" : "bg-faint"}`} />
+    <time dateTime={date} className="absolute left-0 top-0 h-full w-[64px] text-xs tabular-nums leading-[1.45] max-sm:w-[50px]">
+      {/* A day of several changes keeps its date beside them as they scroll, and its dot slides down the line with it. */}
+      <span className="sticky top-0 flex flex-col pl-1 pt-3">
+        <span className={`whitespace-nowrap ${picked ? "text-primary" : "text-muted"}`}>{name}</span>
+        <span className="text-[11px] text-faint">{more}</span>
+        <span className={`absolute -right-[18px] top-[17px] size-[7px] rounded-full ring-4 ring-background max-sm:-right-4 ${picked ? "bg-primary" : "bg-faint"}`} />
+      </span>
     </time>
   )
 }
@@ -186,6 +196,20 @@ function Release({ version, date, at }: { version: string; date: string; at: num
       {latest && <span className="flex h-5 items-center rounded-3xl bg-primary/15 px-2 text-[11px] font-medium text-primary">Latest release</span>}
       <span className="text-xs text-faint">Released {day(date)}</span>
       <span className="h-px flex-1 bg-hairline" />
+    </li>
+  )
+}
+
+/** Above what hasn't gone out yet, as a release is above what went out in it, with its line still to be drawn. */
+function Upcoming({ count, at }: { count: number; at: number }) {
+  return (
+    <li style={arriving(at)} className="rise relative flex h-11 items-center gap-3 pl-[96px] text-[13px] max-sm:pl-[78px]">
+      <span className="absolute left-[78.5px] grid size-7 -translate-x-1/2 place-items-center rounded-full bg-background max-sm:left-[62.5px]">
+        <Tag className="size-4 text-faint" strokeWidth={1.75} />
+      </span>
+      <span className="font-semibold text-muted">Upcoming release</span>
+      <span className="text-xs text-faint">{count === 1 ? "1 change so far" : `${count} changes so far`}</span>
+      <span className="flex-1 border-t border-dashed border-line" />
     </li>
   )
 }
