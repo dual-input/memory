@@ -90,8 +90,11 @@ export function SelectBox({ note, children }: { note: Note; children: ReactNode 
       aria-checked={on}
       aria-label={on ? "Selected" : "Select"}
       title="Select it, to start on several at once (Space, or shift-click for a run)"
-      // A shift-click would also select the page's text from the last click to this one, which covers the box in a square.
-      onMouseDown={(event) => event.shiftKey && event.preventDefault()}
+      // A click leaves the focus where it was, since the box would otherwise keep it, and draw a square ring around
+      // itself at the next key, Shift for a run included. A shift-click would also select the page's text. From the
+      // keyboard, Space on the row's title selects it, so the box is no stop of its own.
+      tabIndex={-1}
+      onMouseDown={(event) => event.preventDefault()}
       onClick={(event) => selecting.toggle(note, event.shiftKey)}
       // Above the title's button, which covers its whole row so a press anywhere on it opens the item.
       className="relative z-10 grid shrink-0 select-none place-items-center"
