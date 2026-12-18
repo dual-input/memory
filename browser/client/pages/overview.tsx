@@ -12,8 +12,6 @@ import { ProjectCard } from "./projects.tsx"
 import { NoteRow, Opened, useArrows } from "../kit/rows.tsx"
 import { PartList } from "./system.tsx"
 
-/** How many changes the page shows before it sends you to all of them. */
-const LATELY = 15
 
 export function Overview({ memory, place, go, open }: { memory: Memory; place: Place; go: (to: Partial<Place>, replace?: boolean) => void; open: (to: Note) => void }) {
   useArrows()
@@ -26,7 +24,7 @@ export function Overview({ memory, place, go, open }: { memory: Memory; place: P
     // A project's card speaks for its items.
     const all = items(memory, {}).filter((note) => !going.some((project) => project.name === note.header["project"]))
     const rest = all.filter((note) => !now(note))
-    return { going, later, work: all.filter(now), waiting: rest.filter((note) => !isMinor(note)), minor: rest.filter(isMinor).length, landed: changes.sort(newest).slice(0, LATELY) }
+    return { going, later, work: all.filter(now), waiting: rest.filter((note) => !isMinor(note)), minor: rest.filter(isMinor).length, landed: changes.sort(newest) }
   }, [memory])
   const busy = going.length + work.length > 0
   return (
