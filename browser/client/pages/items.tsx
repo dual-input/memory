@@ -260,27 +260,31 @@ function Rows({ groups, ...shared }: Shown) {
 function Row({ memory, by, apart, note, onPick }: Omit<Shown, "groups"> & { note: Note }) {
   const where = whereOf(memory, note, by)
   return (
-    <li onClick={opens(() => onPick(note))} className="row group relative flex cursor-pointer min-h-8 items-center gap-2.5 rounded-2xl px-2.5 py-1 hover:bg-hover">
+    // A title keeps to one line while the row has room for it, and what's beside it gives way first. A title that
+    // still needs two has its icons, what's beside it, and its copy button on its first line.
+    <li onClick={opens(() => onPick(note))} className="row group relative flex cursor-pointer min-h-8 items-start gap-2.5 rounded-2xl px-2.5 py-1.5 hover:bg-hover">
       <JustWritten note={note} />
-      <Icons note={note} by={by} />
-      <span className="fades flex min-w-0 flex-1 items-center gap-2.5">
+      <span className="mt-0.5 flex shrink-0 items-center gap-2.5">
+        <Icons note={note} by={by} />
+      </span>
+      <span className="fades flex min-w-0 flex-1 items-start gap-2.5">
         <button
           type="button"
           data-item={note.name}
-          className={`min-w-0 text-left text-[13.5px] leading-[1.45] after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary ${isQuiet(note) ? "text-muted" : ""}`}
+          className={`max-w-full shrink-0 text-left text-[13.5px] leading-[1.45] after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary ${isQuiet(note) ? "text-muted" : ""}`}
         >
           <Title>{note.title}</Title>
         </button>
-        {apart && by !== "project" && <InProject memory={memory} note={note} className="shrink-[99] max-sm:hidden" />}
-        <span className="shrink-[99] truncate text-xs text-faint max-sm:hidden">{where.join(" · ")}</span>
+        {apart && by !== "project" && <InProject memory={memory} note={note} className="mt-0.5 shrink-[99] max-sm:hidden" />}
+        <span className="mt-0.5 shrink-[99] truncate text-xs text-faint max-sm:hidden">{where.join(" · ")}</span>
         {by !== "waits" && waiting(memory, note).length > 0 && (
-          <span className="ml-auto flex gap-2.5">
+          <span className="ml-auto mt-0.5 flex gap-2.5">
             <Waits memory={memory} note={note} />
           </span>
         )}
       </span>
-      {/* As far from the row's end as from its top and bottom, 2px each in a row of one line. */}
-      <CopyIcon note={note} className="absolute right-0.5 top-1/2 z-10 hidden -translate-y-1/2 [@media(hover:hover)]:block" />
+      {/* As far from the row's end as from its top, and from its bottom in a row of one line. */}
+      <CopyIcon note={note} className="absolute right-0.5 top-0.5 z-10 hidden [@media(hover:hover)]:block" />
     </li>
   )
 }
