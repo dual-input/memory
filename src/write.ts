@@ -18,7 +18,7 @@
 // go, `missing` has another agent look for what would be lost with them.
 
 import { execFileSync, spawn } from "node:child_process"
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:fs"
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
 import { checkouts } from "./code.ts"
@@ -92,6 +92,10 @@ function gather(folder: string): void {
     execFileSync("git", ["archive", "-o", at("sources.tar"), "main", "--", ...SOURCES], { cwd: code })
     execFileSync("tar", ["-xf", at("sources.tar"), "-C", at("sources")])
     rmSync(at("sources.tar"))
+    // An agent that can't find a result's picture or recording would say it wasn't kept, so it's told what was left out.
+    const tree = execFileSync("git", ["ls-tree", "-r", "--name-only", "main", "--", "src", "tools", "docs", "record", "experiments", ".claude"], { cwd: code, encoding: "utf8", maxBuffer: 1 << 28 })
+    const left = tree.split("\n").filter((file) => /\.ndjson|\.(png|webp|jpg|wav)$/.test(file))
+    writeFileSync(at("sources", "LEFT-OUT.txt"), `These files are in Dual Input's repository, and left out of sources/ to save room:\n\n${left.join("\n")}\n`)
   }
   if (!existsSync(at("memory"))) for (const part of ["README.md", "parts", "notes"]) cpSync(path.join(ROOT, part), at("memory", part), { recursive: true })
 }
@@ -115,7 +119,7 @@ function readers(): string {
 const ABOUT = "memory/ holds Dual Input's project memory: small notes on how it works, why, what we found out, what changed, and what's open. memory/README.md says what each kind of note is and what its header holds."
 
 const where = () =>
-  `sources/ holds Dual Input as it is today: the code (src, tools), the docs, the old record (record), which these notes replace, and the experiments. Where something disagrees with the code, the code is right. Today is ${new Date().toLocaleDateString("sv")}.`
+  `sources/ holds Dual Input as it is today: the code (src, tools), the docs, the old record (record), which these notes replace, and the experiments. Pictures, recordings, and sound are left out to save room, so a result that isn't here may still be kept: sources/LEFT-OUT.txt lists them. Where something disagrees with the code, the code is right. Today is ${new Date().toLocaleDateString("sv")}.`
 
 const writing = ({ list }: Batch) => `${ABOUT}
 
