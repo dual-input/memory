@@ -34,7 +34,7 @@ So the bench sets each core's `network.relays-only` setting, which has the trans
 
 ### Its relays
 
-Each of the bench's relays is `tools/bench/relay`: `iroh-relay`'s own server, run as a library, on `127.0.0.1` over plain HTTP. It admits only a client with the test token `bench-token`, and caps each client at 256 KiB/s, the production cap that `src/relays/relays.toml` gives our relay. With a test token, CI needs no access to the private repository that holds our relays' real tokens.
+Each of the bench's relays is `tools/bench/relay`: `iroh-relay`'s own server, run as a library, on `127.0.0.1` over plain HTTP. It admits only a client with the test token `bench-token`, and caps each client at 2 MiB/s, the production cap that `src/relays/relays.toml` gives our relay. With a test token, CI needs no access to the private repository that holds our relays' real tokens.
 
 In front of each relay sits a TCP proxy, in the same program, which the cores' relay list names in the relay's place. The proxy tells one core's connection from another's by the process that owns it, from Windows' table of TCP connections, and takes commands from the scenario to act on one core or on all of them:
 

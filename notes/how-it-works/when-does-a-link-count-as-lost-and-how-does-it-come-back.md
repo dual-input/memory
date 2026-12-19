@@ -46,7 +46,7 @@ A new connection's first message carries a header the network checks: Dual Input
 Once it passes, the link takes the connection and raises `LinkUp`:
 
 - **`again` is true** when the link was up before under the same restart count, so it's a return after a cut.
-- **`again` is false** on a first join, and when the first message carries a higher restart count. That ends the old count's link with no `LinkLost` or `MemberOut`, so a restarted core gets a [catch-up](how-does-a-catch-up-run.md) and no replay ([why a crashed core comes back as a late joiner](../decisions/why-does-a-crashed-core-come-back-as-a-late-joiner.md)).
+- **`again` is false** on a first join, and when the first message carries a higher restart count. That ends the old count's link with no `LinkLost` or `MemberOut`, so a restarted core gets a [catch-up](how-does-a-catch-up-run.md) and no replay ([why a crashed core comes back as a late joiner](../decisions/why-does-a-crashed-core-come-back-as-a-late-joiner.md)). Each side still sends its own cockpit messages that the other hasn't confirmed, since a restarted core may have sent one, its handover of control, before this link came up.
 
 Then each side sends, in order:
 

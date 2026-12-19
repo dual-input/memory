@@ -26,7 +26,7 @@ A process that dies sends no close at all, or at most one with code 0, which noq
 
 ## What happens first
 
-A pilot flying who leaves passes control to the other pilot before the close goes out, as part of the session. The network only sends the close.
+A pilot flying who leaves passes control to another pilot before the close goes out, as part of the session. The network only sends the close.
 
 ## Leaving
 

@@ -1,7 +1,7 @@
 ---
 title: Why do our relays run iroh-relay unmodified?
 about: [architecture/network/relay]
-date: 2026-11-20
+date: 2026-12-19
 rests_on: [how-late-do-packets-run-through-the-relay-on-a-lossy-connection]
 ---
 
@@ -32,11 +32,12 @@ We accepted that for v1 on 2026-10-10, with an adaptive buffer for ATC audio. A 
 ## What it commits us to
 
 - **Shared tokens that each release carries.** Each release's default relay list holds each relay's URL, its newest token, and its cap. A token changes only with a release, and a relay lists the old token and the new one until the old release is out of use. Tokens keep other iroh applications off our relays, though not someone who reads a token out of Dual Input. [How a relay is deployed](../how-it-works/how-is-a-relay-deployed.md) gives the order a new token goes in.
-- **A cap on how fast one client sends.** Each relay caps what one client sends it, set in iroh-relay's `limits.client.rx`, above v1's live traffic: 256 KiB/s today. The transport paces everything it sends through a relay below the cap the relay list gives.
+- **A cap on how fast one client sends.** Each relay caps what one client sends it, set in iroh-relay's `limits.client.rx`, above the live traffic of [a crew of 25](how-many-pilots-can-a-crew-have.md): 2 MiB/s today. The transport paces everything it sends through a relay below the cap the relay list gives.
 - **A restart drops every relayed connection.** A change of tokens or an upgrade restarts the relay, since it reads its tokens only when it starts. Every relayed connection through it then drops until a redial lands, which waits for the dialed core's connection to its home relay to come back, as long as 23.8s after an outage in p07 ([how soon data flows again after an outage](../findings/how-soon-does-data-flow-again-after-an-outage.md)). So we restart relays at a quiet hour, and upgrade them before the release that carries a new iroh ([why iroh's versions are pinned exactly](why-are-irohs-versions-pinned-exactly.md)).
 - **Each pilot homes at the relay with the lowest latency,** as iroh picks it, never by cost ([which relay carries a relayed connection](../findings/which-relay-carries-a-relayed-connection.md)).
 - **A setting that points a group at relays of its own.** The core's relay list is a setting whose default each release compiles in. Today it's a development setting, which a developer edits in `settings.json` and no app shows.
 
 ## History
 
+- 2026-12-19: The cap on each client was 256 KiB/s.
 - 2026-11-20: This decision also had us run relays in at least two regions, so that more pilots sat near one. [One relay, in Frankfurt](why-do-we-run-one-relay-in-frankfurt.md), replaced that.

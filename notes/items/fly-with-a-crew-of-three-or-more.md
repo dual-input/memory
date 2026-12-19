@@ -7,9 +7,9 @@ status: new
 needs: [sim]
 ---
 
-No more than two pilots have flown together in the real sim. [On the test bench](../findings/does-a-session-work-with-more-than-two-pilots.md), five work, but the bench has no real aircraft, no home networks, and no people.
+No more than two pilots have flown together in the real sim. [On the test bench](../findings/does-a-session-work-with-more-than-two-pilots.md), 25 work, but the bench has no real aircraft, no home networks, and no people.
 
-It takes three or more PCs with MSFS 2024, Dual Input, and the same aircraft, one that already works for two, such as the C172 or the Baron 58P. Start with three, then five.
+It takes three or more PCs with MSFS 2024, the same aircraft, and the same Dual Input, a release after 0.6.0, which has the fixes a crew of three needs. Pick an aircraft that already works for two, such as the C172 or the Baron 58P. Start with three, then five.
 
 1. Join, go through preflight together, and take off.
 2. Have each pilot move a few controls, and check that they move for everyone.

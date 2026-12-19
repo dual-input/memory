@@ -1,7 +1,7 @@
 ---
 title: What comes back after something goes down?
 about: [sync/catch-up]
-date: 2026-11-24
+date: 2026-12-19
 code: [src/platform/cockpit-stream/src/lib.rs]
 ---
 
@@ -25,10 +25,10 @@ Once a member has been out of reach for 30 minutes, the others count them out. A
 ## Who flies
 
 - **A cut link** doesn't pass control. The pilot flying flies on, and the other pilot may take control.
-- **A sim that closes** passes control at once, if its pilot was flying and another pilot is in the flight. If nobody is left in the flight after preflight, the session ends.
-- **A core that restarts** passes control on once it hears from the crew, if its pilot was flying and another pilot is in the flight. Before preflight ends, it passes to another pilot even if none is in the flight. This covers a PC crash too. After a core crash, that pilot's aircraft then follows the new pilot flying, so it jumps.
+- **A sim that closes** passes control at once, if its pilot was flying and another pilot is in the flight. Of several, it goes to one whose cockpit is [caught up](how-does-a-catch-up-run.md), and of those, to the first who joined. If nobody is left in the flight after preflight, the session ends.
+- **A core that restarts** passes control on as soon as it hears of another pilot in the flight, if its own pilot was flying. Before preflight ends, it passes to another pilot even if none is in the flight. This covers a PC crash too. After a core crash, that pilot's aircraft then follows the new pilot flying, so it jumps.
 - **A core that restarts alone in its session** takes control itself, since there's nobody to pass it to.
-- **Two cores that both restarted** each claim control, and the lower pilot ID wins.
+- **Several cores that restarted** decide nothing from each other alone. Each waits until it has heard from everyone who was in the session, or 10 seconds from the first, since one of them may still know who flies. If nobody does, each claims control, and the lowest pilot ID wins.
 
 ## How a core comes back
 
@@ -42,3 +42,7 @@ It has lost everything it held in memory. If the sim kept running, two things di
 A core that makes control itself has nobody to copy from, so its shadow values start at the profile's defaults.
 
 [Why does a crashed core come back as a late joiner?](../decisions/why-does-a-crashed-core-come-back-as-a-late-joiner.md), [Why is a cut link replayed?](../decisions/why-is-a-cut-link-replayed.md), and [Why not replay the session for a late joiner?](../decisions/why-not-replay-the-session-for-a-late-joiner.md) have the reasons.
+
+## History
+
+- 2026-12-19: A core that restarted took the first pilot it reached for the whole crew. If that one had just restarted too, it claimed control, or ended the session because nobody seemed to be flying, while a third pilot flew on.

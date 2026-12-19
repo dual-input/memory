@@ -3,7 +3,8 @@ title: A third pilot stops getting changes after a crash
 about: [sync/cockpit-stream]
 date: 2026-12-19
 type: bug
-status: new
+status: done
+led_to: [2026-12-19-a-crash-no-longer-cuts-off-the-rest-of-the-crew]
 code: [src/platform/cockpit-stream/src/lib.rs]
 ---
 

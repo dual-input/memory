@@ -1,7 +1,7 @@
 ---
 title: How is a relay deployed?
 about: [architecture/network/relay]
-date: 2026-11-21
+date: 2026-12-19
 code: [src/relays/, src/platform/network/build.rs]
 ---
 
@@ -11,7 +11,7 @@ By hand, with `node src/relays/deploy.ts <region>`, which installs n0's own buil
 
 ## Where each relay is written down
 
-- **`src/relays/relays.toml`** lists each relay once: its region (`fra`), its URL (`https://fra.relay.dualinput.app`), and its cap, the bytes a second one pilot may send through it (262,144, which is 256 KiB/s).
+- **`src/relays/relays.toml`** lists each relay once: its region (`fra`), its URL (`https://fra.relay.dualinput.app`), and its cap, the bytes a second one pilot may send through it (2,097,152, which is 2 MiB/s).
 - **The tokens** live in the private repository `dual-input/relay-tokens`, in `tokens.toml`, each relay's tokens newest first under its region, as `fra = ["newest", "older"]`. They stay out of Dual Input's repository because it's public: a token read out of a release's program takes reverse engineering, where a public file would hand it to anyone. Developers trusted with the tokens get access to that repository, and adding or retiring a token is a commit there.
 
 ## How a release gets its relay list
@@ -66,3 +66,7 @@ The certificate needs no deploy.
 On 2026-11-21, `node src/relays/deploy.ts fra` reached `dualinput-relay-fra`, a $4 droplet in fra1 with 1 vCPU and 512 MiB on Ubuntu 24.04. The release's archive passed its SHA-256 check, the service started, and the script reported `fra answers at https://fra.relay.dualinput.app`. The relay's certificate came from Let's Encrypt for `fra.relay.dualinput.app`, valid to 2027-02-18, and `/ping` answered 200 with an empty body.
 
 `relay-tokens` got its first commit that day: one token for `fra`, 32 random bytes as hex, which the relay's configuration lists and each release since builds in.
+
+## History
+
+- 2026-12-19: The cap was 262,144 bytes a second, 256 KiB/s.

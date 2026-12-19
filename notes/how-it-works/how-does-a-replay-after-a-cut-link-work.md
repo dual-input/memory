@@ -11,7 +11,7 @@ A replay needs the link to return within 30 minutes, with the sim and Dual Input
 
 ## What happens, in order
 
-1. **Each PC keeps its messages.** It holds every cockpit message it sent or applied until all the other pilots' PCs confirm they have applied it. Each PC confirms once a second by sending its vector clock, its count of what it has applied from each pilot. During a cut no confirmations arrive, so the kept messages pile up, [about 3.4 MB in 30 busy minutes](../findings/how-big-are-syncs-messages.md).
+1. **Each PC keeps its messages.** It holds every cockpit message it sent or applied until all the other pilots' PCs confirm they have applied it, the PCs it hasn't reached yet since it joined or restarted included. Each PC confirms once a second by sending its vector clock, its count of what it has applied from each pilot. During a cut no confirmations arrive, so the kept messages pile up, [about 3.4 MB in 30 busy minutes](../findings/how-big-are-syncs-messages.md).
 2. **The link is lost.** After 5 seconds with nothing heard, both PCs close the connection and redial every 2 seconds.
 3. **The link returns.** Each PC sends its own clock, which marks where the replay ends, then every kept message the other hasn't confirmed.
 4. **The receiver applies them.** It drops any it already had, and [spaces out](how-are-cockpit-messages-spaced.md) the rest. Changes made after the link returned wait their turn behind them.

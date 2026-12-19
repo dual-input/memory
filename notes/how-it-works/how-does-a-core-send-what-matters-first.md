@@ -1,7 +1,7 @@
 ---
 title: How does a core send what matters first?
 about: [architecture/network/channels]
-date: 2026-11-20
+date: 2026-12-19
 code: [src/engines/transport/src/one_offs.rs, src/engines/transport/src/pacer.rs, src/engines/transport/src/conn.rs]
 ---
 
@@ -63,8 +63,9 @@ Each relay caps how fast one client may send to it, and drops what goes over. So
 - **Each packet counts 150 bytes more** for QUIC's and the relay's headers, so what reaches the relay stays under its cap. The 150 is an estimate no run has measured.
 - **The budget holds at most a tenth of a second** at the cap, so what builds up while nothing is sent goes out in a burst no bigger than that.
 
-The cap is 256 KiB/s, 262,144 bytes a second, for our one relay, in Frankfurt (`src/relays/relays.toml`; [why one](../decisions/why-do-we-run-one-relay-in-frankfurt.md)). That's about 6 times what the busiest mix we've measured sends with headers. On the bench on 2026-10-22, that mix sent 121 one-off packets and 20 cockpit messages a second for 65s. The sending core's busiest second through the relay carried 35,102 bytes, 7.5 times under the cap, and every run of it came within 35,022 to 35,236 bytes (`experiments/areas/network/results/2026-10-22-stage-7-bench.txt`). That mix had no replay or catch-up beside it, so v1's busiest session, with both, still has to set the cap.
+The cap is 2 MiB/s, 2,097,152 bytes a second, for our one relay, in Frankfurt (`src/relays/relays.toml`; [why one](../decisions/why-do-we-run-one-relay-in-frankfurt.md)). It's sized for [a crew of 25](../decisions/how-many-pilots-can-a-crew-have.md). The busiest mix we expect, from a pilot flying who shares AI traffic and ATC audio, is 121 one-off packets and 20 cockpit messages a second, and one copy of it goes to each other pilot. To one, the sending core's busiest second through the relay carried 35,102 bytes on the bench. To 24, it carried 839,416, 40% of the cap ([the finding](../findings/does-a-session-work-with-more-than-two-pilots.md)). That mix had no replay or catch-up beside it, which have the rest.
 
 ## History
 
+- 2026-12-19: The cap was 256 KiB/s, about 6 times what the busiest mix sends to one other pilot. Sent to six others, the mix's one-off packets left too little of it for cockpit changes.
 - 2026-11-20: The order the one-off packets went in ended with traffic, and didn't name the cockpit stream's clocks.
