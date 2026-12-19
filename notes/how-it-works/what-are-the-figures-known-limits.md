@@ -61,7 +61,7 @@ A control moved by hardware or a key brings the hand when the profile gives it a
 
 - **With no profile, there are no figures,** and with a profile that has no seats, pilots inside the aircraft are floating heads. On a PC that also can't read the model, a pilot is a head at their camera in an outside view too, since nothing tells inside from out. [How does a profile place the figures?](how-does-a-profile-place-the-figures.md), and [with a profile that has no seats](what-do-the-figures-do-when-a-pc-cant-read-the-aircrafts-model.md#with-a-profile-that-has-no-seats).
 - **A pilot walking alongside a moving aircraft** shows on another PC behind where they are, by 400ms of the aircraft's travel, about 1m at 5 kt ground speed, since each PC draws the moving aircraft at a different moment. [How does a figure move on foot?](how-does-a-figure-move-on-foot.md#known-limits)
-- **A crew of more than eight** doesn't all show: the block of memory the core shares with the module holds eight figures, and in a crew of nine one of the others is left out. [How does each PC draw the figures?](how-does-each-pc-draw-the-figures.md#what-figure-is-fed)
+- **A crew of more than eight** doesn't all show: the block of memory the core shares with the module holds eight figures, and in a crew of nine one of the others is left out. [How does each PC draw the figures?](how-does-each-pc-draw-the-figures.md#what-figure-is-fed) [Showing more](../items/show-more-than-eight-figures.md) is for later.
 
 ## What they cost
 
