@@ -2,7 +2,7 @@
 title: The release pull request is green by itself
 about: [project-memory]
 date: 2026-12-19
-commits: [9ccc5640]
+commits: [6bc98d02]
 code: [.github/workflows/release-pr.yml, tools/release.ts]
 ---
 
