@@ -6,7 +6,7 @@ evidence: measured
 seen_on: [MSFS 2024 1.9.37.0]
 ---
 
-By what we've tried so far, yes. A package of ours can put a person together from the faces, hair, clothes, and movements the sim already has, by naming their files. Moved by numbers of ours, that person sat in the Baron 58P's right seat and reached for its controls, with a fingertip about 1cm from where we meant it. Reaching for whatever a pilot in the other seat clicked, they moved well, and cost too little to show in the frame rate. One person can also be turned into another while the sim runs, clothes and all. And it works with [a pilot's own avatar](can-we-tell-what-a-pilots-own-avatar-looks-like.md#from-the-list-to-a-person), read from what the sim saved. All of this was with one person in one parked aircraft.
+By what we've tried so far, yes. A package of ours can put a person together from the faces, hair, clothes, and movements the sim already has, by naming their files. Moved by numbers of ours, that person sat in the Baron 58P's right seat and reached for its controls, with a fingertip about 1cm from where we meant it. Reaching for whatever a pilot in the other seat clicked, they moved well, and cost too little to show in the frame rate. One person can also be turned into another while the sim runs, clothes and all. And it works with [a pilot's own avatar](can-we-tell-what-a-pilots-own-avatar-looks-like.md#from-the-list-to-a-person), read from what the sim saved. [In flight](#in-flight) they stay in the seat, but shake by centimeters. All of this was with one person in one aircraft.
 
 Today's [figures](../../parts/figures.md) are balls and sticks. In October we found that the sim's own people stay invisible when a program creates them (`record/areas/avatars/log.md`, under 2026-10-02), since what a program gets is the skeleton alone. The way around it is a model of our own that names the skeleton and each part by its path in the sim's packages, which the sim then merges into one person. Nothing of the sim's models is copied.
 
@@ -82,6 +82,19 @@ Later that day our test pilot sat in the Baron's left seat, parked, and clicked 
 - **The face was broken,** which the next section explains.
 
 **The frame rate** didn't show them. Three runs compared nobody there with the same person sitting still and reaching, twice each, at 59 to 64 frames a second. Sitting still came out between 0.4ms a frame slower and 0.2ms faster, and reaching between level and 0.2ms faster, while the runs with nobody there differed by up to 0.8ms between one and the next. So one person costs less than these runs can tell. A fourth run, with a pilot's own avatar, was the steadiest, at 57 frames a second throughout: no slower sitting still or reaching, to within 0.1ms a frame (`p59-live-avatar-2026-12-20-16-38-04`).
+
+## In flight
+
+They stay in the seat, and shake ahead and back. On 2026-12-20 a pilot's own avatar sat in the Baron 58P's right seat, held by the module of October's tests (`crosscheck-p12-follow`), the same way [today's figures](../how-it-works/how-does-each-pc-draw-the-figures.md) are held. The Baron was put in the air with nobody at the controls, for a few seconds at a time, between 110 and 165 kt, in climbs and turns up to 1.6g.
+
+- **The place is right on average, and no write failed.** They were about 5cm from the seat in the middle, and 17cm in one frame of 20, almost all of it along the way the aircraft flies: 10cm ahead and back, 7mm up and down, and 1mm sideways.
+- **The cause is uneven frame times.** What the module writes shows a frame later, so it aims a frame ahead, as if the next frame took as long as the last. At 160 kt, one that's 1ms longer or shorter is 8cm. Each error was followed by one the other way, at a correlation of -0.51 over 619 frames, and frame times that vary by chance give -0.5.
+- **The hips can't make up for it.** The module knows the error in the frame that shows it, so we had the hips slide back by that much. Parked, pushed 20cm too far ahead, that put them right. In flight the shake in pictures went from 33 pixels to 52, about 1.6 times as much. That's close to the 1.7 times a pose that also shows a frame late would give, so that's most likely why (ten pictures each way).
+- **Aiming with the average of the last few frames** would take off about 15%, worked out from the same 619 frames.
+
+What held still in October was [a model attached through the aircraft's own files](https://github.com/dual-input/dualinput/blob/main/record/areas/avatars/log.md), which the sim draws along with the aircraft. That means changing the aircraft's package, and nobody has tried it with one of these people.
+
+In October our test pilot flew a C152 for three minutes with a passenger held like this, between 62 and 111 kt, and said the lag left over felt like the passenger's inertia and not an error. Whether the shake bothers anyone at a faster aircraft's speed isn't known yet. The runs are `p59-live-avatar-2026-12-20-17-28-04` and `-17-45-31`, and `p58-avatar-in-cockpit/shake.ps1` measures the pictures.
 
 ## Put the head in before any animation
 

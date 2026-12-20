@@ -28,7 +28,7 @@ The first step ran on 2026-12-20, on the ramp, and both came out well enough to 
 What's left to find out before deciding anything:
 
 - **What several cost the frame rate,** since one was too little to measure.
-- **In flight,** held in its seat by our module, as today's figure is.
+- **Whether the shake in flight matters.** Held by a module, as today's figure is, [they stay in the seat and shake by centimeters](../findings/can-our-figures-be-made-of-the-sims-own-people.md#in-flight), more the faster the aircraft goes. If it does matter, attaching them through the aircraft's own files is the one way we've seen hold still.
 - **On a second PC.** [An avatar can arrive in the middle of a flight](../findings/can-our-figures-be-made-of-the-sims-own-people.md#give-each-texture-its-full-path), which worked twice on one PC, with the list read from that PC's own save. A page of ours would have to find the parts, in place of the sim's debugger. Some parts' files don't follow the names we know, so it also needs a way to see what's in a folder.
 - **How many empty figures to ship.** Each can be filled once for each start of the sim, as far as we know, so a crew whose members come and go would use them up.
 - **Women, and heavy and thin bodies.** Only an average man has been tried.
