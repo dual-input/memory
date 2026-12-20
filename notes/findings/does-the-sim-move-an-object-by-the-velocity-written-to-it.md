@@ -40,6 +40,7 @@ In the sim, a `Parachute` is the one on the end of a glider winch's cable, which
 
 - **Given `VELOCITY WORLD` and put in the seat every frame, they sat exactly one frame's travel behind it,** about 1m. That's what the module wrote, a frame late. The sim added nothing from the velocity in that frame. Given only the velocity, they were left behind, about 240m after five seconds. Some moved by their own physics, and were further off still.
 - **Given `VELOCITY BODY`, most kept 90% of it and were still about 1m off,** in changing directions, and fell 30cm or more. `GroundVehicle` was the closest, at 40cm. `Human` and `ProceduralCharacter` were 2m behind, their own AI having turned the velocity around. `StaticObject`, `AircraftPilot`, and `CharacterSim` sat a frame behind, as with world velocity.
+- **`SimpleObjectSim` moves only every other frame.** In one frame it hadn't moved, a whole frame's travel behind the seat. In the next it had moved about two frames' worth, ending 0.8m ahead and 0.6m low, and so on, exactly alternating. Its attitude stayed within a quarter of a degree of the aircraft's, so it doesn't tumble. The kinds whose sums look like its own most likely do the same, which nobody has checked frame by frame.
 - **It isn't the cockpit pushing them out.** Held 3m above the seat, clear of the roof, those that collide were as far off as in the seat.
 
 Keeping the velocity didn't make an object move. `StaticObject`, `AircraftPilot`, and `CharacterSim` still had `VELOCITY WORLD` when it was read back a frame later, and sat as far behind as the rest.
