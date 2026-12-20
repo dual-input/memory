@@ -38,6 +38,13 @@ The code is in `src/features/avatars`. It calls the figures avatars, while in an
 - [How does a pilot hide the sim's own avatar?](../notes/how-it-works/how-does-a-pilot-hide-the-sims-own-avatar.md)
 - On a PC that follows the pilot flying, `Figure` seats the figures on the pose `Follow` writes: [How does a following PC draw the aircraft?](../notes/how-it-works/how-does-a-following-pc-draw-the-aircraft.md#how-the-figures-find-the-aircraft)
 
+## Figures that look like their pilot
+
+An idea, with nothing built: [Figures that look like their pilot](../notes/items/figures-that-look-like-their-pilot.md).
+
+- [Can we tell what a pilot's own avatar looks like?](../notes/findings/can-we-tell-what-a-pilots-own-avatar-looks-like.md)
+- [Can our figures be made of the sim's own people?](../notes/findings/can-our-figures-be-made-of-the-sims-own-people.md)
+
 ## Inside it
 
 - [Hands](figures/hands.md): what a figure's hands reach for, and how one holds the yoke.

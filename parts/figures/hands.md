@@ -29,8 +29,16 @@ The pilot's own core decides where each hand goes and when, and sends it in thei
 - [Why does a change without a click bring the hand only after 100ms?](../../notes/decisions/why-does-a-change-without-a-click-bring-the-hand-only-after-100ms.md)
 - [Why does a switch move before the figure's hand gets there?](../../notes/decisions/why-does-a-switch-move-before-the-hand-arrives.md)
 
+## Fingers
+
+A figure has none yet, and its hands are balls.
+
+- [Why does Dual Input work out a hand's grip by itself?](../../notes/decisions/why-does-dual-input-work-out-a-hands-grip-by-itself.md) Decided, not built.
+- [Can the way a control moves tell how a hand takes it?](../../notes/findings/can-the-way-a-control-moves-tell-how-a-hand-takes-it.md) For about 88% of the controls we could check.
+
 ## Open
 
+- [Mark a control where we can't read the aircraft's model](../../notes/items/mark-a-control-where-we-cant-read-the-model.md)
 - [Reaches for the controls look janky](../../notes/items/reaches-for-the-controls-look-janky.md)
 - [A click on a window over the sim brings a hand](../../notes/items/a-click-on-a-window-over-the-sim-brings-a-hand.md)
 - [The figures don't know when a pilot is in VR](../../notes/items/the-figures-dont-know-when-a-pilot-is-in-vr.md)
