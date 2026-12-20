@@ -6,9 +6,9 @@ evidence: measured
 seen_on: [MSFS 2024 1.9.37.0]
 ---
 
-An aircraft, yes, when the velocity is written in the aircraft's own frame, as `VELOCITY BODY X`, `Y`, and `Z`. Nothing else we tried moved: not an aircraft given `VELOCITY WORLD`, and none of 13 other kinds of object.
+An aircraft and a parachute do, when the velocity is written in the object's own frame, as `VELOCITY BODY X`, `Y`, and `Z`. Nothing else we tried followed it: not an aircraft given `VELOCITY WORLD`, and none of 12 other kinds of object.
 
-That's enough to hold a figure in its seat in flight, but it makes the figure [traffic](#as-traffic), which a TCAS warns of. We tried it to stop [the figures shaking](../items/the-figures-shake-in-flight.md). Today's figures are frozen and placed a frame ahead, by what the aircraft moved in the last frame. So a frame that takes longer or shorter than the last leaves them off. The idea was to put the figure where the seat is now and give it the aircraft's velocity, so the sim would move both by the same frame, however long that frame took.
+An aircraft holds a figure in its seat in flight to within 1mm, but it makes the figure [traffic](#as-traffic), which a TCAS warns of. A parachute isn't traffic, but its own drag leaves it about 12mm short of the seat, and it shivers by a millimeter or two, which our test pilot could see. We tried it to stop [the figures shaking](../items/the-figures-shake-in-flight.md). Today's figures are frozen and placed a frame ahead, by what the aircraft moved in the last frame. So a frame that takes longer or shorter than the last leaves them off. The idea was to put the figure where the seat is now and give it the aircraft's velocity, so the sim would move both by the same frame, however long that frame took.
 
 ## What we did
 
@@ -23,16 +23,26 @@ The figure was an aircraft of our own: an `aircraft.cfg` with the avatar as its 
 - **Given `VELOCITY BODY` every frame, it sat still in the seat.** The figure was under 1mm from the seat in the middle and 1mm at most, level and in a 30° bank, over 12 seconds each. The pictures agreed: it moved 1 or 2 pixels against the cockpit, where today's way moved 35. The module also gave it the aircraft's `ROTATION VELOCITY BODY`.
 - **Given only `VELOCITY BODY`, once put there,** it drifted 15cm in five seconds, so the sim moved it by the velocity alone.
 - **Given `VELOCITY WORLD`, it sat a whole frame's travel behind the seat,** about 90cm, as the other kinds did. In a 30° bank it was 23cm behind, and given only that velocity, it fell 75m behind in five seconds. So an aircraft takes only part of a world velocity, if any.
+- **Created as a plain object** with `AICreateSimulatedObject_EX1`, the way every other kind is, it held within 2mm to 4mm, and was still traffic.
+
+## As a parachute
+
+In the sim, a `Parachute` is the one on the end of a glider winch's cable, which lets the dropped cable fall slowly. The SDK gives its `sim.cfg` no settings for mass or drag, only a title, a model, and the category ([winch and parachute definitions](https://docs.flightsimulator.com/msfs2024/retail/content-configuration/modular-simobjects/simobjects/ground-vehicles/winch-and-parachute-definitions/)).
+
+- **Given `VELOCITY BODY` every frame, it sat about 12mm from the seat,** level and in a 30° bank, and 23mm at most. Most of that was a steady 10mm back and 8mm down, and around it, it moved about 1.5mm from frame to frame. It kept 99% of the velocity, and given only that velocity, it fell 3.3m behind in five seconds.
+- **Our test pilot saw it shiver** in the seat, better than today's way, but not still like the aircraft. In ten pictures from the left seat it moved 1 to 2 pixels against the cockpit, where the aircraft moved under 2 and today's way 34.
+- **Its own drag is the most likely cause.** In steady flight nothing balances a parachute's drag, as an aircraft's thrust balances its own. So the sim slows it within every frame, by more in a long frame than in a short one. Its attitude stayed within a tenth of a degree of the aircraft's, about 2mm at the head.
+- **It stays open.** `PARACHUTE OPEN` read 1, and writing 0 didn't change it or the shortfall.
 
 ## As other kinds of object
 
-None of these moved by a velocity: `StaticObject`, `SimpleObject`, `SimpleObjectSim`, `Container`, `GroundVehicle`, `Boat`, `Animal`, `FlyingAnimal`, `Human`, `Parachute`, `AircraftPilot`, `ProceduralCharacter`, and `CharacterSim`. The sim's SDK lists these kinds for a `sim.cfg`, and we left out the ones that are clearly something else, such as `Train` and `VDGS`. They were given `VELOCITY WORLD` only, since `VELOCITY BODY` was tried after them.
+`StaticObject`, `SimpleObject`, `SimpleObjectSim`, `Container`, `GroundVehicle`, `Boat`, `Animal`, `FlyingAnimal`, `Human`, `AircraftPilot`, `ProceduralCharacter`, and `CharacterSim` didn't follow a velocity. The sim's SDK lists these kinds for a `sim.cfg`, and we left out the ones that are clearly something else, such as `Train` and `VDGS`.
 
-- **Put in the seat every frame, they sat exactly one frame's travel behind it,** about 1m. That's what the module wrote, a frame late. The sim added nothing from the velocity in that frame. This held in level flight and in a 30° bank.
-- **Given only the velocity, they were left behind**, about 240m after five seconds.
-- **Some kinds moved by their own physics,** and that made it worse, not better. `SimpleObject`, `SimpleObjectSim`, `Container`, `GroundVehicle`, `Animal`, and `Boat` were 1.1 to 1.3 frames behind in level flight, and up to 3.4 in the bank, and they dropped 30cm or more. `Parachute` was half a frame behind, by something of its own: it didn't keep the velocity we wrote.
+- **Given `VELOCITY WORLD` and put in the seat every frame, they sat exactly one frame's travel behind it,** about 1m. That's what the module wrote, a frame late. The sim added nothing from the velocity in that frame. Given only the velocity, they were left behind, about 240m after five seconds. Some moved by their own physics, and were further off still.
+- **Given `VELOCITY BODY`, most kept 90% of it and were still about 1m off,** in changing directions, and fell 30cm or more. `GroundVehicle` was the closest, at 40cm. `Human` and `ProceduralCharacter` were 2m behind, their own AI having turned the velocity around. `StaticObject`, `AircraftPilot`, and `CharacterSim` sat a frame behind, as with world velocity.
+- **It isn't the cockpit pushing them out.** Held 3m above the seat, clear of the roof, those that collide were as far off as in the seat.
 
-Keeping the velocity didn't make an object move. `StaticObject`, `AircraftPilot`, and `CharacterSim` still had it when it was read back a frame later, in every try, and sat as far behind as the rest.
+Keeping the velocity didn't make an object move. `StaticObject`, `AircraftPilot`, and `CharacterSim` still had `VELOCITY WORLD` when it was read back a frame later, and sat as far behind as the rest.
 
 ## Today's way, in the same flights
 
@@ -49,10 +59,13 @@ An aircraft figure counts as traffic, to add-ons and to the sim's own instrument
 
 So the sim doesn't model which aircraft transmit: an aircraft with no radio at all would show on a TCAS in the sim too.
 
+**A parachute figure isn't traffic.** Held 1 NM ahead and 1,000 ft above the parked Baron, it was in neither list, and the Garmin's traffic page stayed empty, our test pilot reported. Nor were the other kinds in SimConnect's list of aircraft.
+
 ## How we know
 
-The runs are in `experiments/areas/avatars/results/`: `p60-carried-by-speed-2026-12-20-20-44-41.txt` for the 13 kinds, and `-21-06-29` and `-21-09-53` for the aircraft. They come from `p60-carried-by-speed.mjs`, with versions 0.7.0 and 0.7.1 of the module `crosscheck-p12-follow`. `p58-avatar-in-cockpit/shake.ps1` measures the pictures, and `p60-on-tcas.mjs` holds the figure where a traffic page can show it, with its transponder off and on. Every frame is in a `.full.json` beside each run, and the pictures are in a folder beside it, both kept on the PC that ran them, since the frames are 10 MB and the pictures show a name.
+The runs are in `experiments/areas/avatars/results/`, all named `p60-carried-by-speed-2026-12-20-` and the time: `20-44-41` for the 13 kinds with `VELOCITY WORLD`, and `21-52-48` with `VELOCITY BODY`; `21-06-29` and `21-09-53` for the aircraft; `22-03-16` for the parachute beside the aircraft, with pictures; `22-09-45` for the kinds that collide, held 3m above the seat; and `22-13-41` for the aircraft created as a plain object. They come from `p60-carried-by-speed.mjs`, with versions 0.7.0 and 0.7.1 of the module `crosscheck-p12-follow`. `p58-avatar-in-cockpit/shake.ps1` measures the pictures, and `p60-on-tcas.mjs` holds the figure where a traffic page can show it, with its transponder off and on. Every frame is in a `.full.json` beside each run, and the pictures are in a folder beside it, both kept on the PC that ran them, since the frames are 10 MB and the pictures show a name.
 
 ## History
 
 - 2026-12-20: The answer was that none of the 13 kinds of object moved, and that an aircraft, untried, was the one kind left. It turned out to move when given `VELOCITY BODY`.
+- 2026-12-20: The answer was that only an aircraft moved. The other kinds had only been given `VELOCITY WORLD`, and given `VELOCITY BODY` a parachute followed it too.
