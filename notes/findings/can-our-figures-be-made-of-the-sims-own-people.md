@@ -6,7 +6,7 @@ evidence: measured
 seen_on: [MSFS 2024 1.9.37.0]
 ---
 
-By what we've tried so far, yes. A package of ours can put a person together from the faces, hair, clothes, and movements the sim already has, by naming their files. Moved by numbers of ours, that person sat in the Baron 58P's right seat and reached for its controls, with a fingertip about 1cm from where we meant it. Reaching for whatever a pilot in the other seat clicked, they moved well, and cost too little to show in the frame rate. One person can also be turned into another while the sim runs, clothes and all. And it works with [a pilot's own avatar](can-we-tell-what-a-pilots-own-avatar-looks-like.md#from-the-list-to-a-person), read from what the sim saved. [In flight](#in-flight) they stay in the seat, but shake by centimeters. All of this was with one person in one aircraft.
+By what we've tried so far, yes. A package of ours can put a person together from the faces, hair, clothes, and movements the sim already has, by naming their files. Moved by numbers of ours, that person sat in the Baron 58P's right seat and reached for its controls, with a fingertip about 1cm from where we meant it. Reaching for whatever a pilot in the other seat clicked, they moved well, and cost too little to show in the frame rate. One person can also be turned into another while the sim runs, clothes and all. And it works with [a pilot's own avatar](can-we-tell-what-a-pilots-own-avatar-looks-like.md#from-the-list-to-a-person), read from what the sim saved. [In flight](#in-flight) they stay in the seat, but shake too much to be used unless the frame rate is locked. All of this was with one person in one aircraft.
 
 Today's [figures](../../parts/figures.md) are balls and sticks. In October we found that the sim's own people stay invisible when a program creates them (`record/areas/avatars/log.md`, under 2026-10-02), since what a program gets is the skeleton alone. The way around it is a model of our own that names the skeleton and each part by its path in the sim's packages, which the sim then merges into one person. Nothing of the sim's models is copied.
 
@@ -94,7 +94,9 @@ They stay in the seat, and shake ahead and back. On 2026-12-20 a pilot's own ava
 
 What held still in October was [a model attached through the aircraft's own files](https://github.com/dual-input/dualinput/blob/main/record/areas/avatars/log.md), which the sim draws along with the aircraft. That means changing the aircraft's package, and nobody has tried it with one of these people.
 
-In October our test pilot flew a C152 for three minutes with a passenger held like this, between 62 and 111 kt, and said the lag left over felt like the passenger's inertia and not an error. Whether the shake bothers anyone at a faster aircraft's speed isn't known yet. The runs are `p59-live-avatar-2026-12-20-17-28-04` and `-17-45-31`, and `p58-avatar-in-cockpit/shake.ps1` measures the pictures.
+**With the frame rate free, it can't be used like this,** said our test pilot, who then flew the Baron with their avatar beside them at about 160 kt. With the sim locked to 30 frames a second, everything went stable, but for a dropped frame now and then. The module read them about 26mm from the seat with the lock on, and 120mm with it off at about 75 frames a second, in the middle. [The figures shake in flight unless the frame rate is locked](../items/the-figures-shake-in-flight.md) is the item for it, since today's figures are held the same way.
+
+The runs are `p59-live-avatar-2026-12-20-17-28-04` and `-17-45-31`, and the pilot's is `-17-48-25`, and `p58-avatar-in-cockpit/shake.ps1` measures the pictures.
 
 ## Put the head in before any animation
 

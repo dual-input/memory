@@ -5,7 +5,7 @@ date: 2026-12-17
 type: upkeep
 status: later
 project: better-figures
-needs: [the-figures-model-needs-work, the-figures-animations-go-wrong, reaches-for-the-controls-look-janky]
+needs: [the-figures-model-needs-work, the-figures-animations-go-wrong, reaches-for-the-controls-look-janky, the-figures-shake-in-flight]
 code: [src/features/avatars/core/src/lib.rs, src/features/avatars/efb/part.tsx]
 ---
 
