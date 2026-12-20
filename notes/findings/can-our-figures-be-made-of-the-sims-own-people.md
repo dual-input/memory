@@ -6,7 +6,7 @@ evidence: measured
 seen_on: [MSFS 2024 1.9.37.0]
 ---
 
-By what we've tried so far, yes. A package of ours can put a person together from the faces, hair, clothes, and movements the sim already has, by naming their files. Moved by numbers of ours, that person sat in the Baron 58P's right seat and reached for its controls, with a fingertip about 1cm from where we meant it. One person can also be turned into another while the sim runs, clothes and all. We've only seen this in still pictures of one parked aircraft, so how it looks moving, and what it costs the frame rate, are open.
+By what we've tried so far, yes. A package of ours can put a person together from the faces, hair, clothes, and movements the sim already has, by naming their files. Moved by numbers of ours, that person sat in the Baron 58P's right seat and reached for its controls, with a fingertip about 1cm from where we meant it. Reaching for whatever a pilot in the other seat clicked, they moved well, and cost too little to show in the frame rate. One person can also be turned into another while the sim runs, clothes and all. All of this was with one person in one parked aircraft.
 
 Today's [figures](../../parts/figures.md) are balls and sticks. In October we found that the sim's own people stay invisible when a program creates them (`record/areas/avatars/log.md`, under 2026-10-02), since what a program gets is the skeleton alone. The way around it is a model of our own that names the skeleton and each part by its path in the sim's packages, which the sim then merges into one person. Nothing of the sim's models is copied.
 
@@ -47,6 +47,8 @@ The textures take one more thing. The sim reads the list of folders to look for 
 
 A list for everyone may not give everyone their own colors, since folders such as `texture.Blue` and `texture.Black` hold different versions of the same files and the first one named wins. We haven't looked into that, or into changing the same person a second time.
 
+The same trick tries out a fix without restarting the sim: a package that ships a spare person can have the fixed description written over it, as long as the sim hadn't needed that one yet. That's how the [face](#put-the-head-in-before-any-animation) was fixed.
+
 ## In a cockpit
 
 On 2026-12-20, one of them sat in the right seat of a parked Baron 58P, where our profile puts it, held the yoke, and then pressed an autopilot button, took a radio knob, reached for the ELT switch, held the throttle, and took the gear lever (`experiments/areas/avatars/p58-avatar-in-cockpit/`). In the pictures it reads as a person doing it: the palm faces down, the elbow bends, the eyes follow the hand, and the knees fit under the panel.
@@ -55,6 +57,23 @@ On 2026-12-20, one of them sat in the right seat of a parked Baron 58P, where ou
 - **The back leans less than we feared.** The shoulders and the upper back share the work, so none of the five reaches took more than 8° forward and 10° to the side.
 - **The fingertip was about 1cm low** on the ELT switch, the one close-up where nothing hid it, measured in the picture against where the sums put it (`p58-avatar-in-cockpit-2026-12-20-15-14-26-elt.jpg` in `experiments/areas/avatars/results/`).
 - **Do the sums in the sim's own skeleton.** The bones in an animation file stand where the skeleton's do, but are turned differently: 8° at the wrist and 96° at the thumb. With the animation file's, the hand came out a few centimeters off.
+
+## Moving, with a pilot watching
+
+Later that day our test pilot sat in the Baron's left seat, parked, and clicked 95 times, while the person in the right seat reached for each click (`experiments/areas/avatars/p59-live-avatar.mjs`, results `p59-live-avatar-2026-12-20-15-51-27`). What they said:
+
+- **The hand goes to what was clicked,** at least as well as today's figures' hands do.
+- **It moves from control to control very nicely,** and the small movements, breathing among them, make it look more real.
+- **It got there too late,** well after the switch had moved. Each reach took about 150ms to work out, and then the hand took about half a second. Now the hand sets off on a quick first answer, about 30ms after the click, and the full one corrects it on the way when it's plainly better, which was 3% of 178 controls in a check off the sim. In the sim it reached six controls 0.18 to 0.24 seconds after each click (`p59-live-avatar-2026-12-20-16-09-05`). Nobody has watched it at that speed yet.
+- **The face was broken,** which the next section explains.
+
+**The frame rate** didn't show them. Three runs compared nobody there with the same person sitting still and reaching, twice each, at 59 to 64 frames a second. Sitting still came out between 0.4ms a frame slower and 0.2ms faster, and reaching between level and 0.2ms faster, while the runs with nobody there differed by up to 0.8ms between one and the next. So one person costs less than these runs can tell.
+
+## Put the head in before any animation
+
+Each animation file of the sim's holds a whole face, and so does our copy of one. A head has a face of its own, with the jaw, eyes, and lips where that head needs them. Merged before the head, our file's generic face seems to win: in our first runs the mouth tore open along the cheek and the eyes sat wrong. 257 of the 259 bones that one head shares with the file are more than 1mm apart in the two, half of them by about 9mm or more, and one by 2.6cm (read in the sim's files). With the head merged first and nothing else changed, the same face was whole (seen on 2026-12-20, p59), and the arms still landed where they should.
+
+The runs before that had the fault too, from p56 on, and we missed it in their small pictures.
 
 ## What crashed the sim
 

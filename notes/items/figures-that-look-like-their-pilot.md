@@ -23,12 +23,12 @@ One probe in the sim, with a single figure, since two things could end it:
 1. **Can a figure get its looks while the sim runs?** A crew member's looks arrive in the middle of a session, and the sim reads packages only as it starts. The idea: our package ships a few empty figures, and we write a person's description over one before the sim first loads it. That worked for a texture, as long as [the file kept its size and the sim had never loaded it](../findings/does-the-sim-read-a-texture-file-again-after-it-changes.md), and nobody has tried it with a model.
 2. **Can we pose its arms and fingers?** Seat it, and have it reach for a few switches from values of ours, worked out from shoulder to fingertip each frame.
 
-The first step ran on 2026-12-20, on the ramp, and both came out well enough to go on: [an arm, an elbow, and fingers follow our numbers](../findings/can-our-figures-be-made-of-the-sims-own-people.md#moving-an-arm-by-our-own-numbers), and [one person was turned into another while the sim ran](../findings/can-our-figures-be-made-of-the-sims-own-people.md#changing-who-someone-is-while-the-sim-runs). The second step ran the same day: [someone sat in the Baron's right seat and reached for five of its controls](../findings/can-our-figures-be-made-of-the-sims-own-people.md#in-a-cockpit), and it looks right in pictures.
+The first step ran on 2026-12-20, on the ramp, and both came out well enough to go on: [an arm, an elbow, and fingers follow our numbers](../findings/can-our-figures-be-made-of-the-sims-own-people.md#moving-an-arm-by-our-own-numbers), and [one person was turned into another while the sim ran](../findings/can-our-figures-be-made-of-the-sims-own-people.md#changing-who-someone-is-while-the-sim-runs). The second step ran the same day: [someone sat in the Baron's right seat and reached for five of its controls](../findings/can-our-figures-be-made-of-the-sims-own-people.md#in-a-cockpit), and it looks right in pictures. Then our test pilot watched it [reach for whatever they clicked](../findings/can-our-figures-be-made-of-the-sims-own-people.md#moving-with-a-pilot-watching). They liked how it moves, it cost too little to show in the frame rate, and its broken face and late hand have been worked on since.
 
 What's left to find out before deciding anything:
 
-- **How it looks moving,** with someone watching from the other seat, reaching for what they click.
-- **What one costs the frame rate,** sitting an arm's length away, where the sim draws all of its detail.
+- **Whether the faster hand looks right.** It's at a control about 0.2 seconds after the click, and the switch still moves first, as [it does with today's figures](../decisions/why-does-a-switch-move-before-the-hand-arrives.md). To get there before the switch, it would have to set off when the pilot's mouse rests on a control, before the click, which is an idea nobody has tried.
+- **What several cost the frame rate,** since one was too little to measure.
 - **The pilot's own avatar** in place of the stand-in, read from their sim and put together on another PC.
 - **In flight,** held in its seat by our module, as today's figure is.
 
