@@ -28,7 +28,7 @@ The first step ran on 2026-12-20, on the ramp, and both came out well enough to 
 What's left to find out before deciding anything:
 
 - **What several cost the frame rate,** since one was too little to measure.
-- **The pilot's own avatar** in place of the stand-in, read from their sim and put together on another PC.
+- **A pilot's avatar on another PC.** [It works on the pilot's own](../findings/can-we-tell-what-a-pilots-own-avatar-looks-like.md#from-the-list-to-a-person), where the list was read and the person built before the sim started. The crew would get the list in the middle of a session, and write it over an empty figure the sim hasn't needed yet. That figure would have to list every texture folder an avatar could use from the start.
 - **In flight,** held in its seat by our module, as today's figure is.
 
 Off the sim, p57 measured how far real arms go, from the length of the skeleton's. In the Baron 58, 4% of the 239 controls with a telling name are in reach of a pilot sitting upright in the left seat, 78% leaning 30° and 97% leaning 45°. In the A350 it's 55% upright, and 82% leaning 15° (`experiments/areas/avatars/results/`, p57). That leaned the body as one stiff piece. With the shoulders and upper back helping, the five controls of the second step took 8° at most, the gear lever included.
