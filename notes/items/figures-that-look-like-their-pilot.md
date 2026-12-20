@@ -28,8 +28,10 @@ The first step ran on 2026-12-20, on the ramp, and both came out well enough to 
 What's left to find out before deciding anything:
 
 - **What several cost the frame rate,** since one was too little to measure.
-- **A pilot's avatar on another PC.** [It works on the pilot's own](../findings/can-we-tell-what-a-pilots-own-avatar-looks-like.md#from-the-list-to-a-person), where the list was read and the person built before the sim started. The crew would get the list in the middle of a session, and write it over an empty figure the sim hasn't needed yet. That figure would have to list every texture folder an avatar could use from the start.
 - **In flight,** held in its seat by our module, as today's figure is.
+- **On a second PC.** [An avatar can arrive in the middle of a flight](../findings/can-our-figures-be-made-of-the-sims-own-people.md#give-each-texture-its-full-path), which worked twice on one PC, with the list read from that PC's own save. A page of ours would have to find the parts, in place of the sim's debugger. Some parts' files don't follow the names we know, so it also needs a way to see what's in a folder.
+- **How many empty figures to ship.** Each can be filled once for each start of the sim, as far as we know, so a crew whose members come and go would use them up.
+- **Women, and heavy and thin bodies.** Only an average man has been tried.
 
 Off the sim, p57 measured how far real arms go, from the length of the skeleton's. In the Baron 58, 4% of the 239 controls with a telling name are in reach of a pilot sitting upright in the left seat, 78% leaning 30° and 97% leaning 45°. In the A350 it's 55% upright, and 82% leaning 15° (`experiments/areas/avatars/results/`, p57). That leaned the body as one stiff piece. With the shoulders and upper back helping, the five controls of the second step took 8° at most, the gear lever included.
 

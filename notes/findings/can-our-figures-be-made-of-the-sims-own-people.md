@@ -45,7 +45,21 @@ It works. A person is in our package as someone, and just before the sim first n
 
 The textures take one more thing. The sim reads the list of folders to look for them in early, so a list changed along with the description comes too late: the face and hair were right, and the clothes a pink checkerboard, the sim's sign for a missing texture. With every folder of every person named in the list from the start, and only the description changed, she was fully dressed (both seen on 2026-12-20, in p56 and p58, with 31 folders in the list).
 
-A list for everyone may not give everyone their own colors, since folders such as `texture.Blue` and `texture.Black` hold different versions of the same files and the first one named wins. We haven't looked into that, or into changing the same person a second time.
+A list for everyone gives people each other's looks, though. Folders such as the arms' five skin tones hold different versions of the same files, and the first one named wins. With all 282 texture folders of the sim's avatars in the list, two avatars both came out with somebody else's skin on their face, and one with the wrong cloth on the sleeves (seen on 2026-12-20, `p59-live-avatar-2026-12-20-16-55-02` and `-16-55-46`).
+
+### Give each texture its full path
+
+This needs no list, and it's the way to do it. Each of the sim's parts says `UseOnlyFilenameForImageURI` in its short description, so its textures are looked up by name alone. In a copy of the description, we turn that off and give each texture the path it's at. With every part a copy like that, and no folder listed at all, the same two avatars came out right: skin, eyes, hair, and clothes (seen on 2026-12-20, `p59-live-avatar-2026-12-20-16-54-42` and `-16-55-26`).
+
+So this is how an avatar can arrive in the middle of a flight (`experiments/areas/avatars/p58-avatar-in-cockpit/guest.mjs`):
+
+1. The package ships empty people, each with a description and room for 12 parts of 256 KB, about 3 MB a person. The biggest part of the sim's, a head, takes 138 KB.
+2. The avatar arrives as [the list the sim saved](can-we-tell-what-a-pilots-own-avatar-looks-like.md), 746 and 866 bytes for these two.
+3. Each part is found in the sim's files, copied with its colors and its textures' paths, and written over the empty ones at the same size. Then the person is brought in.
+
+Finding the parts took 11 seconds, one file at a time through the sim's debugger. It only asks for files any page of the sim can read, so a page of ours could likely do it without the debugger, and several at once. Writing them takes a few milliseconds.
+
+We haven't tried changing the same person a second time, so for now an empty one can be filled once for each start of the sim.
 
 The same trick tries out a fix without restarting the sim: a package that ships a spare person can have the fixed description written over it, as long as the sim hadn't needed that one yet. That's how the [face](#put-the-head-in-before-any-animation) was fixed.
 
