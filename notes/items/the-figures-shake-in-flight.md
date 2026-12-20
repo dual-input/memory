@@ -11,7 +11,7 @@ code: [src/features/avatars/routines/src/lib.rs]
 
 On the PC of the pilot flying, a figure in the cockpit shakes forward and back by centimeters, more the faster the aircraft goes. With the sim locked to 30 frames a second it sits still, but for a dropped frame now and then. With the frame rate free, our test pilot called it unusable.
 
-That was seen on 2026-12-20, on MSFS 2024 in the Baron 58P at about 160 kt, with [one of the sim's own people](../findings/can-our-figures-be-made-of-the-sims-own-people.md#in-flight) held by the module of October's tests. Today's figures are placed the same way, so they should do the same, though nobody has looked at one with the frame rate free since.
+That was seen on 2026-12-20, on MSFS 2024 in the Baron 58P at about 160 kt, with [one of the sim's own people](../findings/can-our-figures-be-made-of-the-sims-own-people.md#in-flight) held by the module of October's tests. At about 80 frames a second and 150 kt over the ground, the module read them 48mm from the seat in the middle, and 167mm in one frame of 20. Today's figures are placed the same way, so they should do the same, though nobody has looked at one with the frame rate free since.
 
 ## Why
 
@@ -26,14 +26,11 @@ A PC that follows the pilot flying shouldn't have this, since there our module p
 - **Moving the figure's body by the error,** once the module can see it. That shows a frame late as well, and the shake grew.
 - **Aiming with the average of the last few frames,** which would take off about 15%, worked out from 619 recorded frames.
 - **Asking the sim to attach the figure to the aircraft while it runs.** SimConnect has no call for it. Developers asked for one in June 2021, and the answer that December was that [it wasn't on the roadmap](https://devsupport.flightsimulator.com/t/attach-simobjects-api/3102), with no reason given. That was for MSFS 2020, and we found no newer answer.
+- **Letting the sim carry the figure by the aircraft's velocity.** The idea was that the module would put the figure where the seat is now and give it the aircraft's velocity, so the sim would move both by the same frame, however long it took. [The sim moved none of 13 kinds of object by a velocity](../findings/does-the-sim-move-an-object-by-the-velocity-written-to-it.md), so the figure sat a whole frame's travel behind the seat, about 1m.
 
 ## What might
 
-**Letting the sim carry the figure by its speed.** The aircraft's speed is known well enough, and what isn't is how long the next frame takes. So instead of guessing where the aircraft will be, our module would put the figure where the aircraft is now and give it the aircraft's velocity, and the sim would move both by the same frame, however long. Today's figures can't do that, since we [freeze](../../parts/sim/freezing.md) them, which stops the sim from moving them, and they're of a kind that may not move at all.
-
-The sim does carry some objects this way. In our FS Copilot work it moved traffic aircraft by the velocities written to them, between samples half a second apart (FS Copilot fork, `record/traffic-atc/docs/build/log.md`, 2026-09-06). That fought the sim's own ground physics, so it was dropped there, but a figure placed again every frame would leave it only one frame to go wrong in. A developer wrote that only aircraft and ground vehicles react to a velocity. Nobody has tried it with a figure, or looked for a kind of object that moves this way without counting as traffic.
-
-It would keep seats anywhere we like, and needs nothing from the aircraft's files.
+**A figure that's an aircraft.** An aircraft is the one kind of object the sim may move by its velocity, and the only one we didn't try. In our FS Copilot work it moved traffic aircraft by the velocities written to them (FS Copilot fork, `record/traffic-atc/docs/build/log.md`, 2026-09-06). It would keep seats anywhere we like, and needs nothing from the aircraft's files. But each figure would count as traffic, which ATC, traffic displays, and other add-ons see.
 
 **Attaching the figure through the aircraft's own files,** as GSX does with its passengers, which held still in a flying Fenix A320 in October. The sim then draws it as part of the aircraft. Open before that could be more than an idea:
 
