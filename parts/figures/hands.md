@@ -31,9 +31,8 @@ The pilot's own core decides where each hand goes and when, and sends it in thei
 
 ## Fingers
 
-A figure has none yet, and its hands are balls.
+A figure has none yet, and its hands are balls. Whether it could have real ones is an experiment, in [Figures that look like their pilot](../../notes/items/figures-that-look-like-their-pilot.md).
 
-- [Why does Dual Input work out a hand's grip by itself?](../../notes/decisions/why-does-dual-input-work-out-a-hands-grip-by-itself.md) Decided, not built.
 - [Can the way a control moves tell how a hand takes it?](../../notes/findings/can-the-way-a-control-moves-tell-how-a-hand-takes-it.md) For about 88% of the controls we could check.
 
 ## Open

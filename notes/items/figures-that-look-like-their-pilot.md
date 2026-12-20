@@ -8,13 +8,13 @@ project: better-figures
 needs: [sim]
 ---
 
-A crew member would look the way they made themselves in the sim's own menu, sit in their seat, walk around outside, and work the switches with real arms and fingers, in place of today's ball-and-stick figure. The user asked for it on 2026-12-20.
+A crew member would look the way they made themselves in the sim's own menu, sit in their seat, walk around outside, and work the switches with real arms and fingers, in place of today's ball-and-stick figure. The user raised it on 2026-12-20, and wants to experiment first, to see whether it makes sense at all, before anything about it is decided.
 
 What we know so far makes it look possible:
 
 - [We can tell what a pilot's avatar looks like](../findings/can-we-tell-what-a-pilots-own-avatar-looks-like.md), in a form small enough to send to the crew.
 - [A package of ours can put such a person together](../findings/can-our-figures-be-made-of-the-sims-own-people.md) from what the sim already has.
-- [Dual Input picks each grip by itself](../decisions/why-does-dual-input-work-out-a-hands-grip-by-itself.md), so profiles need nothing new.
+- [How a control moves mostly tells how a hand would take it](../findings/can-the-way-a-control-moves-tell-how-a-hand-takes-it.md): one finger for a button or a toggle, thumb and forefinger for a knob, the whole hand for a lever. So Dual Input might pick each grip by itself, with nothing asked of the people who write profiles. Where the aircraft's model can't be read, it could guess from the profile's entry, which is untested. A wrong grip would look a little odd and do nothing else.
 
 ## What to try first
 

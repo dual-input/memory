@@ -32,4 +32,4 @@ The sim also has a way of its own to reach with an arm: an aircraft can name a s
 
 ## What a real arm changes
 
-Our stick arms get as long as they need to. A real one doesn't, so a figure has to lean, and some switches stay out of reach. There it should stretch as far as it goes and point (user, 2026-12-20).
+Our stick arms get as long as they need to. A real one doesn't, so a figure has to lean, and some switches stay out of reach. There it could stretch as far as it goes and point, which the user thinks is probably fine.
