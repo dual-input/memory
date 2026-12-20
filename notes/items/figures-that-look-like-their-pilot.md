@@ -23,6 +23,10 @@ One probe in the sim, with a single figure, since two things could end it:
 1. **Can a figure get its looks while the sim runs?** A crew member's looks arrive in the middle of a session, and the sim reads packages only as it starts. The idea: our package ships a few empty figures, and we write a person's description over one before the sim first loads it. That worked for a texture, as long as [the file kept its size and the sim had never loaded it](../findings/does-the-sim-read-a-texture-file-again-after-it-changes.md), and nobody has tried it with a model.
 2. **Can we pose its arms and fingers?** Seat it, and have it reach for a few switches from values of ours, worked out from shoulder to fingertip each frame.
 
+The first step of it is built and hasn't run: `experiments/areas/avatars/p56-real-avatar/` stands seven copies of one person in a row, each with its arm moved in a different way, and writes another person over one of them just before the sim first needs it. Seven, because an upper arm turns about three axes, and how to give one of the sim's bones all three from our numbers isn't known.
+
+Off the sim, p57 measured how far real arms go, from the length of the skeleton's. In the Baron 58, 4% of the 239 controls with a telling name are in reach of a pilot sitting upright in the left seat, 78% leaning 30° and 97% leaning 45°. In the A350 it's 55% upright, and 82% leaning 15° (`experiments/areas/avatars/results/`, p57). So the arms reach, as long as the body leans with them, and how that looks is part of what to find out.
+
 Create it only once the flight is running, and start its animation files from copies of the sim's own, since [both have crashed the sim](../findings/can-our-figures-be-made-of-the-sims-own-people.md#what-crashed-the-sim) when done otherwise.
 
 ## To settle after that
