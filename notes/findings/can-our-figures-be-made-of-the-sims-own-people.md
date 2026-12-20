@@ -6,7 +6,7 @@ evidence: measured
 seen_on: [MSFS 2024 1.9.37.0]
 ---
 
-By what we've tried so far, yes. A package of ours can put a person together from the faces, hair, clothes, and movements the sim already has, by naming their files. Their arm, elbow, and fingers then move to numbers of ours, and one person can be turned into another while the sim runs. Nobody has seen one in a cockpit yet, sitting and reaching for a switch, and a person changed that way still lacks the textures of their clothes.
+By what we've tried so far, yes. A package of ours can put a person together from the faces, hair, clothes, and movements the sim already has, by naming their files. Moved by numbers of ours, that person sat in the Baron 58P's right seat and reached for its controls, with a fingertip about 1cm from where we meant it. One person can also be turned into another while the sim runs, clothes and all. We've only seen this in still pictures of one parked aircraft, so how it looks moving, and what it costs the frame rate, are open.
 
 Today's [figures](../../parts/figures.md) are balls and sticks. In October we found that the sim's own people stay invisible when a program creates them (`record/areas/avatars/log.md`, under 2026-10-02), since what a program gets is the skeleton alone. The way around it is a model of our own that names the skeleton and each part by its path in the sim's packages, which the sim then merges into one person. Nothing of the sim's models is copied.
 
@@ -35,15 +35,26 @@ An elbow and fingers turn one way, and one animation each, played to the frame a
 
 So the first way works, and it can carry any bone that turns two ways. Our own copy of the skeleton also works in place of the sim's, as long as it adds no joints.
 
-The fingers straightened where they should have curled, since we turned them the wrong way round.
+The fingers straightened where they should have curled, since we turned them about the wrong axis. They curl about the one that runs across the hand, which the next test used.
 
 The sheets of every pose are `p56-real-avatar-2026-12-20-14-36-22-sheet.jpg` and `-14-36-45-sheet.jpg`, in `experiments/areas/avatars/results/`. They were judged by eye against where the hand should be, which `check.mjs` works out, and not measured.
 
 ## Changing who someone is while the sim runs
 
-It works, in part. One of the seven was in the package as one person, and just before the sim first needed it, we wrote another person's description over the files, filled up to the same size. The other person showed up, face and hair right, and her clothes a pink checkerboard, the sim's sign for a missing texture, with gaps where their reflective stripes should be.
+It works. A person is in our package as someone, and just before the sim first needs them, we write another person's description over the file, filled up to the same size. The other person shows up.
 
-The likely reason is that the sim had already read the list of folders to look for textures in, which still named the first person's. If so, a list that names every folder from the start would do, and wouldn't need changing. That's untested.
+The textures take one more thing. The sim reads the list of folders to look for them in early, so a list changed along with the description comes too late: the face and hair were right, and the clothes a pink checkerboard, the sim's sign for a missing texture. With every folder of every person named in the list from the start, and only the description changed, she was fully dressed (both seen on 2026-12-20, in p56 and p58, with 31 folders in the list).
+
+A list for everyone may not give everyone their own colors, since folders such as `texture.Blue` and `texture.Black` hold different versions of the same files and the first one named wins. We haven't looked into that, or into changing the same person a second time.
+
+## In a cockpit
+
+On 2026-12-20, one of them sat in the right seat of a parked Baron 58P, where our profile puts it, held the yoke, and then pressed an autopilot button, took a radio knob, reached for the ELT switch, held the throttle, and took the gear lever (`experiments/areas/avatars/p58-avatar-in-cockpit/`). In the pictures it reads as a person doing it: the palm faces down, the elbow bends, the eyes follow the hand, and the knees fit under the panel.
+
+- **Eleven bones move,** each from one animation that holds every turn it can take about two axes: the lower and upper back, the head, and the shoulder, upper arm, forearm, and hand on each side. Together they're 167,000 frames, about 3 MB. Each hand also has an animation with four grips: at rest, pointing, pinching, and holding.
+- **The back leans less than we feared.** The shoulders and the upper back share the work, so none of the five reaches took more than 8° forward and 10° to the side.
+- **The fingertip was about 1cm low** on the ELT switch, the one close-up where nothing hid it, measured in the picture against where the sums put it (`p58-avatar-in-cockpit-2026-12-20-15-14-26-elt.jpg` in `experiments/areas/avatars/results/`).
+- **Do the sums in the sim's own skeleton.** The bones in an animation file stand where the skeleton's do, but are turned differently: 8° at the wrist and 96° at the thumb. With the animation file's, the hand came out a few centimeters off.
 
 ## What crashed the sim
 

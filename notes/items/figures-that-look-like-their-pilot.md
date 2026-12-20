@@ -23,15 +23,16 @@ One probe in the sim, with a single figure, since two things could end it:
 1. **Can a figure get its looks while the sim runs?** A crew member's looks arrive in the middle of a session, and the sim reads packages only as it starts. The idea: our package ships a few empty figures, and we write a person's description over one before the sim first loads it. That worked for a texture, as long as [the file kept its size and the sim had never loaded it](../findings/does-the-sim-read-a-texture-file-again-after-it-changes.md), and nobody has tried it with a model.
 2. **Can we pose its arms and fingers?** Seat it, and have it reach for a few switches from values of ours, worked out from shoulder to fingertip each frame.
 
-The first step ran on 2026-12-20, on the ramp, and both came out well enough to go on: [an arm, an elbow, and fingers follow our numbers](../findings/can-our-figures-be-made-of-the-sims-own-people.md#moving-an-arm-by-our-own-numbers), and [one person was turned into another while the sim ran](../findings/can-our-figures-be-made-of-the-sims-own-people.md#changing-who-someone-is-while-the-sim-runs), without the textures of her clothes.
+The first step ran on 2026-12-20, on the ramp, and both came out well enough to go on: [an arm, an elbow, and fingers follow our numbers](../findings/can-our-figures-be-made-of-the-sims-own-people.md#moving-an-arm-by-our-own-numbers), and [one person was turned into another while the sim ran](../findings/can-our-figures-be-made-of-the-sims-own-people.md#changing-who-someone-is-while-the-sim-runs). The second step ran the same day: [someone sat in the Baron's right seat and reached for five of its controls](../findings/can-our-figures-be-made-of-the-sims-own-people.md#in-a-cockpit), and it looks right in pictures.
 
-Next, in one more run:
+What's left to find out before deciding anything:
 
-- The same changed person with every texture folder named from the start.
-- Fingers that curl, and a wrist and a back that bend, each the way the arm now does.
-- A person in a seat of the Baron, leaning and reaching for a few switches, to see whether it looks right.
+- **How it looks moving,** with someone watching from the other seat, reaching for what they click.
+- **What one costs the frame rate,** sitting an arm's length away, where the sim draws all of its detail.
+- **The pilot's own avatar** in place of the stand-in, read from their sim and put together on another PC.
+- **In flight,** held in its seat by our module, as today's figure is.
 
-Off the sim, p57 measured how far real arms go, from the length of the skeleton's. In the Baron 58, 4% of the 239 controls with a telling name are in reach of a pilot sitting upright in the left seat, 78% leaning 30° and 97% leaning 45°. In the A350 it's 55% upright, and 82% leaning 15° (`experiments/areas/avatars/results/`, p57). So the arms reach, as long as the body leans with them, and how that looks is part of what to find out.
+Off the sim, p57 measured how far real arms go, from the length of the skeleton's. In the Baron 58, 4% of the 239 controls with a telling name are in reach of a pilot sitting upright in the left seat, 78% leaning 30° and 97% leaning 45°. In the A350 it's 55% upright, and 82% leaning 15° (`experiments/areas/avatars/results/`, p57). That leaned the body as one stiff piece. With the shoulders and upper back helping, the five controls of the second step took 8° at most, the gear lever included.
 
 Create it only once the flight is running, and start its animation files from copies of the sim's own, since [both have crashed the sim](../findings/can-our-figures-be-made-of-the-sims-own-people.md#what-crashed-the-sim) when done otherwise.
 
