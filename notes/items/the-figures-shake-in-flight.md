@@ -25,7 +25,7 @@ A PC that follows the pilot flying shouldn't have this, since there our module p
 
 - **Moving the figure's body by the error,** once the module can see it. That shows a frame late as well, and the shake grew.
 - **Aiming with the average of the last few frames,** which would take off about 15%, worked out from 619 recorded frames.
-- **Asking the sim to attach the figure to the aircraft while it runs.** SimConnect has no call for it. Developers asked for one, and the answer was that [it isn't on the roadmap](https://devsupport.flightsimulator.com/t/attach-simobjects-api/3102).
+- **Asking the sim to attach the figure to the aircraft while it runs.** SimConnect has no call for it. Developers asked for one in June 2021, and the answer that December was that [it wasn't on the roadmap](https://devsupport.flightsimulator.com/t/attach-simobjects-api/3102), with no reason given. That was for MSFS 2020, and we found no newer answer.
 
 ## What might
 
@@ -34,3 +34,5 @@ A PC that follows the pilot flying shouldn't have this, since there our module p
 - Whether a package of ours can do it for an aircraft it doesn't own without changing that aircraft's files. The SDK [describes attachments](https://docs.flightsimulator.com/msfs2024/retail/content-configuration/modular-simobjects/modular-simobject-merging/) only within one project, and says nothing of two packages either way.
 - What to do for an aircraft that isn't modular, since `attached_objects.cfg` is only for those that are.
 - Whether somebody can still join, or change their looks, in the middle of a flight, since the sim puts an aircraft and its attachments together as the flight starts.
+
+**The sim's own copilot.** The `[PILOT]` section of [an aircraft's `aircraft.cfg`](https://docs.flightsimulator.com/msfs2024/retail/content-configuration/cfg-files/aircraft.cfg/) can have the sim seat a copilot at a node of the cockpit, and the sim's save holds [that copilot's looks](../findings/can-we-tell-what-a-pilots-own-avatar-looks-like.md). Nobody has looked into whether that copilot sits still in flight, or whether we could choose who it is or move its arms.
