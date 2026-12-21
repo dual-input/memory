@@ -10,6 +10,7 @@ import path from "node:path"
 import { after, before, test } from "node:test"
 import { pathToFileURL } from "node:url"
 
+import { activity, whatChanged } from "./browser/activity.ts"
 import { plainText } from "./browser/plain-text.ts"
 import { asTyped, search, words } from "./src/find.ts"
 import { answer, FOLDERS, marked, Memory, names, parse, split } from "./src/notes.ts"
@@ -259,6 +260,33 @@ test("a list of notes to write, in batches", () => {
   const batches = batchesIn("- notes/findings/one.md: a finding\n\n## Doors\n\nAll from the log.\n\n- notes/findings/two.md: a finding\n- parts/sim/doors.md: the part\n\n## Empty\n\nNothing here.\n")
   assert.deepEqual(batches.map(({ name, files }) => [name, files]), [["notes", ["notes/findings/one.md"]], ["Doors", ["notes/findings/two.md", "parts/sim/doors.md"]]])
   assert.match(batches[1]?.list ?? "", /^All from the log\./)
+})
+
+test("what a commit did to a note, for the Activity page", () => {
+  const file = "notes/decisions/why-turn-the-knob.md"
+  assert.deepEqual(whatChanged(file, undefined, DECISION), [{ type: "new" }])
+  assert.deepEqual(whatChanged(file, DECISION, undefined), [{ type: "gone" }])
+  assert.deepEqual(whatChanged(file, DECISION, DECISION.replace("Since", "Only since")), [{ type: "edited", grew: 5 }])
+  // A new line in History is what it said before, and dropping it takes one that says why.
+  const rewritten = DECISION.replace("date: 2026-12-02", "date: 2026-12-03").replace("## History\n", "## History\n\n- 2026-12-03: It turned the other way.")
+  assert.deepEqual(whatChanged(file, DECISION, rewritten), [{ type: "rewritten", was: "It turned the other way." }])
+  const dropped = DECISION.replace("date: 2026-12-02", "date: 2026-12-02\ndropped: 2026-12-03").replace("## History\n", "## History\n\n- 2026-12-03: Nothing turns it now.")
+  assert.deepEqual(whatChanged(file, DECISION, dropped), [{ type: "dropped", why: "Nothing turns it now." }])
+  const item = (status: string, title = "The knob sticks") => `---\ntitle: ${title}\nabout: [knobs]\ndate: 2026-12-01\ntype: bug\nstatus: ${status}\n---\n\nIt does.\n`
+  assert.deepEqual(whatChanged("notes/items/sticks.md", item("later"), item("now", "The knob sticks when cold")), [
+    { type: "renamed", from: "The knob sticks" },
+    { type: "status", from: "later", to: "now" },
+  ])
+  // The test's own repository started with every note, and a test before this one committed an item. The newest comes first.
+  const commits = activity(path.join(dir, "memory"))
+  assert.deepEqual(commits.map(({ subject }) => subject), ["item", "start"])
+  assert.deepEqual(commits[0]?.notes, [{ file: "notes/items/a-turned-knob.md", title: "The knob was turned by hand", kind: "item", what: [{ type: "new" }] }])
+  assert.deepEqual(commits[1]?.notes.map(({ file, kind, what }) => [file, kind, what[0]?.type]).sort(), [
+    ["notes/changes/2026-12-01-the-knob.md", "change", "new"],
+    ["notes/decisions/why-turn-the-knob.md", "decision", "new"],
+    ["notes/findings/does-the-knob-turn.md", "finding", "new"],
+    ["parts/knobs.md", "overview", "new"],
+  ])
 })
 
 test("the release a change went out in", () => {

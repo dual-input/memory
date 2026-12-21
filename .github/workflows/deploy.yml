@@ -22,9 +22,11 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
+      # All of its history, since the Activity page says what each of its commits did to the notes.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: dualinput-memory
+          fetch-depth: 0
       # Dual Input's code goes beside it, as on a PC: its commits and tags say what each release holds,
       # and it has the colors of a profile's code, and Shiki, which the colors need.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

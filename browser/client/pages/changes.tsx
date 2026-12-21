@@ -184,7 +184,8 @@ function Landed({ note, pick }: { note: Note; pick: (version: string) => void })
   )
 }
 
-function Day({ date, picked }: { date: string; picked: boolean }) {
+/** A day on the line, which keeps beside what it holds as that scrolls. The Activity page has the same line. */
+export function Day({ date, picked }: { date: string; picked: boolean }) {
   const [name, more] = said(date)
   return (
     <time dateTime={date} className="absolute left-0 top-0 h-full w-[64px] text-xs tabular-nums leading-[1.45] max-sm:w-[50px]">

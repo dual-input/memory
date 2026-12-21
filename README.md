@@ -156,3 +156,5 @@ A push to `main` puts the notes on memory.dualinput.app (`.github/workflows/depl
 AI tools read them there as plain text: [llms.txt](https://memory.dualinput.app/llms.txt) lists the parts, and each part's page lists its notes.
 Each deploy makes both lists from the notes, so there's nothing to update by hand (`browser/plain-text.ts`).
 It also reads, from Dual Input's history, what each change's commits did to the code, which the Changes page shows beside the change (`browser/commits.ts`).
+And from the memory's own history, it reads what each commit did to the notes, which the Activity page lists day by day: what's new, which answers changed and what they said before, which items moved on, and what was dropped (`browser/activity.ts`).
+It tells a changed answer by its new line in History, and a dropped note by `dropped:` or its status, and it shows each commit's subject under the notes it touched, so a subject says what the commit recorded, as `Record that a parachute follows body velocity`.

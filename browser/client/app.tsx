@@ -1,11 +1,12 @@
 // The page's frame: the sidebar, and the page the address names beside it. A note opens over its page,
 // so reading one never loses the place it was found in.
 
-import { ArrowUpRight, Blocks, BookOpen, BookText, Brain, ChevronRight, GitCommitHorizontal, Layers, LayoutGrid, ListTodo, type LucideIcon, Plane, Search, Target } from "lucide-react"
+import { ArrowUpRight, Blocks, BookOpen, BookText, Brain, ChevronRight, GitCommitHorizontal, History, Layers, LayoutGrid, ListTodo, type LucideIcon, Plane, Search, Target } from "lucide-react"
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react"
 
 import { type Group, GROUPS, items, projects, tops } from "../../src/find.ts"
 import { isOpen, type Memory, type Note, text } from "../../src/notes.ts"
+import { Activity } from "./pages/activity.tsx"
 import { Changes } from "./pages/changes.tsx"
 import { Items } from "./pages/items.tsx"
 import { Key } from "./kit/kinds.tsx"
@@ -19,7 +20,7 @@ import { ReleasePage } from "./pages/release.tsx"
 import { ThemeSwitch } from "./theme.tsx"
 
 export interface Place {
-  /** `overview`, `items`, `projects`, `changes`, a part as `part/sync/engine`, or a project as `project/its-file`. */
+  /** `overview`, `activity`, `items`, `projects`, `changes`, a part as `part/sync/engine`, or a project as `project/its-file`. */
   view: string
   /** The one kind of note a part's page shows. */
   kind?: string
@@ -187,6 +188,8 @@ export function App() {
             <ProjectPage memory={memory} project={project} place={place} go={go} open={open} />
           ) : part ? (
             <SystemPage memory={memory} part={part} place={place} go={go} open={open} />
+          ) : place.view === "activity" ? (
+            <Activity memory={memory} place={place} go={go} open={open} />
           ) : place.view === "changes" ? (
             <Changes memory={memory} place={place} go={go} open={open} />
           ) : release ? (
@@ -205,6 +208,8 @@ const GROUP_ICON: Record<Group, LucideIcon> = { ours: Blocks, architecture: Laye
 
 const VIEWS: { view: string; name: string; icon: LucideIcon }[] = [
   { view: "overview", name: "Overview", icon: LayoutGrid },
+  // What changed in the memory itself, where Changes is what changed in Dual Input.
+  { view: "activity", name: "Activity", icon: History },
   { view: "items", name: "Items", icon: ListTodo },
   { view: "projects", name: "Projects", icon: Target },
   { view: "changes", name: "Changes", icon: GitCommitHorizontal },
@@ -225,11 +230,12 @@ function GitHubMark({ className }: { className: string }) {
   )
 }
 
-export function PageName({ name, count }: { name: string; count: number }) {
+/** A page's name, and how many it lists, unless what it lists can't be counted as one thing. */
+export function PageName({ name, count }: { name: string; count?: number }) {
   return (
     <>
       <h1 className="pl-1 text-xl font-semibold tracking-[-0.015em]">{name}</h1>
-      <Count value={count} className="mr-2 pt-1 text-[13px]" />
+      {count !== undefined && <Count value={count} className="mr-2 pt-1 text-[13px]" />}
     </>
   )
 }

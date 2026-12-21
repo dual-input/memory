@@ -1,7 +1,8 @@
 // Serves the browser: the page through Vite, the notes as they are on disk, and word to every open
 // page when one changes, so a note shows as an agent writes it. `site` makes a website of the same page,
 // with the notes as they are when it's built, for memory.dualinput.app. It holds them as plain text too, for
-// AI tools, and what each change's commits did to the code.
+// AI tools, what each change's commits did to the code, and what each of the memory's own commits did to the
+// notes.
 //
 // The page's own files are in client/, where no address can name one. Vite answers an address with the
 // file of that name, so /items would give items.tsx to a browser that doesn't say it wants a page,
@@ -17,6 +18,7 @@ import { build, createServer, type InlineConfig, type Plugin } from "vite"
 import { ROOT, sources } from "../src/load.ts"
 import { list, parse } from "../src/notes.ts"
 import { releases } from "../src/releases.ts"
+import { activity } from "./activity.ts"
 import { colored } from "./colors.ts"
 import { commit } from "./commits.ts"
 import { plainText } from "./plain-text.ts"
@@ -29,12 +31,14 @@ async function everything(): Promise<string> {
 
 const NOTES = "api/notes.json"
 const COMMITS = "api/commits"
+const ACTIVITY = "api/activity.json"
 
 function notes(): Plugin {
   return {
     name: "notes",
     async generateBundle() {
       this.emitFile({ type: "asset", fileName: NOTES, source: await everything() })
+      this.emitFile({ type: "asset", fileName: ACTIVITY, source: JSON.stringify(activity()) })
       for (const { file, source } of plainText(sources())) this.emitFile({ type: "asset", fileName: file, source })
       const hashes = new Set(sources().flatMap(({ file, source }) => list(parse(file, source).header["commits"])))
       for (const hash of hashes) {
@@ -54,6 +58,11 @@ function notes(): Plugin {
         response.statusCode = found ? 200 : 404
         response.setHeader("content-type", "application/json; charset=utf-8")
         response.end(JSON.stringify(found ?? null))
+      })
+      // Read again after each commit, which changes no note on disk, so the page asks each time it opens.
+      server.middlewares.use(`/${ACTIVITY}`, (_request, response) => {
+        response.setHeader("content-type", "application/json; charset=utf-8")
+        response.end(JSON.stringify(activity()))
       })
       const folders = ["notes", "parts"].map((folder) => path.join(ROOT, folder))
       server.watcher.add(folders)
