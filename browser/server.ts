@@ -6,7 +6,8 @@
 //
 // The page's own files are in client/, where no address can name one. Vite answers an address with the
 // file of that name, so /items would give items.tsx to a browser that doesn't say it wants a page,
-// and browsers only say so over https or on localhost.
+// and browsers only say so over https or on localhost. So no file beside this one has a page's name
+// either, or a phone on the local network gets its code at that page's address.
 
 import os from "node:os"
 import path from "node:path"
@@ -18,7 +19,7 @@ import { build, createServer, type InlineConfig, type Plugin } from "vite"
 import { ROOT, sources } from "../src/load.ts"
 import { list, parse } from "../src/notes.ts"
 import { releases } from "../src/releases.ts"
-import { activity } from "./activity.ts"
+import { activity } from "./notes-history.ts"
 import { colored } from "./colors.ts"
 import { commit } from "./commits.ts"
 import { plainText } from "./plain-text.ts"

@@ -207,9 +207,9 @@ export function App() {
 const GROUP_ICON: Record<Group, LucideIcon> = { ours: Blocks, architecture: Layers, outside: Plane }
 
 const VIEWS: { view: string; name: string; icon: LucideIcon }[] = [
-  { view: "overview", name: "Overview", icon: LayoutGrid },
-  // What changed in the memory itself, where Changes is what changed in Dual Input.
+  // What changed in the memory itself, where Changes is what changed in Dual Input. It's first, and the site still opens on the overview.
   { view: "activity", name: "Activity", icon: History },
+  { view: "overview", name: "Overview", icon: LayoutGrid },
   { view: "items", name: "Items", icon: ListTodo },
   { view: "projects", name: "Projects", icon: Target },
   { view: "changes", name: "Changes", icon: GitCommitHorizontal },

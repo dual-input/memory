@@ -1,25 +1,19 @@
 // What happened to the memory's notes, day by day, newest first: each note a day touched, once, with what
-// happened to it, and the commits that did it on a click. It comes from what each of the memory's commits
-// did to its notes (browser/activity.ts), so it's as new as the last commit.
+// happened to it. It comes from what each of the memory's commits did to its notes
+// (browser/notes-history.ts), so it's as new as the last commit.
 
 import { ChevronRight, CircleX } from "lucide-react"
 import { type ReactNode, useEffect, useMemo, useState } from "react"
 
-import { isDropped, type Memory, type Note } from "../../../src/notes.ts"
-import type { MemoryCommit, What } from "../../activity.ts"
+import { isDropped, type Memory, type Note, text } from "../../../src/notes.ts"
+import type { MemoryCommit, What } from "../../notes-history.ts"
 import { PageName, type Place } from "../app.tsx"
 import { ICON, KindIcon, plain, STATUS, Title } from "../kit/kinds.tsx"
 import { arriving, CARD, Room } from "../kit/kit.tsx"
 import { Opened, opens, useArrows } from "../kit/rows.tsx"
-import { AWAY } from "../note/note.tsx"
 import { Day } from "./changes.tsx"
 
-const MEMORY = "https://github.com/dual-input/memory/commit"
-
-/** How many of a day's notes show before the rest are asked for, since the day the old record moved in touched hundreds. */
-const FIRST = 12
-
-/** One note on one day: everything that day's commits did to it, newest first. */
+/** One note on one day. */
 interface Touched {
   file: string
   /** The note as it is today, unless it's gone. */
@@ -27,12 +21,13 @@ interface Touched {
   /** Its title then, for a note that's gone. */
   title: string
   kind: string
-  events: { commit: MemoryCommit; what: What[]; title: string }[]
+  /** What each of that day's commits did to it, newest first. */
+  events: What[][]
 }
 
 /** How much a reader needs to see what happened, most first, which orders a day's notes. */
 const WEIGHT: Record<What["type"], number> = { dropped: 6, rewritten: 5, status: 4, new: 3, renamed: 2, gone: 2, edited: 1 }
-const weight = (touched: Touched) => Math.max(...touched.events.flatMap(({ what }) => what.map(({ type }) => WEIGHT[type])))
+const weight = (touched: Touched) => Math.max(...touched.events.flat().map(({ type }) => WEIGHT[type]))
 
 /** Each day, newest first, with the notes it touched. */
 function days(commits: MemoryCommit[], memory: Memory): { date: string; notes: Touched[] }[] {
@@ -42,7 +37,7 @@ function days(commits: MemoryCommit[], memory: Memory): { date: string; notes: T
     const day = by.get(date) ?? by.set(date, new Map()).get(date)!
     for (const { file, title, kind, what } of commit.notes) {
       const touched = day.get(file) ?? day.set(file, { file, note: memory.at(file), title, kind, events: [] }).get(file)!
-      touched.events.push({ commit, what, title })
+      touched.events.push(what)
     }
   }
   return [...by].map(([date, notes]) => ({ date, notes: [...notes.values()].sort((a, b) => weight(b) - weight(a)) }))
@@ -50,12 +45,12 @@ function days(commits: MemoryCommit[], memory: Memory): { date: string; notes: T
 
 /** What happened to a note on one day, put together from its commits. */
 function told(touched: Touched) {
-  const all = touched.events.flatMap(({ what }) => what)
+  const all = touched.events.flat()
   const of = <T extends What["type"]>(type: T) => all.filter((what): what is Extract<What, { type: T }> => what.type === type)
   // The commits are newest first, so a day's first status is at the end.
   const statuses = of("status")
   const status = statuses.length > 0 && statuses.at(-1)!.from !== statuses[0]!.to ? { from: statuses.at(-1)!.from, to: statuses[0]!.to } : undefined
-  const edits = touched.events.filter(({ what }) => what.every((one) => one.type === "edited"))
+  const edits = touched.events.filter((what) => what.every((one) => one.type === "edited"))
   return {
     fresh: of("new").length > 0,
     status,
@@ -136,59 +131,51 @@ const KINDS: [kind: string, one: string, many: string][] = [
   ["", "note", "notes"],
 ]
 
+/** Every note a day touched, however many. */
 function DayCard({ notes, open }: { notes: Touched[]; open: (note: Note) => void }) {
-  const [all, setAll] = useState(false)
-  const shown = all ? notes : notes.slice(0, FIRST)
   return (
-    <div className={`${CARD} px-1 py-1.5`}>
-      <ul>
-        {shown.map((touched) => (
-          <NoteDay key={touched.file} touched={touched} open={open} />
-        ))}
-      </ul>
-      {notes.length > FIRST && (
-        <button type="button" onClick={() => setAll(!all)} className="mx-3 mb-1 mt-0.5 flex items-center gap-1 text-xs text-muted hover:text-foreground">
-          <ChevronRight className={`size-3.5 transition-transform duration-150 ${all ? "rotate-90" : ""}`} strokeWidth={2} />
-          {all ? `Show the first ${FIRST}` : `Show all ${notes.length} notes`}
-        </button>
-      )}
-    </div>
+    <ul className={`${CARD} px-1 py-1.5`}>
+      {notes.map((touched) => (
+        <NoteDay key={touched.file} touched={touched} open={open} />
+      ))}
+    </ul>
   )
 }
 
 /**
- * One note on one day, told by the one thing a reader most needs to know of it: that it's new, that it was dropped,
- * that its answer or its status changed, or that it was added to. Only a changed answer or a drop says more, in a
- * line below. The commits that did it are behind the arrow at the end.
+ * One note on one day: its title, and a chip for each thing that happened to it. What it said before and why it was
+ * dropped wait folded under the title, so a day's list stays a list of titles.
  */
 function NoteDay({ touched, open }: { touched: Touched; open: (note: Note) => void }) {
-  const [story, setStory] = useState(false)
-  const { note, events } = touched
+  const [unfolded, setUnfolded] = useState(false)
+  const { note } = touched
   const day = told(touched)
-  const title = note ? note.title : touched.title
+  // A part's title is the first sentence of what it says, and lists call it by its name.
+  const title = note ? (note.isPart ? text(note.header["name"]) : note.title) : touched.title
   const times = (n: number) => (n > 1 ? ` ${n} times` : "")
-  // A note that's new that day was written then, so what else happened to it that day is part of writing it, unless it was dropped.
-  const [tag, line]: [ReactNode, [label: string, words: string]?] = day.dropped
-    ? [
-        <Said className="text-faint">
-          <CircleX className="size-3.5" strokeWidth={1.75} />
-          Dropped
-        </Said>,
-        day.dropped.why ? ["Why:", day.dropped.why] : undefined,
-      ]
-    : day.fresh
-      ? [<Said className="text-primary">New {KINDS.find(([kind]) => kind === touched.kind)?.[1] ?? "note"}</Said>]
-      : day.status
-        ? [<StatusMove {...day.status} />]
-        : day.rewritten > 0
-          ? [<Said className="text-warning">{`${["how it works", "decision", "finding"].includes(touched.kind) ? "Answer changed" : "Rewritten"}${times(day.rewritten)}`}</Said>, day.was[0] ? ["Before:", day.was[0]] : undefined]
-          : day.gone
-            ? [<Said className="text-faint">Deleted</Said>]
-            : [<Said className="font-normal text-faint">{`${day.grew > 0 ? "Added to" : "Edited"}${times(day.edits)}`}</Said>]
+  const chips: ReactNode[] = []
+  if (day.fresh) chips.push(<Chip key="new" tone="primary">New {KINDS.find(([kind]) => kind === touched.kind)?.[1] ?? "note"}</Chip>)
+  if (day.status) chips.push(<StatusMove key="status" {...day.status} />)
+  if (day.rewritten > 0) chips.push(<Chip key="rewritten" tone="warning">{`${["how it works", "decision", "finding"].includes(touched.kind) ? "Answer changed" : "Rewritten"}${times(day.rewritten)}`}</Chip>)
+  if (day.dropped) {
+    chips.push(
+      <Chip key="dropped" tone="plain">
+        <CircleX className="size-3.5 text-faint" strokeWidth={1.75} />
+        Dropped
+      </Chip>,
+    )
+  }
+  if (day.gone) chips.push(<Faint key="gone">Deleted</Faint>)
+  // A note that's new that day was written then, so what came after it that day is part of writing it.
+  if (!day.fresh && day.edits > 0) chips.push(<Faint key="edits">{`${day.grew > 0 ? "Added to" : "Edited"}${times(day.edits)}`}</Faint>)
+  const said: [label: string, words: string][] = [...day.was.map((was): [string, string] => ["Before:", was]), ...(day.dropped?.why ? [["Why:", day.dropped.why] as [string, string]] : [])]
+  // It says what's folded under it, so a reader knows whether to open it.
+  const folded = [day.was.length > 0 ? "what it said before" : "", day.dropped?.why ? "why it was dropped" : ""].filter(Boolean).join(", and ")
+  const tag = <span className="flex flex-wrap items-center gap-1.5 sm:justify-end">{chips}</span>
   const Icon = ICON[touched.kind] ?? ICON["overview"]!
   return (
-    <>
-      <li onClick={note ? opens(() => open(note)) : undefined} className={`relative flex items-start gap-2.5 rounded-2xl py-1.5 pl-3 pr-1.5 ${note ? "cursor-pointer hover:bg-hover" : ""}`}>
+    <li>
+      <div onClick={note ? opens(() => open(note)) : undefined} className={`relative flex items-start gap-2.5 rounded-2xl px-3 py-1.5 ${note ? "cursor-pointer hover:bg-hover" : ""}`}>
         {note ? <KindIcon note={note} className="mt-0.5" /> : <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-faint" strokeWidth={1.75} />}
         <span className="min-w-0 flex-1 text-pretty text-[13.5px] leading-[1.45]">
           <button
@@ -200,61 +187,58 @@ function NoteDay({ touched, open }: { touched: Touched; open: (note: Note) => vo
             <Title>{title}</Title>
           </button>
           {/* A phone has no room beside the title, so what happened goes under it. */}
-          <span className="mt-0.5 flex sm:hidden">{tag}</span>
-          {line && (
-            <span className="mt-0.5 line-clamp-1 text-[13px] text-muted">
-              <span className="text-faint">{line[0]} </span>
-              <Title>{plain(line[1])}</Title>
-            </span>
+          <span className="mt-1 flex sm:hidden">{tag}</span>
+          {folded && (
+            <button type="button" onClick={() => setUnfolded(!unfolded)} aria-expanded={unfolded} className="relative z-10 mt-0.5 flex items-center gap-1 text-xs text-faint hover:text-foreground">
+              <ChevronRight className={`size-3.5 transition-transform duration-150 ${unfolded ? "rotate-90" : ""}`} strokeWidth={2} />
+              {folded[0]?.toUpperCase() + folded.slice(1)}
+            </button>
           )}
         </span>
-        <span className="flex shrink-0 items-center gap-0.5 pt-px">
-          <span className="max-sm:hidden">{tag}</span>
-          <button type="button" onClick={() => setStory(!story)} aria-expanded={story} title={story ? "Hide what did it" : events.length > 1 ? `Show the ${events.length} commits that did it` : "Show the commit that did it"} className="relative z-10 grid size-5 place-items-center rounded-lg text-faint hover:bg-hover hover:text-foreground">
-            <ChevronRight className={`size-3.5 transition-transform duration-150 ${story ? "rotate-90" : ""}`} strokeWidth={2} />
-          </button>
-        </span>
-      </li>
-      <Room open={story}>
-        <ol className="mb-1.5 ml-[38px] mr-3 grid gap-1 border-l border-hairline pl-3">
-          {events.map(({ commit }) => (
-            <li key={commit.hash} className="text-xs text-muted">
-              <Commit commit={commit} />
-            </li>
-          ))}
-        </ol>
-      </Room>
-    </>
+        <span className="shrink-0 pt-px max-sm:hidden">{tag}</span>
+      </div>
+      {folded && (
+        <Room open={unfolded}>
+          {/* Its line runs down from the middle of the note's icon, which is 12px into the row and 16px wide, and its text starts where the title does. */}
+          <div className="mb-1.5 ml-[19.5px] mr-3 grid gap-1.5 border-l border-hairline pl-[17.5px]">
+            {said.map(([label, words], i) => (
+              <p key={i} className="text-pretty text-[13px] leading-[1.5] text-muted">
+                {said.length > 1 && <span className="text-faint">{label} </span>}
+                <Title>{plain(words)}</Title>
+              </p>
+            ))}
+          </div>
+        </Room>
+      )}
+    </li>
   )
 }
 
-/** What happened, beside the title, in words of its color rather than a badge, so a day's list stays quiet. */
-function Said({ className, children }: { className: string; children: ReactNode }) {
-  return <span className={`flex items-center gap-1 whitespace-nowrap text-xs font-medium ${className}`}>{children}</span>
+/**
+ * Something that happened to a note, beside its title. The kit's status chips have their color at 15% behind them,
+ * and a day lists so many that these are softer, at the 10% the memory's own marks have. One with no color is the
+ * kit's faint chip.
+ */
+function Chip({ tone, children }: { tone: "primary" | "warning" | "plain"; children: ReactNode }) {
+  const look = { primary: "bg-primary/10 text-primary", warning: "bg-warning/10 text-warning", plain: "bg-foreground/5 text-muted" }[tone]
+  return <span className={`flex h-5 items-center gap-1 whitespace-nowrap rounded-3xl px-2 text-[11px] font-medium ${look}`}>{children}</span>
 }
 
-/** A commit by when it landed, which links to it on GitHub, and what it says it did. */
-function Commit({ commit }: { commit: MemoryCommit }) {
-  return (
-    <>
-      <a {...AWAY} href={`${MEMORY}/${commit.hash}`} title="The commit on GitHub" className="relative z-10 mr-2 tabular-nums text-faint hover:text-foreground">
-        {commit.at.slice(11, 16)}
-      </a>
-      {commit.subject}
-    </>
-  )
+/** An edit, which happens to a note most days, so it's told without a chip. */
+function Faint({ children }: { children: string }) {
+  return <span className="whitespace-nowrap text-xs text-faint">{children}</span>
 }
 
 /** An item's or a project's move, from its status that morning to its status that night. */
 function StatusMove({ from, to }: { from: string; to: string }) {
   const [was, now] = [STATUS[from], STATUS[to]]
   return (
-    <Said className="text-muted">
+    <Chip tone="plain">
       {was && <was.icon className={`size-3.5 ${was.color}`} strokeWidth={1.75} />}
       {was?.name ?? from}
       <span className="text-faint">→</span>
       {now && <now.icon className={`size-3.5 ${now.color}`} strokeWidth={1.75} />}
       {now?.name ?? to}
-    </Said>
+    </Chip>
   )
 }

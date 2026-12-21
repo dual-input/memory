@@ -42,7 +42,7 @@ export function Opened({ memory, place, rows, go, open }: { memory: Memory; plac
  * Opens a row's note wherever the row is pressed, except on another button in it. The row takes the
  * press, not the title's button, since whatever is drawn over a button or fades it takes presses from it.
  */
-export const opens = (pick: () => void) => (event: MouseEvent<HTMLLIElement>) => {
+export const opens = (pick: () => void) => (event: MouseEvent<HTMLElement>) => {
   const on = (event.target as Element).closest("a, button")
   if (!on || on.matches("[data-item]")) pick()
 }

@@ -36,7 +36,6 @@ export interface MemoryCommit {
   hash: string
   /** When it was committed, with the committer's offset, so its first ten letters are their day. */
   at: string
-  subject: string
   notes: Touch[]
 }
 
@@ -81,11 +80,11 @@ export function activity(root = ROOT): MemoryCommit[] {
   }
 
   type Row = { status: string; was?: string; file: string }
-  const found: { hash: string; full: string; at: string; subject: string; rows: Row[] }[] = []
-  for (const line of git(["log", "--format=\x1e%h\t%H\t%cI\t%s", "--name-status", "-M", "--", "notes", "parts"]).toString("utf8").split("\n")) {
+  const found: { hash: string; full: string; at: string; rows: Row[] }[] = []
+  for (const line of git(["log", "--format=\x1e%h\t%H\t%cI", "--name-status", "-M", "--", "notes", "parts"]).toString("utf8").split("\n")) {
     if (line.startsWith("\x1e")) {
-      const [hash = "", full = "", at = "", subject = ""] = line.slice(1).split("\t")
-      found.push({ hash, full, at, subject, rows: [] })
+      const [hash = "", full = "", at = ""] = line.slice(1).split("\t")
+      found.push({ hash, full, at, rows: [] })
     } else if (line.trim()) {
       // A move is `R<score>`, its old path, and its new one.
       const [status = "", from = "", to] = line.split("\t")
@@ -113,7 +112,7 @@ export function activity(root = ROOT): MemoryCommit[] {
   const today = new Memory(sources(root).map(({ file, source }) => parse(file, source)))
   const movedTo = new Map<string, string>()
   const commits: MemoryCommit[] = []
-  for (const { hash, full, at, subject, rows } of found) {
+  for (const { hash, full, at, rows } of found) {
     if (shallow.has(full)) continue
     const notes = rows.map(({ status, was, file }): Touch => {
       const before = was === undefined ? undefined : blobs.get(`${hash}^:${was}`)
@@ -123,7 +122,7 @@ export function activity(root = ROOT): MemoryCommit[] {
       return { file: now?.file ?? file, title: then.isPart ? text(then.header["name"]) : then.title, kind: now?.kind ?? then.kind, what: whatChanged(file, before, after) }
     })
     for (const { status, was, file } of rows) if (status.startsWith("R") && was) movedTo.set(was, movedTo.get(file) ?? file)
-    commits.push({ hash, at, subject, notes })
+    commits.push({ hash, at, notes })
   }
   last = { key, commits }
   return commits
