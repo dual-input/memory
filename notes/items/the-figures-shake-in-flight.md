@@ -37,6 +37,8 @@ A PC that follows the pilot flying shouldn't have this, since there our module p
 
 ## What might
 
+**A hot air balloon or an airship.** In MSFS 2024 each is a kind of aircraft of its own, which the SDK gives a `[BALLOON]` or `[AIRSHIP_SYSTEM]` section of `flight_model.cfg` ([flight_model.cfg](https://docs.flightsimulator.com/msfs2024/retail/content-configuration/cfg-files/flight_model.cfg/)), and SimConnect lists hot air balloons apart from aircraft. Open, and next in the sim: whether either follows `VELOCITY BODY` as the aircraft figure did, whether the sim or an add-on counts it as traffic, and, for one of our own, whether a small envelope takes its drag away. `p60-carried-by-speed.mjs` tries the sim's own, and p58 builds ours from `floating.json`.
+
 **A visual effect the sim carries on the aircraft.** In MSFS 2024 a module can attach an effect to a node of the pilot's own aircraft at an offset, with `fsVfxSpawnOnSimObject`, and move it against that node with `fsVfxSetOffset` and `fsVfxSetRotation` ([VFX API](https://docs.flightsimulator.com/msfs2024/retail/programming-apis/wasm/vfx-api/vfx-api/)). An effect's `StaticMesh` block draws a mesh ([StaticMesh](https://docs.flightsimulator.com/msfs2024/retail/devmode/editors/vfx-editor/nodes/staticmesh/index.md)). So a figure could be drawn as rigid parts, a head, a forearm, a hand, that the sim carries with the cockpit, from a package and module of ours, with nothing changed in the aircraft's files, and spawned at any time in a flight. Open, and only the sim can tell:
 
 - Whether the parts move with the cockpit in the same frame, as the aircraft's own effects seem to.
