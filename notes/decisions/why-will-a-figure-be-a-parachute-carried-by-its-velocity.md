@@ -26,6 +26,6 @@ Attaching the figure through the aircraft's own files, and the sim's own copilot
 
 ## What it costs
 
-The parachute's drag can't be taken away: nothing we set changed it, and turning it didn't help ([as a parachute](../findings/does-the-sim-move-an-object-by-the-velocity-written-to-it.md#as-a-parachute)). The correction leaves a shiver of about a millimeter from frame to frame, and a long frame makes it jump, after which the correction overshoots for two frames. Our test pilot could see it beside an aircraft figure that sat still, and found it acceptable, since it would pass as turbulence (2026-12-21). That's a known limit we accept.
+The parachute's drag can't be taken away: nothing we set changed it, and turning it didn't help ([as a parachute](../findings/does-the-sim-move-an-object-by-the-velocity-written-to-it.md#as-a-parachute)). The correction leaves a shiver of about a millimeter from frame to frame, and a long frame makes it jump, after which the correction overshoots for two frames. Our test pilot could see it beside an aircraft figure that sat still. It barely passed: it could pass for turbulence, and we allow it only because nothing better was found (user, 2026-12-21). So it's a known limit we accept for now, and a better way would replace it.
 
 Not tried yet: taxiing, several figures at once, and aircraft other than the Baron 58P.
