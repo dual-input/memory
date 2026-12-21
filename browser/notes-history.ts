@@ -7,12 +7,15 @@ import { execFileSync } from "node:child_process"
 import { readFileSync } from "node:fs"
 
 import { ROOT, sources } from "../src/load.ts"
-import { isDropped, Memory, type Note, parse, takenBack, text } from "../src/notes.ts"
+import { isDropped, Memory, type Note, outsideCode, parse, takenBack, text } from "../src/notes.ts"
 
 export type What =
   | { type: "new" }
-  /** A line in History, which says what the note said before it was rewritten. */
-  | { type: "rewritten"; was: string }
+  /**
+   * A line in History, which says what the note said before it was rewritten, and what it says now: the first
+   * passage of its text the commit changed, a sentence at a time, each marked if the commit wrote it.
+   */
+  | { type: "rewritten"; was: string; now: [sentence: string, written: boolean][] }
   | { type: "status"; from: string; to: string }
   /** Why, from the History line that dropping it takes, where it has one. */
   | { type: "dropped"; why: string }
@@ -52,10 +55,32 @@ export function whatChanged(file: string, before: string | undefined, after: str
   // History runs newest first, so what this commit added is at its top.
   const added = now.history.slice(0, Math.max(0, now.history.length - was.history.length)).map((entry) => entry.text)
   if (!isDropped(was) && isDropped(now)) what.push({ type: "dropped", why: added.shift() ?? "" })
-  for (const line of added) what.push({ type: "rewritten", was: line })
+  for (const line of added) what.push({ type: "rewritten", was: line, now: changed(was.body, now.body) })
   if (what.length === 0) what.push({ type: "edited", grew: now.body.length - was.body.length })
   return what
 }
+
+/** The first passage of `now` with a sentence `was` doesn't have, a sentence at a time, each marked if it's new. */
+function changed(was: string, now: string): [sentence: string, written: boolean][] {
+  const before = new Set(passages(was).flatMap(sentences))
+  for (const passage of passages(now)) {
+    const all = sentences(passage)
+    if (all.some((one) => !before.has(one))) return all.map((one) => [one, !before.has(one)])
+  }
+  return []
+}
+
+/** A text's paragraphs and list items, with its headings and code left out. */
+function passages(body: string): string[] {
+  return outsideCode(body.split("\n"))
+    .join("\n")
+    .split(/\n\s*\n|\n(?=\s*(?:[-*]|\d+\.) )/)
+    .map((passage) => passage.replace(/^\s*(?:[-*]|\d+\.) /, "").trim())
+    .filter((passage) => passage && !passage.startsWith("#"))
+}
+
+/** A passage's sentences, each on one line. A period with no space after it, as in a file name, ends none. */
+const sentences = (passage: string) => passage.replace(/\s+/g, " ").split(/(?<=[.!?]["')*]*) (?=\S)/)
 
 let last: { key: string; commits: MemoryCommit[] } | undefined
 

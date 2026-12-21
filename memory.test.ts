@@ -284,7 +284,11 @@ test("what a commit did to a note, for the Activity page", () => {
   assert.deepEqual(whatChanged(file, DECISION, DECISION.replace("Since", "Only since")), [{ type: "edited", grew: 5 }])
   // A new line in History is what it said before, and dropping it takes one that says why.
   const rewritten = DECISION.replace("date: 2026-12-02", "date: 2026-12-03").replace("## History\n", "## History\n\n- 2026-12-03: It turned the other way.")
-  assert.deepEqual(whatChanged(file, DECISION, rewritten), [{ type: "rewritten", was: "It turned the other way." }])
+  assert.deepEqual(whatChanged(file, DECISION, rewritten), [{ type: "rewritten", was: "It turned the other way.", now: [] }])
+  // What it says now is the first passage the commit changed, with each sentence it wrote marked.
+  assert.deepEqual(whatChanged(file, DECISION, rewritten.replace("turn.md).", "turn.md). It turns both ways.")), [
+    { type: "rewritten", was: "It turned the other way.", now: [["Since [it turns](../findings/does-the-knob-turn.md).", false], ["It turns both ways.", true]] },
+  ])
   const dropped = DECISION.replace("date: 2026-12-02", "date: 2026-12-02\ndropped: 2026-12-03").replace("## History\n", "## History\n\n- 2026-12-03: Nothing turns it now.")
   assert.deepEqual(whatChanged(file, DECISION, dropped), [{ type: "dropped", why: "Nothing turns it now." }])
   const item = (status: string, title = "The knob sticks") => `---\ntitle: ${title}\nabout: [knobs]\ndate: 2026-12-01\ntype: bug\nstatus: ${status}\n---\n\nIt does.\n`

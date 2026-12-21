@@ -54,7 +54,9 @@ function told(touched: Touched) {
   return {
     fresh: of("new").length > 0,
     status,
-    was: [...new Set(of("rewritten").map(({ was }) => was))],
+    // A note rewritten more than once in a day reads from what it said that morning to what it says that night.
+    was: of("rewritten").at(-1)?.was,
+    now: of("rewritten")[0]?.now ?? [],
     rewritten: of("rewritten").length,
     dropped: of("dropped")[0],
     gone: of("gone").length > 0,
@@ -143,8 +145,8 @@ function DayCard({ notes, open }: { notes: Touched[]; open: (note: Note) => void
 }
 
 /**
- * One note on one day: its title, and a chip for each thing that happened to it. What it said before and why it was
- * dropped wait folded under the title, so a day's list stays a list of titles.
+ * One note on one day: its title, and a chip for each thing that happened to it. What its answer says now and said
+ * before, and why it was dropped, wait folded under the title, so a day's list stays a list of titles.
  */
 function NoteDay({ touched, open }: { touched: Touched; open: (note: Note) => void }) {
   const [unfolded, setUnfolded] = useState(false)
@@ -168,9 +170,8 @@ function NoteDay({ touched, open }: { touched: Touched; open: (note: Note) => vo
   if (day.gone) chips.push(<Faint key="gone">Deleted</Faint>)
   // A note that's new that day was written then, so what came after it that day is part of writing it.
   if (!day.fresh && day.edits > 0) chips.push(<Faint key="edits">{`${day.grew > 0 ? "Added to" : "Edited"}${times(day.edits)}`}</Faint>)
-  const said: [label: string, words: string][] = [...day.was.map((was): [string, string] => ["Before:", was]), ...(day.dropped?.why ? [["Why:", day.dropped.why] as [string, string]] : [])]
   // It says what's folded under it, so a reader knows whether to open it.
-  const folded = [day.was.length > 0 ? "what it said before" : "", day.dropped?.why ? "why it was dropped" : ""].filter(Boolean).join(", and ")
+  const folded = [day.was !== undefined ? "what changed" : "", day.dropped?.why ? "why it was dropped" : ""].filter(Boolean).join(", and ")
   const tag = <span className="flex flex-wrap items-center gap-1.5 sm:justify-end">{chips}</span>
   const Icon = ICON[touched.kind] ?? ICON["overview"]!
   return (
@@ -200,13 +201,31 @@ function NoteDay({ touched, open }: { touched: Touched; open: (note: Note) => vo
       {folded && (
         <Room open={unfolded}>
           {/* Its line runs down from the middle of the note's icon, which is 12px into the row and 16px wide, and its text starts where the title does. */}
-          <div className="mb-1.5 ml-[19.5px] mr-3 grid gap-1.5 border-l border-hairline pl-[17.5px]">
-            {said.map(([label, words], i) => (
-              <p key={i} className="text-pretty text-[13px] leading-[1.5] text-muted">
-                {said.length > 1 && <span className="text-faint">{label} </span>}
-                <Title>{plain(words)}</Title>
+          <div className="mb-1.5 ml-[19.5px] mr-3 grid gap-1.5 border-l border-hairline pl-[17.5px] text-pretty text-[13px] leading-[1.5] text-muted">
+            {/* What it says now comes first, since what it said before means little without it. What that day wrote is brighter than what it left. */}
+            {day.now.length > 0 && (
+              <p>
+                <span className="text-faint">Now: </span>
+                {day.now.map(([sentence, written], i) => (
+                  <span key={i} className={written ? "text-body" : ""}>
+                    {i > 0 && " "}
+                    <Title>{plain(sentence)}</Title>
+                  </span>
+                ))}
               </p>
-            ))}
+            )}
+            {day.was !== undefined && (
+              <p>
+                <span className="text-faint">Before: </span>
+                <Title>{plain(day.was)}</Title>
+              </p>
+            )}
+            {day.dropped?.why && (
+              <p>
+                <span className="text-faint">Why it was dropped: </span>
+                <Title>{plain(day.dropped.why)}</Title>
+              </p>
+            )}
           </div>
         </Room>
       )}
