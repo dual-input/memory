@@ -13,7 +13,7 @@ import { pathToFileURL } from "node:url"
 import { activity, whatChanged } from "./browser/notes-history.ts"
 import { plainText } from "./browser/plain-text.ts"
 import { asTyped, search, words } from "./src/find.ts"
-import { answer, FOLDERS, marked, Memory, names, parse, split } from "./src/notes.ts"
+import { answer, FOLDERS, marked, Memory, names, parse, split, takenBack } from "./src/notes.ts"
 import { releasesIn } from "./src/releases.ts"
 import { batchesIn } from "./src/write.ts"
 
@@ -40,7 +40,8 @@ before(() => {
   put("notes/findings/does-the-knob-turn.md", FINDING)
   put("notes/decisions/why-turn-the-knob.md", DECISION)
   put("notes/changes/2026-12-01-the-knob.md", CHANGE)
-  const git = (...args: string[]) => execFileSync("git", args, { cwd: path.join(dir, "memory"), stdio: "ignore" })
+  // The notes were written on a day before the tests run, since one written the day it's deleted may be.
+  const git = (...args: string[]) => execFileSync("git", args, { cwd: path.join(dir, "memory"), stdio: "ignore", env: { ...process.env, GIT_AUTHOR_DATE: "2026-12-01T12:00:00", GIT_COMMITTER_DATE: "2026-12-01T12:00:00" } })
   git("init")
   git("add", "-A")
   git("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-m", "start", "--no-verify")
@@ -178,6 +179,20 @@ test("an item can be renamed with no word of its old name", () => {
   execFileSync("git", ["add", "-A"], { cwd: path.join(dir, "memory"), stdio: "ignore" })
   execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-m", "item", "--no-verify"], { cwd: path.join(dir, "memory"), stdio: "ignore" })
   assert.match(broken("notes/items/a-turned-knob.md", item.replace("The knob was turned by hand", "Knob turned by hand"), item), /nothing wrong/)
+})
+
+test("a note taken back the day it was written may be deleted", () => {
+  // The item the test before this one committed was written today.
+  rmSync(path.join(dir, "memory/notes/items/a-turned-knob.md"))
+  const said = check()
+  put("notes/items/a-turned-knob.md", "---\ntitle: The knob was turned by hand\nabout: [knobs]\ndate: 2026-12-01\ntype: bug\nstatus: new\n---\n")
+  assert.doesNotMatch(said, /a-turned-knob\.md: it's gone/)
+  // One dropped the day it was written may be deleted any day after, and one dropped later may not.
+  const dropped = (on: string) => parse("notes/decisions/d.md", DECISION.replace("date: 2026-12-02", `date: 2026-12-02\ndropped: ${on}`))
+  assert.ok(takenBack(dropped("2026-12-02"), "2026-12-02", "2026-12-20"))
+  assert.ok(!takenBack(dropped("2026-12-05"), "2026-12-02", "2026-12-20"))
+  assert.ok(!takenBack(parse("notes/decisions/d.md", DECISION), "2026-12-02", "2026-12-20"))
+  assert.ok(!takenBack(parse("notes/decisions/d.md", DECISION), "", ""))
 })
 
 test("a project that's finished with an item still open", () => {

@@ -6,7 +6,7 @@ import os from "node:os"
 
 import { codeExists, checkouts } from "./code.ts"
 import { ROOT } from "./load.ts"
-import { EVIDENCE, READERS, answer, from, isDropped, isOpen, isQuestion, isWork, FOLDERS, list, type Memory, type Note, outsideCode, parentOf, parse, plain, slug, STATUSES, text, TYPES, WAITS } from "./notes.ts"
+import { EVIDENCE, READERS, answer, from, isDropped, isOpen, isQuestion, isWork, FOLDERS, list, type Memory, type Note, outsideCode, parentOf, parse, plain, slug, STATUSES, takenBack, text, TYPES, WAITS } from "./notes.ts"
 
 /** The fields each kind takes beside the ones every note has, and whether it has to have them. */
 const FIELDS: Record<string, Record<string, "needed" | "optional">> = {
@@ -45,10 +45,22 @@ export function check(memory: Memory, { only, base = "HEAD" }: { only?: Set<stri
     const old = before.get(note.file)
     if (old !== undefined) checkAgainst(parse(note.file, old), note, tell)
   }
-  for (const file of before.keys()) {
-    if (!memory.at(file) && !memory.notes.has(file.replace(/^.*\//, "").replace(/\.md$/, ""))) say(file, "it's gone, and no note is deleted: one whose answer no longer holds gets a new answer, or `dropped:` with the date")
+  const today = new Date().toLocaleDateString("en-CA")
+  for (const [file, source] of before) {
+    if (memory.at(file) || memory.notes.has(file.replace(/^.*\//, "").replace(/\.md$/, ""))) continue
+    if (!takenBack(parse(file, source), written(file, base), today)) say(file, "it's gone, and no note is deleted unless it's taken back the day it was written: one whose answer no longer holds gets a new answer, or `dropped:` with the date")
   }
   return found
+}
+
+/** The day a note was first committed, through any move since, or nothing if git can't tell. */
+function written(file: string, base: string): string {
+  try {
+    const days = execFileSync("git", ["log", "--follow", "--diff-filter=A", "--format=%cs", base, "--", file], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })
+    return days.trim().split("\n").at(-1) ?? ""
+  } catch {
+    return ""
+  }
 }
 
 function checkHeader(note: Note, memory: Memory, tell: (message: string) => void, noCode: boolean): void {

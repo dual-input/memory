@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process"
 import { readFileSync } from "node:fs"
 
 import { ROOT, sources } from "../src/load.ts"
-import { isDropped, Memory, type Note, parse, text } from "../src/notes.ts"
+import { isDropped, Memory, type Note, parse, takenBack, text } from "../src/notes.ts"
 
 export type What =
   | { type: "new" }
@@ -59,7 +59,7 @@ export function whatChanged(file: string, before: string | undefined, after: str
 
 let last: { key: string; commits: MemoryCommit[] } | undefined
 
-/** Every commit that touched a note or a part, newest first, or none outside a repository. */
+/** Every commit that touched a note or a part, newest first, but for notes taken back the day they were written, or none outside a repository. */
 export function activity(root = ROOT): MemoryCommit[] {
   const git = (args: string[], input?: string) => execFileSync("git", ["-c", "core.quotePath=false", ...args], { cwd: root, input, maxBuffer: 1 << 30, stdio: ["pipe", "pipe", "ignore"] })
   let head: string
@@ -112,6 +112,9 @@ export function activity(root = ROOT): MemoryCommit[] {
   const today = new Memory(sources(root).map(({ file, source }) => parse(file, source)))
   const movedTo = new Map<string, string>()
   const commits: MemoryCommit[] = []
+  // The day each note was first written, and each that's gone, as it was before it went.
+  const written = new Map<string, string>()
+  const gone: { file: string; day: string; was: Note }[] = []
   for (const { hash, full, at, rows } of found) {
     if (shallow.has(full)) continue
     const notes = rows.map(({ status, was, file }): Touch => {
@@ -119,11 +122,17 @@ export function activity(root = ROOT): MemoryCommit[] {
       const after = blobs.get(`${hash}:${file}`)
       const then = parse(file, after ?? before ?? "")
       const now: Note | undefined = today.at(movedTo.get(file) ?? file)
-      return { file: now?.file ?? file, title: then.isPart ? text(then.header["name"]) : then.title, kind: now?.kind ?? then.kind, what: whatChanged(file, before, after) }
+      const touch = { file: now?.file ?? file, title: then.isPart ? text(then.header["name"]) : then.title, kind: now?.kind ?? then.kind, what: whatChanged(file, before, after) }
+      if (touch.what.some(({ type }) => type === "new")) written.set(touch.file, at.slice(0, 10))
+      if (touch.what.some(({ type }) => type === "gone")) gone.push({ file: touch.file, day: at.slice(0, 10), was: then })
+      return touch
     })
     for (const { status, was, file } of rows) if (status.startsWith("R") && was) movedTo.set(was, movedTo.get(file) ?? file)
     commits.push({ hash, at, notes })
   }
-  last = { key, commits }
-  return commits
+  // A note taken back the day it was written never stood as an answer, so it's left out wherever it shows.
+  const away = new Set(gone.filter(({ file, day, was }) => takenBack(was, written.get(file) ?? "", day)).map(({ file }) => file))
+  const kept = commits.map((commit) => ({ ...commit, notes: commit.notes.filter(({ file }) => !away.has(file)) })).filter(({ notes }) => notes.length > 0)
+  last = { key, commits: kept }
+  return kept
 }

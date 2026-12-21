@@ -143,6 +143,15 @@ export function isDropped(note: Note): boolean {
   return isWork(note) ? note.header["status"] === "dropped" : "dropped" in note.header
 }
 
+/**
+ * Whether a note that's gone on the day `gone` was taken back the day it was `written`, which lets it be deleted,
+ * since it never stood as an answer: it went the day it came, or it was dropped that day.
+ */
+export function takenBack(note: Note, written: string, gone: string): boolean {
+  const dropped = isWork(note) ? (isDropped(note) ? note.date : "") : text(note.header["dropped"])
+  return written !== "" && (written === gone || dropped === written)
+}
+
 export function isOpen(note: Note): boolean {
   return isWork(note) && !["done", "dropped"].includes(text(note.header["status"]))
 }

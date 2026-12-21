@@ -51,8 +51,10 @@ Never put a correction on top of the old text.
 A second copy is the one nobody updates.
 When an answer changes, the check lists the notes that link to it, so read those again.
 
-**Nothing is deleted.**
-An answer that falls away with nothing in its place keeps its note, with `dropped:` and the date in its header, and every list says so beside its title.
+**Nothing is deleted, unless it's taken back the day it was written.**
+An answer that falls away with nothing in its place keeps its note, with `dropped:` and the date in its header, and every list says so beside its title, so whoever has the same idea later finds it was tried.
+A note taken back the day it was written never stood as an answer, so delete it, and whatever links to it, rather than drop it.
+Where why it was taken back matters, say it in the note the work goes on in.
 
 **Between the header and History, write what the answer needs.**
 There's no template and no length to aim for.
@@ -141,7 +143,7 @@ Everything here is public: no personal details, no home folder paths, and nothin
 ## The check
 
 `node memory.ts check` runs on the notes you commit, through a Git hook.
-It knows every rule above that a program can: a name or a link to nothing, a code path that isn't there, a `date` that moved with no line in History, a change that was rewritten, and a note that's gone.
+It knows every rule above that a program can: a name or a link to nothing, a code path that isn't there, a `date` that moved with no line in History, a change that was rewritten, and a note that's gone, unless it was taken back the day it was written.
 
 To set this up on a new PC, clone it beside Dual Input's checkout:
 
@@ -157,4 +159,4 @@ AI tools read them there as plain text: [llms.txt](https://memory.dualinput.app/
 Each deploy makes both lists from the notes, so there's nothing to update by hand (`browser/plain-text.ts`).
 It also reads, from Dual Input's history, what each change's commits did to the code, which the Changes page shows beside the change (`browser/commits.ts`).
 And from the memory's own history, it reads what each commit did to the notes, which the Activity page lists day by day: what's new, which answers changed and what they said before, which items moved on, and what was dropped (`browser/notes-history.ts`).
-It tells a changed answer by its new line in History, and a dropped note by `dropped:` or its status.
+It tells a changed answer by its new line in History, and a dropped note by `dropped:` or its status, and leaves out a note that was taken back the day it was written.
