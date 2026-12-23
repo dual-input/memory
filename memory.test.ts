@@ -15,7 +15,7 @@ import { plainText } from "./browser/plain-text.ts"
 import { asTyped, search, words } from "./src/find.ts"
 import { answer, FOLDERS, marked, Memory, names, parse, split, takenBack } from "./src/notes.ts"
 import { releasesIn } from "./src/releases.ts"
-import { batchesIn, isClaude, otherNotes, writing } from "./src/write.ts"
+import { batchesIn, checking, isClaude, otherNotes, writing } from "./src/write.ts"
 
 const HERE = import.meta.dirname
 let dir: string
@@ -279,6 +279,8 @@ test("a list of notes to write, in batches", () => {
   assert.deepEqual(otherNotes(batches, batches[1]!), ["- notes/findings/one.md: a finding"])
   assert.match(writing(batches[0]!, otherNotes(batches, batches[0]!)), /Other agents are writing these in the same move[\s\S]*notes\/findings\/two\.md/)
   assert.doesNotMatch(writing(batches[0]!, []), /Other agents are writing/)
+  // A check looks both ways: whether the notes are true, and what the old pages have that they don't.
+  assert.match(checking(batches[1]!, 2), /notes\/findings\/two\.md[\s\S]*Find out whether what they say is true[\s\S]*Find what would be lost[\s\S]*reports\/2\.md[\s\S]*"Missing"/)
   assert.equal(isClaude("claude-opus-5-6"), true)
   assert.equal(isClaude("gemini-4-neon-xhigh"), false)
 })

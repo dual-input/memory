@@ -11,7 +11,7 @@
 //   sources/    Dual Input as its main branch is now, which this makes
 //   memory/     the memory as it is now, with the new notes in it as they're written
 //   before/     each new note as its writer left it
-//   reports/    what each checker changed, and what it couldn't confirm
+//   reports/    what each checker changed, what it couldn't confirm, and what the old pages have that no note does
 //
 //   missing.md  what old pages say that no note does, from `missing`
 //
@@ -19,8 +19,9 @@
 // `--model <id>`, `--checker <id>`, `--effort <level>`, and `--no-check` change that: `claude-*` runs Claude Code
 // (`claude`), and Gemini / Antigravity slugs such as `gemini-4-neon-xhigh` run Antigravity CLI (`agy`).
 //
-// Read the reports, then copy the notes here yourself. Run again, it goes on where it stopped. Before old pages
-// go, `missing` has another agent look for what would be lost with them.
+// Read the reports, then copy the notes here yourself. Run again, it goes on where it stopped. A checker reads the
+// old pages its batch names anyway, so its report also says what they have that no note does. `missing` asks that
+// alone, for old pages that no batch names.
 
 import { execFileSync, spawn } from "node:child_process"
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
@@ -177,7 +178,20 @@ ${where()} Before you write, read what each one names, and the code it's about. 
 The file names are fixed, and the titles are yours. Reply with one line when all are written.`
 }
 
-const checking = ({ list }: Batch, number: number) => `${ABOUT}
+/** What counts as lost when an old page goes, for a check and for `missing`. */
+const LOST = `Find what would be lost: anything on the pages that still holds today, that someone working on Dual Input could need, and that neither a note in memory/ nor a comment in the code says. Check against the code that it still holds before you list it. Facts about the sim or an aircraft count too, wherever in memory/ they'd go.
+
+It isn't lost, so leave it out, when it's only:
+
+- a plan for what's built now, or what a design changed in other documents
+- a list of test cases that the tests have, or a budget that a test or bench checks
+- how something used to work, or what a page used to say
+- the same thing in other words, or in more detail than anyone would look for
+- about something the pages share with a part of Dual Input that has no notes yet`
+
+const EACH_LOST = "for each thing that would be lost, what it is in a sentence or two, where the old page says it (file and line), where in the code it shows or why you trust it, and which note it belongs in, or the question a new note would answer. The ones that matter most first. If there's little or nothing, say so. A short list you're sure of beats a long one."
+
+export const checking = ({ list }: Batch, number: number) => `${ABOUT}
 
 These were just written by someone who had read the sources:
 
@@ -189,7 +203,9 @@ Find out whether what they say is true, and correct what isn't, in the files. ${
 - Check links to the other notes in memory/ (including sibling notes written in this move), and note in the report if a file duplicates detail that belongs in another note.
 - The texts are public: take out a person's name, a PC's name, a home folder, and anything from a private record.
 
-Then write reports/${number}.md: for each file, what was wrong, quoted, with the file and line that shows it and what you changed it to, and what you couldn't confirm. Reply with one line when it's written.`
+As you read the old pages for that, look for what the texts leave out, since the pages in record/ that the list names are about to be deleted. Read each of those whole, not only the sections named, and of a log, the entries named. ${LOST}
+
+Then write reports/${number}.md. First, for each file, what was wrong, quoted, with the file and line that shows it and what you changed it to, and what you couldn't confirm. Then, under a heading "Missing", ${EACH_LOST} Don't write those into the texts yourself. Reply with one line when it's written.`
 
 const comparing = (pages: string[]) => `${ABOUT}
 
@@ -197,17 +213,9 @@ Notes have replaced these old pages, which are about to be deleted:
 
 ${pages.map((page) => `- ${page}`).join("\n")}
 
-${where()} Read all of those pages, and all the notes on what they're about, with the parts they're in. Then find what would be lost: anything on the pages that still holds today, that someone working on Dual Input could need, and that neither a note nor a comment in the code says. Check against the code that it still holds before you list it. Facts about the sim or an aircraft count too, wherever in memory/ they'd go.
+${where()} Read all of those pages, and all the notes on what they're about, with the parts they're in. ${LOST}
 
-It isn't lost, so leave it out, when it's only:
-
-- a plan for what's built now, or what a design changed in other documents
-- a list of test cases that the tests have, or a budget that a test or bench checks
-- how something used to work, or what a page used to say
-- the same thing in other words, or in more detail than anyone would look for
-- about something the pages share with a part of Dual Input that has no notes yet
-
-Write missing.md: for each thing, what it is in a sentence or two, where the old page says it (file and line), where in the code it shows or why you trust it, and which note it belongs in, or the question a new note would answer. The ones that matter most first. If there's little or nothing, say so. A short list you're sure of beats a long one. Reply with one line when it's written.`
+Write missing.md: ${EACH_LOST} Reply with one line when it's written.`
 
 /** Runs one agent in the folder, which can read and write files there and nothing else, and says how it went. */
 function agent(name: string, prompt: string, system: string, cwd: string, model: string, effort?: string): Promise<string> {
