@@ -98,7 +98,7 @@ On a YAML line, a name's texts take single quotes, or double quotes when a text 
 - **`name-kind`**, **`own-value`**, **`value-place`**, and **`line-expression`**, above.
 - **`unit-spelling`**, a warning, for a unit a letter or two off one the SDK lists.
 
-The checker can't tell whether a name exists in the aircraft. With the aircraft loaded, the profile extension marks a name the sim refuses, and in a flight it checks each `O()` path names a component. It can't tell that the path reaches the button rather than a component above it.
+The checker can't tell whether a name exists in the aircraft. In a session's flight, the profile extension [marks a name the sim refuses](how-does-the-extension-show-live-values.md#when-a-name-is-wrong), and [checks that each `O()` path names a component](how-does-authoring-check-o-paths.md). It can't tell that the path reaches the button rather than a component above it.
 
 The docs teach every call to authors, in [Functions](https://docs.dualinput.app/profile-authors/functions).
 

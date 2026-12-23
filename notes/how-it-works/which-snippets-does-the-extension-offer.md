@@ -34,7 +34,7 @@ What each form of a write sends is in [what does each form of write send?](what-
 
 The language server's tests write a new profile with its snippet in an empty file, fill each blank with its default, its first choice, or `X`, save it, and check that it builds with no error (`a_new_profile_written_by_its_snippet_with_its_blanks_filled_builds` in `tools/profile-builder/src/serve/tests.rs`).
 
-The new profile's variant, `id: folder` with its blanks untouched, is one that adding an aircraft from the sim replaces rather than adds beside, so an author who adds their first aircraft has no line of the snippet's to delete (user, 2026-11-26). `PLACEHOLDER` in `serve/variants.rs` must match it. Adding an aircraft is one of the extension's features in the sim, under the [profile extension](../../parts/profile-extension.md).
+The new profile's variant, `id: folder` with its blanks untouched, is one that [adding an aircraft from the sim](how-does-the-extension-add-an-aircraft-to-a-profile.md) replaces rather than adds beside, so an author who adds their first aircraft has no line of the snippet's to delete (user, 2026-11-26). `PLACEHOLDER` in `serve/variants.rs` must match it. Adding an aircraft is one of the extension's features in the sim, under the [profile extension](../../parts/profile-extension.md).
 
 ## History
 

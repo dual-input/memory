@@ -33,7 +33,7 @@ Outside a script the list comes from `complete.rs` in `profile-language`. Inside
 
 A script here is a write function, or an expression in a write line's name call, as `Math.round(value * 16)` in `write: K('KOHLSMAN_SET', Math.round(value * 16), 0)` ([what JavaScript does a write function get?](what-javascript-does-a-write-function-get.md)). Its details come one at a time, as [how does the language server run TypeScript?](how-does-the-language-server-run-typescript.md) explains.
 
-With the aircraft loaded in a session, the list can also hold an item from the instrument inspector, which the [profile extension](../../parts/profile-extension.md)'s features in the sim cover.
+With the aircraft loaded in a session, the list can also hold an item that opens [the instrument inspector](how-does-the-instrument-inspector-work.md).
 
 ## What it doesn't offer, and why
 

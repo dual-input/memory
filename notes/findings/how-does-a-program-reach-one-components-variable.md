@@ -60,17 +60,7 @@ The module's lookup misses less, but only for a while. A SimConnect data definit
 
 ## The check Dual Input runs
 
-While a profile's author has the profile open and is in a flight, Dual Input runs the marker check on each `O()` path the profile names, with the made-up path `DUALINPUT_AUTHORING_CHECK`, in `src/features/authoring/core/src/paths.rs`. A wrong path shows as an error in the name's box, and Run, which tries an entry's write in the sim, refuses to send it. A pilot's session runs no check.
-
-- Paths that share an alias and a variable name share one made-up path, so the checks run in rounds, one at a time, or they would read each other's markers. A round waits two frames between writing its markers and reading them back.
-- A round's verdicts last until the aircraft changes, whose components may differ.
-- If the made-up path didn't hold the marker though the path has no alias, the check itself failed, and the path stays unchecked, with "the made-up path didn't hold the marker" in the log.
-- A wrong path in the session's own profile shares the made-up path's variable, so [state sync](../../parts/sync/state-sync.md) sees the marker come and go there and sends both changes to the crew. This is a known limit.
-- It misses what the marker misses, above: a variable name the component lacks, and a path that stops at a component above the one meant.
-
-Before the check, `O()` itself refuses a name with no path, no variable's name after its last `:`, an empty part between its `:`s, or `O:` in front, in `component_path_problem` in `src/engines/profile-engine/src/names.rs`.
-
-In the sim on 2026-12-17, in the C172 Classic, the check said the profile's IFD 540 and IFD 550 paths name no component, which is right, since the Classic has neither. Whether it passed every right path we didn't look at. In a second session in the same run of Dual Input it left every name unchecked, which [`O()` paths are checked in every session](../changes/2026-12-17-o-paths-are-checked-in-every-session.md) fixed.
+Dual Input runs the marker check on a profile's `O()` paths while its author has it open in a flight, and shows an error on a wrong one. [How does Dual Input check an `O()` path while a profile is written?](../how-it-works/how-does-authoring-check-o-paths.md) has how it runs and what it misses.
 
 ## Where the runs are
 

@@ -48,7 +48,7 @@ Two checks run in the language server alone, since only it sees what they need:
 
 ## What the editor can't check
 
-Whether a name exists in the aircraft is something only the sim knows. With the aircraft loaded in a session, the extension shows an error box beside a name the sim refuses, which the [profile extension](../../parts/profile-extension.md)'s features in the sim cover.
+Whether a name exists in the aircraft is something only the sim knows. With the aircraft loaded in a session, the extension shows [an error box beside a name the sim refuses](how-does-the-extension-show-live-values.md#when-a-name-is-wrong).
 
 ## History
 

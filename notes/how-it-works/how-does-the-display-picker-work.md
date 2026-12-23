@@ -11,7 +11,7 @@ The picker is part of the [profile extension](../../parts/profile-extension.md),
 
 ## Opening it
 
-A "Pick displays" button sits above `displays:` during a session's flight, in the profile the session flies and the modules it imports. In a file with no `displays:` yet, the command "Dual Input: Pick displays" opens it. It takes [Run](how-does-run-try-one-entry-in-the-sim.md)'s place in the Dual Input panel.
+A "Pick displays" button sits above `displays:` during a session's flight, in the profile the session flies and the modules it imports. In a file with no `displays:` yet, the command "Dual Input: Pick displays" opens it. It takes [Run](how-does-run-try-one-entry-in-the-sim.md)'s place in [the Dual Input panel](how-does-the-dual-input-panel-work.md).
 
 ## The list
 
@@ -57,7 +57,7 @@ On 2026-11-23, in the Black Square Baron 58P on MSFS 2024, the picker listed all
 - `picker.tsx` draws the list and takes the keys.
 - `outline` in `src/features/authoring/core/src/live.rs` decides which panels get a box, and `outline.ts` draws it in the panel.
 
-The instrument inspector outlines instruments the same way, and names picks with `written_key` from `displays.rs`, though its own list shows every distinct full key flat rather than grouping shared names under headings.
+The [instrument inspector](how-does-the-instrument-inspector-work.md) outlines instruments the same way, and names picks with `written_key` from `displays.rs`, though its own list shows every distinct full key flat rather than grouping shared names under headings.
 
 ## History
 

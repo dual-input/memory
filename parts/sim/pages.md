@@ -17,6 +17,10 @@ The sim's inspector, a debugger on 127.0.0.1:19999, lists every page that's open
 - [Which of the sim's pages can make the world map's requests?](../../notes/findings/which-of-the-sims-pages-can-make-the-world-maps-requests.md)
 - [How does an add-on get a script into the toolbar's page?](../../notes/findings/how-does-an-add-on-get-a-script-into-the-toolbars-page.md)
 
+## What an instrument holds
+
+- [What does a cockpit instrument hold in its fields?](../../notes/findings/what-does-a-cockpit-instrument-hold-in-its-fields.md) A simple gauge a handful of values of its own, and a modern GPS about 149,000.
+
 ## Which objects get pages
 
 - [Which objects does the sim run an HTML gauge on?](../../notes/findings/which-objects-does-the-sim-run-an-html-gauge-on.md) Only the pilot's own aircraft and what's attached to it.

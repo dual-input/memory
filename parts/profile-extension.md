@@ -29,8 +29,14 @@ What a profile holds, and why its format is the way it is, is under [Profiles](p
 
 ## With the aircraft in the sim
 
+- [How does the profile extension reach the sim?](../notes/how-it-works/how-does-the-extension-reach-the-sim.md)
+- [How does the Dual Input panel work?](../notes/how-it-works/how-does-the-dual-input-panel-work.md)
+- [How does the extension show live values?](../notes/how-it-works/how-does-the-extension-show-live-values.md)
 - [How does Run try one entry in the sim?](../notes/how-it-works/how-does-run-try-one-entry-in-the-sim.md)
 - [How does the display picker work?](../notes/how-it-works/how-does-the-display-picker-work.md)
+- [How does the instrument inspector work?](../notes/how-it-works/how-does-the-instrument-inspector-work.md)
+- [How does the extension add an aircraft to a profile?](../notes/how-it-works/how-does-the-extension-add-an-aircraft-to-a-profile.md)
+- [How does Dual Input check an `O()` path while a profile is written?](../notes/how-it-works/how-does-authoring-check-o-paths.md)
 
 ## Inside the profile extension
 
@@ -52,4 +58,4 @@ What a profile holds, and why its format is the way it is, is under [Profiles](p
 - [Why do we pack the profile extension ourselves?](../notes/decisions/why-do-we-pack-the-profile-extension-ourselves.md)
 - [Which release does the extension check and build with?](../notes/how-it-works/which-release-does-the-extension-check-and-build-with.md)
 
-The rest of what the extension does in the sim, such as live values and the instrument inspector, is still in the project's old record, in `record/areas/profiles`. So are the recorder, the Sync log, the MCP server, and getting and submitting profiles.
+The recorder, the Sync log, the MCP server, and getting and submitting profiles are still in the project's old record, in `record/areas/profiles`.

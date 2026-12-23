@@ -26,8 +26,8 @@ Only an extension of the core's own release counts, since the core serves no oth
 
 ## What else it gives us
 
-- **Live values can say that no panel holds an instrument** a profile names, since every panel is there to ask. After calling the panels back, the core waits 2s, the time between two announcements, before it says so.
-- **The instrument inspector can open any instrument** in the cockpit. Its script goes to every panel by the same rule.
+- **[Live values](../how-it-works/how-does-the-extension-show-live-values.md) can say that no panel holds an instrument** a profile names, since every panel is there to ask. After calling the panels back, the core waits 2s, the time between two announcements, before it says so.
+- **The [instrument inspector](../how-it-works/how-does-the-instrument-inspector-work.md) can open any instrument** in the cockpit. Its script goes to every panel by the same rule.
 
 ## What it costs
 

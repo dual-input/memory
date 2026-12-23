@@ -17,6 +17,10 @@ Every page Dual Input puts in the sim is written for it. The lists of the JavaSc
 - [Which font files do the sim's pages load?](../../notes/findings/which-font-files-do-the-sims-pages-load.md) TTF, and not WOFF2.
 - [How much of Tailwind 3's output does Coherent GT keep?](../../notes/findings/how-much-of-tailwind-3s-output-does-coherent-gt-keep.md) 82% of its utilities, once its colors are adjusted.
 
+## What crashes it
+
+- [Why did the instrument inspector crash the sim on the PMS50 GTN 750?](../../notes/findings/why-did-the-instrument-inspector-crash-the-sim-on-the-pms50-gtn-750.md) It took the source of the sim's own classes with `toString()`, which no code of ours in a panel may do.
+
 ## Without the sim
 
 - [How closely does the SDK's CoherentGT Debugger match the sim?](../../notes/findings/how-closely-does-the-sdks-coherentgt-debugger-match-the-sim.md) Closely enough to build our pages in, which `tools/dev.ts` does.

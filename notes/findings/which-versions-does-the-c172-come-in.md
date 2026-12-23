@@ -47,7 +47,7 @@ A folder has to be named exactly, so a `*` comes only after the first `/`, and a
 
 An entry's `variants` list applies where it names a variant the aircraft carries and leaves out none it carries, with `-` in front of a variant to leave it out. The Classic's GNS 530 navigator is imported for `[base, -ifd]`: every preset in the Classic's folder but the IFD's.
 
-The trap is the bare folder. On 2026-11-26, a profile with `g1000: asobo_c172sp_g1000` loaded `g1000` in the G1000 Skis too, right for its screens but with nothing for the skis' lever, and nothing in the editor said so. The profile extension now says which variant covers the loaded aircraft, and whether through its folder, its preset, or a pattern, and its variant filter marks each variant the aircraft carries.
+The trap is the bare folder. On 2026-11-26, a profile with `g1000: asobo_c172sp_g1000` loaded `g1000` in the G1000 Skis too, right for its screens but with nothing for the skis' lever, and nothing in the editor said so. The profile extension [now says](../how-it-works/how-does-the-extension-add-an-aircraft-to-a-profile.md) which variant covers the loaded aircraft, and whether through its folder, its preset, or a pattern, and its variant filter marks each variant the aircraft carries.
 
 ## The test copy
 

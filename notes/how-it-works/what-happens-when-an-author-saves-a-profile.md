@@ -22,7 +22,7 @@ How a bundle is written into the folder, and why a failed build writes nothing a
 
 ## Where the author sees it
 
-The Dual Input panel's status island shows the build: "Building" from the moment a save's build starts, then "Loading" in the same place, and once the save settles, the bundle's short hash, its first 7 hex digits, with whether the sim runs it. A failed build shows its errors there instead ([profile extension](../../parts/profile-extension.md)). The Problems panel shows the errors too, as squiggles in the file, and the Output panel's "Dual Input Profiles" holds each build's report.
+The Dual Input panel's status island shows the build: "Building" from the moment a save's build starts, then "Loading" in the same place, and once the save settles, the bundle's short hash, its first 7 hex digits, with whether the sim runs it. A failed build shows its errors there instead. [How does the Dual Input panel work?](how-does-the-dual-input-panel-work.md#the-build) has each state, and why a save may not be in the sim. The Problems panel shows the errors too, as squiggles in the file, and the Output panel's "Dual Input Profiles" holds each build's report.
 
 ## When VS Code starts
 

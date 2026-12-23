@@ -31,7 +31,7 @@ A developer changing the format installs the `.vsix` their own tree builds, with
 
 ## What needs the sim
 
-The extension's features that work with the sim, such as live values, need a Dual Input of the same release as the extension too. They're described under the [profile extension](../../parts/profile-extension.md).
+The extension's features that work with the sim, such as live values, need a Dual Input of the same release as the extension too. [How does the profile extension reach the sim?](how-does-the-extension-reach-the-sim.md#only-the-same-release) says what happens when the two differ.
 
 ## History
 

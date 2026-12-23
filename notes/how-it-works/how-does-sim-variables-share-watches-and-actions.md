@@ -7,7 +7,7 @@ code: [src/platform/sim-variables/src/lib.rs, src/platform/sim-variables/src/wat
 
 It watches each thing in the sim once, however many features of Dual Input ask for it, and hands every one of them the readings. Whatever they set or fire goes out through it too, in the order they gave. `sim-variables` is the part of [the core](../../parts/architecture/core.md), Dual Input's program on each pilot's PC, that reads the sim's variables, hears its events, and sets or fires them, all by the names a profile uses, such as `L('BATTERY')`.
 
-Two features use it today. [State sync](../../parts/sync/state-sync.md) keeps the crew's switches the same, and `authoring` serves [the extension that profiles are written in](../../parts/profile-extension.md). A feature gives a name and never sees how it's reached. [How does state sync reach the sim?](how-does-state-sync-reach-the-sim.md) has the route for each kind of name, and [What can a profile name?](what-can-a-profile-name.md) has the names.
+Two features use it today. [State sync](../../parts/sync/state-sync.md) keeps the crew's switches the same, and `authoring` serves [the extension that profiles are written in](how-does-the-extension-reach-the-sim.md). A feature gives a name and never sees how it's reached. [How does state sync reach the sim?](how-does-state-sync-reach-the-sim.md) has the route for each kind of name, and [What can a profile name?](what-can-a-profile-name.md) has the names.
 
 ## What a feature asks
 
@@ -28,6 +28,8 @@ Two names share a watch when the sim reads the same thing for both. `L('X')` and
 `sim-variables` keeps each watch's last reading, or its error, and gives it at once to a feature that starts watching later. SimConnect, the sim's interface for outside programs, reports a watched variable only when it changes. So without the kept reading, a feature that starts watching late, as after [a save reloads the profile](how-does-a-test-session-reload-the-profile.md), wouldn't know where a switch stands until someone moved it.
 
 Each variable is a request of its own to SimConnect, so a name the sim refuses fails alone.
+
+Key events wouldn't work without the sharing. The sim service, the part of the core that `sim-variables` reaches SimConnect through, keeps one handle for each key event a feature listens to. A second listen for the same event silently takes the first one's place, and the first never hears it again (`listen_for` in `src/platform/sim-service/src/calls.rs`). Code that listens there directly has to look out for this itself.
 
 ## When a watch ends
 
