@@ -66,4 +66,3 @@ Each piece adds a line below when it lands, with its new notes and anything wort
   - The crash finding says what no code of ours in a cockpit panel may do, take the source of the sim's own classes, and no test holds us to it.
   - Two items came of it: [errors as underlines](show-the-sims-errors-as-underlines.md), the user's wish of 2026-11-26, and [a wrong line in Add](add-says-folder-when-a-pattern-covers-the-aircraft.md).
   - Seven passages came from the comparison with the old pages, such as why Run is a code lens, and no checker went over their words.
-  - [Which displays does a profile sync?](../how-it-works/which-displays-does-a-profile-sync.md#the-display-picker) said a WASM instrument's row always writes its full key. With several of them all ticked, the picker writes `WasmInstrument` alone, which names every WASM instrument the aircraft has. The code's own comment gives that as the reason not to, so it may be a bug.

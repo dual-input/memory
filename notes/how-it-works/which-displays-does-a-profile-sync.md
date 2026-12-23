@@ -1,7 +1,7 @@
 ---
 title: Which displays does a profile sync?
 about: [profiles]
-date: 2026-12-04
+date: 2026-12-23
 code: [src/engines/profile-engine/src/features/pointer_sync.rs, src/engines/profile-engine/src/names.rs, tools/profile-builder/src/serve/displays.rs]
 ---
 
@@ -56,7 +56,7 @@ The profile extension, which authors write profiles in, has a [display picker](h
 
 - An identifier only one instrument holds is one row, and writes the identifier alone, so it survives liveries.
 - An identifier several instruments share is a heading, with a row under it for each full key. Ticking the heading ticks them all, and once all are ticked, the picker writes the identifier alone.
-- A WASM instrument's row writes its full key, as `WasmInstrument|wasm_module=Gauge/TDSGTNXiGaugeModule.wasm&wasm_gauge=GTNXI750U1`. `WasmInstrument` alone would name every WASM instrument the aircraft has, including ones on panels the sim hasn't loaded, and a livery doesn't change a WASM instrument's query. But several of them share a heading like any others, so once all of those are ticked, the picker does write `WasmInstrument` alone.
+- A WASM instrument's row writes its full key, as `WasmInstrument|wasm_module=Gauge/TDSGTNXiGaugeModule.wasm&wasm_gauge=GTNXI750U1`. `WasmInstrument` alone would name every WASM instrument the aircraft has, including ones on panels the sim hasn't loaded, and a livery doesn't change a WASM instrument's query. So several of them share a heading like any others, but each ticked one writes its full key, even once all are ticked. A `WasmInstrument` already in the block gives way to those full keys, which keep its `variants`.
 - A display the block names that no panel holds, as on a panel the sim hasn't loaded, stays in the block, since the picker can't show it.
 - Each display keeps its `variants`, even when the picker writes its key another way, as `KAS297B_1` for `KAS297B_1|Index=1`. A display it adds applies to every variant.
 
@@ -66,6 +66,7 @@ The picker ticks a row by the display's name and ignores its `variants`. So a di
 
 ## History
 
+- 2026-12-23: Once several WASM instruments were all ticked, the picker wrote `WasmInstrument` alone, which named every WASM instrument the aircraft has. The rule was older than ticking one, and the fix for a lone one missed it.
 - 2026-12-04: A display's list of variants was the field `only`, which couldn't leave a variant out.
 - 2026-12-02: A display was a plain name, and applied to every variant.
 - 2026-11-26: A `WasmInstrument` display failed the load with `displays-wasm`, and the picker showed its row as "Can't sync" and wouldn't tick it.
