@@ -25,6 +25,8 @@ The sim lists the packages in the order it mounted them in its report of the run
 
 `tools/lib/package.ts` gives Dual Input's package the hint `PANEL_PATCH`, the hint FS Copilot's package takes, whose replacement of `VCockpit.js`, the script that runs in every cockpit display, ran in a cockpit's panels. By this order, ours mounts after packages with no hint or `UI_PATCH`, and before aircraft packages with a `CUSTOM_SIMOBJECTS` hint, as the PMDG 777's has, or a `CUSTOM_SIMOBJECTS_PATCH` one, as the 58P's has. Another add-on that replaces `VCockpit.js` takes over from ours or not depending on its hint and its name, so the pilots' docs ask pilots to turn such add-ons off while they fly with Dual Input (`docs/pilots/what-runs-on-your-pc.mdx`).
 
+One flight went against this order. On 2026-10-22, with our package and FS Copilot's both installed, each with the hint `PANEL_PATCH`, the cockpit's panels loaded our `VCockpit.js`, though `fscopilot-bridge` sorts after `dualinput`. We don't know why, and don't expect it to matter (user, 2026-12-23). Pilots are asked to turn off any other add-on with a `VCockpit.js` of its own, whichever would win.
+
 ## Where to check
 
 p10's runs with empty hints and with `CUSTOM_SIMOBJECTS_PATCH` are `p10-camera-package-2026-10-04-05-14-39.txt` and `-05-20-51.txt`, in `experiments/areas/aircraft/results/`. The output names the test views "Crosscheck: AAA" and "Crosscheck: ZZZ".
