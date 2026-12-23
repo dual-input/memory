@@ -14,7 +14,7 @@ It does that work on one thread, the loop, which takes one input at a time from 
 - [Clients](core/clients.md): the programs on the pilot's PC that connect to the core, the EFB app and every cockpit panel among them, and the one protocol they speak.
 - [The core helper](core/helper.md): a program the core starts for the pilot's keys, buttons, and mouse, and for sound.
 
-The core's link to the crew is [the network](network.md), and what it records is [recording](recording.md). How it reaches the sim is still in its old record, `record/areas/core/03-sim-seam-and-wasm-module.md`, until [it moves here](../../notes/projects/move-the-old-record.md).
+The core's link to the crew is [the network](network.md), and what it records is [recording](recording.md). [How does sim-variables share watches and actions?](../../notes/how-it-works/how-does-sim-variables-share-watches-and-actions.md) says how its features read and set the sim's variables. The rest of how it reaches the sim is still in its old record, `record/areas/core/03-sim-seam-and-wasm-module.md`, until [it moves here](../../notes/projects/move-the-old-record.md).
 
 ## Start here
 

@@ -52,11 +52,11 @@ A fair test needs care. Dual Input sends no mouse-enter event. Without one, the 
 
 ## The display picker
 
-The profile extension, which authors write profiles in, has a "Pick displays" lens above `displays:`. While the aircraft is loaded and a session runs, it lists the cockpit's panels, outlines in the sim the panels of the row the author is on, and writes the ticked ones into the block (`displays.rs`):
+The profile extension, which authors write profiles in, has a [display picker](how-does-the-display-picker-work.md), a list of the loaded cockpit's displays that writes the ticked ones into the block (`displays.rs`):
 
 - An identifier only one instrument holds is one row, and writes the identifier alone, so it survives liveries.
 - An identifier several instruments share is a heading, with a row under it for each full key. Ticking the heading ticks them all, and once all are ticked, the picker writes the identifier alone.
-- A WASM instrument's row always writes its full key, as `WasmInstrument|wasm_module=Gauge/TDSGTNXiGaugeModule.wasm&wasm_gauge=GTNXI750U1`. `WasmInstrument` alone would name every WASM instrument the aircraft has, including ones on panels the sim hasn't loaded, and a livery doesn't change a WASM instrument's query.
+- A WASM instrument's row writes its full key, as `WasmInstrument|wasm_module=Gauge/TDSGTNXiGaugeModule.wasm&wasm_gauge=GTNXI750U1`. `WasmInstrument` alone would name every WASM instrument the aircraft has, including ones on panels the sim hasn't loaded, and a livery doesn't change a WASM instrument's query. But several of them share a heading like any others, so once all of those are ticked, the picker does write `WasmInstrument` alone.
 - A display the block names that no panel holds, as on a panel the sim hasn't loaded, stays in the block, since the picker can't show it.
 - Each display keeps its `variants`, even when the picker writes its key another way, as `KAS297B_1` for `KAS297B_1|Index=1`. A display it adds applies to every variant.
 

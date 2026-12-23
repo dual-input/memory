@@ -27,6 +27,11 @@ What a profile holds, and why its format is the way it is, is under [Profiles](p
 - [How does the variant filter work?](../notes/how-it-works/how-does-the-variant-filter-work.md)
 - [What happens when an author saves a profile?](../notes/how-it-works/what-happens-when-an-author-saves-a-profile.md)
 
+## With the aircraft in the sim
+
+- [How does Run try one entry in the sim?](../notes/how-it-works/how-does-run-try-one-entry-in-the-sim.md)
+- [How does the display picker work?](../notes/how-it-works/how-does-the-display-picker-work.md)
+
 ## Inside the profile extension
 
 - [Language server](profile-extension/language-server.md): the program behind the extension, which does nearly all of its work.
@@ -38,6 +43,7 @@ What a profile holds, and why its format is the way it is, is under [Profiles](p
 
 - [Why does v1 ship a VS Code extension for writing profiles?](../notes/decisions/why-does-v1-ship-a-vs-code-extension-for-writing-profiles.md)
 - [Why doesn't the extension write entries from a click?](../notes/decisions/why-doesnt-the-extension-write-entries-from-a-click.md)
+- [Why do all cockpit panels stay connected while authoring?](../notes/decisions/why-do-all-cockpit-panels-stay-connected-while-authoring.md)
 - [What can a Zed extension do?](../notes/findings/what-can-a-zed-extension-do.md), which [whether the Dual Input IDE builds on Zed](../notes/items/does-the-dual-input-ide-build-on-zed.md) waits on.
 
 ## Its releases
@@ -46,4 +52,4 @@ What a profile holds, and why its format is the way it is, is under [Profiles](p
 - [Why do we pack the profile extension ourselves?](../notes/decisions/why-do-we-pack-the-profile-extension-ourselves.md)
 - [Which release does the extension check and build with?](../notes/how-it-works/which-release-does-the-extension-check-and-build-with.md)
 
-What the extension does in the sim, the recorder, the Sync log, the MCP server, and getting and submitting profiles are still in the project's old record, in `record/areas/profiles`.
+The rest of what the extension does in the sim, such as live values and the instrument inspector, is still in the project's old record, in `record/areas/profiles`. So are the recorder, the Sync log, the MCP server, and getting and submitting profiles.
