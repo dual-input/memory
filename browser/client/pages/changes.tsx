@@ -104,7 +104,7 @@ export function Changes({ memory, place, go, open }: { memory: Memory; place: Pl
           <PageName name="Changes" count={changes.length} />
         </header>
         <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-10 lg:px-4">
-          <ol className="relative grid gap-2.5 before:absolute before:bottom-8 before:left-[78px] before:top-6 before:w-px before:bg-line max-sm:before:left-[62px]">
+          <ol className="relative grid grid-cols-1 gap-2.5 before:absolute before:bottom-8 before:left-[78px] before:top-6 before:w-px before:bg-line max-sm:before:left-[62px]">
             {all.map((stop, i) =>
               "version" in stop ? (
                 <Release key={stop.version} {...stop} at={i} pick={toRelease} notes={toNotes} />
@@ -188,7 +188,7 @@ function Landed({ note, pick }: { note: Note; pick: (version: string) => void })
 export function Day({ date, picked }: { date: string; picked: boolean }) {
   const [name, more] = said(date)
   return (
-    <time dateTime={date} className="absolute left-0 top-0 h-full w-[64px] text-xs tabular-nums leading-[1.45] max-sm:w-[50px]">
+    <time dateTime={date} className="absolute left-0 top-0 h-full w-[64px] text-xs tabular-nums leading-[1.45] max-sm:w-[50px] max-sm:text-[11px]">
       {/* A day of several changes keeps its date beside them as they scroll, and its dot slides down the line with it. */}
       <span className="sticky top-0 flex flex-col pl-1 pt-3">
         <span className={`whitespace-nowrap ${picked ? "text-primary" : "text-muted"}`}>{name}</span>
@@ -206,7 +206,7 @@ export function Day({ date, picked }: { date: string; picked: boolean }) {
 function Release({ version, date, at, pick, notes }: { version: string; date: string; at: number; pick: (version: string) => void; notes: (version: string) => void }) {
   const latest = version === releases.all[0]?.version
   return (
-    <li data-release={version} style={arriving(at)} className="rise relative flex h-11 scroll-mt-1 items-center gap-3 pl-[96px] text-[13px] max-sm:pl-[78px]">
+    <li data-release={version} style={arriving(at)} className="rise relative flex h-11 scroll-mt-1 items-center gap-3 whitespace-nowrap pl-[96px] text-[13px] max-sm:gap-2 max-sm:pl-[78px]">
       <span className="absolute left-[78.5px] grid size-7 -translate-x-1/2 place-items-center rounded-full bg-background max-sm:left-[62.5px]">
         <Tag className={`size-4 ${latest ? "text-primary" : "text-muted"}`} strokeWidth={1.75} />
       </span>
@@ -219,7 +219,7 @@ function Release({ version, date, at, pick, notes }: { version: string; date: st
         </a>
       </span>
       {latest && <span className="flex h-5 items-center rounded-3xl bg-primary/15 px-2 text-[11px] font-medium text-primary">Latest release</span>}
-      <span className="text-xs text-faint">Released {day(date)}</span>
+      <span className="text-xs text-faint max-sm:hidden">Released {day(date)}</span>
       <span className="h-px flex-1 bg-hairline" />
       <a href={address({ view: `releases/${version}` })} onClick={toward(version, notes)} className="text-xs text-muted hover:text-foreground">
         Release notes
@@ -231,12 +231,12 @@ function Release({ version, date, at, pick, notes }: { version: string; date: st
 /** Above what hasn't gone out yet, as a release is above what went out in it, with its line still to be drawn. */
 function Upcoming({ count, at, notes }: { count: number; at: number; notes: (version: string) => void }) {
   return (
-    <li style={arriving(at)} className="rise relative flex h-11 items-center gap-3 pl-[96px] text-[13px] max-sm:pl-[78px]">
+    <li style={arriving(at)} className="rise relative flex h-11 items-center gap-3 whitespace-nowrap pl-[96px] text-[13px] max-sm:gap-2 max-sm:pl-[78px]">
       <span className="absolute left-[78.5px] grid size-7 -translate-x-1/2 place-items-center rounded-full bg-background max-sm:left-[62.5px]">
         <Tag className="size-4 text-faint" strokeWidth={1.75} />
       </span>
       <span className="font-semibold text-muted">Upcoming release</span>
-      <span className="text-xs text-faint">{count === 1 ? "1 change so far" : `${count} changes so far`}</span>
+      <span className="text-xs text-faint max-sm:hidden">{count === 1 ? "1 change so far" : `${count} changes so far`}</span>
       <span className="flex-1 border-t border-dashed border-line" />
       <a href={address({ view: "releases/upcoming" })} onClick={toward("upcoming", notes)} className="text-xs text-muted hover:text-foreground">
         What's coming

@@ -46,12 +46,13 @@ export function Overview({ memory, place, go, open }: { memory: Memory; place: P
         </div>
       </section>
 
+      {/* One under another until two fit side by side, and three only where each is wide enough to read in. */}
       <div
-        className={`grid min-w-0 flex-1 content-start gap-2.5 p-2.5 lg:content-stretch lg:grid-cols-2 lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-3 lg:p-4 min-[110rem]:grid-rows-1 ${busy ? "min-[110rem]:grid-cols-3" : "min-[110rem]:grid-cols-[15rem_minmax(0,1fr)_minmax(0,1fr)]"}`}
+        className={`flex min-w-0 flex-1 flex-col gap-2.5 p-2.5 lg:gap-3 lg:overflow-y-auto lg:p-4 min-[88rem]:grid min-[88rem]:grid-cols-2 min-[88rem]:grid-rows-2 min-[88rem]:overflow-hidden min-[110rem]:grid-rows-1 ${busy ? "min-[110rem]:grid-cols-3" : "min-[110rem]:grid-cols-[15rem_minmax(0,1fr)_minmax(0,1fr)]"}`}
       >
-        <Panel at={0} icon={CirclePlay} title="Being worked on" className="lg:max-h-[60vh] min-[110rem]:max-h-none">
+        <Panel at={0} icon={CirclePlay} title="Being worked on" className="min-[88rem]:row-span-2 min-[110rem]:row-span-1">
           {going.length > 0 && (
-            <ul className="grid gap-2 px-2 py-0.5">
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(20rem,100%),1fr))] gap-2 px-2 py-0.5">
               {going.map((project) => (
                 <ProjectCard key={project.file} memory={memory} project={project} onClick={() => open(project)} />
               ))}
@@ -82,7 +83,7 @@ export function Overview({ memory, place, go, open }: { memory: Memory; place: P
           </ul>
           {minor > 0 && <p className="px-4 pb-2 pt-1.5 text-[13px] text-faint">And {minor} minor</p>}
         </Panel>
-        <Panel at={2} icon={GitCommitHorizontal} title="Landed lately" says={`In the last ${LATELY_DAYS} days`} more="All changes" onMore={() => go({ view: "changes" })} className="lg:col-start-2 lg:row-span-2 lg:row-start-1 min-[110rem]:col-start-3 min-[110rem]:row-span-1">
+        <Panel at={2} icon={GitCommitHorizontal} title="Landed lately" says={`In the last ${LATELY_DAYS} days`} more="All changes" onMore={() => go({ view: "changes" })}>
           <ul className="px-1.5 empty:hidden">
             {landed.map((note) => (
               <NoteRow key={note.file} memory={memory} note={note} dated onPick={open} />
@@ -101,7 +102,7 @@ function Panel({ more, onMore, children, className = "", ...area }: { more?: str
   return (
     <Area
       {...area}
-      className={`self-start max-lg:w-full lg:max-h-full ${className}`}
+      className={`w-full shrink-0 lg:max-h-[80vh] min-[88rem]:max-h-full min-[88rem]:self-start ${className}`}
       action={
         more && (
           <button type="button" onClick={onMore} className="group flex items-center gap-1.5 text-muted hover:text-foreground">

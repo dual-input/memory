@@ -11,7 +11,7 @@ import { Changes } from "./pages/changes.tsx"
 import { Items } from "./pages/items.tsx"
 import { Key } from "./kit/kinds.tsx"
 import { Count, FAINT_PICKED, Glide, Room } from "./kit/kit.tsx"
-import { useMemory, Written } from "./live.tsx"
+import { releases, useMemory, Written } from "./live.tsx"
 import { Overview } from "./pages/overview.tsx"
 import { Palette } from "./palette.tsx"
 import { ProjectPage, Projects } from "./pages/projects.tsx"
@@ -31,6 +31,8 @@ export interface Place {
   only?: string
   /** Whether the items leave out the minor ones. */
   minor?: "hide" | "show"
+  /** Whether they leave out the finished ones. */
+  done?: "hide" | "show"
   note?: string
   /** The release the Changes page opens at, such as `0.2.0`, so a link can point at what went out in one. */
   release?: string
@@ -40,6 +42,7 @@ function here(): Place {
   const query = new URLSearchParams(location.search)
   const as = query.get("as")
   const minor = query.get("minor")
+  const done = query.get("done")
   return {
     view: decodeURIComponent(location.pathname.slice(1)) || "overview",
     kind: query.get("kind") ?? undefined,
@@ -47,6 +50,7 @@ function here(): Place {
     by: query.get("by") ?? undefined,
     only: query.get("only") ?? undefined,
     minor: minor === "hide" || minor === "show" ? minor : undefined,
+    done: done === "hide" || done === "show" ? done : undefined,
     note: query.get("note") ?? undefined,
     release: query.get("release") ?? undefined,
   }
@@ -54,14 +58,14 @@ function here(): Place {
 
 export function address({ view, ...rest }: Place): string {
   const query = new URLSearchParams()
-  for (const name of ["kind", "as", "by", "only", "minor", "note", "release"] as const) if (rest[name]) query.set(name, rest[name])
+  for (const name of ["kind", "as", "by", "only", "minor", "done", "note", "release"] as const) if (rest[name]) query.set(name, rest[name])
   return `/${view === "overview" ? "" : view}${query.size > 0 ? `?${query.toString().replaceAll("%2C", ",")}` : ""}`
 }
 
 const NAME = "Dual Input Memory"
 
 export function App() {
-  const { memory, written } = useMemory()
+  const { memory, written, problem } = useMemory()
   const [place, setPlace] = useState(here)
   const [searching, setSearching] = useState(false)
   const [menu, setMenu] = useState(false)
@@ -101,11 +105,11 @@ export function App() {
 
   useEffect(() => {
     const at = note ?? project ?? part
-    const name = at ? (at.isPart ? text(at.header["name"]) : at.title.replaceAll("`", "")) : release ? (release === "upcoming" ? "The upcoming release" : `Dual Input ${release}`) : VIEWS.find(({ view }) => view === place.view && view !== "overview")?.name
+    const name = at ? (at.isPart ? text(at.header["name"]) : at.title.replaceAll("`", "")) : release ? releaseName(release) : VIEWS.find(({ view }) => view === place.view && view !== "overview")?.name
     document.title = name ? `${name} | ${NAME}` : NAME
-  }, [note, project, part, place.view, release])
+  }, [memory, note, project, part, place.view, release])
 
-  if (!memory) return null
+  if (!memory) return problem ? <p role="alert" className="grid h-full place-items-center px-6 text-center text-[13.5px] text-muted">{problem}</p> : null
   const open = (to: Note) => go(to.isPart ? { view: `part/${to.name}`, kind: undefined, note: undefined } : to.kind === "project" ? { view: `project/${to.name}`, note: undefined } : { note: to.name })
 
   const counts: Record<string, number> = { items: items(memory, {}).length, projects: projects(memory).filter(isOpen).length }
@@ -194,8 +198,10 @@ export function App() {
             <Changes memory={memory} place={place} go={go} open={open} />
           ) : release ? (
             <ReleasePage memory={memory} version={release} place={place} go={go} open={open} />
-          ) : (
+          ) : place.view === "overview" ? (
             <Overview memory={memory} place={place} go={go} open={open} />
+          ) : (
+            <p className="m-auto text-[13.5px] text-muted">There's no page at this address.</p>
           )}
         </main>
         {searching && <Palette memory={memory} open={open} close={() => setSearching(false)} />}
@@ -203,6 +209,9 @@ export function App() {
     </Written>
   )
 }
+
+/** What a tab with a release's page is called. An address can name one that was never made. */
+const releaseName = (version: string) => (version === "upcoming" ? "The upcoming release" : releases.all.some((one) => one.version === version) ? `Dual Input ${version}` : "Release")
 
 const GROUP_ICON: Record<Group, LucideIcon> = { ours: Blocks, architecture: Layers, outside: Plane }
 

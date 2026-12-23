@@ -52,50 +52,54 @@ export function ReleasePage({ memory, version, place, go, open }: { memory: Memo
           All changes <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.75} />
         </a>
       </header>
-      <article className="rise mx-auto w-full max-w-[46rem] px-6 pb-20 pt-10">
-        <p className="flex items-center gap-2 text-[13px] text-muted">
-          <Tag className={`size-4 ${upcoming ? "text-faint" : "text-primary"}`} strokeWidth={1.75} />
-          {upcoming ? "Upcoming release" : version === releases.all[0]?.version ? "Latest release" : "Release"}
-        </p>
-        <h1 className="mt-2 text-balance text-3xl font-semibold tracking-[-0.02em]">{upcoming ? "What's coming in Dual Input" : `Dual Input ${version}`}</h1>
-        <p className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] text-muted">
-          {made && <span>Released {day(made.date)}</span>}
-          {upcoming && <span>Not released yet</span>}
-          <span aria-hidden className="h-3.5 w-px bg-line" />
-          <span>{changes.length === 1 ? "1 change" : `${changes.length} changes`}</span>
-          {made && (
+      {made || upcoming ? (
+        <article className="rise mx-auto w-full max-w-[46rem] px-6 pb-20 pt-10">
+          <p className="flex items-center gap-2 text-[13px] text-muted">
+            <Tag className={`size-4 ${upcoming ? "text-faint" : "text-primary"}`} strokeWidth={1.75} />
+            {upcoming ? "Upcoming release" : version === releases.all[0]?.version ? "Latest release" : "Release"}
+          </p>
+          <h1 className="mt-2 text-balance text-3xl font-semibold tracking-[-0.02em]">{upcoming ? "What's coming in Dual Input" : `Dual Input ${version}`}</h1>
+          <p className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] text-muted">
+            {made && <span>Released {day(made.date)}</span>}
+            {upcoming && <span>Not released yet</span>}
+            <span aria-hidden className="h-3.5 w-px bg-line" />
+            <span>{changes.length === 1 ? "1 change" : `${changes.length} changes`}</span>
+            {made && (
+              <>
+                <span aria-hidden className="h-3.5 w-px bg-line" />
+                <a {...AWAY} href={`${CODE}/releases/tag/${version}`} className="flex items-center gap-1.5 hover:text-foreground">
+                  Download it on GitHub <Away />
+                </a>
+              </>
+            )}
+          </p>
+          {changes.length === 0 ? (
+            <p className="mt-10 text-[14px] text-faint">{upcoming ? "Nothing has landed since the last release." : "No change in the memory went out in this release."}</p>
+          ) : (
             <>
-              <span aria-hidden className="h-3.5 w-px bg-line" />
-              <a {...AWAY} href={`${CODE}/releases/tag/${version}`} className="flex items-center gap-1.5 hover:text-foreground">
-                Download it on GitHub <Away />
-              </a>
+              {sections.map(({ name, notes }) => (
+                <section key={name} className="mt-11">
+                  <h2 className="mb-3.5 text-lg font-semibold tracking-[-0.01em]">{name}</h2>
+                  <ul className="grid gap-3">{notes.map(card)}</ul>
+                </section>
+              ))}
+              {behind.length > 0 && (
+                <details className="group/behind mt-11">
+                  <summary className="flex w-fit cursor-pointer list-none items-center gap-2 text-[14px] text-muted hover:text-foreground [&::-webkit-details-marker]:hidden">
+                    <ChevronRight className="size-4 transition-transform duration-150 group-open/behind:rotate-90" strokeWidth={1.75} />
+                    Behind the scenes
+                    <span className="text-[13px] tabular-nums text-faint">{behind.length}</span>
+                  </summary>
+                  <p className="ml-6 mt-1.5 text-[13px] text-faint">What neither pilots nor profile authors would notice, such as our code's own tests and tools.</p>
+                  <ul className="mt-3.5 grid gap-3">{behind.map(card)}</ul>
+                </details>
+              )}
             </>
           )}
-        </p>
-        {changes.length === 0 ? (
-          <p className="mt-10 text-[14px] text-faint">{upcoming ? "Nothing has landed since the last release." : "No change in the memory went out in this release."}</p>
-        ) : (
-          <>
-            {sections.map(({ name, notes }) => (
-              <section key={name} className="mt-11">
-                <h2 className="mb-3.5 text-lg font-semibold tracking-[-0.01em]">{name}</h2>
-                <ul className="grid gap-3">{notes.map(card)}</ul>
-              </section>
-            ))}
-            {behind.length > 0 && (
-              <details className="group/behind mt-11">
-                <summary className="flex w-fit cursor-pointer list-none items-center gap-2 text-[14px] text-muted hover:text-foreground [&::-webkit-details-marker]:hidden">
-                  <ChevronRight className="size-4 transition-transform duration-150 group-open/behind:rotate-90" strokeWidth={1.75} />
-                  Behind the scenes
-                  <span className="text-[13px] tabular-nums text-faint">{behind.length}</span>
-                </summary>
-                <p className="ml-6 mt-1.5 text-[13px] text-faint">What neither pilots nor profile authors would notice, such as our code's own tests and tools.</p>
-                <ul className="mt-3.5 grid gap-3">{behind.map(card)}</ul>
-              </details>
-            )}
-          </>
-        )}
-      </article>
+        </article>
+      ) : (
+        <p className="m-auto text-[13.5px] text-muted">There's no release at this address.</p>
+      )}
       <Opened memory={memory} place={place} rows={order} go={go} open={open} />
     </div>
   )

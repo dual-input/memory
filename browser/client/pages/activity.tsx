@@ -84,7 +84,7 @@ export function Activity({ memory, place, go, open }: { memory: Memory; place: P
         <div className="max-w-[56rem]">
           {commits === "failed" && <p className="pl-1 text-[13px] text-faint">The memory's history couldn't be read.</p>}
           {all.length > 0 && <Lately days={all} />}
-          <ol className="relative grid gap-2.5 before:absolute before:bottom-8 before:left-[78px] before:top-6 before:w-px before:bg-line max-sm:before:left-[62px]">
+          <ol className="relative grid grid-cols-1 gap-2.5 before:absolute before:bottom-8 before:left-[78px] before:top-6 before:w-px before:bg-line max-sm:before:left-[62px]">
             {all.map(({ date, notes }, i) => (
               <li key={date} style={arriving(i)} className="rise relative pl-[96px] max-sm:pl-[78px]">
                 <Day date={date} picked={false} />

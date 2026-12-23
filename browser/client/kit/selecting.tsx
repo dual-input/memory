@@ -116,7 +116,7 @@ export function SelectButton({ note }: { note: Note }) {
   return (
     <button type="button" role="checkbox" aria-checked={on} onClick={() => selecting.toggle(note)} title="Select it, to start on several at once (Space)" className="flex h-8 items-center gap-2 rounded-4xl px-3 text-[13px] font-medium text-muted hover:bg-hover hover:text-foreground">
       <Box on={on} />
-      {on ? "Selected" : "Select"}
+      <span className="max-sm:sr-only">{on ? "Selected" : "Select"}</span>
     </button>
   )
 }

@@ -1,13 +1,13 @@
 // One note, to read: what it answers, its text, and what it hangs together with.
 
-import { ExternalLink, FileCode, Folder, GitCommitHorizontal } from "lucide-react"
+import { ExternalLink, FileCode, Folder } from "lucide-react"
 import { Marked, type Token, type Tokens } from "marked"
 import { type MouseEvent, type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 
 import { progress, rank, resting, waiting } from "../../../src/find.ts"
 import { answer, from, isDropped, isMinor, isWork, list, type Memory, type Note, slug, text } from "../../../src/notes.ts"
-import { day, ICON, KindIcon, ONE, STATUS, Title, TypeIcon, WAIT } from "../kit/kinds.tsx"
+import { DATE, day, ICON, KindIcon, ONE, STATUS, Title, TypeIcon, WAIT } from "../kit/kinds.tsx"
 import { still } from "../kit/kit.tsx"
 import { colors, releases } from "../live.tsx"
 
@@ -159,28 +159,15 @@ export function Reading({ memory, note, open, facts, factsClass = "" }: { memory
   )
 }
 
-/** The commits a change landed in, and the files of Dual Input's code a note names. */
+/** The files of Dual Input's code a note names. What a change's commits did to them shows on its own (./diffs.tsx). */
 export function CodeFiles({ note }: { note: Note }) {
-  const commits = list(note.header["commits"])
-  if (note.code.length + commits.length === 0) return null
+  if (note.code.length === 0) return null
   return (
     <Section title="Code">
       <ul className="-mx-2.5">
-        {commits.map((hash) => (
-          <li key={hash}>
-            <a {...AWAY} href={`${CODE}/commit/${hash}`} className="flex items-center gap-2.5 rounded-2xl px-2.5 py-1.5 hover:bg-hover">
-              <GitCommitHorizontal className="size-4 shrink-0 text-faint" strokeWidth={1.75} />
-              <span className="font-mono text-[12.5px]">
-                <span className="text-faint">commit </span>
-                {hash}
-              </span>
-              <Away />
-            </a>
-          </li>
-        ))}
         {note.code.map((file) => {
           const cut = file.replace(/\/$/, "").lastIndexOf("/") + 1
-          const Icon = file.endsWith("/") ? Folder : FileCode
+          const Icon = /\.\w+$/.test(file) ? FileCode : Folder
           return (
             <li key={file}>
               <a {...AWAY} href={`${CODE}/blob/main/${file}`} className="flex items-center gap-2.5 rounded-2xl px-2.5 py-1.5 hover:bg-hover">
@@ -224,12 +211,17 @@ export function Section({ title, children }: { title: string; children: ReactNod
   )
 }
 
+/** How many a list shows before it asks. */
+const MANY_ENOUGH = 10
+
 export function Related({ title, notes, open }: { title: string; notes: Note[]; open: (to: Note) => void }) {
+  const [all, setAll] = useState(false)
   if (notes.length === 0) return null
+  const shown = all || notes.length <= MANY_ENOUGH + 2 ? notes : notes.slice(0, MANY_ENOUGH)
   return (
     <Section title={title}>
       <ul className="-mx-2.5">
-        {notes.map((note) => (
+        {shown.map((note) => (
           <li key={note.file}>
             <button type="button" onClick={() => open(note)} className="flex w-full gap-2.5 rounded-2xl px-2.5 py-1.5 text-left text-[13.5px] leading-[1.5] text-body hover:bg-hover hover:text-foreground">
               <KindIcon note={note} className="mt-[3px]" />
@@ -238,6 +230,11 @@ export function Related({ title, notes, open }: { title: string; notes: Note[]; 
           </li>
         ))}
       </ul>
+      {shown.length < notes.length && (
+        <button type="button" onClick={() => setAll(true)} className="mt-1 text-[13px] text-muted hover:text-foreground">
+          Show all {notes.length}
+        </button>
+      )}
     </Section>
   )
 }
@@ -300,6 +297,11 @@ export function Prose({ memory, note, source, open, className }: { memory: Memor
     marked.use({
       renderer: {
         html: ({ text }: Tokens.HTML | Tokens.Tag) => escaped(text),
+        text(token: Tokens.Text | Tokens.Escape) {
+          if ("tokens" in token && token.tokens) return this.parser.parseInline(token.tokens)
+          const words = "escaped" in token && token.escaped ? token.text : escaped(token.text)
+          return words.replace(new RegExp(DATE, "g"), '<span class="whitespace-nowrap">$1</span>')
+        },
         heading({ tokens, text, depth }: Tokens.Heading) {
           return `<h${depth} id="${slug(text)}">${this.parser.parseInline(tokens)}</h${depth}>`
         },

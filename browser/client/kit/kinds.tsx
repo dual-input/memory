@@ -61,11 +61,28 @@ export function TypeIcon({ note, className = "" }: { note: Note; className?: str
     </span>
   )
 }
+/** A date in a sentence, which a line would otherwise break at its hyphens. */
+export const DATE = /(\b\d{4}-\d{2}-\d{2}\b)/
+
 /** A title's only markup is `code`. */
 export function Title({ children }: { children: string }) {
   return (
     <span className="title">
-      {children.split(/(`[^`]+`)/).map((piece, i) => (piece.startsWith("`") && piece.length > 1 ? <code key={i}>{piece.slice(1, -1)}</code> : piece))}
+      {children.split(/(`[^`]+`)/).map((piece, i) =>
+        piece.startsWith("`") && piece.length > 1 ? (
+          <code key={i}>{piece.slice(1, -1)}</code>
+        ) : (
+          piece.split(DATE).map((words, at) =>
+            at % 2 === 1 ? (
+              <span key={`${i} ${at}`} className="whitespace-nowrap">
+                {words}
+              </span>
+            ) : (
+              words
+            ),
+          )
+        ),
+      )}
     </span>
   )
 }

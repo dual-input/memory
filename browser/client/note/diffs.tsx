@@ -24,7 +24,8 @@ export function Diffs({ note, className = "" }: { note: Note; className?: string
   useEffect(() => {
     let live = true
     setCommits(undefined)
-    void Promise.all(hashes.map((hash) => fetch(`/api/commits/${hash}.json`).then((response) => (response.ok ? (response.json() as Promise<Commit>) : null), () => null))).then((found) => {
+    // The site answers with the page itself for a commit it wasn't built with, which isn't JSON, and the others still show.
+    void Promise.all(hashes.map((hash) => fetch(`/api/commits/${hash}.json`).then((response) => (response.ok ? (response.json() as Promise<Commit>) : null)).catch(() => null))).then((found) => {
       if (live) setCommits(found)
     })
     return () => {

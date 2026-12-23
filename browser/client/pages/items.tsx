@@ -83,6 +83,8 @@ export function Items({ memory, place, go, open, heading, within }: Props) {
   const filters = useMemo(() => (apart ? [...FILTERS, inProjects(memory)] : FILTERS), [memory, apart])
   const hiding = (place.minor ?? localStorage.getItem("items-minor")) === "hide"
   const only = useMemo(() => new Set(place.only?.split(",").filter(Boolean)), [place.only])
+  // What's finished waits behind its button, except on a project's page, where it's how far the project is.
+  const resting = !within && (place.done ?? localStorage.getItem("items-done")) !== "show" && !only.has("done")
 
   const all = useMemo(() => [...memory.notes.values()].filter((note) => note.kind === "item" && (!within || projectOf(note) === within.name)).sort(byStatus), [memory, within])
   const matching = useMemo(() => {
@@ -90,9 +92,11 @@ export function Items({ memory, place, go, open, heading, within }: Props) {
     const anyStatus = (picked[0]?.names.length ?? 0) > 0
     return all.filter((note) => (anyStatus || isOpen(note) || ((within || by === "status") && note.header["status"] === "done")) && picked.every(({ names, out, of }) => (names.length === 0 || of(memory, note).some((name) => names.includes(name))) && !of(memory, note).some((name) => out.includes(name))))
   }, [all, only, by, memory, filters, within])
-  const shown = useMemo(() => (hiding ? matching.filter((item) => !isMinor(item)) : matching), [matching, hiding])
+  const sized = useMemo(() => (hiding ? matching.filter((item) => !isMinor(item)) : matching), [matching, hiding])
+  const shown = useMemo(() => (resting ? sized.filter((item) => item.header["status"] !== "done") : sized), [sized, resting])
   const minors = matching.filter((item) => isMinor(item) && isOpen(item)).length
-  const groups = useMemo(() => group(memory, shown, by, layout, only), [memory, shown, by, layout, only])
+  const dones = sized.filter((item) => item.header["status"] === "done").length
+  const groups = useMemo(() => group(memory, shown, by, layout, only, resting), [memory, shown, by, layout, only, resting])
   const rows = useMemo(() => groups.flatMap(({ notes }) => notes), [groups])
   const selecting = useSelection(rows)
 
@@ -144,18 +148,8 @@ export function Items({ memory, place, go, open, heading, within }: Props) {
               <p key="how" className="border-t border-hairline px-2 pb-1 pt-2.5 text-xs leading-relaxed text-faint">Click once to show only those, twice to hide them.</p>,
             ]}
           </Menu>
-          {minors > 0 && (
-            <button
-              type="button"
-              aria-pressed={hiding}
-              title="Minor items are the ones no pilot would miss"
-              onClick={() => keep("items-minor", { minor: hiding ? "show" : "hide" }, hiding ? "show" : "hide")}
-              className={hiding ? SECONDARY : OUTLINE}
-            >
-              {hiding ? <EyeOff className="size-4" strokeWidth={1.75} /> : <Eye className="size-4" strokeWidth={1.75} />}
-              <span className="max-sm:hidden">{hiding ? `${minors} minor hidden` : "Hide minor"}</span>
-            </button>
-          )}
+          {minors > 0 && <Shows on={!hiding} words={`${minors} minor`} says="the items no pilot would miss" onChange={(to) => keep("items-minor", { minor: to }, to)} />}
+          {!within && dones > 0 && !only.has("done") && <Shows on={!resting} words={`${dones} done`} says="what's finished" onChange={(to) => keep("items-done", { done: to }, to)} />}
           {filters.flatMap(({ looks }) => Object.entries(looks)).map(
             ([name, look]) =>
               (only.has(name) || only.has(`-${name}`)) && (
@@ -166,45 +160,47 @@ export function Items({ memory, place, go, open, heading, within }: Props) {
                 </button>
               ),
           )}
-          <span className="ml-auto" />
-          <Menu
-            icon={Layers2}
-            right
-            label={
-              <span className="max-sm:hidden">
-                <span className="text-faint">Grouped by </span>
-                {groupings.find(([name]) => name === by)?.[1].toLowerCase()}
-              </span>
-            }
-            on
-          >
-            {(close) =>
-              groupings.map(([name, called]) => (
-                <Option
-                  key={name}
-                  name={called}
-                  on={name === by}
-                  onClick={() => {
-                    keep("items-by", { by: name }, name)
-                    close()
-                  }}
-                />
-              ))
-            }
-          </Menu>
-          <Switch
-            label="Layout"
-            tight
-            value={layout}
-            onChange={(to) => keep("items", { as: to }, to)}
-            options={[
-              { name: "list", says: "List", words: <Rows3 className="size-4" strokeWidth={1.75} /> },
-              { name: "board", says: "Board", words: <Kanban className="size-4" strokeWidth={1.75} /> },
-            ]}
-          />
+          {/* Together, so a phone, which has no room for them beside the rest, has both on its second line. */}
+          <div className="ml-auto flex items-center gap-2">
+            <Menu
+              icon={Layers2}
+              right
+              label={
+                <span className="max-sm:hidden">
+                  <span className="text-faint">Grouped by </span>
+                  {groupings.find(([name]) => name === by)?.[1].toLowerCase()}
+                </span>
+              }
+              on
+            >
+              {(close) =>
+                groupings.map(([name, called]) => (
+                  <Option
+                    key={name}
+                    name={called}
+                    on={name === by}
+                    onClick={() => {
+                      keep("items-by", { by: name }, name)
+                      close()
+                    }}
+                  />
+                ))
+              }
+            </Menu>
+            <Switch
+              label="Layout"
+              tight
+              value={layout}
+              onChange={(to) => keep("items", { as: to }, to)}
+              options={[
+                { name: "list", says: "List", words: <Rows3 className="size-4" strokeWidth={1.75} /> },
+                { name: "board", says: "Board", words: <Kanban className="size-4" strokeWidth={1.75} /> },
+              ]}
+            />
+          </div>
         </header>
         {rows.length === 0 ? (
-          <p className="m-auto text-[13px] text-faint">Nothing here matches. Take a filter off to see more.</p>
+          <p className="m-auto text-[13px] text-faint">{only.size > 0 ? "Nothing here matches. Take a filter off to see more." : "Nothing to show."}</p>
         ) : layout === "board" ? (
           <Board {...found} />
         ) : (
@@ -271,7 +267,7 @@ function Row({ memory, by, apart, note, onPick }: Omit<Shown, "groups"> & { note
         <button
           type="button"
           data-item={note.name}
-          className={`max-w-full shrink-0 text-left text-[13.5px] leading-[1.45] after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary ${isQuiet(note) ? "text-muted" : ""}`}
+          className={`max-w-full shrink-0 text-left text-[13.5px] max-sm:shrink leading-[1.45] after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary ${isQuiet(note) ? "text-muted" : ""}`}
         >
           <Title>{note.title}</Title>
         </button>
@@ -289,10 +285,18 @@ function Row({ memory, by, apart, note, onPick }: Omit<Shown, "groups"> & { note
   )
 }
 
-/**
- * A column a group. Each grows with what it holds and lays its cards side by side once it's wide
- * enough, so a wide monitor shows the whole board without scrolling.
- */
+/** Shows or hides some of the items, and says how many they are. It's filled while they show. */
+function Shows({ on, words, says, onChange }: { on: boolean; words: string; says: string; onChange: (to: "show" | "hide") => void }) {
+  const Icon = on ? Eye : EyeOff
+  return (
+    <button type="button" aria-pressed={on} title={`${on ? "Hide" : "Show"} ${says}`} onClick={() => onChange(on ? "hide" : "show")} className={on ? SECONDARY : OUTLINE}>
+      <Icon className="size-4 max-sm:hidden" strokeWidth={1.75} />
+      {words}
+    </button>
+  )
+}
+
+/** A column a group, each one card wide, so going through it is only ever scrolling down. The board scrolls sideways to the columns that don't fit. */
 function Board({ groups, ...shared }: Shown) {
   return (
     <div className="flex min-h-0 flex-1 snap-x snap-mandatory gap-2.5 overflow-x-auto px-3 pb-3 sm:snap-none lg:gap-3 lg:px-4 lg:pb-4">
@@ -300,14 +304,14 @@ function Board({ groups, ...shared }: Shown) {
         <section
           key={group.key}
           aria-label={group.name}
-          style={{ flexGrow: group.notes.length, ...arriving(i) }}
-          className={`rise flex min-h-0 snap-center flex-col rounded-4xl border border-hairline bg-panel ${group.notes.length > 0 ? "min-w-[86vw] basis-[19rem] sm:min-w-[15.5rem]" : "min-w-32 basis-[13rem]"}`}
+          style={arriving(i)}
+          className={`rise flex min-h-0 snap-center flex-col rounded-4xl border border-hairline bg-panel w-[86vw] shrink-0 ${group.notes.length > 0 ? "sm:w-96" : "sm:w-44"}`}
         >
           <h2 title={group.says} className="flex h-11 shrink-0 items-center gap-2 px-3.5 text-[13px] font-medium">
             <GroupName memory={shared.memory} group={group} open={shared.open} />
           </h2>
           {group.notes.length === 0 && <p className="px-3.5 text-[13px] text-faint">{group.none}</p>}
-          <ul className="grid min-h-0 flex-1 auto-rows-min grid-cols-[repeat(auto-fill,minmax(min(16.5rem,100%),1fr))] gap-2 overflow-y-auto px-2 pb-2">
+          <ul className="grid min-h-0 flex-1 auto-rows-min grid-cols-1 gap-2 overflow-y-auto px-2 pb-2">
             {group.notes.map((note) => (
               <Card key={note.file} note={note} {...shared} />
             ))}
@@ -330,7 +334,7 @@ function Card({ memory, by, apart, note, onPick }: Omit<Shown, "groups"> & { not
         <Title>{note.title}</Title>
       </button>
       {apart && by !== "project" && <InProject memory={memory} note={note} />}
-      <span className="mt-auto flex h-5 items-center gap-2 text-xs text-faint">
+      <span className="flex h-5 items-center gap-2 text-xs text-faint">
         <Icons note={note} by={by} />
         <span className="min-w-0 flex-1 truncate">{whereOf(memory, note, by).join(" · ")}</span>
         {by !== "waits" && <Waits memory={memory} note={note} small />}
@@ -429,7 +433,7 @@ function whereOf(memory: Memory, note: Note, by: Grouping): string[] {
   return [...(by === "system" ? [] : [home]), ...aircraftOf(memory, note).filter((name) => name !== home)]
 }
 
-function group(memory: Memory, shown: Note[], by: Grouping, layout: Layout, only: Set<string>): Group[] {
+function group(memory: Memory, shown: Note[], by: Grouping, layout: Layout, only: Set<string>, resting: boolean): Group[] {
   const cut = (keys: string[], of: (note: Note) => string, named: (key: string) => Omit<Group, "key" | "notes">) => keys.map((key) => ({ key, ...named(key), notes: shown.filter((note) => of(note) === key) }))
   const filled = (groups: Group[]) => groups.filter(({ notes }) => notes.length > 0)
   const looks = (from: Looks) => (key: string) => {
@@ -443,7 +447,7 @@ function group(memory: Memory, shown: Note[], by: Grouping, layout: Layout, only
     if (layout === "list") return filled(cut(FIRST, of, named))
     // A board runs from what's undecided to what's finished, and an empty column says so too.
     const some = Object.keys(STATUS).filter((name) => only.has(name))
-    return cut(some.length > 0 ? some : ["new", "later", "next", "now", "done"], of, named)
+    return cut(some.length > 0 ? some : ["new", "later", "next", "now", ...(resting ? [] : ["done"])], of, named)
   }
   if (by === "type") return filled(cut(Object.keys(TYPE), (note) => text(note.header["type"]), looks(TYPE)))
   if (by === "waits") {

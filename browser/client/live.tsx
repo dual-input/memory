@@ -17,8 +17,15 @@ export const releases: Releases = { all: [], of: {}, since: {} }
 /** When each note that changed while the page was open was written, by its file. */
 export const Written = createContext(new Map<string, number>())
 
-export function useMemory(): { memory?: Memory; written: Map<string, number> } {
-  const [shown, setShown] = useState<{ memory?: Memory; written: Map<string, number> }>({ written: new Map() })
+interface Live {
+  memory?: Memory
+  written: Map<string, number>
+  /** Why there's no memory to show. */
+  problem?: string
+}
+
+export function useMemory(): Live {
+  const [shown, setShown] = useState<Live>({ written: new Map() })
   const held = useRef(new Map<string, string>())
   useEffect(() => {
     const read = async () => {
@@ -38,7 +45,7 @@ export function useMemory(): { memory?: Memory; written: Map<string, number> } {
       })
       carry(moved, () => setShown(({ written }) => ({ memory, written: new Map([...written, ...changed.map(({ file }) => [file, Date.now()] as const)]) })))
     }
-    void read()
+    void read().catch(() => setShown((now) => (now.memory ? now : { ...now, problem: "The memory couldn't be read. Reload the page to try again." })))
     import.meta.hot?.on("notes", read)
   }, [])
   return shown

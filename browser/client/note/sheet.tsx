@@ -7,6 +7,7 @@ import { type CSSProperties, useEffect, useRef, useState } from "react"
 import { isWork, type Memory, type Note, text } from "../../../src/notes.ts"
 import { Title } from "../kit/kinds.tsx"
 import { CopyButton } from "./copy.tsx"
+import { Diffs } from "./diffs.tsx"
 import { still } from "../kit/kit.tsx"
 import { SelectButton, useSelecting } from "../kit/selecting.tsx"
 import { factsOf, Reading } from "./note.tsx"
@@ -87,7 +88,7 @@ export function Sheet({ memory, note, among, open, step, close }: Props) {
           ) : (
             <Steps at={at} of={among.length} by={by} />
           )}
-          <span aria-hidden={!titled} className={`min-w-0 flex-1 truncate px-3 text-[13px] font-medium transition-[opacity,translate] duration-150 ${titled ? "" : "translate-y-1 opacity-0"}`}>
+          <span aria-hidden={!titled} className={`min-w-0 flex-1 truncate px-3 text-[13px] font-medium max-sm:px-0 transition-[opacity,translate] duration-150 ${titled ? "" : "translate-y-1 opacity-0"}`}>
             <Title>{note.isPart ? text(note.header["name"]) : note.title}</Title>
           </span>
           <SelectButton note={note} />
@@ -100,6 +101,7 @@ export function Sheet({ memory, note, among, open, step, close }: Props) {
             {/* As much room above the title as beside it, whatever the text's width leaves. */}
             <div key={note.file} style={{ "--turn": turn.current } as CSSProperties} className={`mx-auto max-w-[43rem] pt-[max(0px,calc((100cqw-43rem)/2))] ${turn.current ? "turn-in" : ""}`}>
               <Reading memory={memory} note={note} open={open} facts={facts} factsClass="lg:hidden" />
+              {note.kind === "change" && <Diffs note={note} className="mt-10" />}
             </div>
           </div>
           <aside className="hidden w-72 shrink-0 overflow-y-auto border-l border-hairline px-6 pb-6 pt-5 lg:block">
@@ -124,7 +126,7 @@ export function Steps({ at, of, by }: { at: number; of: number; by: (steps: numb
     <>
       <Press icon={ChevronUp} label="The one before (↑)" off={at === 0} onClick={() => by(-1)} />
       <Press icon={ChevronDown} label="The next one (↓)" off={at === of - 1} onClick={() => by(1)} />
-      <span className="ml-1.5 text-xs tabular-nums text-faint">
+      <span className="ml-1.5 whitespace-nowrap text-xs tabular-nums text-faint max-sm:hidden">
         {at + 1} of {of}
       </span>
     </>

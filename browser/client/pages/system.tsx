@@ -11,6 +11,9 @@ import { Area, Columns, Switch } from "../kit/kit.tsx"
 import { CodeFiles, History, Prose, Related, Section } from "../note/note.tsx"
 import { NoteRow, Opened, useArrows } from "../kit/rows.tsx"
 
+/** How many of a kind show beside the others, before its own view has them all. */
+const SOME = 12
+
 interface Props {
   memory: Memory
   part: Note
@@ -32,7 +35,10 @@ export function SystemPage({ memory, part, place, go, open }: Props) {
       return { kind, notes: kind === "item" || kind === "project" ? within.sort(byStatus) : within }
     }).filter(({ notes }) => notes.length > 0)
   }, [memory, part])
-  const shown = place.kind ? groups.filter(({ kind }) => kind === place.kind) : groups
+  // A link can name a kind the part has nothing of anymore, such as items that are all done, and then every kind shows.
+  const only = groups.find(({ kind }) => kind === place.kind)
+  const shown = only ? [only] : groups.map(({ kind, notes }) => ({ kind, notes: notes.length > SOME + 3 && groups.length > 1 ? notes.slice(0, SOME) : notes }))
+  const counts = new Map(groups.map(({ kind, notes }) => [kind, notes.length]))
   const rows = shown.flatMap(({ notes }) => notes)
   const parent = memory.parts.get(parentOf(part.name) ?? "")
   const group = GROUPS[rank(part.name)]?.name
@@ -72,7 +78,7 @@ export function SystemPage({ memory, part, place, go, open }: Props) {
           {groups.length > 1 && (
             <Switch
               label="Kind"
-              value={place.kind ?? "all"}
+              value={only?.kind ?? "all"}
               onChange={(to) => go({ kind: to === "all" ? undefined : to }, true)}
               options={[{ kind: "all", count: groups.reduce((sum, { notes }) => sum + notes.length, 0) }, ...groups.map(({ kind, notes }) => ({ kind, count: notes.length }))].map(({ kind, count }) => ({
                 name: kind,
@@ -96,12 +102,17 @@ export function SystemPage({ memory, part, place, go, open }: Props) {
               // A question has its answer below it, on a line or two.
               size: notes.reduce((sum, note) => sum + (isQuestion(note) ? 2 : 1), 0),
               area: (at) => (
-                <Area at={at} icon={ICON[kind]} title={MANY[kind] ?? kind} count={notes.length}>
+                <Area at={at} icon={ICON[kind]} title={MANY[kind] ?? kind} count={counts.get(kind)}>
                   <ul className="p-1.5">
                     {notes.map((note) => (
                       <NoteRow key={note.file} memory={memory} note={note} inside={part.name} dated={kind === "change"} onPick={open} />
                     ))}
                   </ul>
+                  {notes.length < (counts.get(kind) ?? 0) && (
+                    <button type="button" onClick={() => go({ kind }, true)} className="mx-1.5 mb-1.5 rounded-2xl px-3 py-1.5 text-left text-[13px] text-muted hover:bg-hover hover:text-foreground">
+                      Show all {counts.get(kind)}
+                    </button>
+                  )}
                 </Area>
               ),
             }))}
