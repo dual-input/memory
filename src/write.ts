@@ -7,12 +7,17 @@
 //
 //   list.md     what to write, which you make. A `## ` heading starts a batch, about five notes for one agent,
 //               and each note is a line: `- notes/findings/its-name.md: a finding, about [sim/loading], from ...`
+//               Every writer sees the other batches' lines too, so it leaves their topics to them and links there.
 //   sources/    Dual Input as its main branch is now, which this makes
 //   memory/     the memory as it is now, with the new notes in it as they're written
 //   before/     each new note as its writer left it
 //   reports/    what each checker changed, and what it couldn't confirm
 //
 //   missing.md  what old pages say that no note does, from `missing`
+//
+// Claude writes and Gemini checks, since a model of another family catches what the writer's own would pass over.
+// `--model <id>`, `--checker <id>`, `--effort <level>`, and `--no-check` change that: `claude-*` runs Claude Code
+// (`claude`), and Gemini / Antigravity slugs such as `gemini-4-neon-xhigh` run Antigravity CLI (`agy`).
 //
 // Read the reports, then copy the notes here yourself. Run again, it goes on where it stopped. Before old pages
 // go, `missing` has another agent look for what would be lost with them.
@@ -24,8 +29,23 @@ import path from "node:path"
 import { checkouts } from "./code.ts"
 import { ROOT } from "./load.ts"
 
-const MODEL = "claude-opus-5-5"
+const WRITER = "claude-opus-5-6"
+/** Checks the notes, and looks for what's missing. */
+const CHECKER = "gemini-4-neon-xhigh"
+/** Claude's effort. Antigravity's is in the model's name. */
+const EFFORT = "xhigh"
 const AT_ONCE = 2
+
+export interface WriteOptions {
+  /** Model for writing, WRITER by default, or for `missing`, CHECKER by default. */
+  model?: string
+  /** Model for checking. Defaults to CHECKER. */
+  checker?: string
+  /** Reasoning effort, for every agent of the run. Defaults to EFFORT for Claude, and to the model's own for Antigravity. */
+  effort?: string
+  /** Skip the checking pass, leaving raw drafts in `memory/` and `before/`. */
+  noCheck?: boolean
+}
 
 /** Dual Input's folders an agent may need, without the experiments' raw logs and pictures. */
 const SOURCES = ["src", "tools", "docs", "record", "experiments", ".claude", ":(exclude)*.ndjson*", ":(exclude)*.png", ":(exclude)*.webp", ":(exclude)*.jpg", ":(exclude)*.wav"]
@@ -37,7 +57,7 @@ interface Batch {
   files: string[]
 }
 
-export async function write(folder: string): Promise<number> {
+export async function write(folder: string, options: WriteOptions = {}): Promise<number> {
   const at = (...names: string[]) => path.join(path.resolve(folder), ...names)
   if (!existsSync(at("list.md"))) throw new Error(`${at("list.md")} isn't there. src/write.ts says what goes in it`)
   const batches = batchesIn(readFileSync(at("list.md"), "utf8"))
@@ -46,6 +66,8 @@ export async function write(folder: string): Promise<number> {
   gather(at())
   for (const made of ["before", "reports"]) mkdirSync(at(made), { recursive: true })
 
+  const writer = options.model ?? WRITER
+  const checker = options.checker ?? CHECKER
   const system = `# Who reads the project memory\n\n${readers()}`
   const each = async (work: (batch: Batch, number: number) => Promise<void>) => {
     const waiting = batches.map((batch, i) => [batch, i + 1] as const)
@@ -55,7 +77,8 @@ export async function write(folder: string): Promise<number> {
   await each(async (batch, number) => {
     const kept = (file: string) => at("before", file.replaceAll("/", "--"))
     if (batch.files.every((file) => existsSync(kept(file)))) return
-    console.log(await agent(`write ${number} (${batch.name})`, writing(batch), system, at()))
+    const others = otherNotes(batches, batch)
+    console.log(await agent(`write ${number} (${batch.name})`, writing(batch, others), system, at(), writer, options.effort))
     for (const file of batch.files) if (existsSync(at("memory", file))) cpSync(at("memory", file), kept(file))
   })
   const missing = batches.flatMap(({ files }) => files).filter((file) => !existsSync(at("memory", file)))
@@ -63,9 +86,13 @@ export async function write(folder: string): Promise<number> {
     console.log(`\nNot written, so nothing is checked yet. Run this again for them:\n${missing.map((file) => `  ${file}`).join("\n")}`)
     return 1
   }
+  if (options.noCheck) {
+    console.log(`\nAll written (checking skipped). Drafts are in ${at("memory")} and ${at("before")}.`)
+    return 0
+  }
   await each(async (batch, number) => {
     if (existsSync(at("reports", `${number}.md`))) return
-    console.log(await agent(`check ${number} (${batch.name})`, checking(batch, number), system, at()))
+    console.log(await agent(`check ${number} (${batch.name})`, checking(batch, number), system, at(), checker, options.effort))
   })
   const unchecked = batches.filter((_batch, i) => !existsSync(at("reports", `${i + 1}.md`)))
   console.log(unchecked.length > 0 ? `\nNot checked: ${unchecked.map(({ name }) => name).join(", ")}. Run this again for them.` : `\nAll written and checked. Read ${at("reports")}, then copy the notes from ${at("memory")}.`)
@@ -73,12 +100,13 @@ export async function write(folder: string): Promise<number> {
 }
 
 /** Looks for what old pages say that no note does, with the memory as it is here now, and writes missing.md. */
-export async function missing(folder: string, pages: string[]): Promise<number> {
+export async function missing(folder: string, pages: string[], options: WriteOptions = {}): Promise<number> {
   const at = path.resolve(folder)
   rmSync(path.join(at, "memory"), { recursive: true, force: true })
   gather(at)
   for (const page of pages) if (!existsSync(path.join(at, "sources", page))) throw new Error(`${page} isn't in the folder's sources`)
-  console.log(await agent("missing", comparing(pages), `# Who reads the project memory\n\n${readers()}`, at))
+  const model = options.model ?? CHECKER
+  console.log(await agent("missing", comparing(pages), `# Who reads the project memory\n\n${readers()}`, at, model, options.effort))
   return existsSync(path.join(at, "missing.md")) ? 0 : 1
 }
 
@@ -109,6 +137,18 @@ export function batchesIn(list: string): Batch[] {
     .filter(({ files }) => files.length > 0)
 }
 
+/** The note lines other batches in `list.md` are writing, so a writer knows what belongs elsewhere and what path to link to. */
+export function otherNotes(batches: Batch[], current: Batch): string[] {
+  return batches
+    .filter((batch) => batch !== current)
+    .flatMap((batch) => batch.list.split("\n").filter((line) => /^- (?:notes|parts)\/\S+\.md/.test(line)))
+}
+
+/** Whether `model` runs through Claude Code (`claude`) rather than Antigravity CLI (`agy`). */
+export function isClaude(model: string): boolean {
+  return /^(claude-|opus|sonnet|haiku|fable)/.test(model)
+}
+
 /** What the README says about who reads the notes, which is all a writer is told about how to write. */
 function readers(): string {
   const said = /^## Who reads the notes\n\n([\s\S]*?)(?=\n## )/m.exec(readFileSync(path.join(ROOT, "README.md"), "utf8").replaceAll("\r\n", "\n"))?.[1]
@@ -119,17 +159,23 @@ function readers(): string {
 const ABOUT = "memory/ holds Dual Input's project memory: small notes on how it works, why, what we found out, what changed, and what's open. memory/README.md says what each kind of note is and what its header holds."
 
 const where = () =>
-  `sources/ holds Dual Input as it is today: the code (src, tools), the docs, the old record (record), which these notes replace, and the experiments. Pictures, recordings, and sound are left out to save room, so a result that isn't here may still be kept: sources/LEFT-OUT.txt lists them. Where something disagrees with the code, the code is right. Today is ${new Date().toLocaleDateString("sv")}.`
+  `sources/ holds Dual Input as it is today: the code (src, tools), the docs, the old record (record), which these notes replace, and the experiments. Work only inside this folder (sources/, memory/, reports/). Pictures, recordings, and sound are left out to save room, so a result that isn't here may still be kept: sources/LEFT-OUT.txt lists them. Where something disagrees with the code, the code is right. Today is ${new Date().toLocaleDateString("sv")}.`
 
-const writing = ({ list }: Batch) => `${ABOUT}
+export const writing = ({ list }: Batch, others: string[] = []) => {
+  const beside =
+    others.length > 0
+      ? `\n\nOther agents are writing these in the same move — leave what belongs in them to them, and link to their paths where it helps:\n\n${others.join("\n")}`
+      : ""
+  return `${ABOUT}
 
 Write these, in memory/:
 
-${list}
+${list}${beside}
 
-${where()} Before you write, read what each one names, and the code it's about. "The user" in the record is the person who runs the project; write "we" for decisions. Link to the notes that are already there where they help.
+${where()} Before you write, read what each one names, and the code it's about. Keep each note to its own question: where something belongs in another note—already in memory/ or listed above—say only what this note needs and link to it. "The user" in the record is the person who runs the project; write "we" for decisions.
 
 The file names are fixed, and the titles are yours. Reply with one line when all are written.`
+}
 
 const checking = ({ list }: Batch, number: number) => `${ABOUT}
 
@@ -140,6 +186,7 @@ ${list}
 Find out whether what they say is true, and correct what isn't, in the files. ${where()} Check how something works, numbers, dates, names in the code, what was measured and in which aircraft, what a pilot or a profile's author would see, and what a text says about the notes it links to. Check the headers too: the parts in \`about\`, the dates, and that each path in \`code\` exists.
 
 - Change what's wrong, and only that. Keep each text's shape and its way of speaking.
+- Check links to the other notes in memory/ (including sibling notes written in this move), and note in the report if a file duplicates detail that belongs in another note.
 - The texts are public: take out a person's name, a PC's name, a home folder, and anything from a private record.
 
 Then write reports/${number}.md: for each file, what was wrong, quoted, with the file and line that shows it and what you changed it to, and what you couldn't confirm. Reply with one line when it's written.`
@@ -163,22 +210,80 @@ It isn't lost, so leave it out, when it's only:
 Write missing.md: for each thing, what it is in a sentence or two, where the old page says it (file and line), where in the code it shows or why you trust it, and which note it belongs in, or the question a new note would answer. The ones that matter most first. If there's little or nothing, say so. A short list you're sure of beats a long one. Reply with one line when it's written.`
 
 /** Runs one agent in the folder, which can read and write files there and nothing else, and says how it went. */
-function agent(name: string, prompt: string, system: string, cwd: string): Promise<string> {
-  const args = ["-p", "--model", MODEL, "--setting-sources", "project", "--strict-mcp-config", "--disable-slash-commands", "--tools", "Read,Grep,Glob,Edit,Write", "--permission-mode", "acceptEdits", "--no-session-persistence", "--output-format", "json", "--append-system-prompt", system]
+function agent(name: string, prompt: string, system: string, cwd: string, model: string, effort?: string): Promise<string> {
+  return isClaude(model) ? runClaude(name, prompt, system, cwd, model, effort) : runAgy(name, prompt, system, cwd, model, effort)
+}
+
+function runClaude(name: string, prompt: string, system: string, cwd: string, model: string, effort?: string): Promise<string> {
+  const args = [
+    "-p",
+    "--model", model,
+    "--effort", effort ?? EFFORT,
+    "--setting-sources", "project",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--tools", "Read,Grep,Glob,Edit,Write",
+    "--permission-mode", "acceptEdits",
+    "--no-session-persistence",
+    "--output-format", "json",
+    "--append-system-prompt", system,
+  ]
   return new Promise((resolve) => {
     const child = spawn("claude", args, { cwd, stdio: ["pipe", "pipe", "pipe"], windowsHide: true })
     let out = ""
+    let err = ""
     child.stdout.on("data", (chunk) => (out += chunk))
-    child.stderr.on("data", (chunk) => (out += chunk))
+    child.stderr.on("data", (chunk) => (err += chunk))
     child.on("error", (error) => resolve(`${name}: ${error.message}`))
     child.on("close", () => {
       try {
         const { total_cost_usd: cost, duration_ms: took, result } = JSON.parse(out) as { total_cost_usd: number; duration_ms: number; result: string }
         resolve(`${name}: $${cost.toFixed(2)}, ${(took / 60_000).toFixed(1)} min: ${result.slice(0, 200)}`)
       } catch {
-        resolve(`${name}: ${out.slice(0, 400)}`)
+        resolve(`${name}: ${(out || err).slice(0, 400)}`)
       }
     })
     child.stdin.end(prompt)
+  })
+}
+
+function runAgy(name: string, prompt: string, system: string, cwd: string, model: string, effort?: string): Promise<string> {
+  // Antigravity CLI loads GEMINI.md from the workspace root as its always-on rule, matching Claude's --append-system-prompt.
+  writeFileSync(path.join(cwd, "GEMINI.md"), `${system}\n`)
+  const settings = JSON.stringify({ permissions: { deny: ["web(*)", "mcp(*)"] } })
+  const args = [
+    "--model", model,
+    ...(effort ? ["--effort", effort] : []),
+    "--mode", "auto",
+    "--disable-slash-commands",
+    "--settings", settings,
+    "--output-format", "json",
+    "-p", prompt,
+  ]
+  return new Promise((resolve) => {
+    const child = spawn("agy", args, { cwd, stdio: ["ignore", "pipe", "pipe"], windowsHide: true })
+    let out = ""
+    let err = ""
+    child.stdout.on("data", (chunk) => (out += chunk))
+    child.stderr.on("data", (chunk) => (err += chunk))
+    child.on("error", (error) => resolve(`${name}: ${error.message}`))
+    child.on("close", () => {
+      try {
+        const parsed = JSON.parse(out) as {
+          status?: string
+          duration_seconds?: number
+          response?: string
+          error?: string
+          usage?: { input_tokens?: number; output_tokens?: number; cache_read_tokens?: number }
+        }
+        const mins = ((parsed.duration_seconds ?? 0) / 60).toFixed(1)
+        const u = parsed.usage
+        const tokens = u ? `${Math.round((u.input_tokens ?? 0) / 1000)}k in / ${((u.cache_read_tokens ?? 0) / 1e6).toFixed(2)}M cache / ${Math.round((u.output_tokens ?? 0) / 1000)}k out` : ""
+        if (parsed.status !== "SUCCESS") return resolve(`${name}: ${parsed.status ?? "ERROR"} (${mins} min): ${(parsed.error || parsed.response || err).slice(0, 300)}`)
+        resolve(`${name}: ${mins} min${tokens ? ` (${tokens})` : ""}: ${(parsed.response ?? "").trim().slice(0, 200)}`)
+      } catch {
+        resolve(`${name}: ${(out || err).slice(0, 400)}`)
+      }
+    })
   })
 }

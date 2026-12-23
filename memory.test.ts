@@ -15,7 +15,7 @@ import { plainText } from "./browser/plain-text.ts"
 import { asTyped, search, words } from "./src/find.ts"
 import { answer, FOLDERS, marked, Memory, names, parse, split, takenBack } from "./src/notes.ts"
 import { releasesIn } from "./src/releases.ts"
-import { batchesIn } from "./src/write.ts"
+import { batchesIn, isClaude, otherNotes, writing } from "./src/write.ts"
 
 const HERE = import.meta.dirname
 let dir: string
@@ -275,6 +275,12 @@ test("a list of notes to write, in batches", () => {
   const batches = batchesIn("- notes/findings/one.md: a finding\n\n## Doors\n\nAll from the log.\n\n- notes/findings/two.md: a finding\n- parts/sim/doors.md: the part\n\n## Empty\n\nNothing here.\n")
   assert.deepEqual(batches.map(({ name, files }) => [name, files]), [["notes", ["notes/findings/one.md"]], ["Doors", ["notes/findings/two.md", "parts/sim/doors.md"]]])
   assert.match(batches[1]?.list ?? "", /^All from the log\./)
+  assert.deepEqual(otherNotes(batches, batches[0]!), ["- notes/findings/two.md: a finding", "- parts/sim/doors.md: the part"])
+  assert.deepEqual(otherNotes(batches, batches[1]!), ["- notes/findings/one.md: a finding"])
+  assert.match(writing(batches[0]!, otherNotes(batches, batches[0]!)), /Other agents are writing these in the same move[\s\S]*notes\/findings\/two\.md/)
+  assert.doesNotMatch(writing(batches[0]!, []), /Other agents are writing/)
+  assert.equal(isClaude("claude-opus-5-6"), true)
+  assert.equal(isClaude("gemini-4-neon-xhigh"), false)
 })
 
 test("what a commit did to a note, for the Activity page", () => {
