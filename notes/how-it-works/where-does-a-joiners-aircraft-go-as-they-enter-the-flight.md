@@ -42,7 +42,7 @@ It moves a seated pilot's avatar too, since that avatar, parked in the aircraft,
 
 ## A playback's start
 
-A playback of the profile extension's recorder starts the same way. Its first sample is stamped a little over 400ms back, so `Follow`'s first frame finds it old enough to draw. The aircraft goes to where the recording starts at once, and an author on foot beside it goes along.
+[A playback of the profile extension's recorder](how-does-a-playback-fly-the-recorded-path.md) starts the same way. Its first sample is stamped a little over 400ms back, so `Follow`'s first frame finds it old enough to draw. The aircraft goes to where the recording starts at once, and an author on foot beside it goes along.
 
 ## Not known yet
 

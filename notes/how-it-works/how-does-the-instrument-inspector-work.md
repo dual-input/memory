@@ -78,7 +78,7 @@ It's kept small because one GPS holds about 149,000 values:
 - It stops at 2,000 reads or 32 KiB of rows. The list then just ends, and closing an object makes room for more. At about 2µs a row, measured on that GPS, a full pass is about 4ms.
 - It only reads. It never runs a getter or changes the gauge, and it skips an instrument that has left its page.
 
-An AI tool gets the same lists through the [profile extension](../../parts/profile-extension.md)'s MCP server, which also says when a list was cut short.
+An AI tool gets the same lists through [the MCP server](what-can-an-ai-tool-do-through-the-mcp-server.md), which also says when a list was cut short.
 
 ## What we left out
 

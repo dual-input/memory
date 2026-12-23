@@ -79,5 +79,5 @@ On 2026-11-23, in the Black Square Baron 58P on MSFS 2024, a box followed the le
 
 - 2026-11-28: The box sat at the end of the line, after any comment, away from the name it's about. The lines were called `watch:`.
 - 2026-11-27: An entry limited to another variant showed errors for names the loaded aircraft lacks.
-- 2026-11-26: Another aircraft's profile showed an error for each name the loaded aircraft lacks. A second hint, after the box, gave the last thing Dual Input did with the entry. It went, since an author who wants that opens the Sync log.
+- 2026-11-26: Another aircraft's profile showed an error for each name the loaded aircraft lacks. A second hint, after the box, gave the last thing Dual Input did with the entry. It went, since an author who wants that opens [the Sync log](../../parts/profile-extension/sync-log.md).
 - 2026-11-25: Values were sky blue, which had become the main color of our apps.

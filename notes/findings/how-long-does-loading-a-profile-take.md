@@ -64,7 +64,7 @@ State sync also stopped making its own copy of the profile.
 
 ## Where to check
 
-`node tools/bench.ts profiles authoring` loads the large profile and the 58P's, and prints each run's slowest input. That input isn't always the load. The program that timed each part wasn't kept in the code, but its patch is in `record/areas/profiles/results/2026-11-28-58p-two-clients-case.txt`.
+`node tools/bench.ts profiles authoring` loads the large profile and the 58P's, and prints each run's slowest input. That input isn't always the load. The program that timed each part wasn't kept in the code, but its patch is in `experiments/areas/profiles/results/2026-11-28-58p-two-clients-case.txt`.
 
 For the engine after the load, see [how fast the sync engine is](how-fast-is-the-sync-engine.md).
 

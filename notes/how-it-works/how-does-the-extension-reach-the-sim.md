@@ -14,7 +14,7 @@ AI tool ──── MCP server ─── language server ──┘
 ```
 
 - **The extension** draws what VS Code can draw, and decides nothing.
-- **Its [language server](../../parts/profile-extension/language-server.md)**, `dualinput-profile-builder serve`, knows the files. It says which names to watch, builds the open text, and turns what comes back into boxes, buttons, and the [Dual Input panel](how-does-the-dual-input-panel-work.md). The MCP server, which gives AI tools the same features, starts a language server of its own for each AI tool.
+- **Its [language server](../../parts/profile-extension/language-server.md)**, `dualinput-profile-builder serve`, knows the files. It says which names to watch, builds the open text, and turns what comes back into boxes, buttons, and the [Dual Input panel](how-does-the-dual-input-panel-work.md). [The MCP server](../../parts/profile-extension/mcp-server.md), which gives AI tools the same features, starts a language server of its own for each AI tool.
 - **The core** is Dual Input's program on each pilot's PC. Its feature `authoring` serves the language servers, and watches and sets things in the sim through [`sim-variables`](how-does-sim-variables-share-watches-and-actions.md), the part that syncing a crew's switches also uses. So a value an author tries goes the way another pilot's change would.
 
 `authoring` ships in every copy of Dual Input, and does nothing until a language server connects.

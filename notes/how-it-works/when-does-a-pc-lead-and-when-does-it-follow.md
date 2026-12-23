@@ -73,13 +73,13 @@ An unload does stop a playback that's running, so a PC drawing a recording goes 
 
 ## During a playback
 
-The profile extension's recorder, the platform unit `tape`, records what an author does in the cockpit and plays it back, so they can see another crew member's changes arrive. It works only while the author is alone in the session's flight, so they hold control.
+The profile extension's [recorder](../../parts/profile-extension/recorder.md), the platform unit `tape`, records what an author does in the cockpit and plays it back, so they can see another crew member's changes arrive. It works only while the author is alone in the session's flight, so they hold control.
 
 - **While a recording runs,** `Lead` runs as usual, and the core hands the recorder each sample it sends.
 - **From Play to the playback's end or its stop,** including the cockpit's being put back first, the core runs `Follow` in place of `Lead`. So the aircraft flies the recorded path while control stays with the author.
-- **The first sample** goes in the feed that starts `Follow`, stamped a little more than 400ms before Play, so the first frame writes the aircraft back where it stood at Record, at once, with no ease. The avatar goes along, as for a pilot entering the flight.
-- **The rest** arrive at their recorded times. They came from this PC, so they're on its clock already, and each moves on by how long after the recording the playback runs, with no clock offset.
 - **When the playback ends or stops,** `PlaybackChanged` brings `Lead` back. A member joining the session stops a playback too.
+
+[How does a playback fly the recorded path?](how-does-a-playback-fly-the-recorded-path.md) has what the aircraft does in between.
 
 ## In the code
 

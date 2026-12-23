@@ -21,7 +21,7 @@ The session file exists only while the pilot is in a session. It holds what a re
 
 The core reads `settings.json`, `session.json`, and the cache's index and ETag as it starts, and their bytes go into its first input ([how the core starts](how-does-the-core-start-and-exit.md)). Each file a unit writes goes through a job, which writes a file beside it and renames that over it, so a crash halfway leaves the old file whole. A replay of a run writes its own log in a `replay\` folder inside that run's folder. A bench build of the core also writes `bench-port`, the port of the bench's own socket, and its load test's `bench-load.bin`.
 
-Two other programs keep folders here too: the desktop app keeps its log and figures in `app\`, and the MCP server, which lets AI tools use the profile extension's features, runs from `mcp\<release>\`.
+Two other programs keep folders here too: the desktop app keeps its log and figures in `app\`, and [the MCP server](how-is-the-mcp-server-set-up.md), which lets AI tools use the profile extension's features, runs from `mcp\<release>\`.
 
 ## One core for each data folder
 

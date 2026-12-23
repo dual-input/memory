@@ -37,7 +37,7 @@ The core then:
 
 1. **Drops what isn't a fresh report**: one from another slot, one of the wrong size, or one stamped before this `Lead` started. The report slot keeps its last report for the whole run of the sim, so a new connection might be handed an old one.
 2. **Sends it to the crew**, on the channel for samples. A sample goes as a one-off packet, not on a stream that resends what's lost, and only the newest waits to go, since an older one is no use once a newer one exists.
-3. **Hands it to the recorder**, which keeps it while one of the profile extension's recordings runs, so a playback can fly the same path later.
+3. **Hands it to [the recorder](../../parts/profile-extension/recorder.md)**, which keeps it while one of the profile extension's recordings runs, so a playback can fly the same path later.
 
 Every report also goes into the core's own recording of its inputs, as everything the core takes in does, so a replay of a bug report checks what the flight model sent.
 

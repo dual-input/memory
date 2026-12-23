@@ -83,7 +83,7 @@ On 2026-11-23, in the Black Square Baron 58P on MSFS 2024, ten timed Runs showed
 ## In the code
 
 - `write_once` and `plan` in `src/engines/sync-engine/src/once.rs` are the write and its preview, and `Engine::load_only_asked` in `lib.rs` beside it loads the engine that only makes the writes it's asked for.
-- `src/features/authoring/core/src/live.rs` holds the bundle, `run`, and the revert notice, in `frame`. The MCP server, which lets an AI tool run entries, waits a little past `REVERT_WINDOW`, so change `QUIET_FOR` in `src/apps/mcp-server/src/tools.rs` with it.
+- `src/features/authoring/core/src/live.rs` holds the bundle, `run`, and the revert notice, in `frame`. [The MCP server](../../parts/profile-extension/mcp-server.md), which lets an AI tool run entries, waits a little past `REVERT_WINDOW`, so change `QUIET_FOR` in `src/apps/mcp-server/src/tools.rs` with it.
 - `tools/profile-builder/src/serve/sim.rs` has the buttons (`code_lenses`), the wait for an edit's bundle (`hold_or_send`), and following the cursor (`follow` and `follow_on`).
 - `src/apps/profile-extension/src/follow.ts` waits for the cursor to settle, and `src/apps/profile-extension/panel/src/run.tsx` draws Run.
 

@@ -32,7 +32,7 @@ We decided to drop the warning on 2026-11-17.
 
 ## What it costs
 
-A real fault in one of these controls goes unreported on a following PC. If a profile sets the throttle in a way the aircraft ignores, neither the pilot nor the core's log hears of it. A profile's author can see it in the Sync log, the profile tool's live view of the engine, as `warning skipped`.
+A real fault in one of these controls goes unreported on a following PC. If a profile sets the throttle in a way the aircraft ignores, neither the pilot nor the core's log hears of it. A profile's author can see it in [the Sync log](../../parts/profile-extension/sync-log.md), the profile tool's live view of the engine, as `warning skipped`.
 
 Three faults are still reported: a write function that [hits its limit](why-does-a-write-function-at-its-limit-stop-its-entry.md) or doesn't compile, a control that a catch-up must set but that [has never been read](why-does-a-write-wait-for-the-first-reading.md), and a value inside a gauge that can't be read where the profile says it is.
 

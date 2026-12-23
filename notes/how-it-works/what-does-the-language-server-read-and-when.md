@@ -21,7 +21,7 @@ As it starts, the server reads every profile in the profiles folder's `aircraft/
 - Rename and Find All References, which reach across every profile that imports a module ([what do Go to Definition, Find All References, and Rename reach?](what-do-go-to-definition-find-all-references-and-rename-reach.md));
 - Go to Symbol in Workspace, which finds an entry across every profile and module.
 
-A workspace folder added after the server started is read the same way. The MCP server names one that way, when a tool first names a file in it.
+A workspace folder added after the server started is read the same way. [The MCP server](how-is-the-mcp-server-built.md#which-files-it-knows) names one that way, when a tool first names a file in it.
 
 ### Which folder is the profiles folder
 

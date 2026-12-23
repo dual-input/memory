@@ -51,7 +51,7 @@ If a new write replaces one that's still running, the new write's `ignore` takes
 - **The order matters.** It starts when the entry's own event is seen, so a listed event that fires before it is still sent.
 - **It can swallow a real press.** If the listed event never comes, the pilot's own press of it within that time isn't sent.
 
-In the Sync log, the profile extension's list of what Dual Input did, these show as `ignored` and `ignore expired`.
+In [the Sync log](what-does-a-row-in-the-sync-log-show.md), the profile extension's list of what Dual Input did, these show as `ignored` and `ignore expired`.
 
 `ignore` is one of four guards that [keep one press from applying twice](../../parts/sync/engine/events.md).
 The code is `start_ignores` and `use_ignore` in `src/engines/sync-engine/src/events.rs`, and `start` and `ended` in `runs.rs`.

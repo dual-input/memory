@@ -31,7 +31,7 @@ Two scenarios in `tools/bench/scenarios/` cover most of sync:
 - `state-sync.ts` changes controls on one core's aircraft and checks the other's. It covers each route a reading or a write takes through the sim, writes that never land, and a late joiner's catch-up. It has no control that's turned in steps, which the unit tests cover.
 - `cockpit.ts` covers the stream between the cores, with a test unit in place of sync's own code: cut connections, replays, and control passing from one pilot to another.
 
-A third, `sync-log.ts`, covers the Sync log, which shows a profile's author what the engine decided.
+A third, `sync-log.ts`, covers [the Sync log](../../parts/profile-extension/sync-log.md), which shows a profile's author what the engine decided.
 
 Run all three with `node tools/bench.ts state-sync cockpit sync-log`. With no names, the command runs the whole bench, which took 52 minutes on our development PC on 2026-11-20.
 

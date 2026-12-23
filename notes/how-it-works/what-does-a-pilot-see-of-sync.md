@@ -49,7 +49,7 @@ The catch-up that every cockpit but the pilot flying's runs as preflight ends sh
 
 If a pilot who isn't flying moves something that belongs to the pilot flying, such as the throttle, it [moves back by itself](../decisions/why-is-a-following-pilots-change-put-back.md), with no message.
 
-Pilots also aren't told when their change [loses to another pilot's](which-of-two-changes-to-one-entry-wins.md), or when a control that Dual Input only reads differs between cockpits. People who write profiles can see all of this in the Sync log of Dual Input's VS Code extension.
+Pilots also aren't told when their change [loses to another pilot's](which-of-two-changes-to-one-entry-wins.md), or when a control that Dual Input only reads differs between cockpits. People who write profiles can see all of this in [the Sync log](../../parts/profile-extension/sync-log.md) of Dual Input's VS Code extension.
 
 ## When little or nothing can sync
 

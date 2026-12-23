@@ -21,10 +21,10 @@ The panel is a column of rounded boxes, which we call islands, top to bottom:
 2. **The status island**, with where the session stands and the profile's build.
 3. **The open tool**, if there is one.
 4. **An empty island** that fills the rest.
-5. **The recorder**, which records the cockpit and plays it back.
-6. **The MCP server**, which sets up AI tools.
+5. **[The recorder](../../parts/profile-extension/recorder.md)**, which records the cockpit and plays it back.
+6. **The MCP server**, which [sets up AI tools](how-is-the-mcp-server-set-up.md).
 
-A button in the view's title bar opens the Sync log, the list of what Dual Input did with each change.
+A button in the view's title bar opens [the Sync log](../../parts/profile-extension/sync-log.md), the list of what Dual Input did with each change.
 
 ## The status line
 
@@ -89,6 +89,7 @@ The docs teach Run in [Testing](https://docs.dualinput.app/profile-authors/testi
 
 ## How it looks, and why
 
+- **One view, not one for each tool.** VS Code could give each tool a view of its own, but an author would then switch between them from a menu. In one view we lay them out ourselves, and the recorder stays in sight while Run is open (user, 2026-11-23).
 - **Islands on our own background.** VS Code's color shows between them, so our colors look the same in any theme. The panel has a dark and a light palette, drawn with [the kit](../../parts/efb-app/kit.md) that Dual Input's own apps use.
 - **Cuts rather than lines.** What divides an island is a 1px gap that shows VS Code's color, as the space between islands does. A line would add one more color.
 - **A tool as tall as its content,** so its buttons sit right under what they act on. A long list scrolls once it fills the room. The empty island below keeps the panel's shape. We tried leaving that space bare, and stretching the tool's island to fill it, and both looked odd.

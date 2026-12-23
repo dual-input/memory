@@ -47,6 +47,8 @@ These times run from a second pilot's change to the value showing in the sim, so
 
 The Baron's times fall into two tight groups. That may come from how often the test looked, so treat them as upper limits.
 
+From Dual Input's own write to its reading, it's sooner. In a playback in the Baron on 2026-11-26, the heading bug's 64 changes each showed after 19 to 53ms, altitude hold after 38ms, and the battery after 22 and 45ms. The frame rate wasn't noted.
+
 ## What it shows
 
 - **Read the control, not its lamp.** An aircraft's profile, the file that says what to read and write, should read the value it writes.
@@ -65,4 +67,5 @@ The Baron's times fall into two tight groups. That may come from how often the t
 - Simple values: the `show` lines in `experiments/areas/sync/results/p01-guided-load-2026-10-05-*.txt`, from `p01-guided-load.mjs`. The one ending in `16-45-26` is an earlier load that isn't among the 10.
 - The Fenix: `p02-stepped-writes-2026-10-05-*.txt`, in the same folder
 - The autopilot and the heading bug in calculator code: `p33-frame-order-2026-11-19-19-17-58.txt`, in the same folder
+- From Dual Input's own write: `experiments/areas/profiles/results/2026-11-26-sync-log-in-the-sim.txt`
 - Through Dual Input: `2026-11-09-stage-14-session-reruns.txt` and `2026-11-18-stage-14b-session-in-the-sim.txt`, in `experiments/areas/sync/results/`

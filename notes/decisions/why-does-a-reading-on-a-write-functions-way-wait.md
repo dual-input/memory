@@ -33,4 +33,4 @@ Other kinds of write tell the engine every value they set, so each reading along
 - **A pilot's change can be late.** If they move the same control before the write lands, their change goes out only once the engine gives up on the write.
 - **A rounded result is late too.** If the sim rounds what a function wrote, the reading doesn't match, so it's held until the write is reported as failed. A function avoids this by calling `expect()` with the value the control will read.
 
-In the code, `on_its_way` in `src/engines/sync-engine/src/state.rs` decides whether a reading is held, and `check` sends it if the write fails. The Sync log, which profile authors use to see what the engine did, shows a held reading as `passes`.
+In the code, `on_its_way` in `src/engines/sync-engine/src/state.rs` decides whether a reading is held, and `check` sends it if the write fails. [The Sync log](../../parts/profile-extension/sync-log.md), which profile authors use to see what the engine did, shows a held reading as `passes`.

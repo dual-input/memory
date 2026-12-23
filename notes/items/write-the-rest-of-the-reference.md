@@ -10,7 +10,7 @@ project: profile-authors-docs
 Three pages are missing from the part of the docs where profile authors look things up: Profile fields, Sync log words, and Errors. The Functions page is done. Authors can manage without the three for now, because the VS Code extension explains fields and Sync log words on hover and shows each error where it happens. AI tools will read these pages as the description of the format, though, so they have to be complete and exact.
 
 - **Profile fields** lists every field a profile can have. Its text would come from the descriptions the extension shows on hover, which are in the profile engine (`src/engines/profile-engine`) and need work first.
-- **Sync log words** explains the words in the Sync log, the extension's panel that shows what Dual Input did with each change. They're in `src/apps/profile-extension/src/words.ts`.
+- **Sync log words** explains the words in [the Sync log](../how-it-works/what-does-a-row-in-the-sync-log-show.md), the extension's panel that shows what Dual Input did with each change. They're in `src/apps/profile-extension/src/words.ts`.
 - **Errors** has an entry for each error an author can get, under the code the editor shows with it. The messages are in the code, but each one's cause and fix still need writing.
 
 The outline named below lists a fourth page as waiting, "Variables, events, and functions", so settle whether the finished Functions page already covers it.

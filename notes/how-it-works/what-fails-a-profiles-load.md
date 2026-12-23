@@ -129,7 +129,7 @@ Grouped by what they're about. Most messages say what to write instead.
 
 - **A name built inside a script.** A write function can build a name from text at run time, so the checker never sees it. As the function runs, the sync engine checks each name it sends by the same rules as `sent-name` and `name`, and a broken one fails that write. A pace given to `.every()` is checked the same way, and so is a unit, which isn't checked for spelling inside a script at all. [How a write function runs](how-does-a-write-function-run.md) has the rest.
 - **Whether a name exists in the aircraft.** Only the sim knows. With the aircraft loaded, the extension shows an error box beside a name the sim refuses, and it checks each `O()` path in the flight. A profile that names something the aircraft lacks still loads.
-- **Whether a write does what it should.** A write can be well formed and still leave the aircraft unmoved, or move only part of it. Run, in the extension, tries one entry in the sim, and the Sync log shows what the engine did.
+- **Whether a write does what it should.** A write can be well formed and still leave the aircraft unmoved, or move only part of it. Run, in the extension, tries one entry in the sim, and [the Sync log](../../parts/profile-extension/sync-log.md) shows what the engine did.
 - **An entry that every importing profile excludes.** The checker skips it, so its mistakes show only once a profile keeps it. The quotes of a module are still checked in the whole file.
 - **Whether a display takes presses.** A `WasmInstrument|` display loads like any other. Whether it takes replayed presses depends on how the aircraft builds it, so its author tests that.
 

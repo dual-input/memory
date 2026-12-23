@@ -43,7 +43,7 @@ The core writes `Follow`'s slot for each sample, and again every 200ms to keep t
 
 ## In a playback
 
-A playback of the profile extension's recorder feeds `Follow` the recorded samples at their recorded times. They came from this PC, so they're on its counter already. Each moves on by how long after the recording the playback runs, with no clock offset. The first one is handled differently, as [where a joiner's aircraft goes](where-does-a-joiners-aircraft-go-as-they-enter-the-flight.md) explains.
+[A playback of the profile extension's recorder](how-does-a-playback-fly-the-recorded-path.md) feeds `Follow` the recorded samples at their recorded times. They came from this PC, so they're on its counter already. Each moves on by how long after the recording the playback runs, with no clock offset. The first one is handled differently, as [where a joiner's aircraft goes](where-does-a-joiners-aircraft-go-as-they-enter-the-flight.md) explains.
 
 ## Where to check
 

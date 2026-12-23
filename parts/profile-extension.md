@@ -44,6 +44,9 @@ What a profile holds, and why its format is the way it is, is under [Profiles](p
 - [Highlighting](profile-extension/highlighting.md): the colors a profile shows in.
 - [Formatter](profile-extension/formatter.md): the layout each save writes, and where Enter puts the caret.
 - [Test notes](profile-extension/test-notes.md): comments that say what to try on a test flight, and the Testing panel that lists them.
+- [Recorder](profile-extension/recorder.md): records what an author does in the cockpit, and plays it back as another pilot's changes.
+- [Sync log](profile-extension/sync-log.md): a live list of what Dual Input decided about each change.
+- [MCP server](profile-extension/mcp-server.md): gives an author's AI tool what the author has in VS Code.
 
 ## Why it's this way
 
@@ -58,4 +61,4 @@ What a profile holds, and why its format is the way it is, is under [Profiles](p
 - [Why do we pack the profile extension ourselves?](../notes/decisions/why-do-we-pack-the-profile-extension-ourselves.md)
 - [Which release does the extension check and build with?](../notes/how-it-works/which-release-does-the-extension-check-and-build-with.md)
 
-The recorder, the Sync log, the MCP server, and getting and submitting profiles are still in the project's old record, in `record/areas/profiles`.
+Getting and submitting profiles is still in the project's old record, in `record/areas/profiles`.

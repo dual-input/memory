@@ -41,6 +41,6 @@ A state entry that reads an input event's value doesn't need it, since reading t
 - **Below 5 frames a second**, one frame lasts longer than 200ms, so a second report a frame later counts as a second press. The engine's tests confirm this at 4 frames a second, and nobody has tried it in the sim.
 - **A real repeat inside both limits is lost.** For a switch that alternates between two values, that takes two flips within the limits: the flip back has a different value and is kept, but a second flip to the first value is dropped.
 
-In the Sync log, the profile extension's list of what the engine did, a dropped report shows as `reported twice` on the first report's row.
+In [the Sync log](what-does-a-row-in-the-sync-log-show.md), the profile extension's list of what the engine did, a dropped report shows as `reported twice` on the first report's row.
 
 The filter is `double_fire` in `src/engines/sync-engine/src/events.rs`, and its test is `an_input_event_reported_twice_a_frame_apart_goes_out_once`.

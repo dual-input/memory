@@ -22,7 +22,7 @@ A fixed port could already be taken on a pilot's PC. The core takes a port Windo
 
 - **The desktop app,** which matches the ID and the creation time to find a running core, and starts one when the file names none. Since decision 052 made the EFB app Dual Input's one full window, the desktop app opens a socket only to send Quit.
 - **The profile builder's `serve`,** the language server behind the profile extension, which takes the port alone and tries again every 2s while nothing answers.
-- **The MCP server,** which lets AI tools use the profile extension's features, through a `serve` of its own.
+- **[The MCP server](../../parts/profile-extension/mcp-server.md),** which lets AI tools use the profile extension's features, through a `serve` of its own.
 
 ## History
 
