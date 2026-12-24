@@ -160,3 +160,4 @@ Each deploy makes both lists from the notes, so there's nothing to update by han
 It also reads, from Dual Input's history, what each change's commits did to the code, which the Changes page shows beside the change (`browser/commits.ts`).
 And from the memory's own history, it reads what each commit did to the notes, which the Activity page lists day by day: what's new, which answers changed and what they said before, which items moved on, and what was dropped (`browser/notes-history.ts`).
 It tells a changed answer by its new line in History, and a dropped note by `dropped:` or its status, and leaves out a note that was taken back the day it was written.
+It lists a new note under its own `date`, so one moved from the old record goes under the day it's about.

@@ -1,6 +1,6 @@
 // What happened to the memory's notes, day by day, newest first: each note a day touched, once, with what
-// happened to it. It comes from what each of the memory's commits did to its notes
-// (browser/notes-history.ts), so it's as new as the last commit.
+// happened to it, and a new note under the day it's about. It comes from what each of the memory's commits
+// did to its notes (browser/notes-history.ts), so it's as new as the last commit.
 
 import { ChevronRight, CircleX } from "lucide-react"
 import { type ReactNode, useEffect, useMemo, useState } from "react"
@@ -33,14 +33,13 @@ const weight = (touched: Touched) => Math.max(...touched.events.flat().map(({ ty
 function days(commits: MemoryCommit[], memory: Memory): { date: string; notes: Touched[] }[] {
   const by = new Map<string, Map<string, Touched>>()
   for (const commit of commits) {
-    const date = commit.at.slice(0, 10)
-    const day = by.get(date) ?? by.set(date, new Map()).get(date)!
-    for (const { file, title, kind, what } of commit.notes) {
+    for (const { file, title, kind, day: date, what } of commit.notes) {
+      const day = by.get(date) ?? by.set(date, new Map()).get(date)!
       const touched = day.get(file) ?? day.set(file, { file, note: memory.at(file), title, kind, events: [] }).get(file)!
       touched.events.push(what)
     }
   }
-  return [...by].map(([date, notes]) => ({ date, notes: [...notes.values()].sort((a, b) => weight(b) - weight(a)) }))
+  return [...by].sort(([a], [b]) => b.localeCompare(a)).map(([date, notes]) => ({ date, notes: [...notes.values()].sort((a, b) => weight(b) - weight(a)) }))
 }
 
 /** What happened to a note on one day, put together from its commits. */

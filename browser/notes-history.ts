@@ -32,6 +32,11 @@ export interface Touch {
   title: string
   /** Its kind today, or then if it's gone. Before the notes had a folder for each kind, a note had none. */
   kind: string
+  /**
+   * The day it's listed under, which is the commit's, but for a note's writing. That goes under the note's own `date`,
+   * so a note moved from the old record goes under the day it's about, not among what happened the day it was moved.
+   */
+  day: string
   what: What[]
 }
 
@@ -137,27 +142,34 @@ export function activity(root = ROOT): MemoryCommit[] {
   const today = new Memory(sources(root).map(({ file, source }) => parse(file, source)))
   const movedTo = new Map<string, string>()
   const commits: MemoryCommit[] = []
-  // The day each note was first written, and each that's gone, as it was before it went.
-  const written = new Map<string, string>()
+  // The day each note was first written, with the `date` it had then, and each that's gone, as it was before it went.
+  const written = new Map<string, { day: string; date: string }>()
   const gone: { file: string; day: string; was: Note }[] = []
   for (const { hash, full, at, rows } of found) {
     if (shallow.has(full)) continue
+    const day = at.slice(0, 10)
     const notes = rows.map(({ status, was, file }): Touch => {
       const before = was === undefined ? undefined : blobs.get(`${hash}^:${was}`)
       const after = blobs.get(`${hash}:${file}`)
       const then = parse(file, after ?? before ?? "")
       const now: Note | undefined = today.at(movedTo.get(file) ?? file)
-      const touch = { file: now?.file ?? file, title: then.isPart ? text(then.header["name"]) : then.title, kind: now?.kind ?? then.kind, what: whatChanged(file, before, after) }
-      if (touch.what.some(({ type }) => type === "new")) written.set(touch.file, at.slice(0, 10))
-      if (touch.what.some(({ type }) => type === "gone")) gone.push({ file: touch.file, day: at.slice(0, 10), was: then })
+      const touch = { file: now?.file ?? file, title: then.isPart ? text(then.header["name"]) : then.title, kind: now?.kind ?? then.kind, day, what: whatChanged(file, before, after) }
+      if (touch.what.some(({ type }) => type === "new")) written.set(touch.file, { day, date: then.date })
+      if (touch.what.some(({ type }) => type === "gone")) gone.push({ file: touch.file, day, was: then })
       return touch
     })
     for (const { status, was, file } of rows) if (status.startsWith("R") && was) movedTo.set(was, movedTo.get(file) ?? file)
     commits.push({ hash, at, notes })
   }
   // A note taken back the day it was written never stood as an answer, so it's left out wherever it shows.
-  const away = new Set(gone.filter(({ file, day, was }) => takenBack(was, written.get(file) ?? "", day)).map(({ file }) => file))
-  const kept = commits.map((commit) => ({ ...commit, notes: commit.notes.filter(({ file }) => !away.has(file)) })).filter(({ notes }) => notes.length > 0)
+  const away = new Set(gone.filter(({ file, day, was }) => takenBack(was, written.get(file)?.day ?? "", day)).map(({ file }) => file))
+  // Edits and renames the day a note was written are part of writing it, so they're listed where its writing is.
+  const listed = (touch: Touch): Touch => {
+    const first = written.get(touch.file)
+    const writing = first?.day === touch.day && touch.what.every(({ type }) => type === "new" || type === "edited" || type === "renamed")
+    return writing && first.date && first.date < touch.day ? { ...touch, day: first.date } : touch
+  }
+  const kept = commits.map((commit) => ({ ...commit, notes: commit.notes.filter(({ file }) => !away.has(file)).map(listed) })).filter(({ notes }) => notes.length > 0)
   last = { key, commits: kept }
   return kept
 }

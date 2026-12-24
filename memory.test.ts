@@ -307,13 +307,23 @@ test("what a commit did to a note, for the Activity page", () => {
   // The test's own repository started with every note, and a test before this one committed an item. The newest comes first.
   const commits = activity(path.join(dir, "memory"))
   assert.equal(commits.length, 2)
-  assert.deepEqual(commits[0]?.notes, [{ file: "notes/items/a-turned-knob.md", title: "The knob was turned by hand", kind: "item", what: [{ type: "new" }] }])
+  assert.deepEqual(commits[0]?.notes, [{ file: "notes/items/a-turned-knob.md", title: "The knob was turned by hand", kind: "item", day: "2026-12-01", what: [{ type: "new" }] }])
   assert.deepEqual(commits[1]?.notes.map(({ file, kind, what }) => [file, kind, what[0]?.type]).sort(), [
     ["notes/changes/2026-12-01-the-knob.md", "change", "new"],
     ["notes/decisions/why-turn-the-knob.md", "decision", "new"],
     ["notes/findings/does-the-knob-turn.md", "finding", "new"],
     ["parts/knobs.md", "overview", "new"],
   ])
+  // A note goes under its own day with the edits that finish writing it, and what happens to it after goes under the day it happens.
+  const now = commits[0]?.at.slice(0, 10)
+  const save = (text: string) => {
+    put("notes/items/a-turned-knob.md", text)
+    execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-am", "edit", "--no-verify"], { cwd: path.join(dir, "memory"), stdio: "ignore" })
+  }
+  save(`${item("new", "The knob was turned by hand")}\nBy hand.\n`)
+  save(`${item("done", "The knob was turned by hand")}\nBy hand.\n`)
+  const later = activity(path.join(dir, "memory")).slice(0, 3).map(({ notes }) => [notes[0]?.what[0]?.type, notes[0]?.day])
+  assert.deepEqual(later, [["status", now], ["edited", "2026-12-01"], ["new", "2026-12-01"]])
 })
 
 test("the release a change went out in", () => {
