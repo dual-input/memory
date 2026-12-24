@@ -12,7 +12,7 @@ Because a signature would guard against little, and cost a step by hand in every
 
 A profile's script runs in the [sandbox](../../parts/profiles/sandbox.md), which reaches neither the pilot's files nor the network. So the worst a bundle published from a hijacked repository could do is spoil flights: sync the wrong things, or write nonsense into a cockpit. It couldn't read, change, or send anything on the pilot's PC.
 
-The profiles' repository is also kept apart from Dual Input's own for this reason. The bot that merges authors' submissions holds write access to it, and there that access reaches only profiles, whose history git keeps to restore. In Dual Input's repository it would reach the code every release ships.
+The profiles' repository is also [kept apart from Dual Input's own](why-do-the-profiles-have-a-repository-of-their-own.md) for this reason. The bot that merges authors' submissions holds write access to it, and there that access reaches only profiles, whose history git keeps to restore. In Dual Input's repository it would reach the code every release ships.
 
 ## What a signature would take
 

@@ -17,7 +17,7 @@ VS Code throws a view's page away when it's hidden, so the page keeps nothing th
 
 The panel is a column of rounded boxes, which we call islands, top to bottom:
 
-1. **Your changes**, a one-line tile, there only while the author has changed files. It opens pages for submitting them in the islands' place, part of getting and submitting profiles ([profile extension](../../parts/profile-extension.md)).
+1. **Your changes**, a one-line tile, there only while the author has changed files. It opens [pages for submitting them](how-does-the-panel-show-an-authors-changes.md) in the islands' place.
 2. **The status island**, with where the session stands and the profile's build.
 3. **The open tool**, if there is one.
 4. **An empty island** that fills the rest.

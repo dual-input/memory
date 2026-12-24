@@ -24,4 +24,4 @@ The site is the GitHub Pages site of [dual-input/profiles](https://github.com/du
 - [Why are published profiles not signed?](../../notes/decisions/why-are-published-profiles-not-signed.md)
 - [Why does a profile carry no version?](../../notes/decisions/why-does-a-profile-carry-no-version.md)
 
-Authors submit their changes through the [profile extension](../profile-extension.md), and the docs say what they see, in [Submit your profile](https://docs.dualinput.app/profile-authors/submit-your-profile). What happens on a pilot's PC after publishing is the [profile loader](loader.md)'s.
+Authors [submit their changes](submitting.md) through the [profile extension](../profile-extension.md), and the docs say what they see, in [Submit your profile](https://docs.dualinput.app/profile-authors/submit-your-profile). What happens on a pilot's PC after publishing is the [profile loader](loader.md)'s.

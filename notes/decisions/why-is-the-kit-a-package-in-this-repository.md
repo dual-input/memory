@@ -37,7 +37,7 @@ The `@dualinput/` scope says whose package it is. A bare `ui` would read as a li
 `src/packages/` holds code that the apps' pages draw with and that belongs to none of them. The kit was the first. Two more sit beside it now:
 
 - **`@dualinput/crew`**: a pilot's head and the Ready button with its countdown. The EFB app and the banner both draw them, and neither page's code may import from the other's, so what both draw has to live in a package. It builds on the kit.
-- **`@dualinput/signature`**: the handwritings people sign a profile's notes in, and the drawing of a signature. The EFB app draws signatures on the authors' notes, and so do the pages of the bot that takes profile submissions. Its second entry point, `@dualinput/signature/hand`, needs no React, so the bot's server code can read a signature with it alone.
+- **`@dualinput/signature`**: the handwritings people sign a profile's notes in, and the drawing of a signature. The EFB app draws signatures on the authors' notes, and so do the pages of [the bot that takes profile submissions](../../parts/profiles/submission-bot.md). Its second entry point, `@dualinput/signature/hand`, needs no React, so the bot's server code can read a signature with it alone.
 
 ## What may import what
 

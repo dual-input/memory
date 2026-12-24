@@ -16,7 +16,7 @@ In four parts: an engine of the editor's features, a language server that runs t
 
 `profile-language` counts every place from 1, the column in characters, as the profile engine does, and the server turns each into the protocol's places and back ([what does the language server read, and when?](what-does-the-language-server-read-and-when.md)).
 
-Inside the extension, the webviews' own code is in `panel/`, `sync-log/`, and `tests/`, and getting and submitting profiles is in `src/profiles-folder/`. In the server, the sim's features, the Sync log, the test notes, and the MCP server's needs are the rest of `tools/profile-builder/src/serve/`. Each has notes of its own under the [profile extension](../../parts/profile-extension.md).
+Inside the extension, the webviews' own code is in `panel/`, `sync-log/`, and `tests/`, and [getting and submitting profiles](../../parts/profiles/submitting.md) is in `src/profiles-folder/`. In the server, the sim's features, the Sync log, the test notes, and the MCP server's needs are the rest of `tools/profile-builder/src/serve/`. Each has notes of its own under the [profile extension](../../parts/profile-extension.md).
 
 ## Where each one lives, and why
 
@@ -40,7 +40,7 @@ VS Code starts the extension on any of its activation events in the manifest:
 - a file opens in the language `dualinput-profile`;
 - the workspace holds a file matching `**/profiles/aircraft/*.yaml`, so a checkout of the profiles starts it with no file open;
 - the workspace holds `.dualinput/state.json`, which marks the profiles folder the extension got the author, so it can bring the folder up to date as VS Code starts;
-- VS Code hands it a `vscode://dual-input.dualinput-profiles/` link, which submitting profiles uses, from linking Discord and from a submission's "Open in VS Code".
+- VS Code hands it a `vscode://dual-input.dualinput-profiles/` link, which submitting profiles uses, from [linking Discord](how-does-linking-discord-work.md) and from a submission's "Open in VS Code".
 
 As it starts, it creates the Output panel "Dual Input Profiles", starts `bin/dualinput-profile-builder.exe serve` through `vscode-languageclient`, and gives the server its settings section, `dualInput`, and a watcher on the profiles' and modules' files. The server writes its log, each build's report among it, to stderr, which the client shows in that panel, since its stdout carries the protocol. A server that fails to start leaves the commands working, and the client shows why.
 

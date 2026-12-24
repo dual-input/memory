@@ -59,7 +59,7 @@ One kind of quote means one form to learn. Single quotes hold anything a profile
 
 A name call on a YAML line, such as `read: A('X', 'Bool')`, is JavaScript, and takes the rule that scripts take: single quotes, or double quotes when the text holds more single quotes than double. So the C172's avionics line reads `A("LINE CONNECTION ON:'BUS_1_To_AVIONICS_BUS_1'_n", 'Bool')`. Until 2026-11-29, a name took single quotes alone, and the same line had `\'` in two places. The formatter, the quick fix, the error's example, and the bundle all write a name's quotes the same way.
 
-The bundle is the one exception to single quotes, since its writer and reader are both ours: it uses double quotes where YAML needs quotes. `people.yaml`, which the submission bot writes into the profiles' repository, keeps the layout of the bot's YAML library, and CI checks only `aircraft/` and `modules/`.
+The bundle is the one exception to single quotes, since its writer and reader are both ours: it uses double quotes where YAML needs quotes. `people.yaml`, which [the submission bot writes](../how-it-works/how-is-who-wrote-a-profile-counted.md) into the profiles' repository, keeps the layout of the bot's YAML library, and CI checks only `aircraft/` and `modules/`.
 
 ## Scripts
 

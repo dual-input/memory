@@ -60,6 +60,6 @@ Up to 20 people sign, each in a hand of their own (`src/platform/efb-shell/src/s
 
 Signatures sized by what each person wrote thank everyone, and still keep someone who fixed a typo from the place of the author who wrote nearly all of it. A typo fixer signing as large as the author could make that author slow to approve the fix.
 
-Who wrote how much comes from the published profile's credits, so an author's own build shows the published profile's names. [Profiles credit everyone who wrote them](../changes/2026-12-16-profiles-credit-who-wrote-them.md) says how lines are counted. How each person's signature is made, and how they change it, has a note of its own coming. The handwritings, the pens, and the strokes are in `@dualinput/signature` (`src/packages/signature`).
+Who wrote how much comes from the published profile's credits, so an author's own build shows the published profile's names. [How is who wrote a profile counted?](../how-it-works/how-is-who-wrote-a-profile-counted.md) says how lines are counted, and [how does someone get the signature they sign with?](../how-it-works/how-does-someone-get-the-signature-they-sign-with.md) says how each person's is made, and how they change it. The handwritings, the pens, and the strokes are in `@dualinput/signature` (`src/packages/signature`).
 
 We settled the slip on 2026-10-29, and its signatures and the profile's own notes on 2026-12-16.

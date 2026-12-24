@@ -11,7 +11,7 @@ A module is a file of the same kind for an instrument or a system that many airc
 
 ## Where they live
 
-The live profiles and modules are in a repository of their own, [dual-input/profiles](https://github.com/dual-input/profiles), with `aircraft/` and `modules/` at its root. Authors get them and send their changes through the [profile extension](profile-extension.md). Dual Input's own tests read copies of some of them in `tools/test-profiles/`.
+The live profiles and modules are in a repository of their own, [dual-input/profiles](https://github.com/dual-input/profiles), with `aircraft/` and `modules/` at its root. Authors get them and [send their changes](profiles/submitting.md) through the [profile extension](profile-extension.md). Dual Input's own tests read copies of some of them in `tools/test-profiles/`.
 
 ## What's in a profile
 
@@ -47,6 +47,8 @@ Most of a profile is its entries. [What does a profile entry tell the sync engin
 - [Modules](profiles/modules.md): the files profiles import.
 - [Bundles](profiles/bundles.md): a profile built into the one file pilots load, and the builder that makes it.
 - [Publishing](profiles/publishing.md): how a profile reaches every pilot, from the profiles' site.
+- [Submitting](profiles/submitting.md): how an author gets the profiles, and how a change is sent, approved, and credited.
+- [Submission bot](profiles/submission-bot.md): our Discord bot, which takes each change from VS Code to Discord and GitHub.
 - [Profile loader](profiles/loader.md): how a pilot's PC gets a profile, picks the session's, and loads it, an author's test builds included.
 - [Sandbox](profiles/sandbox.md): where a profile's scripts run, and what they're held to.
 

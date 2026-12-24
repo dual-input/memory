@@ -9,7 +9,7 @@ The profile extension, named Dual Input Profiles, is the VS Code extension peopl
 
 A profile is a YAML file, and we call the people who write them profile authors. While an author types, the extension completes and checks the profile, and it formats it at each save. With the aircraft loaded and a Dual Input session running, it also works with the sim: it shows live values beside the profile's lines, runs a single entry to see what it does, and records what the author does in the cockpit to play it back as if another pilot had done it. Saving the file reloads the profile for everyone in the session within seconds.
 
-It also gets authors the existing profiles and sends their changes to us, so they never need git. A submission is reviewed on our Discord server, and once it's approved, it's published for every pilot.
+It also gets authors the existing profiles and [sends their changes to us](profiles/submitting.md), so they never need git. A submission is reviewed on our Discord server, and once it's approved, it's published for every pilot.
 
 The part VS Code runs is in `src/apps/profile-extension`. Nearly everything else is in its [language server](profile-extension/language-server.md), the profile builder run as `dualinput-profile-builder serve`, and in `src/engines/profile-language`, the editor's features over the profile engine. What needs the sim goes through `src/features/authoring` in the core, Dual Input's main program. [How is the profile extension built?](../notes/how-it-works/how-is-the-profile-extension-built.md) says where each part lives.
 
@@ -38,6 +38,12 @@ What a profile holds, and why its format is the way it is, is under [Profiles](p
 - [How does the extension add an aircraft to a profile?](../notes/how-it-works/how-does-the-extension-add-an-aircraft-to-a-profile.md)
 - [How does Dual Input check an `O()` path while a profile is written?](../notes/how-it-works/how-does-authoring-check-o-paths.md)
 
+## Getting and submitting profiles
+
+- [How does an author get the profiles?](../notes/how-it-works/how-does-an-author-get-the-profiles.md)
+- [How does the panel show an author's changes?](../notes/how-it-works/how-does-the-panel-show-an-authors-changes.md)
+- [Submitting](profiles/submitting.md), under Profiles, has the rest: what happens to a change once it's sent.
+
 ## Inside the profile extension
 
 - [Language server](profile-extension/language-server.md): the program behind the extension, which does nearly all of its work.
@@ -60,5 +66,3 @@ What a profile holds, and why its format is the way it is, is under [Profiles](p
 - [How is the profile extension released?](../notes/how-it-works/how-is-the-profile-extension-released.md)
 - [Why do we pack the profile extension ourselves?](../notes/decisions/why-do-we-pack-the-profile-extension-ourselves.md)
 - [Which release does the extension check and build with?](../notes/how-it-works/which-release-does-the-extension-check-and-build-with.md)
-
-Getting and submitting profiles is still in the project's old record, in `record/areas/profiles`.

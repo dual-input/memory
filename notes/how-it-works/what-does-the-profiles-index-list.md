@@ -46,7 +46,7 @@ The hashes, the date, the status, the counts, and the person are made up.
 - **`contributors`** on each profile, and **`modules`**, each with its path and its own contributors: everyone who wrote a line of it, by account ID, with the lines they wrote, most first.
 - **`people`**: each person credited anywhere, by that ID, with the name they go by now and the signature they made, if they made one.
 
-Everyone who wrote a line of a profile is credited for it, under its notes in the EFB app, in the docs' list, and in its post on Discord. A module's authors are credited on the module alone. [Profiles credit everyone who wrote them](../changes/2026-12-16-profiles-credit-who-wrote-them.md) has how the lines are counted. Until a release whose builder counts lines has published, the index names nobody, since 0.5.0's builder doesn't count them.
+Everyone who wrote a line of a profile is credited for it, under its notes in the EFB app, in the docs' list, and in its post on Discord. A module's authors are credited on the module alone. [How is who wrote a profile counted?](how-is-who-wrote-a-profile-counted.md) has how the lines are counted. Until a release whose builder counts lines has published, the index names nobody, since 0.5.0's builder doesn't count them.
 
 ## Which bundles it keeps
 
@@ -66,7 +66,7 @@ While every release is at level 1, each profile lists one bundle.
 
 - **The core, at each start.** It fetches the index with the ETag it kept, then each bundle its level takes that its cache lacks ([how a core gets the published profiles](how-does-a-core-get-the-published-profiles.md)). From the cached index it picks the bundle a session pins, taking the first profile by path whose bundle for its level covers the aircraft. It also lists the supported aircraft for the EFB app, and gives each profile's contributors, with their names and signatures, to the notes on the app's home page.
 - **The docs site, as it builds**, for its [list of supported aircraft](https://docs.dualinput.app/pilots/supported-aircraft). It takes each profile's maker, name, and status from its newest bundle, and its contributors' names. It builds each day as well as on each push, so a new profile shows within a day. While the index names nobody, it takes the names from the submission bot instead.
-- **The submission bot**, which reads it from the `pages` branch for the credits on each profile's post on Discord.
+- **[The submission bot](../../parts/profiles/submission-bot.md)**, which reads it from the `pages` branch for the credits on each profile's post on Discord.
 
 ## Old and new releases read each other's
 

@@ -22,7 +22,7 @@ What a pilot or an author loses while each one is down:
 | The profiles' site | GitHub Pages | No new or changed profile reaches anyone, and each core uses the profiles it has |
 | Dual Input's releases | GitHub | Nobody can install or update Dual Input |
 | The docs | Cloudflare | Nobody can read them |
-| The submission bot | Cloudflare | Nobody can submit a profile or approve one |
+| [The submission bot](../../parts/profiles/submission-bot.md) | Cloudflare | Nobody can submit a profile or approve one |
 
 We set three limits: it has to be free, since Dual Input is a hobby project; it has to reach us when something breaks; and on Discord it shows the status and never posts news of it.
 

@@ -44,7 +44,7 @@ A module is a file of entries that profiles import ([what does importing a modul
 Two checks run in the language server alone, since only it sees what they need:
 
 - **`module-errors`**, above, which needs the profiles that import each module.
-- **`variant-covered`**, at a path of a profile's variants that another profile in the folder covers, or that a submission waiting for approval covers. The extension fetches the waiting submissions from the submission bot and hands them to the server, so an author learns as they type that their aircraft already has a profile, rather than after writing a whole one. A waiting submission's error lands only on a profile that isn't live yet, so a fix to a live profile goes ahead (`serve/covers.rs`). Publishing refuses two such profiles too ([how is a profile published?](how-is-a-profile-published.md)).
+- **`variant-covered`**, at a path of a profile's variants that another profile in the folder covers, or that a submission waiting for approval covers. The extension fetches the waiting submissions from [the submission bot](../../parts/profiles/submission-bot.md) and hands them to the server, so an author learns as they type that their aircraft already has a profile, rather than after writing a whole one. A waiting submission's error lands only on a profile that isn't live yet, so a fix to a live profile goes ahead (`serve/covers.rs`). Publishing refuses two such profiles too ([how is a profile published?](how-is-a-profile-published.md)).
 
 ## What the editor can't check
 

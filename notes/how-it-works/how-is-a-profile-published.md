@@ -11,11 +11,11 @@ A profile is the file that tells Dual Input what to sync in one aircraft. A bund
 
 ## Where the profiles live
 
-The profiles have lived in a repository of their own since stage 25d, on 2026-12-06, with `aircraft/` and `modules/` at its root. Dual Input's own repository publishes nothing. Its tests, the bench, and the tools used in the sim read copies of the Baron, the C172, and the C172's modules in `tools/test-profiles/`, laid out as the profiles' repository is. Those copies change only when a test needs them, so a community fix to the live C172 can't break a test.
+The profiles have lived in [a repository of their own](../decisions/why-do-the-profiles-have-a-repository-of-their-own.md) since stage 25d, on 2026-12-06, with `aircraft/` and `modules/` at its root. Dual Input's own repository publishes nothing. Its tests, the bench, and the tools used in the sim read copies of the Baron, the C172, and the C172's modules in `tools/test-profiles/`, laid out as the profiles' repository is. Those copies change only when a test needs them, so a community fix to the live C172 can't break a test.
 
 A profile's file is named for its developer's package prefix and then its aircraft. Black Square's Baron Pro, whose package is `bksq-aircraft-baronpro`, is `aircraft/bksq-baronpro.yaml`, and the index calls it `aircraft/bksq-baronpro`.
 
-Authors never touch git: they send changes through the [profile extension](../../parts/profile-extension.md), and the docs show what they see, in [Submit your profile](https://docs.dualinput.app/profile-authors/submit-your-profile).
+Authors never touch git: they [send changes](what-happens-when-an-author-submits-a-change.md) through the [profile extension](../../parts/profile-extension.md), and the docs show what they see, in [Submit your profile](https://docs.dualinput.app/profile-authors/submit-your-profile).
 
 ## What CI does
 
@@ -50,7 +50,7 @@ It drops from the index each profile whose file is gone from `aircraft/`, so a r
 
 It refuses two profiles that can cover one aircraft: two of one path, a bare folder in one and a preset inside it in another, or a pattern in one and a preset it matches in another. A core takes the first profile in the index that covers its aircraft, so the second would never be used there. The extension shows the same clash as the author types, as `variant-covered` ([what fails a profile's load](what-fails-a-profiles-load.md)).
 
-Who's credited for each profile and module is counted from the repository's history at each publish: [Profiles credit everyone who wrote them](../changes/2026-12-16-profiles-credit-who-wrote-them.md).
+Who's credited for each profile and module is [counted from the repository's history](how-is-who-wrote-a-profile-counted.md) at each publish.
 
 ## The site
 

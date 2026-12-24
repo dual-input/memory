@@ -47,7 +47,7 @@ D1 holds three tables, each with its primary key and no other index, since every
 | `members` | By code and endpoint ID: the member's entry as the member wrote it, its pilot ID, display name, kind, and endpoint ID, and when it last renewed |
 | `wrong_codes` | By address and hour: how many codes that address got wrong in that hour |
 
-An hourly Cron Trigger, one of the 5 the Workers Free plan allows our account, beside the status bot's and the profile submission bot's, deletes:
+An hourly Cron Trigger, one of the 5 the Workers Free plan allows our account, beside the status bot's and [the profile submission bot](../../parts/profiles/submission-bot.md)'s, deletes:
 
 - members unrenewed for 30 minutes;
 - sessions with no member left;
