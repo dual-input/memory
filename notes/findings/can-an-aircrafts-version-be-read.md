@@ -26,7 +26,7 @@ On 2026-10-16, with no sim running, p16 listed every package in each folder unde
 - Every installed package with a `manifest.json` had a `package_version`.
 - 1,219 streamed packages held only a `content` folder at their top. The other 2, the Microsoft A320neo's and Top Mach Studios' F-22A, also held an `on-demand.json`, whose one key is `content`.
 - 297 streamed packages have "aircraft" and not "livery" in their names, among them iniBuilds' A380 and L-1011, FSReborn's Phenom 300E, and the stock Baron G58, so streamed aircraft are common.
-- The sim's `Content.xml`, beside the packages folder, gives each package only a `name` and whether it's `active`.
+- The sim's [`Content.xml`](how-does-the-sim-remember-which-add-ons-are-off.md) gives each package only a `name` and whether it's `active`.
 - The world map's aircraft list carries each aircraft's `creator` and no version, as a probe captured it on 2026-10-05 (`experiments/areas/interface/results/p08-world-map-aircraft-2026-10-05-19-32-47.ndjson`).
 
 ## How Dual Input uses it

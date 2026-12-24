@@ -8,7 +8,7 @@ seen_on: [MSFS 2024 12.2.282174.999, bksq-aircraft-baronpro 0.1.1]
 
 Yes. In the first flight with friends, the following pilot saw the Baron 58P move smoothly for half an hour, straight and in turns, and neither pilot saw a stop or a jump at any of 13 handovers, over a link that ran through a relay the whole time. The aircraft did drift after a handover with the autopilot engaged, which turned out to be state sync's doing, not the flight model's.
 
-Until then, the flight model had only been tried against a stand-in pilot on our own PC ([how closely a following 58P keeps to the path](how-closely-does-a-following-58p-keep-to-the-flying-aircraft.md)). This flight, from 2026-11-11 23:18 to 2026-11-12 00:06 local time, put two pilots on two PCs, each flying the [Baron 58P](../../parts/aircraft/baron-58p.md) and each taking control in turn. The host is the pilot on our development machine, who started the session, and the joiner the pilot on the other PC.
+Until then, the flight model had only been tried against a stand-in pilot on our own PC ([how closely a following 58P keeps to the path](how-closely-does-a-following-58p-keep-to-the-flying-aircraft.md)). This flight, from 2026-11-11 23:18 to 2026-11-12 00:06 local time, put two pilots on two PCs, each flying the [Baron 58P](../../parts/aircraft/baron-58p.md) and each taking control in turn. The host, who started the session, is the pilot on the other PC, and the joiner the one on our development machine.
 
 ## How it was set up
 

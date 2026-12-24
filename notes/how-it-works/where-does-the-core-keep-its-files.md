@@ -17,7 +17,7 @@ In its data folder, `%APPDATA%\DualInput\`. The core is the Dual Input program o
 | `profiles\` | The profile cache: `index.json`, `index.etag`, and each bundle as `bundles\<hash>.yaml` | The profile loader |
 | `recordings\` | A folder for each run of the core, named by its start in UTC, such as `2026-10-20_14-02-11`, holding `inputs.zst`, the recording, and `log.txt`, the run's log | The recording's writer and the log's writer ([what a recording holds](what-does-a-recording-hold.md)) |
 
-The session file exists only while the pilot is in a session. It holds what a restarted core needs to come back to that session, including the session's endpoint key. Its contents belong to the session, whose notes come later.
+The session file exists only while the pilot is in a session. It holds what a restarted core needs to come back to that session, including the session's endpoint key. [The session file](how-does-a-session-start-and-end.md#the-session-file) says what's in it.
 
 The core reads `settings.json`, `session.json`, and the cache's index and ETag as it starts, and their bytes go into its first input ([how the core starts](how-does-the-core-start-and-exit.md)). Each file a unit writes goes through a job, which writes a file beside it and renames that over it, so a crash halfway leaves the old file whole. A replay of a run writes its own log in a `replay\` folder inside that run's folder. A bench build of the core also writes `bench-port`, the port of the bench's own socket, and its load test's `bench-load.bin`.
 

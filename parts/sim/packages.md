@@ -24,6 +24,7 @@ An aircraft package holds one or more aircraft folders under `SimObjects\Airplan
 ## What we've learned
 
 - [Can an aircraft's version be read?](../../notes/findings/can-an-aircrafts-version-be-read.md) From an installed package's manifest, but not from a streamed one.
+- [How does the sim remember which add-ons are off?](../../notes/findings/how-does-the-sim-remember-which-add-ons-are-off.md) In a file of the pilot's profile.
 - [In what order does the sim mount packages?](../../notes/findings/in-what-order-does-the-sim-mount-packages.md) By their order hint, then by name, and of two with the same file, the last one's wins.
 - [Which versions does the C172 come in?](../../notes/findings/which-versions-does-the-c172-come-in.md)
 - [Can the sim list an aircraft's versions before one loads?](../../notes/findings/can-the-sim-list-an-aircrafts-versions-before-one-loads.md)
@@ -35,6 +36,7 @@ An aircraft package holds one or more aircraft folders under `SimObjects\Airplan
 What Dual Input ships, and what it won't change:
 
 - [Why does our package ship a copy of the sim's BlurPage?](../../notes/decisions/why-does-our-package-ship-a-copy-of-the-sims-blurpage.md)
+- [How does our package get into the Community folder?](../../notes/how-it-works/how-does-our-package-get-into-community.md)
 - [Does Dual Input ever change another developer's package?](../../notes/decisions/does-dual-input-ever-change-another-developers-package.md) Not from its own features, and only ever on the pilot's PC.
 
 [How the core knows which aircraft is loaded](../../notes/how-it-works/how-does-the-core-know-which-aircraft-is-loaded.md) says how Dual Input finds the loaded aircraft's package, and `tools/lib/package.ts` lays out Dual Input's own. The other notes on how the sim behaves are under [the sim](../sim.md).

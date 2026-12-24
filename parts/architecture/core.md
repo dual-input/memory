@@ -15,7 +15,7 @@ It does that work on one thread, the loop, which takes one input at a time from 
 - [The core helper](core/helper.md): a program the core starts for the pilot's keys, buttons, and mouse, and for sound.
 - [The sim connection](core/sim-connection.md): how the core reaches the sim, and knows what the sim is doing.
 
-The core's link to the crew is [the network](network.md), and what it records is [recording](recording.md). [How does sim-variables share watches and actions?](../../notes/how-it-works/how-does-sim-variables-share-watches-and-actions.md) says how its features read and set the sim's variables.
+The [tray app](../tray-app.md) starts the core with the sim. The core's link to the crew is [the network](network.md), and what it records is [recording](recording.md). [How does sim-variables share watches and actions?](../../notes/how-it-works/how-does-sim-variables-share-watches-and-actions.md) says how its features read and set the sim's variables.
 
 ## Start here
 

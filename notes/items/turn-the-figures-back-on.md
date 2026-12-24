@@ -17,4 +17,4 @@ In the code:
 - In `src/features/avatars/efb/part.tsx`, remove `WorkInProgress`, the warning at the top of the tab, and correct the comments that say the switches start off.
 - In `tools/bench/scenarios/avatars.ts`, the test "every figure starts hidden, and a switch turned on shows its own alone" expects them off, so change it, and the comment on `FIGURES_ON` with it.
 
-Then bring the words about them up to date: the Figures tab's section in `record/areas/interface/decisions.md`, and the pilots' page, `docs/pilots/figures.mdx`. That page also still has placeholders for three pictures from the sim, which were waiting for the figures' final look.
+Then bring the words about them up to date: [what the Figures tab shows](../decisions/what-does-the-figures-tab-show.md), and the pilots' page, `docs/pilots/figures.mdx`. That page also still has placeholders for three pictures from the sim, which were waiting for the figures' final look.

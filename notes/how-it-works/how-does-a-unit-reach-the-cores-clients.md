@@ -17,7 +17,7 @@ clients::send(cx, To::Component("menu-script".into()), "sim-service", &body);   
 clients::notify(cx, "no-input", Notification::new(Level::Warning, text, landing)); // a notification
 ```
 
-How the EFB app's pages use these slices and commands is the EFB app's, whose notes come later. Until then it's in `record/areas/interface/01-apps.md`.
+[How a feature shows itself in the EFB app](how-does-a-feature-show-itself-in-the-efb-app.md) says how the EFB app's pages use these slices and commands.
 
 ## Slices of client state
 

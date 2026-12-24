@@ -25,7 +25,7 @@ We decided this on 2026-10-07, and added starting it again after a crash on 2026
 
 A core that runs through every sim run, with or without a session, has to cost little while it's idle. A Rust program showing only a tray icon took 1.0 MB of private working set, the figure Task Manager shows (architecture log, 2026-10-08, `experiments/areas/architecture/results/p01-tray-runtimes-2026-10-08-17-12-53.txt`). The core built in stage 2, with no units yet, held 1.0 MB idle with no session (`experiments/areas/core/results/2026-10-20-stage-2-budgets.txt`). Its budget with no session is under 30 MB, and under 0.5% of one CPU core for the threads around its loop. Nothing since has measured the whole core idle. The test that would, `the_core_idles_under_30_mb` in `src/apps/core/tests/core.rs`, runs by hand, and now runs the full core, but no result of it has been recorded since stage 2.
 
-What the core does while no session runs belongs to the session, whose notes come later.
+What the core does while no session runs is in [how a session starts and ends](../how-it-works/how-does-a-session-start-and-end.md).
 
 ## History
 

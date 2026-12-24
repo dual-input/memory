@@ -5,7 +5,7 @@ date: 2026-11-11
 code: [src/apps/core/src/main.rs, src/apps/core/src/lib.rs, src/apps/core/src/run.rs, src/platform/session/src/joining.rs]
 ---
 
-The desktop app starts it, and the core decides for itself when to exit. The core is the Dual Input program that runs out of sight on each pilot's PC while the sim does. The desktop app, the tray program that runs from the pilot's login, starts the core whenever the sim starts, and starts it again 2s after any exit other than 0. How the desktop app does that belongs to installing, whose notes come later. Until then it's in decision 050 and in `record/areas/install/01-installing-and-updating.md`, "The sim and the core". The core never starts the desktop app.
+The desktop app starts it, and the core decides for itself when to exit. The core is the Dual Input program that runs out of sight on each pilot's PC while the sim does. The desktop app, the tray program that runs from the pilot's login, starts the core whenever the sim starts, and starts it again 2s after any exit other than 0. [How the tray app keeps the core running](how-does-the-tray-app-keep-the-core-running.md) says how it does that: pilots know the desktop app as the tray app. The core never starts the desktop app.
 
 The core exits when the session crate tells it to: once the sim has closed and the pilot holds no session, or after the pilot quits. It finishes what it was doing, and exits with 0, which tells the desktop app not to start it again.
 

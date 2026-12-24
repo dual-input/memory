@@ -1,6 +1,6 @@
 ---
 title: Why does the EFB app talk to the tray app directly?
-about: [efb-app]
+about: [efb-app, tray-app]
 date: 2026-10-25
 rests_on: []
 code: [src/platform/efb-shell/src/desktop-link.ts, src/apps/desktop/src/port.rs, src/engines/messages/src/desktop.rs, src/apps/desktop/src/main.rs]

@@ -69,7 +69,7 @@ Dual Input's core tells a close from a crash by the rule above: [how it knows wh
 ## Where to check
 
 - **The close, the boot crash, and the kill of 2026-10-21:** `experiments/areas/core/results/2026-10-21-stage-4-session.txt`, with Windows' log entry for the crash at the end.
-- **The closes of 2026-11-10:** `record/areas/install/results/2026-11-10-release-cases.txt`. The core exits on the quit message, so its exit there stands for the message. The times are to the second, and the sim was looked for every 2 seconds.
+- **The closes of 2026-11-10:** `experiments/areas/install/results/2026-11-10-release-cases.txt`. The core exits on the quit message, so its exit there stands for the message. The times are to the second, and the sim was looked for every 2 seconds.
 - **The closes of 2026-11-11:** the last lines of `2026-11-11-flight-with-friends-pilot-a-core-log-after-the-quit.txt` and `2026-11-11-flight-with-friends-pilot-b-core-log.txt` in `experiments/areas/flight-model/results/`.
 - **The crashes of 2026-10-01:** `experiments/areas/aircraft/results/crashes.tsv`, which names each one's report. Its "noticed" time is written at least 3 seconds after the connection closed, so it doesn't say how soon that was.
 - **The crash of 2026-11-15:** `experiments/areas/traffic-atc/results/p03-sim-session-2026-11-15.txt`.

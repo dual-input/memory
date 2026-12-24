@@ -28,7 +28,7 @@ Any unit reads any setting's value through the clients crate: the stored value w
 
 ## How a setting changes
 
-Any client changes any setting that isn't a development one, through the clients crate's one command, `clients.set-setting`, with the key and the new value. A pilot does it in the EFB app's Settings tab, Dual Input's one full window. How that tab offers them is the EFB app's, whose notes come later.
+Any client changes any setting that isn't a development one, through the clients crate's one command, `clients.set-setting`, with the key and the new value. A pilot does it in the EFB app's Settings tab, Dual Input's one full window. [What the Settings tab holds](../decisions/what-does-the-settings-tab-hold.md) says how that tab offers them.
 
 The command is refused, and the file left alone, for a key no unit registered, a development setting, a value that doesn't fit the type, or a file that didn't read as the core started. A value the setting already has is taken, and changes nothing. Otherwise the clients crate stores it, writes the file, and raises the moment `SettingChanged` with its key, which a unit that acts on the setting listens for ([who does](how-does-a-unit-reach-the-cores-clients.md#the-moments-it-raises)).
 

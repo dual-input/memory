@@ -9,6 +9,8 @@ The network is how the crew's PCs reach each other. Every pair of pilots' PCs in
 
 It's built on iroh, a library that finds a direct way between two PCs and falls back to a relay. A backend of ours hands out invite codes and tells a joining PC how to reach the crew, and no session waits on it after that.
 
+[How does Dual Input get its firewall rule?](../../notes/how-it-works/how-does-dual-input-get-its-firewall-rule.md) says what lets another pilot's PC in.
+
 ## Its parts
 
 - [Channels](network/channels.md): the kinds of traffic on a connection, and how each one travels.

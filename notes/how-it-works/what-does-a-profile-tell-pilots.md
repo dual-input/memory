@@ -48,7 +48,7 @@ Every profile needs all three (`TOP` in `blocks.rs`). `maker` is who makes the a
 - `complete`: everything the aircraft allows syncs, and what's left is the aircraft's limits or minor issues.
 - `flawless`: everything a crew uses syncs, with no known issue.
 
-We chose a measure of how well a shared cockpit works in the aircraft, not how far along the profile is, since a profile is usually as complete as its aircraft lets it be. `complete` measures against what the aircraft allows, so a finished profile for a limited aircraft doesn't sit in `partial` beside unfinished ones. A pilot reads `partial` as flyable, so a profile too early to fly is `experimental`, and a new profile's snippet offers that first. `flawless` admits no known issue. The author sets the status, and whether `flawless` should take more than their word is left for a later design.
+We chose a measure of how well a shared cockpit works in the aircraft, not how far along the profile is, since a profile is usually as complete as its aircraft lets it be. `complete` measures against what the aircraft allows, so a finished profile for a limited aircraft doesn't sit in `partial` beside unfinished ones. A pilot reads `partial` as flyable, so a profile too early to fly is `experimental`, and a new profile's snippet offers that first. Authors' standards differ, so `complete` is a claim most of them can make honestly, and `flawless`, which admits no known issue, is for a pilot who wants a crew's best experience. The author sets the status, and whether `flawless` should take more than their word is left for a later design. The key isn't called `rating`, so that word stays free for a rating pilots may give profiles later.
 
 A [module](../../parts/profiles/modules.md), a file of entries several profiles import, takes `maker` and `name` too, for what it syncs, which title its post on Dual Input's Discord server, as "GNS 530 · Asobo". A module of the sim's own systems, such as fuel, has `maker: none`. A module holds no `status`.
 
@@ -103,6 +103,7 @@ What every pilot should do before they start flying, for the best experience of 
 - **An item's key** takes an entry's form, lowercase snake_case, and is unique among the checklist items of the profile and its modules, though an entry may share it.
 - **A module** can have a checklist too. Its items can't name `variants`, so they apply where its imports do.
 - **The rows** are Dual Input's own first, one for each control counted into a shadow value, with the default it has to start at ([How does a shadow value work?](how-does-a-shadow-value-work.md)). The profile's items come next, then its modules'.
+
 ## Why a profile names no authors
 
 Nobody owns a profile, so a profile and a module have no `authors` line, and a file that still has one fails with `unknown-block`. Whoever wrote a line of it is credited, counted from the profiles' history each time they're published, and signs the notes by the share they wrote. [Profiles credit everyone who wrote them](../changes/2026-12-16-profiles-credit-who-wrote-them.md) says how. Sized signatures thank everyone, and keep someone who fixed a typo from taking the place of the author who wrote nearly all of it.
