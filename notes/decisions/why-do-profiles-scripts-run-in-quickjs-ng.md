@@ -12,13 +12,15 @@ The limits are for bugs, a loop that never ends or an allocation that never stop
 
 ## What we measured
 
-Decision 046 gives these results, measured on our development machine on 2026-10-08, in a host doing nothing else:
+We ran each engine twice on our development machine on 2026-10-08, in a host doing nothing else, with V8 15.2, Node 22.23.1, and QuickJS-ng 0.16.2:
 
-- **V8,** through the `v8` crate. Its process died at its 1 GB cap on an endless allocation unless TurboFan, its optimizing compiler, was off. Its heap limit doesn't count ArrayBuffers unless the host gives it an allocator that counts them. An idle runtime held 3.4 MB.
+- **V8,** through the `v8` crate. Its process died at its 1 GB cap on an endless allocation unless TurboFan, its optimizing compiler, was off, and then it stopped the allocation in 50ms. Whether TurboFan itself is the cause, rather than another of V8's compilers, is unverified. Its heap limit doesn't count ArrayBuffers unless the host gives it an allocator that counts them. An idle runtime held 3.4 MB.
 - **Node's `vm` module.** It has no memory limit of its own: under `--max-old-space-size=64`, an endless allocation ended the whole process. A worker thread with `resourceLimits` ended alone, but in one of two runs the 10 frames after it didn't match their checksums.
 - **QuickJS-ng, through rquickjs.** It stopped a runaway allocation at the 64 MB limit in 88ms, and an endless loop at the 100ms limit, with the host running on both times. An idle runtime held 0.9 MB, and 100 write functions ran in 75µs a frame.
 
-Those figures come from a host doing nothing else, not from a core at work.
+Speed didn't decide it: the same 100 write functions took 81µs a frame in V8 and 82µs in Node. Nor did the time limit or endless recursion. All three engines stopped an endless loop within 100ms to 114ms, and ended the recursion with an error that the host ran on from.
+
+Those figures come from a host doing nothing else, not from a core at work, and with made-up write functions, not a real profile's. Other builds were running on the PC, so the averages say more than the slowest frames. The two runs' reports are `p04-embedded-engine-2026-10-08-20-01-09.txt` and `p04-embedded-engine-2026-10-08-20-03-54.txt`, in `experiments/areas/architecture/results/`.
 
 ## What came of it
 

@@ -10,7 +10,7 @@ Yes, between two AMD CPUs. A recording is the file in which the core, the Dual I
 
 ## What we replayed
 
-Both recordings came from Dual Input's first flight with friends, on 2026-11-11, with each PC on release 0.1.0. We replayed them on our PC, with an AMD Ryzen 7 7800X3D, on 2026-11-12, with a development build of the same tree with one more log line in it:
+Both recordings came from Dual Input's first flight with friends, on 2026-11-11, with each PC on a build of 0.1.0 from before its release. We replayed them on our PC, with an AMD Ryzen 7 7800X3D, on 2026-11-12, with a development build of the same tree with one more log line in it:
 
 | Recording | Made on | Inputs | Checkpoints |
 | --- | --- | --- | --- |

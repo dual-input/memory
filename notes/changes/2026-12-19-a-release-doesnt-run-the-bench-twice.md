@@ -1,6 +1,6 @@
 ---
 title: A release doesn't run the bench twice
-about: [project-memory]
+about: [architecture/releases]
 date: 2026-12-19
 commits: [6bc98d02]
 code: [tools/ci.ts, .github/workflows/ci.yml]

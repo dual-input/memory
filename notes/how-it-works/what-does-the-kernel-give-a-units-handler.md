@@ -28,7 +28,7 @@ fn lock_displays(me: &mut PointerSync, _: &LinkLost, cx: &mut Cx) {
 - **`r.unit::<S>(name)`** adds a unit whose state, of type `S`, starts as `S::default()`, in the next slot of a `Vec`, in the order the units register. No two units share a type of state, since a unit's type is how the others read it, and each name registers once.
 - **The store never iterates a `HashMap`.** The registry finds an entry by its type through `HashMap`s, and keeps in `Vec`s everything the kernel walks in order, since a `HashMap`'s order is seeded at random in each run.
 - **A handler holds the only `&mut` to its own state.** While it runs, the kernel takes its unit's state out of its slot and hands it over, and `cx.read::<T>()` reads any other unit's through `&`, with no `RefCell`. A handler that reads its own unit's state through `cx` panics, since its slot is empty.
-- **Which state a handler can name is the crate graph's.** To read `T`, a crate depends on `T`'s crate, and the map check, `tools/map-check.ts`, holds those dependencies to the code map's tiers: a feature may depend on the platform, and on no other feature.
+- **Which state a handler can name is the crate graph's.** To read `T`, a crate depends on `T`'s crate, and the map check, `tools/map-check.ts`, holds those dependencies to [our code's tiers](what-may-each-part-of-our-code-use.md): a feature may depend on the platform, and on no other feature.
 - **Files at the start.** `start_file(name, f)` hands the unit a file of the core's data folder, such as the settings, which the edge reads into the core's first input. Once the first input has handed out every start file, the kernel raises `Started` ([how the core starts](how-does-the-core-start-and-exit.md)).
 
 ## Hooks: one unit calling another

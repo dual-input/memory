@@ -52,6 +52,8 @@ Each warning comes first, on its own line, as `warning: ...`.
 
 On 2026-11-12 we replayed a friend's 47-minute flight of 2026-11-11, from Dual Input's first flight with friends, on our PC, and every checkpoint of both pilots' recordings matched, the host's among them, made on another CPU than ours ([does a recording replay on another CPU?](../findings/does-a-recording-replay-on-a-pc-with-another-cpu.md)). The build had one log line added, which printed every 10th camera read of both cores. That showed what the run's log hadn't: why a following pilot's figure left its seat, since that pilot's camera read 1m to 3m behind the seat.
 
+On 2026-11-21, the day release 0.1.0 was published, `tools/replay.ts` fetched its full package from GitHub and replayed a 12-second run that the released core had made with no sim. All 11 checkpoints over its 81 inputs matched, up to the last flush of a cut recording.
+
 ## How fast
 
 The budget is an hour's recording in under 6 minutes. The host's 2,830s recording from that flight replayed in 67s, and the bench's hour of a busy flight in 17.2s ([does the loop keep up?](../findings/does-the-cores-loop-keep-up-with-a-busy-flight.md)).

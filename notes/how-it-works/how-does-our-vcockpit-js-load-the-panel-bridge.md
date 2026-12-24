@@ -14,7 +14,7 @@ Our `VCockpit.js` is the sim's stock file with two blocks put in by the build, e
 - **Before `class VCockpitInstrumentData {`,** the stock file's first line (`src/platform/panel-bridge/vcockpit/top.js`): it sets `DUALINPUT_BRIDGE_PENDING = []` and, in a `try`, adds a script element of its own for `/DualInput/bridge.js`. That's one esbuild bundle of the bridge and `page-client`, the library every page of ours uses to reach the core. Where the panel lacks the sim's `CommBus.js`, the bundle loads it the same way.
 - **After `this.setupInstrument(template);`** in `createInstrument` (`create.js`): once the sim has set an instrument up, it hands it to the bridge through `DUALINPUT_BRIDGE_API.add`, or queues it in `DUALINPUT_BRIDGE_PENDING` until the bridge loads, in a `try`. The bridge takes every queued instrument as it starts (`start.ts`).
 
-The build keeps the stock file in `src/sim-package/stock/`, and how it gets it, and checks it against the sim's own, belongs with the build, whose notes haven't moved here yet.
+The build keeps the stock file in `src/sim-package/stock/`, and [checks it against the sim's own](how-do-we-notice-a-sim-update-that-changes-a-file-we-copied.md).
 
 ## Outside the sim's loader
 

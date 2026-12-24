@@ -1,6 +1,6 @@
 ---
 title: Why do releases keep their own notes?
-about: [project-memory]
+about: [architecture/releases, project-memory]
 date: 2026-12-18
 rests_on: []
 ---

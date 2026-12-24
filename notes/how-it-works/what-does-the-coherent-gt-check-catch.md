@@ -89,6 +89,11 @@ Packages often bring their own version of a built-in for old browsers, which is 
 
 ## Why it's a tool of our own
 
-Nobody maintained a set of rules for this engine when we looked, on 2026-10-09. ESLint, the usual tool, came closest with its plugin for newer JavaScript, eslint-plugin-es-x. On one 2.5 MB bundle it took 1,358ms where an early version of ours took 458ms, it had no rule for a web API or `Intl`, and its strictest mode raised 172 false alarms. It also couldn't check our source, since its TypeScript support refused TypeScript 7 (measured 2026-10-18).
+Nobody maintained a set of rules for this engine when we looked, on 2026-10-09. ESLint, the usual tool, came closest with its plugin for newer JavaScript, eslint-plugin-es-x. On one 2.5 MB bundle it took 1,358ms where an early version of ours took 458ms, it had no rule for a web API or `Intl`, and its strictest mode raised 172 false alarms. It would have brought in 80 packages, where ours needed 9. It also couldn't check our source, since its TypeScript support refused TypeScript 7 (measured 2026-10-18).
 
 The finished check read a 2.7 MB bundle in 656ms, and the hook answered an edit in 293ms (measured 2026-10-22). Back then the hook built two files. It now builds the EFB app and the banner too, and we haven't timed it since.
+
+## Where to check
+
+- **The comparison with ESLint:** `experiments/areas/build/results/2026-10-18-coherent-gt-check-blocks.txt`.
+- **The finished check's times:** `experiments/areas/core/results/2026-10-22-stage-5-budgets.txt`.

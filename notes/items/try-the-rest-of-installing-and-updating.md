@@ -17,3 +17,5 @@ Installing, updating, and uninstalling have each worked on real PCs. These cases
 6. **Windows 10 without WebView2,** which Setup.exe should offer to install.
 7. **The Microsoft Store edition of the sim:** where its files are, and whether the tray app can close it and start it again.
 8. **A sim that has never run.** Install Dual Input first, then the sim, and see whether our add-on is in place after the sim's first run.
+
+If one of these becomes an automatic test, run it only on GitHub's PCs. Setup.exe, an update, and an uninstall all work on the one folder a developer's own Dual Input is in.

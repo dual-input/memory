@@ -1,6 +1,6 @@
 ---
 title: Release notes end with a link to every change
-about: [project-memory]
+about: [architecture/releases, project-memory]
 date: 2026-12-18
 commits: [b869acc9]
 code: [tools/release.ts]

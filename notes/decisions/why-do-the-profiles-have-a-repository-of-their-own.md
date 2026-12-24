@@ -15,7 +15,7 @@ Our [submission bot](../../parts/profiles/submission-bot.md) works through a Git
 - **In Dual Input's repository,** it would reach every secret kept there and the code each release ships, so it could put anything into a release.
 - **In the profiles' repository,** it can change profiles. Their scripts run in a [sandbox](../../parts/profiles/sandbox.md) that reaches neither the pilot's files nor the network, and git keeps every version to restore.
 
-Nobody outside the core team has write access to either repository.
+Nobody outside the core team has write access to either repository. That's also why GitHub can't name a profile's author as its owner: [a code owner needs write access](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners), and [a role with less](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/about-custom-repository-roles) comes only with GitHub's Enterprise Cloud plan (documented, as of 2026-10-15).
 
 ## What else it gives us
 

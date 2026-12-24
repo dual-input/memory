@@ -99,6 +99,18 @@ A write, a key event, or a remove that works answers nothing.
 | [Freezing](../../parts/sim/freezing.md) the pilot's own aircraft | A routine |
 | [Masking](../../parts/sim/simconnect/masking.md), and the sim's own message bus between its pages, the CommBus | Only the platform, the core's shared services, uses them, and there's no call for a feature |
 
+## Adding a call
+
+A function of SimConnect's that we don't call yet goes in five places, one of them the stand-in that plays the sim's part when we test without it:
+
+1. **`src/platform/sim-service/src/calls.rs`:** the call a feature makes. If it brings back something new, that's a `SimEvent` in `lib.rs` beside it.
+2. **`Op` in `src/engines/sim-client/src/lib.rs`:** the list of what we ask of SimConnect.
+3. **`src/engines/sim-client/src/client.rs`:** what turns the call into an `Op`. One that has to be made again on a new connection goes through `set_up`.
+4. **`src/engines/sim-edge/src/simconnect.rs`:** the function's declaration, and the line that calls it.
+5. **`src/engines/stand-in-sim/src/sim.rs`:** the answer the sim would give.
+
+The compiler points out the last two if you forget them, since both have to handle every `Op`.
+
 ## In the code
 
 The calls are in `src/platform/sim-service/src/calls.rs`, and `SimEvent` in `lib.rs` beside it. `seam.rs` routes each message to its feature, and `menu.rs` handles the world map's requests, whose types are in `src/engines/messages/src/sim.rs`. On the bench, `node tools/bench.ts sim-connections` tests a call with no sim, a refused variable, a refused create, and a lost connection.

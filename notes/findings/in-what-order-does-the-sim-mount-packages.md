@@ -27,6 +27,11 @@ The sim lists the packages in the order it mounted them in its report of the run
 
 One flight went against this order. On 2026-10-22, with our package and FS Copilot's both installed, each with the hint `PANEL_PATCH`, the cockpit's panels loaded our `VCockpit.js`, though `fscopilot-bridge` sorts after `dualinput`. We don't know why, and don't expect it to matter (user, 2026-12-23). Pilots are asked to turn off any other add-on with a `VCockpit.js` of its own, whichever would win.
 
+Microsoft's docs leave room for both of these (read 2026-10-18):
+
+- **The order within a group isn't promised.** [One page](https://docs.flightsimulator.com/msfs2024/retail/devmode/menus/tools_info/virtual-file-system/virtual-file-system-information/) says it's alphabetical. [The page on the Package Reorder Tool](https://docs.flightsimulator.com/msfs2024/retail/devmode/menus/tools/) says it isn't guaranteed, and may change.
+- **Our `VCockpit.js` shouldn't work at all, by the first page.** It says a file under `html_ui` replaces another only when its package lists it as globally overridden. Ours lists nothing, and neither does FS Copilot's, and both have worked. If a sim update held packages to that, our code would stop loading in the cockpit's panels (inference), and no check in our build would notice.
+
 ## Where to check
 
 p10's runs with empty hints and with `CUSTOM_SIMOBJECTS_PATCH` are `p10-camera-package-2026-10-04-05-14-39.txt` and `-05-20-51.txt`, in `experiments/areas/aircraft/results/`. The output names the test views "Crosscheck: AAA" and "Crosscheck: ZZZ".

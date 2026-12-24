@@ -14,6 +14,8 @@ Because iroh-relay, the relay server n0 ships with iroh, already does what our r
 | Option | Why it fell |
 | --- | --- |
 | A relay that carries UDP | Under the same loss, a UDP relay lost about what was dropped and stayed within 81ms at p99, far better than TCP ([how late packets run through the relay](../findings/how-late-do-packets-run-through-the-relay-on-a-lossy-connection.md)). But with iroh it means TURN plugged in through `unstable-custom-transports`, an API with no stability promise that broke in 1.1.0, and we'd still need an iroh relay beside it |
+| A Cloudflare Worker, which is what our backend runs on | It takes HTTP requests and WebSockets, and no plain TCP connection from outside ([Cloudflare's docs](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/), as of 2026-10-08). Cloudflare named UDP only as something to come ([its post of 2026-08-03](https://blog.cloudflare.com/grpc-workers/)) |
+| Cloudflare's TURN service | It carries UDP alone, so it needs the same plug-in as the first row, and an iroh relay beside it. It costs $0.05 a GB after 1,000 GB free each month ([pricing](https://developers.cloudflare.com/realtime/sfu/platform/pricing/), as of 2026-10-08) |
 | n0's free public relays | n0 calls them "suitable for development and hobby use only" (documented, [public relays](https://docs.iroh.computer/iroh-services/relays/public), as of 2026-10-11) |
 | iroh-relay admitting everyone | Any other iroh application could use our relays |
 | Tokens served to the cores rather than carried in each release | Serving them takes a service of its own. Every member of a session runs one release, so tokens shipped in the release need none |

@@ -38,7 +38,7 @@ The seven parts today:
 | Rate and pause | `start` and `stop` alone: it hears its unit's message and turns the sim's active pause on or off |
 | Go to | `useCrewRow`: Join on the pilot flying's row |
 
-Pointer sync and flight-model sync show nothing in the app. How pilots use each place is in the docs, from [the pilots' guide](https://docs.dualinput.app/pilots).
+Pointer sync, flight-model sync, and authoring, the core's side of the [profile extension](../../parts/profile-extension.md), have no part in the app. How pilots use each place is in the docs, from [the pilots' guide](https://docs.dualinput.app/pilots).
 
 ## What a part reaches
 
@@ -58,6 +58,8 @@ The banner, the panel that shows notifications while the EFB is closed, shows on
 So that a feature can come and go without the platform changing. The shells reach every feature's state only in forms that carry all of them alike: the notifications, the settings, the match check's differences, which each name their own words, and the role keys' labels.
 
 The map check, `tools/map-check.ts`, holds it. Its rule `platform-names-feature` fails any platform unit, in Rust or TypeScript, whose source names a feature's module of the message crate, which the import rules alone would let through, since every unit may import the message crate. Its rule `feature-on-feature` fails a part that imports another feature's code or types.
+
+If a part's places ever get in the way of a design, we'd accept a screen of the app that imports a feature's own components directly (user, 2026-10-17). None does today, and the map check would fail it.
 
 ## Adding or deleting a feature
 

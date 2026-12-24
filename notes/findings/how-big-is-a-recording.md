@@ -49,7 +49,7 @@ A frame that ends each second compresses each second alone, so it loses what rep
 
 ## A flight with friends, 2026-11-11
 
-Dual Input's first flight with friends, each PC on release 0.1.0, with state sync, flight-model sync, the figures, and pointer sync running, and no traffic or ATC audio. We replayed both recordings the next day:
+Dual Input's first flight with friends, each PC on a build of 0.1.0 from before its release, with state sync, flight-model sync, the figures, and pointer sync running, and no traffic or ATC audio. We replayed both recordings the next day:
 
 | Recording | Made on | Run | Size | An hour |
 | --- | --- | --- | --- | --- |
@@ -75,11 +75,13 @@ The core could have read less to shrink its recording, which p10's capture let u
 | Those, and AI aircraft within 50km | 17.3 |
 | Those, and traffic once a second | 13.1 |
 
+On its own, reading AI aircraft within 50km, or traffic once a second, takes about a third off, to 31 MB an hour. A radius of 100km saves almost nothing, at 45.1 MB, since nearly all the traffic was within it. Everything but traffic's positions, the flight model, and the camera comes to 0.9 MB an hour.
+
 We didn't take it, since a recording mustn't set what a pilot feels, such as traffic's radius or rate ([why every input](../decisions/why-does-a-recording-keep-every-input.md)).
 
 ## Evidence
 
-- p10: the architecture log's two entries of 2026-10-16 in the old record, "A flying machine that hosts traffic at EGLL takes in 285 MB of inputs an hour" and "Reading traffic only as it changes … would shrink p10's recording from 45 to 13 MB an hour"; `experiments/areas/architecture/results/p10-recording-2026-10-16-13-52-24.txt`, `p10-delta-2026-10-16-13-52-24.txt`, and `p10-lean-2026-10-16-13-52-24.txt`.
+- p10: `experiments/areas/architecture/results/p10-recording-2026-10-16-13-52-24.txt`, `p10-delta-2026-10-16-13-52-24.txt`, and `p10-lean-2026-10-16-13-52-24.txt`.
 - The writer's frames: `experiments/areas/recording/results/2026-10-23-writer-size.txt` and `2026-10-23-writer-size-built.txt`.
 - Stage 3: `experiments/areas/core/results/2026-10-20-stage-3-bench.txt`.
 - The flight with friends: the recording log's entry of 2026-11-12 in the old record.

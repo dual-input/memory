@@ -1,6 +1,6 @@
 ---
 title: Why does the bench build our programs optimized?
-about: [architecture/core]
+about: [architecture/testing]
 date: 2026-10-23
 evidence: measured
 seen_on: [our development machine, 2026-10-23]

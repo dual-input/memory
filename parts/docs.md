@@ -10,4 +10,4 @@ The site has a section for each kind of reader. Pilots covers using Dual Input. 
 
 The pages are `.mdx` files in `docs/`, and the site that shows them, built with Fumadocs, is in `src/docs-site/`. Each page lists the code and notes it was written from under `sources` at its top, so a change to one of those can be followed to the pages it makes wrong. Pictures of our apps are rendered from made-up sessions by `tools/screenshots.ts`, not taken by hand.
 
-The memory so far holds only the open work on the docs. Everything else about them, such as why the sections are arranged as they are and how pages get written, is still in the project's old record, in `record/areas/docs`.
+[How are the pictures of our apps made?](../notes/how-it-works/how-are-the-pictures-of-our-apps-made.md) and [How do the backend and the docs go live?](../notes/how-it-works/how-do-the-backend-and-the-docs-go-live.md) say more. Why the sections are arranged as they are, and how pages get written, is still in the project's old record, in `record/areas/docs`.

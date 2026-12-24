@@ -22,7 +22,7 @@ Inside the extension, the webviews' own code is in `panel/`, `sync-log/`, and `t
 
 The builder stays in `tools/`, which holds what builds Dual Input's parts. The builder builds one of them, profiles, and nothing bars a tool from shipping, so its `serve` ships inside the `.vsix` without moving.
 
-The extension sits in `src/apps/`, where the code map put the Dual Input IDE, the authoring tool we plan after v1, which the extension stands in for until then. The root `Cargo.toml` lists it in `exclude`, as it does `src/apps/desktop`, since its members' `src/apps/*` would otherwise take it for a Rust crate.
+The extension sits in `src/apps/`, where our design put the Dual Input IDE, the authoring tool we plan after v1, which the extension stands in for until then. The root `Cargo.toml` lists it in `exclude`, as it does `src/apps/desktop`, since its members' `src/apps/*` would otherwise take it for a Rust crate.
 
 ## How the extension is made
 

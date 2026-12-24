@@ -44,7 +44,7 @@ A server that hasn't answered within 2s counts as not answering, and the check e
 - **At the core's start,** whether or not a session is held.
 - **60s after the last check,** when it found `servers` reachable: the backend and at least one relay answered.
 - **5s after the last check,** when the backend or every relay didn't answer, so the apps see them come back within a few seconds.
-- **At each dial while a link is lost,** unless a check ended under 5s ago. A lost link redials every 2s for up to 30 minutes, and a check at every dial would ask each server 900 times. A session's endpoint that binds while a link is lost checks too.
+- **At each dial while a link is lost,** unless a check ended under 5s ago. So a pilot whose own PC went offline reads that within seconds, where the check once a minute could take up to 60s to notice. A lost link redials every 2s for up to 30 minutes, and a check at every dial would ask each server 900 times. A session's endpoint that binds while a link is lost checks too.
 
 At one check a minute, a pilot flying for 3 hours asks the backend about 180 times.
 

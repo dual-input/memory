@@ -26,7 +26,7 @@ For the audio, the other choice was the desktop app, Dual Input's tray program. 
 
 ## What a Rust helper showed
 
-From the architecture log:
+We tried one before we decided:
 
 - **2026-10-08, on our development machine:** a probe written in Rust played a tone on an output device it found by name, a second copy captured that tone through process loopback, which records one program's sound alone, at the level it played, and the probe received keys through Raw Input in sink mode, which reads input without its own window ever having the focus.
 - **2026-10-09, in a flight on MSFS 2024:** a later build of that helper, with the sim in front, got all 3 Page Down presses a person made, and 22 changes of a flight-hardware button's state in 10s.

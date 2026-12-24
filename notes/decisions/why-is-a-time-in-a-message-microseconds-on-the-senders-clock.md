@@ -1,6 +1,6 @@
 ---
 title: Why is a time in a message microseconds on the sender's clock?
-about: [flight-model]
+about: [flight-model, architecture/messages]
 date: 2026-10-17
 rests_on: []
 code: [src/apps/core/src/clock.rs, src/platform/network/src/clock.rs, src/platform/network/src/slewed.rs]
@@ -26,7 +26,7 @@ We decided this on 2026-10-09. How a PC estimates another's clock followed on 20
 
 - **The wall clock, in UTC.** A time on it jumps when Windows sets the clock.
 - **A frame count.** Each sim runs its own frames, so a frame on one PC names no moment on another.
-- **The performance counter, which we chose.** It counts from the PC's start, reads the same in every program, never goes backward, and ignores changes to the system clock. So a core that restarts goes on along the timeline it left. Two PCs' counters do drift apart: three home PCs' ran from 13.4 parts per million slow to 25.8 fast, so two could part by 39 ppm, 3.4 seconds a day. That's why a PC can't use one estimate of another's clock for long.
+- **The performance counter, which we chose.** It counts from the PC's start, reads the same in every program, never goes backward, and ignores changes to the system clock. So a core that restarts goes on along the timeline it left. A PC that restarts begins a new one, unless Windows' Fast Startup carries the counter over, which we haven't tested. Two PCs' counters do drift apart: three home PCs' ran from 13.4 parts per million slow to 25.8 fast, so two could part by 39 ppm, 3.4 seconds a day. That's why a PC can't use one estimate of another's clock for long.
 
 **For the unit:**
 
@@ -38,7 +38,7 @@ We decided this on 2026-10-09. How a PC estimates another's clock followed on 20
 - **As its message arrives, or as it's parsed.** Positions stamped as they arrived carried the network's jitter into the paths in an earlier traffic project of ours, and fsc-editor, another, found values stamped as they were parsed landing 0 to 3ms apart, in the order they were parsed.
 - **As it's read, by whatever reads it, which we chose.** It keeps the network and the order of parsing out of the times a path is drawn along.
 
-Not everything can read the counter. A page inside the sim can't, so the core stamps its messages as they arrive, the nearest it can get, and a page that needs a span measures it on its own clock and sends the span. The core stamps the values it asks the sim for through SimConnect as they arrive too. The module inside the sim can read a clock that counts the same ticks, so it stamps on that, brought onto the core's timeline.
+Not everything can read the counter. A page inside the sim can't, so the core stamps its messages as they arrive, the nearest it can get, and a page that needs a span measures it on its own clock and sends the span. How long a page's message takes to reach the core isn't measured. The core stamps the values it asks the sim for through SimConnect as they arrive too. The module inside the sim can read a clock that counts the same ticks, so it stamps on that, brought onto the core's timeline.
 
 ## How a PC reads another's stamps
 

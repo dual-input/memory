@@ -1,6 +1,6 @@
 ---
 title: Draft release notes from the change notes
-about: [project-memory]
+about: [architecture/releases, project-memory]
 date: 2026-12-18
 type: upkeep
 status: new

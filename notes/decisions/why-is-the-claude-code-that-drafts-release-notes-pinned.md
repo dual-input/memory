@@ -1,6 +1,6 @@
 ---
 title: Why is the Claude Code that drafts release notes pinned?
-about: [project-memory]
+about: [architecture/releases]
 date: 2026-12-23
 rests_on: []
 code: [tools/lib/notes.ts]

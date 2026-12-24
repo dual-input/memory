@@ -1,6 +1,6 @@
 ---
 title: The release pull request's CI skips its jobs
-about: [project-memory]
+about: [architecture/releases]
 date: 2026-12-18
 commits: [69dd6620]
 code: [.github/workflows/ci.yml]

@@ -14,7 +14,7 @@ Sync is tested at four levels: its rules alone, whole copies of Dual Input on a 
 | In the sim | A real core in MSFS, with a bench core as the second pilot | How real aircraft behave |
 | With friends | Dual Input as installed, on two PCs | What only a real crew runs into |
 
-The core is the program that runs Dual Input on each pilot's PC.
+The core is the program that runs Dual Input on each pilot's PC. [How is Dual Input tested?](how-is-dual-input-tested.md) has the four levels for all of it, and [How does the bench work?](how-does-the-bench-work.md) says how to run or write a scenario.
 
 ## Unit tests
 

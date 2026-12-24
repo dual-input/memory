@@ -27,13 +27,13 @@ The transport is an engine at the core's edge, the part of the core that talks t
 
 ## Why the transport's commands live in the message crate
 
-The network crate can't depend on the transport. The code map's check lists the transport among the crates that do I/O, with iroh and tokio, and no crate that keeps the loop's rules may reach one (`EDGE_ENGINES` and `IO_CRATES` in `tools/map-check.ts`). So the network's commands and the transport's events are types in the message crate's `net` module, which both depend on, as the sim's calls live in the sim client rather than the sim edge.
+The network crate can't depend on the transport. [The map check](../how-it-works/what-may-each-part-of-our-code-use.md#code-on-the-cores-loop) lists the transport among the crates that do I/O, with iroh and tokio, and no crate that keeps the loop's rules may reach one (`EDGE_ENGINES` and `IO_CRATES` in `tools/map-check.ts`). So the network's commands and the transport's events are types in the message crate's `net` module, which both depend on, as the sim's calls live in the sim client rather than the sim edge.
 
 The core's edge connects the two (`src/apps/core/src/edges/network.rs`). The network's commands go out as the loop's outputs, and each transport event comes back in as an input. Connection numbers come from a counter in the transport, inside each event, so a replay sees the same numbers. A higher number is the newer connection, which the rule for [which connection stays](../how-it-works/which-connection-stays-when-both-pcs-dial-at-once.md) needs.
 
 ## What the network owns, and what the session crate does
 
-The network crate owns everything between machines: the endpoint and its key, each link, the first message's header, the version check at join, and every request to the backend. The session crate, which holds the session's state and who flies, sits above it in the code map. It:
+The network crate owns everything between machines: the endpoint and its key, each link, the first message's header, the version check at join, and every request to the backend. The session crate, which holds the session's state and who flies, sits [above it](../how-it-works/what-may-each-part-of-our-code-use.md#the-lines). It:
 
 - fills each connection's first message through the one opener it registers ([what a first message checks](../how-it-works/what-does-a-connections-first-message-check.md));
 - asks the network to host, join, open the session's links, dial a member another's entry names, and leave;

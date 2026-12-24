@@ -9,7 +9,7 @@ code: [tools/bench/load.ts, src/apps/core/src/loop_stats.rs]
 
 Yes, with room to spare: it was busy at most 2.01% of one CPU core, against a budget of 20%, and at p99 an input waited under 1ms in the queue before the loop took it. That held with a profile's 100 write functions running on every flight-model input, beside the sim flying a busy airport. The core is the Dual Input program on each pilot's PC, and its loop is the one thread that runs all its logic, one input at a time from one queue ([why one loop](../decisions/why-does-the-core-run-everything-on-one-loop.md)). If it fell behind, every input, from the sim, the crew, or an app, would wait.
 
-The budgets it was held to come from the code map and the core's design, and `tools/bench/load.ts` checks them:
+The budgets it was held to are the design's, and `tools/bench/load.ts` checks them:
 
 | What | Budget |
 | --- | --- |
@@ -42,9 +42,22 @@ The same day the bench killed a core, in a scenario of its own, which is in [why
 | Beside MSFS 2024 flying the iniBuilds A350 at a busy airport with traffic, in focus, its frame rate locked, DLSS frame generation on | 639µs | 2.01% | 641 | 50s an hour |
 | No sim running | 119µs | 1.32% | 1 | 36s an hour |
 
-Both kept all three budgets, and every input was recorded in order. With no sim, the one input over 1ms beside the stops took 1,137µs in the run's first minute: it loads the engine and compiles its 100 write functions, which a pilot's core pays as a profile loads. The night before, beside the A350 out of focus, the queue's wait at p99 was 1.2ms, and 942 inputs took over 1ms.
+Both kept all three budgets, and every input was recorded in order. With no sim, the one input over 1ms beside the stops took 1,137µs in the run's first minute: it loads the engine and compiles its 100 write functions, which a pilot's core pays as a profile loads. The night before, beside the A350 out of focus, the queue's wait at p99 was 1.2ms, and 942 inputs took over 1ms. The A350 was there only to load the PC, since the capture gives the core its work. A heavy sim in focus takes the CPU as a pilot's does, and the 58P loads the sim too lightly to show that (user, 2026-10-25).
 
 The inputs over 1ms beside the sim come from the sim's share of the CPU, not from the core's work. The loop's stats time an input by the wall clock, which counts the turns Windows gives the sim while the loop's thread waits for one.
+
+## In a real flight
+
+In [the first flight with friends](does-a-following-aircraft-move-smoothly-between-two-real-pcs.md), on 2026-11-11, both cores stayed far inside the budgets. The two pilots flew and followed in turn, so it also shows a following pilot's PC, whose inputs come mostly from the crew and which none of the runs above played:
+
+| PC | Busiest minute | Inputs in that minute | The longest wait of any minute, p99 | Logged |
+| --- | --- | --- | --- | --- |
+| The host's | 1.67% | 34,494 | 87µs | 48 minutes |
+| The joiner's, our development PC | 0.89% | 17,188 | 479µs | 45 minutes |
+
+## What hasn't been tried
+
+**The full load at a high frame rate.** The sim ran at 22.5 to 29.8 frames a second in the capture, and the 100 write functions run once for each frame. At 90 frames a second, that's three to four times the work. If the loop's share grew in step, it would be busy about 8% of the time, still inside the budget (inference). The real flight's logs don't give its frame rate.
 
 ## What it changed
 
@@ -52,6 +65,7 @@ On a quiet PC, the bench holds each input to a handler's 1ms, but the stops and 
 
 ## Evidence
 
-- p10: the architecture log's entry of 2026-10-16, "A flying machine that hosts traffic at EGLL takes in 285 MB of inputs an hour", in the old record; its loop is `experiments/areas/architecture/recording/loop/`, and its runs are in `experiments/areas/architecture/results/p10-*-2026-10-16-13-52-24.*`.
+- p10: its loop is `experiments/areas/architecture/recording/loop/`, and its runs are in `experiments/areas/architecture/results/p10-*-2026-10-16-13-52-24.*`.
 - Stage 3: `experiments/areas/core/results/2026-10-20-stage-3-bench.txt`, each run's report and every minute's stats.
 - With state sync: `experiments/areas/core/results/2026-11-10-loop-under-load.txt`, each run's report.
+- The real flight: the lines "the loop's stats" in `2026-11-11-flight-with-friends-pilot-b-core-log.txt`, the host's, and `2026-11-11-flight-with-friends-pilot-a-core-log.txt`, the joiner's, in `experiments/areas/flight-model/results/`.

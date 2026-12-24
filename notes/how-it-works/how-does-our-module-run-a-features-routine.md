@@ -64,7 +64,7 @@ The order matters in one place. `Follow` says where it puts the aircraft, and `F
 
 ## Adding one
 
-1. Write it in a crate in the feature's `routines/` folder.
+1. Write it in a crate in the feature's `routines/` folder, with a routine for each piece of work that starts and stops by itself. `Lead` and `Follow` are two for that reason, while a figure and its hands always come together, so `Figure` draws both.
 2. Put the struct for its feeds, and for its reports if it makes any, in a file named `slots.rs` in the message crate, `src/engines/messages`. Give it `#[repr(C)]` and derive `Pod`, which refuses to compile a struct with gaps in it. With its 24-byte header, a feed has to fit in 8,192 bytes, SimConnect's limit.
 3. Give it a `RoutineId` in the message crate. Set `freezes: true` if it asks for the freeze, since that's how the core knows [which routines hold an aircraft](what-happens-when-our-module-stops.md) if the module stops.
 4. Add it to the list in `src/sim-package/routines/src/lib.rs`.
@@ -102,7 +102,7 @@ The sim calls the module's `Update_StandAlone` once a frame:
 5. The host carries out what they asked for: first the writes to variables, then the flight controls, then events and presets in the order they were asked for, and last the freeze.
 6. The module writes the routines' reports, and once a second [its own status](what-happens-when-our-module-stops.md#how-the-core-knows).
 
-What a routine reads, it gets at once, in step 4. So every routine sees the aircraft as it was before any of them changed it in this frame.
+What a routine reads, it gets at once, in step 4. So every routine sees the aircraft as it was before any of them changed it in this frame. If two wrote the same variable, the later one's value would stand, but no two do today.
 
 ## How a routine reports back
 
