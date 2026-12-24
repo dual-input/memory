@@ -47,7 +47,7 @@ A click on a switch that also has a location makes a change too. If both brought
 
 ## What it costs
 
-- **A slow move isn't one reach.** A change under the `deadband` doesn't hold the hand on the spot, so a move slow enough that each change stays under it lets the hand go home and come back. With a `deadband` of 2, that's under about 3 units a second, found on the bench, off the sim, on 2026-11-04 (the figures' log, `record/areas/avatars/log.md`, entry of 2026-11-04). We left it to be tuned in the sim, and nobody has yet.
+- **A slow move isn't one reach.** A change under the `deadband` doesn't hold the hand on the spot, so a move slow enough that each change stays under it lets the hand go home and come back. With a `deadband` of 2, that's under about 3 units a second, found on the bench, off the sim, on 2026-11-04 ([the old figures' log](https://github.com/dual-input/dualinput/blob/c951b9399852500567c4f0ed37d398c568bbe72b/record/areas/avatars/log.md)). We left it to be tuned in the sim, and nobody has yet.
 - **An entry's first change always brings the hand,** whatever its size, since there's nothing to measure it from.
 - **Two things done at once bring nothing,** even when a pilot really did flip two switches together.
 

@@ -31,11 +31,11 @@ A click is measured across the aircraft from the center of the wheel of the yoke
 
 - **Within 5cm of the wheel's center**, the pilot flying's free hand clicks, the one that isn't on the yoke.
 - **The hand that doesn't click** holds the yoke for the pilot flying, taking it at once if the clicking hand was holding it, and stays on the thigh for anyone else. On foot and in no seat, no yoke rule applies.
-- **A button on the seat's own yoke** is pressed by the thumb on its side of the wheel's center, and the hand holding the yoke keeps hold. If that's the holding hand's own side, its thumb presses it and the other hand stays on the thigh. A thumb that took the yoke over made the holding hand let go and then take the yoke back, which our test pilot saw as a fault (seen in the Baron 58P on 2026-10-03, the figures' log of 2026-10-03).
+- **A button on the seat's own yoke** is pressed by the thumb on its side of the wheel's center, and the hand holding the yoke keeps hold. If that's the holding hand's own side, its thumb presses it and the other hand stays on the thigh. A thumb that took the yoke over made the holding hand let go and then take the yoke back, which our test pilot [saw as a fault](../findings/which-hand-habits-looked-right-to-a-pilot.md#what-the-pilot-said) in the Baron 58P on 2026-10-03.
 - **A press on that yoke's wheel**, and not a button, is a grab: the hand on that side takes the grip on that side.
 - **On foot**, the arm reaches a spot up to 3m away, and points at one farther off, as [How does a figure move on foot?](how-does-a-figure-move-on-foot.md#how-far-the-arm-reaches) describes.
 
-A hand leaving the yoke to click goes at once, with the other hand taking the yoke at the same moment, since the sim acts on the click at once. When the hand waited for the other to take the yoke first, it got to its switch after the switch had moved (seen in the Baron 58P on 2026-10-03, the figures' log of 2026-10-03).
+A hand leaving the yoke to click goes at once, with the other hand taking the yoke at the same moment, since the sim acts on the click at once. When the hand waited for the other to take the yoke first, it got to its switch after the switch had moved ([seen in the Baron 58P](../findings/which-hand-habits-looked-right-to-a-pilot.md#what-the-pilot-said) on 2026-10-03).
 
 A control moved with no click, whose spot the profile gives, picks its hand by the same rule, from that spot ([How does a profile place the figures?](how-does-a-profile-place-the-figures.md#where-a-control-is)).
 
@@ -50,7 +50,7 @@ A control moved with no click, whose spot the profile gives, picks its hand by t
 
 A hand pointing hovers 1.5cm off its spot, out from the surface, or for a control moved with no click, toward the seat's eye. A thumb or a grab doesn't hover: it stays where it is for the same time.
 
-A new press while a hand is out takes over at once, and the hands stay as they are, so through a run of clicks with one hand the yoke doesn't change hands. Our test pilot tuned these times by eye in the iniBuilds A350 on 2026-10-04, as [Why do the hands follow a pilot's habits?](../decisions/why-do-the-hands-follow-a-pilots-habits.md#how-the-times-were-tuned) tells, and the bench, Dual Input's tests on one PC with a stand-in sim, measured the hands keeping them (the figures' log of 2026-11-04). [Reaches for the controls look janky](../items/reaches-for-the-controls-look-janky.md) is what's still open about how they look.
+A new press while a hand is out takes over at once, and the hands stay as they are, so through a run of clicks with one hand the yoke doesn't change hands. Our test pilot tuned these times by eye in the iniBuilds A350 on 2026-10-04, as [Why do the hands follow a pilot's habits?](../decisions/why-do-the-hands-follow-a-pilots-habits.md#how-the-times-were-tuned) tells, and the bench, Dual Input's tests on one PC with a stand-in sim, measured the hands keeping them ([the old figures' log](https://github.com/dual-input/dualinput/blob/c951b9399852500567c4f0ed37d398c568bbe72b/record/areas/avatars/log.md), 2026-11-04). [Reaches for the controls look janky](../items/reaches-for-the-controls-look-janky.md) is what's still open about how they look.
 
 ## Going home, and handing the yoke over
 

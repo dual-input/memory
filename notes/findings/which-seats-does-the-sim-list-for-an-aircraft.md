@@ -32,7 +32,7 @@ The Phenom and the A380 are Marketplace packages whose archives are partly encry
 
 ## Where the other seat comes from
 
-The 58P's cockpit model has both `PILOT_0` and `PILOT_1` nodes, and our figure sat on `PILOT_1`, the right seat, on 2026-10-03. The Aerostar, the Comanche, the Bonanza, and the A220 have `PILOT_` nodes too. A search found none in the other packages, but it read only files whose names say interior or cockpit, so it may have missed theirs (unverified).
+The 58P's cockpit model has both `PILOT_0` and `PILOT_1` nodes, and our figure sat on `PILOT_1`, the right seat, on 2026-10-03. The Aerostar, the Comanche, the Bonanza, and the A220 have `PILOT_` nodes too. The A220's, `PILOT_0` and `PILOT_1`, are in its cockpit's own model, an attachment, `A220_Cockpit_LOD00.gltf` (read in version 1.0.14 on 2026-12-24). A search found none in the other packages, but it read only files whose names say interior or cockpit, so it may have missed theirs (unverified).
 
 So on the 58P, the right seat comes from the profile or from the cockpit model's `PILOT_1`. That's the order `seats` in `tools/profile-author` takes seats in: the profile's own, when it has any for the loaded aircraft, and otherwise each seat object, then each `PILOT_` node no seat object sits on.
 

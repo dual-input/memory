@@ -21,7 +21,7 @@ A figure is a plain person made of balls and sticks, in its pilot's color. It ha
 
 The sizes, and the colors below, are in `src/features/avatars/figure/figure.json`. The model in `src/features/avatars/figure/` is built from that file, and `Figure`, which poses every figure, takes its sizes from the same file, so the two can't disagree.
 
-Each limb is one straight stick that takes the length the pose needs. The sim doesn't play an animation that stretches a stick along its length, which we found in the Baron 58P, and a stick stretched by a skin, as the sim plays GSX's people, took the sim down as it was built in the sim, though whether the skin caused the crash is unknown. Both were on MSFS 2024 on 2026-10-03 (the figures' log, `record/areas/avatars/log.md`, entries of 2026-10-03 on a stick the sim doesn't stretch, on a skinned stick, and on sticks that telescope). With sticks that change length, every arm, thigh, and shin in that test ended at its hand, knee, or foot, parked, at rest, with both hands on the panel, and with both feet on the pedals.
+Each limb is one straight stick that takes the length the pose needs. The sim doesn't play an animation that stretches a stick along its length, which we found in the Baron 58P, and a stick stretched by a skin, as the sim plays GSX's people, took the sim down as it was built in the sim, though whether the skin caused the crash is unknown. [Both were on MSFS 2024 on 2026-10-03](../findings/what-can-a-model-of-our-own-do-in-the-sim.md#what-doesnt). With [sticks that change length](../findings/what-can-a-model-of-our-own-do-in-the-sim.md#a-limb-that-changes-length), every arm, thigh, and shin in that test ended at its hand, knee, or foot, parked, at rest, with both hands on the panel, and with both feet on the pedals.
 
 ## What moves
 
@@ -40,13 +40,13 @@ Each figure wears its pilot's color, one of eight: red, blue, green, yellow, pur
 
 A pilot picks their color in Dual Input's settings, under `session.color`, and their head in Dual Input's app wears the same color, so the crew can match each figure to its pilot. A pilot who leaves it on automatic gets the first color that no member picked and that no automatic member with a lower pilot ID already took. Every PC works that out the same way, so all of them agree. Two pilots who pick the same color both wear it, and can sort it out between themselves. A new pick changes the figure at once.
 
-In early tests the colors looked paler in the sim than intended, which our test pilot put down to the sim's HDR. With HDR off, they matched (the figures' log, entry of 2026-10-03 on sticks that telescope).
+In early tests the colors looked paler in the sim than intended, which our test pilot put down to the sim's HDR. With HDR off, [they matched](../findings/what-can-a-model-of-our-own-do-in-the-sim.md#what-works).
 
 ## Close up and far off
 
 A figure has three levels of detail, and the sim picks one by how big it shows on screen. By the sizes the sim measured, the smoothest holds to about 3.7m from the camera, about the cockpit, a coarser one to about 20m, and the coarsest beyond. That's arithmetic, and nobody has watched the switch since.
 
-The smoothest level is the roundest of three we compared, because pilots sit an arm's length apart, and most flights have no more than two figures. We chose it on 2026-11-05, when it drew 47,104 triangles, and after the legs were tuned the same day it draws 60,160 (the figures' log, entries of 2026-11-05 on the closest level of detail and on the session in the sim). The other two levels are lighter, since every figure in view costs frame time ([why each PC draws every figure itself](../decisions/why-does-each-pc-draw-every-figure-itself.md)).
+The smoothest level is the roundest of three we compared, because pilots sit an arm's length apart, and most flights have no more than two figures. We [chose it on 2026-11-05](../findings/how-does-the-sim-pick-a-models-level-of-detail.md#what-we-chose-for-the-figure), when it drew 47,104 triangles, and after the legs were tuned the same day it draws 60,160. The other two levels are lighter, since every figure in view costs frame time ([why each PC draws every figure itself](../decisions/why-does-each-pc-draw-every-figure-itself.md)).
 
 ## What a pilot sees of their own figure
 

@@ -2,7 +2,7 @@
 title: Why do the hands follow a pilot's habits?
 about: [figures/hands]
 date: 2026-11-05
-rests_on: []
+rests_on: [which-hand-habits-looked-right-to-a-pilot]
 code: [src/features/avatars/core/src/hands.rs, src/features/avatars/core/src/crew.rs, src/features/avatars/core/src/mouse.rs]
 ---
 
@@ -26,7 +26,7 @@ Our early test figures had no pilot flying, so they put a hand on the yoke by se
 
 ## Why the hands swap as they do
 
-Each rule came from something that looked wrong in the cockpit. All of these were seen on MSFS 2024 in the Black Square Baron 58P on 2026-10-03, parked, and the last in flight too (the figures' log, `record/areas/avatars/log.md`, entries of 2026-10-03):
+Each rule came from something that looked wrong in the cockpit. All of these were [seen on MSFS 2024](../findings/which-hand-habits-looked-right-to-a-pilot.md) in the Black Square Baron 58P on 2026-10-03, parked, and the last in flight too:
 
 - **Swapping for every click looked busy.** With the hands going home after each click, 16 taps on the left of the panel took 16 swaps. Keeping the hands as they are through a run of clicks, the hand hovering near the panel between them, 115 taps took 9 swaps. Each swap was the first click after a pause, or a click on the other side of the wheel. Our test pilot found that the hands felt right.
 - **A hand that waited to leave the yoke arrived late.** At first a hand leaving the yoke to click held on for an overlap, the way someone passing an object from one hand to the other takes it with the new hand first. But the sim acts on a click at once, so the switch moved before the hand had left the yoke. So a hand leaving goes at once, and the overlap is kept only for going home, where nothing waits on it.
@@ -38,20 +38,20 @@ Each rule came from something that looked wrong in the cockpit. All of these wer
 
 The probes on the yoke left the hands out much longer: 0.25s on the spot after a release, then hovering 5cm off it, and home 2s after the last release. In the Baron our test pilot found those felt right.
 
-The next day, with the same times on a figure holding the Synaptic A220's sidestick from the right seat, our test pilot found them far too long and far. In the iniBuilds A350, again from the right seat with a sidestick, they tuned them by eye over seven runs, in a file the test program read again whenever it changed (seen on MSFS 2024 on 2026-10-04, the figures' log, entries of 2026-10-04 on the A220 and the A350):
+The next day, with the same times on a figure holding the Synaptic A220's sidestick from the right seat, our test pilot found them far too long and far. In the iniBuilds A350, again from the right seat with a sidestick, they tuned them by eye over seven runs, in a file the test program read again whenever it changed ([seen on MSFS 2024 on 2026-10-04](../findings/which-hand-habits-looked-right-to-a-pilot.md#how-quickly-a-hand-should-come-and-go), with the A220's 0.18s from the easing in `experiments/areas/avatars/p26-a220-figure.mjs`):
 
 | | In the A220 | After tuning in the A350 |
 | --- | --- | --- |
 | On the spot after a release | 0.25s | 150ms |
 | Hovering, before the hands go home | 2s, 5cm off | 500ms, 1.5cm off |
 | A hand going out | 95% of the way in 0.18s | 95% of the way in 0.15s, on a spring that doesn't overshoot |
-| A hand coming back | along a straight line | in 0.3s, on a curve that sags 6cm toward the shoulder and slows into place |
+| A hand coming back | along a straight line | in 0.3s, on a curve that sags 6cm, down and in toward the body, and slows into place |
 
 Our test pilot found a straight way back too mechanical, which brought the sag. A slow start and a slow stop, as in human reaching, looked uncanny on a figure of balls and sticks, where a snap looks right, which brought a way back that leaves at full speed.
 
 We took the A350's times on 2026-10-17, knowing what they cost. With 500ms the hands went home after 58 of 142 taps, where with 2s they went home 18 times in 175, so more runs of clicks end in a swap. No run records whether our test pilot saw that as a fault, and neither set of times ran in the other's aircraft, so whether the difference came from the controls, the cockpit, or more hours with the figure is unknown. They were to be starting values, tuned again in the 58P once the figures were built.
 
-They stayed. The bench, off the sim, measured the hands keeping them: after a tap, the hand took the yoke back 652ms after the release, against 650ms, and the other let go 604ms after that, against 600ms (the figures' log, entry of 2026-11-04). The first sessions with the built figures, on MSFS 2024 1.9.21.0 in the Baron 58P on 2026-11-05, changed none of them (the figures' log, entries of 2026-11-05). The times are starting points still, and whether reaches look right is open in [Reaches for the controls look janky](../items/reaches-for-the-controls-look-janky.md).
+They stayed. The bench, off the sim, measured the hands keeping them: after a tap, the hand took the yoke back 652ms after the release, against 650ms, and the other let go 604ms after that, against 600ms (on 2026-11-04, by the case of a left tap in `tools/bench/scenarios/avatars.ts`, with no raw result kept). The first sessions with the built figures, on MSFS 2024 1.9.21.0 in the Baron 58P on 2026-11-05, changed none of them, and they're [what Dual Input uses today](../findings/which-hand-habits-looked-right-to-a-pilot.md#how-quickly-a-hand-should-come-and-go). The times are starting points still, and whether reaches look right is open in [Reaches for the controls look janky](../items/reaches-for-the-controls-look-janky.md).
 
 ## What it leaves out
 

@@ -43,9 +43,12 @@ Dual Input has to see what a pilot does in one sim and do the same in the other.
 - [Time and pause](sim/time-and-pause.md): the sim's pauses, its simulation rate, and its time of day and date.
 - [Packages](sim/packages.md): how its content is installed, and where an aircraft's files and version are.
 - [Seats](sim/seats.md): the objects it places at an aircraft's seats, where a pilot's avatar sits.
+- [The pilot's avatar](sim/avatar.md): the character the sim keeps for a pilot, in the seat or on foot.
+- [Objects](sim/objects.md): the people, vehicles, and other things a program can add and move, such as Dual Input's figures.
 - [The camera](sim/camera.md): what a pilot sees through, which Dual Input reads and doesn't move.
 - [How soon does a write show in the cockpit?](../notes/findings/how-soon-does-a-write-show-in-the-cockpit.md)
 - [Why does a picture of the sim read too bright?](../notes/findings/why-does-a-picture-of-the-sim-read-too-bright.md) The sim's HDR, which a probe that reads colors needs off.
 - [Why won't Steam start the sim after it closes?](../notes/findings/why-wont-steam-start-the-sim-after-it-closes.md) A program the sim started outlived it.
+- [Can a program take a picture of the sim's window?](../notes/findings/can-a-program-take-a-picture-of-the-sims-window.md) Yes, and it can show what shouldn't be made public.
 
 Most measurements were made from September to December 2026, many of them on version 12.2.282174.999. A sim update can change any of this, so check the date in a note before relying on it.

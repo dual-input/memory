@@ -12,7 +12,7 @@ Dual Input can't tell that a pilot is flying in VR, so it treats their clicks as
 
 A figure's hand goes where the line from the pilot's camera through the cursor's place in the sim's window meets Dual Input's copy of the aircraft's 3D model ([How does Dual Input find the spot a pilot clicked?](../how-it-works/how-does-dual-input-find-the-spot-a-pilot-clicked.md)). The core helper, the small program that reads the mouse for the core, gives that place from the cursor in the sim's main window (`place_if_in_front` in `src/apps/core-helper/src/input/windows_of.rs`). In VR, the pilot aims with a controller or a pointer in the headset, and whether the cursor on the PC's screen then sits where they aimed, or anywhere that line could use, is unknown. Nothing in the code looks for VR.
 
-Our first design for the hands said a click in VR brings no hand, but nothing can keep to that until Dual Input can tell. On 2026-10-25 we kept it a known limit for v1, since no headset was at hand to settle it (the figures' log, `record/areas/avatars/log.md`, entry of 2026-10-25). It's in [What are the figures' known limits?](../how-it-works/what-are-the-figures-known-limits.md#clicks-that-arent-in-the-cockpit).
+Our first design for the hands said a click in VR brings no hand, but nothing can keep to that until Dual Input can tell. On 2026-10-25 we kept it a known limit for v1, since no headset was at hand to settle it. It's in [What are the figures' known limits?](../how-it-works/what-are-the-figures-known-limits.md#clicks-that-arent-in-the-cockpit).
 
 **To answer, with a headset in the sim:**
 

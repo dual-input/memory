@@ -37,6 +37,7 @@ Dual Input's [flight model](../flight-model.md) was built and measured in the 58
 - [Why does fsVarsBVarCall jam an input event?](../../notes/findings/why-does-fsvarsbvarcall-jam-an-input-event.md) Found on four of the 58P's controls.
 - [Which seats does the sim list for an aircraft?](../../notes/findings/which-seats-does-the-sim-list-for-an-aircraft.md) For the 58P, only the pilot's.
 - [Can a write play a button's press and click?](../../notes/findings/can-a-write-play-a-buttons-press-and-click.md) Its weather radar's range buttons, which only `H:` events reach, did.
+- [What moves the 58P's landing gear?](../../notes/findings/what-moves-the-58ps-landing-gear.md) The sim's own templates, which Dual Input's copy of the model doesn't read.
 - [What do the 58P's gauges keep to themselves?](../../notes/findings/what-do-the-58ps-gauges-keep-to-themselves.md) The ADF's, altitude selector's, and radar's settings, and the events that change them.
 - [How long does loading a profile take?](../../notes/findings/how-long-does-loading-a-profile-take.md) The 58P's takes about a millisecond.
 

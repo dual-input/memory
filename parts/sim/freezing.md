@@ -13,6 +13,7 @@ Dual Input holds every pilot's aircraft frozen in preflight, while the crew gets
 - [What does a frozen aircraft still compute?](../../notes/findings/what-does-a-frozen-aircraft-still-compute.md) Its speeds, and the propeller, engines, and gauges with them, so a following PC writes every velocity.
 - [Does a frozen aircraft know it's on the ground?](../../notes/findings/does-a-frozen-aircraft-know-its-on-the-ground.md) By the altitude it's written at.
 - [Why does the sim's autopilot wind up in a frozen aircraft?](../../notes/findings/why-does-the-sims-autopilot-wind-up-in-a-frozen-aircraft.md)
+- [Can a program move a pilot who is on foot?](../../notes/findings/can-a-program-move-a-pilot-who-is-on-foot.md) It also has what a freeze does to one.
 - [What does the 58P do by itself while it's frozen and moved?](../../notes/findings/what-does-the-58p-do-by-itself-while-its-frozen-and-moved.md) It takes its own wheel chocks away.
 
 ## Who freezes, and what lets go

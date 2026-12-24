@@ -17,6 +17,7 @@ Each model is made of components, which nest inside each other in the XML as `<C
 Asobo's templates are in the SDK's and the sim's `ModelBehaviorDefs` folders, in two sets that aren't to be mixed: `Asobo` for MSFS 2020 and `Asobo_EX1` for MSFS 2024. A component built from one, such as `ASOBO_GT_Push_Button` or `ASOBO_GT_Switch_3States`, behaves as every other built from it, so a finding about a template holds for many aircraft. Third-party aircraft use them too: the Baron's weather radar range buttons are `ASOBO_GT_Push_Button`.
 
 - [Why does a switch spring back after it's set from outside?](../../notes/findings/why-does-a-switch-spring-back-after-its-set-from-outside.md) The template for momentary switches springs them back unless a variable says they're held.
+- [How do aircraft mark and move their yokes and sticks?](../../notes/findings/how-do-aircraft-mark-and-move-their-yokes-and-sticks.md) With the same few node names, and animations of their own.
 - [Can a write play a button's press and click?](../../notes/findings/can-a-write-play-a-buttons-press-and-click.md) The push button templates play both from one variable.
 
 ## Components' own variables

@@ -28,12 +28,14 @@ The code is in `src/features/avatars`. It calls the figures avatars, while in an
 - [Where does a pilot's figure sit or stand?](../notes/how-it-works/where-does-a-pilots-figure-sit-or-stand.md) In a seat, as a head, or on foot, from where the camera is.
 - [Why does the nearest eye take a seat?](../notes/decisions/why-does-the-nearest-eye-take-a-seat.md)
 - [How does a figure move on foot?](../notes/how-it-works/how-does-a-figure-move-on-foot.md)
+- [How well does a figure on foot keep to its pilot?](../notes/findings/how-well-does-a-figure-on-foot-keep-to-its-pilot.md)
 - [Why does a pilot's own core work out their figure?](../notes/decisions/why-does-a-pilots-own-core-work-out-their-figure.md)
 
 ## How it's drawn
 
 - [Why does each PC draw every figure itself?](../notes/decisions/why-does-each-pc-draw-every-figure-itself.md)
 - [What does a figure look like?](../notes/how-it-works/what-does-a-figure-look-like.md)
+- [What holds an object still in a moving aircraft?](../notes/findings/what-holds-an-object-still-in-a-moving-aircraft.md) Why a figure is placed from inside the sim. The rest of what we found about [objects](sim/objects.md) and [the pilot's avatar](sim/avatar.md) is with the sim.
 - [What does a figure show when its pilot can't be reached?](../notes/how-it-works/what-does-a-figure-show-when-its-pilot-cant-be-reached.md)
 - [How does a pilot hide the sim's own avatar?](../notes/how-it-works/how-does-a-pilot-hide-the-sims-own-avatar.md)
 - On a PC that follows the pilot flying, `Figure` seats the figures on the pose `Follow` writes: [How does a following PC draw the aircraft?](../notes/how-it-works/how-does-a-following-pc-draw-the-aircraft.md#how-the-figures-find-the-aircraft)

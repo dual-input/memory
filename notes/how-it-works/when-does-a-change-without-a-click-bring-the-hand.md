@@ -36,7 +36,7 @@ Once the hand is out for an entry, each new change of that entry that gets past 
 
 When the changes stop, the hand does what it does after a click's release: it stays 150ms on the spot, then hovers 1.5cm farther toward the eye for 500ms, then goes home.
 
-A slow run isn't always one reach, a known limit. A change under the `deadband` doesn't hold the hand on the spot, so a move slow enough that each change stays under it lets the hand go home and come back. With a `deadband` of 2, that's a move under about 3 units a second, since the hand stays 650ms in all after the last change that counted (the bench, off the sim, on 2026-11-04, the figures' log, `record/areas/avatars/log.md`, entry of 2026-11-04). Nothing yet says how slow real levers move.
+A slow run isn't always one reach, a known limit. A change under the `deadband` doesn't hold the hand on the spot, so a move slow enough that each change stays under it lets the hand go home and come back. With a `deadband` of 2, that's a move under about 3 units a second, since the hand stays 650ms in all after the last change that counted (the bench, off the sim, on 2026-11-04, [the old figures' log](https://github.com/dual-input/dualinput/blob/c951b9399852500567c4f0ed37d398c568bbe72b/record/areas/avatars/log.md)). Nothing yet says how slow real levers move.
 
 ## On foot
 

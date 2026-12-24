@@ -28,7 +28,7 @@ Our model is too small to see: a few triangles 10 microns wide, at the corners o
 
 **An outfit, not no avatar at all.** A pilot on foot walks as the avatar: their core reads the avatar's place to put their figure there for the crew, and Dual Input's module in the sim reads it to stand their own figure on it. So the avatar has to stay, and only its look can go.
 
-**A real model, held to the sim's skeleton.** We tried several in the sim on MSFS 2024 1.9.36.0, on 2026-12-15, from a cold and dark start at a stand and from a runway start; the entry doesn't name the aircraft (the figures' log, `record/areas/avatars/log.md`, entry of 2026-12-15):
+**A real model, held to the sim's skeleton.** We [tried several in the sim](../findings/what-hides-the-sims-own-avatar.md#which-models-work) on MSFS 2024 1.9.36.0, on 2026-12-15, from a cold and dark start at a stand and from a runway start; which aircraft it was wasn't written down:
 
 | The model | In Customize Identity | On a walkaround |
 | --- | --- | --- |
@@ -40,14 +40,14 @@ We ship the last, with one level of detail, the smallest that stood at its heigh
 
 **A uniform, not a ready-made avatar.** Our own list in place of the sim's list of ready-made avatars added nothing to them. A part of ours among the sim's full-body parts showed under Uniforms, and replaces no file of the sim's.
 
-**No "None".** The sim offers a "None" for the copilot's avatar, but nothing like it for the pilot's. Its menu only sends the sim which tab and which tile was picked, and the sim makes each tab's list itself (read in the sim's `fs-base-ui` package, the same entry).
+**No "None".** The sim offers a "None" for the copilot's avatar, but nothing like it for the pilot's. Its menu only sends the sim which tab and which tile was picked, and the sim makes each tab's list itself ([read in the sim's `fs-base-ui` package](../findings/what-hides-the-sims-own-avatar.md#what-didnt-work)).
 
 ## How it reaches the sim
 
 The outfit ships in Dual Input's own package, `dualinput`, which the desktop app installs in the sim's Community folder ([packages](../../parts/sim/packages.md)). Its place there is `ProceduralAssets/Characters/ProceduralPart/FullBody/DualInput/`, among the sim's full-body parts (`OUTFIT_TO` in `tools/lib/package.ts`):
 
 - **One copy for each gender,** `Adult_Male` and `Adult_Female`, since the sim offers a pilot only the parts for their avatar's gender.
-- **A `texture/texture.cfg` beside each,** though the outfit has no texture. Without one, the sim listed the part with no name and no picture, as a crossed-out circle, and picking it did nothing, whichever model it named (the same entry).
+- **A `texture/texture.cfg` beside each,** though the outfit has no texture. Without one, the sim listed the part with no name and no picture, as a crossed-out circle, and picking it did nothing, whichever model it named ([seen in the same tests](../findings/what-hides-the-sims-own-avatar.md#how-an-outfit-takes-the-bodys-place)).
 - **The place can't move.** A pilot whose picked outfit is gone gets a normal avatar back, so a new path in the package would undo every pilot's pick.
 
 The model is generated from `outfit.ts` and compiled with the sim's own tools beside the figure's, by `tools/figure.ts`, and the compiled files are committed in `src/features/avatars/outfit/`. [What does a figure look like?](what-does-a-figure-look-like.md) has the figure itself.

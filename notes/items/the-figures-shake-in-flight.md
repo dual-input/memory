@@ -17,7 +17,7 @@ That was seen on 2026-12-20, on MSFS 2024 in the Baron 58P at about 160 kt, with
 
 What a module writes about an object shows a frame later than the aircraft does. So [`Figure` aims a frame ahead](../how-it-works/how-does-each-pc-draw-the-figures.md#what-figure-does-each-frame), by what the aircraft moved in the last frame. That's right only when the next frame takes as long as the last, which a lock sees to. At 160 kt, a millisecond more or less is 8cm.
 
-We judged this way good enough in October. Those tests most likely ran with the lock on: the module wrote 301 frames in 10 seconds in one of them (`record/areas/avatars/log.md`, entries of 2026-10-03).
+We judged this way good enough in October. Those tests most likely ran with the lock on: the module [wrote 301 frames in 10 seconds](../findings/what-holds-an-object-still-in-a-moving-aircraft.md#written-from-inside-the-sim) in one of them.
 
 A PC that follows the pilot flying shouldn't have this, since there our module places the aircraft too, and both show in the same frame. A figure sat still on one at 90 m/s to 130 m/s ([how a following PC draws the aircraft](../how-it-works/how-does-a-following-pc-draw-the-aircraft.md)).
 

@@ -15,17 +15,17 @@ When a PC builds [the aircraft model](../../parts/figures/aircraft-model.md), it
 2. **The spot on the horn.** The marked points sit inside the horns, so a hand placed on them sinks into the yoke. So the model draws a line from the eye of the profile's seat on that side, the one nearest the point, toward the point, and the hand's center goes one hand's radius, 3.8cm, out from where that line meets the horn. With no seat on that side, it stays at the point itself. The seats come from the profile, as [How does a profile place the figures?](how-does-a-profile-place-the-figures.md) describes.
 3. **Held in the yoke's own frame.** Each spot is kept relative to the last part of the yoke that moves, so it rolls and slides with the yoke. The left hand's spot is whichever of the two is farther left.
 
-In the Baron 58P, the line from the pilot's eye meets the horn 1.7cm before each marked point, and a hand there looked right to our test pilot, where one on the point itself sat inside the yoke (measured on MSFS 2024 in the Baron 58P, parked, the figures' log, `record/areas/avatars/log.md`, entries of 2026-10-03).
+In the Baron 58P, the line from the pilot's eye meets the horn 1.7cm before each marked point, and a hand there looked right to our test pilot, where one on the point itself sat inside the yoke ([measured on MSFS 2024](../findings/how-do-aircraft-mark-and-move-their-yokes-and-sticks.md#where-the-points-sit) in the Baron 58P, parked, on 2026-10-03, and [judged by eye](../findings/which-hand-habits-looked-right-to-a-pilot.md#what-the-pilot-said)).
 
 ### A copilot's yoke with no points of its own
 
-Where only one yoke is marked, the model looks for its copy on the other side by the same names with `_R` for `_L`, or the other way round, and copies the grips onto it. Each copied grip sits relative to the copy's last moving part as the marked grip sits relative to the original's. The Baron 58P is the case it's for: it marks only the pilot's yoke, and its copilot's repeats that yoke's parts as `YokePitch_R`, `YokeRoll_R`, and `Yoke_R`. `Yoke_R` is turned 180° from `Yoke_L`, so grips placed relative to it missed the copilot's yoke, while grips placed relative to `YokeRoll_R` sat 1.7cm behind the copilot's horn on the line from the copilot's eye, as the pilot's do (read in the 58P's cockpit model, bksq-aircraft-baronpro 0.1.1, `BaronProfessional_Pressurized_INT.gltf`, for the right-seat run on MSFS 2024, the figures' log, entry of 2026-10-03 on the right seat).
+Where only one yoke is marked, the model looks for its copy on the other side by the same names with `_R` for `_L`, or the other way round, and copies the grips onto it. Each copied grip sits relative to the copy's last moving part as the marked grip sits relative to the original's. The Baron 58P is the case it's for: it marks only the pilot's yoke, and its copilot's repeats that yoke's parts as `YokePitch_R`, `YokeRoll_R`, and `Yoke_R`. `Yoke_R` is turned 180° from `Yoke_L`, so grips placed relative to it missed the copilot's yoke, while grips placed relative to `YokeRoll_R` sat 1.7cm behind the copilot's horn on the line from the copilot's eye, as the pilot's do ([read in the 58P's cockpit model](../findings/how-do-aircraft-mark-and-move-their-yokes-and-sticks.md#where-the-points-sit), bksq-aircraft-baronpro 0.1.1, `BaronProfessional_Pressurized_INT.gltf`, for the right-seat run on MSFS 2024 on 2026-10-03).
 
 An aircraft that marks both yokes, such as the L-1011, gets both as marked, and no copy.
 
 ## Which aircraft mark them
 
-Read in the aircraft's own files on 2026-10-03 and 2026-10-04 (the figures' log, entries of those days):
+[Read in the aircraft's own files](../findings/how-do-aircraft-mark-and-move-their-yokes-and-sticks.md#which-aircraft-mark-the-grips) on 2026-10-03 and 2026-10-04:
 
 | Aircraft | What it marks |
 | --- | --- |
@@ -45,11 +45,11 @@ Every frame, `Figure` reads those variables on this PC's own aircraft, finds eac
 
 A hand coming from its thigh, or from a switch, to the yoke takes a 0.3s curve, and once there it stays exactly on its grip as the yoke moves. [How does each PC draw the figures?](how-does-each-pc-draw-the-figures.md) has the curve.
 
-The other pilot's figure's hand stayed on the 58P's yoke through the yoke's whole travel, judged by eye (seen on MSFS 2024 1.9.21.0 in the Baron 58P on 2026-11-05, the figures' log, entry of 2026-11-05 on the click that took the focus). That's also the only check that a frame lines up with an animation's time as the sim's documentation says and the model takes it.
+The other pilot's figure's hand stayed on the 58P's yoke through the yoke's whole travel, judged by eye ([seen on MSFS 2024 1.9.21.0 in the Baron 58P on 2026-11-05](../findings/how-do-aircraft-mark-and-move-their-yokes-and-sticks.md#what-moves-a-yoke)). That's also one of only two checks, both by eye, that a frame lines up with an animation's time as the sim's documentation says and the model takes it.
 
 ### A thumb on a button
 
-A press on the pilot's own yoke is a grab of the wheel, or a thumb on a button. A button is any part below the wheel that moves with an animation of its own, or sits below one that does, since every button on the 58P's yokes moves on its own and every other part of the wheel moves with the wheel (`yoke_part` in `src/engines/aircraft-model/src/model.rs`). The thumb's spot is kept in the frame of the yoke's last moving part, as a grip is, so it moves with the yoke too (`aim` in `src/features/avatars/core/src/mouse.rs`). In the 58P, a click on the autopilot disconnect brought a thumb (seen on MSFS 2024 on 2026-11-05, same entry). A press on the other seat's yoke is a click like any other.
+A press on the pilot's own yoke is a grab of the wheel, or a thumb on a button. A button is any part below the wheel that moves with an animation of its own, or sits below one that does, since every button on the 58P's yokes moves on its own and every other part of the wheel moves with the wheel (`yoke_part` in `src/engines/aircraft-model/src/model.rs`). The thumb's spot is kept in the frame of the yoke's last moving part, as a grip is, so it moves with the yoke too (`aim` in `src/features/avatars/core/src/mouse.rs`). In the 58P, a click on the autopilot disconnect brought a thumb (seen on MSFS 2024 on 2026-11-05, with no raw result kept). A press on the other seat's yoke is a click like any other.
 
 ## A yoke the model can't play
 

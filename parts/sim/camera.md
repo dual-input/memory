@@ -16,7 +16,12 @@ The sim's camera is what a pilot sees the world through. In the cockpit it sits 
 
 ## What a program can do with it
 
-Every program can read where the camera is and where it looks. Moving it is harder:
+Every program can read where the camera is and where it looks:
+
+- [What does SimConnect's camera reading give?](../../notes/findings/what-does-simconnects-camera-reading-give.md) Its place, its angles, and its field of view, with a head tracker's turn included.
+- [Where does the camera read on a following PC?](../../notes/findings/where-does-the-camera-read-on-a-following-pc.md) From outside the sim, behind the pilot's eye.
+
+Moving it is harder:
 
 - [Can a program move the pilot's camera to another seat?](../../notes/findings/can-a-program-move-the-pilots-camera-to-another-seat.md) Yes, to a seat the aircraft has a view for, and the pilot keeps their look.
 - [Can a program move the cockpit eye and leave the pilot their camera?](../../notes/findings/can-a-program-move-the-cockpit-eye-and-leave-the-pilot-their-camera.md) Only up and down, or by pressing the pilot's own camera keys while the sim's window is in front.

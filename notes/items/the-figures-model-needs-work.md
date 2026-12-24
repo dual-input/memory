@@ -18,5 +18,5 @@ A few things to know before changing it:
 - The figure moves by 27 joints, whose names the model shares with `CHANNELS` in `src/features/avatars/routines/src/solve.rs`, so change both together.
 - Dual Input's app draws the pilots' heads itself, from a copy of the figure's sizes, `SPEC` in `src/packages/crew/src/heads/trace.ts`. Change it along with `figure.json`, and draw the eyes there too if the app's heads should have them.
 - The size of the hand is also in `HAND_RADIUS` in `src/features/avatars/core/src/hands.rs`, which must match `figure.json`.
-- Arms and legs get longer and shorter by sliding fixed pieces, like a telescope. The sim doesn't play an animation that stretches a stick, and a stick that bent with a skin crashed it.
-- Every figure in view costs frame time, so measure it again after adding detail. The last measurements, from 2026-11-05, are in `record/areas/avatars/log.md`.
+- Arms and legs get longer and shorter by sliding fixed pieces, like a telescope. The sim doesn't play an animation that stretches a stick, and it crashed on a stick that bent with a skin, though we don't know that the skin was why.
+- Every figure in view costs frame time, so measure it again after adding detail. The last measurements, from 2026-11-05, are in [How does the sim pick a model's level of detail?](../findings/how-does-the-sim-pick-a-models-level-of-detail.md#what-each-level-saves)

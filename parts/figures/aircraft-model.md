@@ -15,6 +15,8 @@ Each PC builds it at each profile's load, from its own copy of the aircraft, and
 - [Why is the aircraft model four engines of our own?](../../notes/decisions/why-is-the-aircraft-model-four-engines-of-our-own.md) `msfs-gltf`, `msfs-rpn`, `ray-cast`, and `aircraft-model`.
 - [Why is the model posed only from the aircraft's own code?](../../notes/decisions/why-is-the-model-posed-only-from-the-aircrafts-own-code.md)
 - [What do the figures do when a PC can't read the aircraft's model?](../../notes/how-it-works/what-do-the-figures-do-when-a-pc-cant-read-the-aircrafts-model.md) Encrypted Marketplace aircraft, modular cockpits, and streamed aircraft.
+- [What are an aircraft's model files made of?](../../notes/findings/what-are-an-aircrafts-model-files-made-of.md) glTF, with layouts of the sim's own.
+- [How long does an aircraft's model take to read?](../../notes/findings/how-long-does-an-aircrafts-model-take-to-read.md)
 
 Open: [the figures can't reach in a modular aircraft's cockpit](../../notes/items/the-figures-cant-reach-in-a-modular-aircrafts-cockpit.md), and [a click on the 58P's nose gear brings no hand](../../notes/items/a-click-on-the-58ps-nose-gear-brings-no-hand.md).
 

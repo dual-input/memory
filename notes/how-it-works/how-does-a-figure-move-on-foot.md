@@ -9,7 +9,7 @@ It stands upright at its pilot's place on the earth and follows them there, its 
 
 ## When a figure is on foot
 
-The sim says whether the pilot is on foot through `IS AVATAR` on the pilot's own object, which swapped with `IS AIRCRAFT` when the pilot sat down. That was measured on MSFS 2024 in a Cessna C152 on 2026-10-02 (the figures' log, `record/areas/avatars/log.md`, entry of 2026-10-02). On foot, the pilot's core:
+The sim says whether the pilot is on foot through `IS AVATAR` on the pilot's own object, which swapped with `IS AIRCRAFT` when the pilot sat down. That was [measured on MSFS 2024 in a Cessna C152 on 2026-10-02](../findings/what-does-the-sim-report-of-the-pilots-avatar.md#is-the-pilot-on-foot). On foot, the pilot's core:
 
 - **lets go of their seat;**
 - **reads the avatar**, through SimConnect's `SIMCONNECT_OBJECT_ID_USER_AVATAR`, as `A:PLANE LATITUDE`, `A:PLANE LONGITUDE`, `A:PLANE ALTITUDE` in feet above sea level, `A:PLANE HEADING DEGREES TRUE`, which is the way the body faces, and `A:IS CROUCH`. The core hears them whenever they change, which the sim can report every frame;
@@ -21,7 +21,7 @@ The sim doesn't let a pilot get out while the aircraft moves. So a pilot is on f
 
 Everything else about a figure sits in the aircraft's own frame. A figure on foot doesn't, because the PCs draw a moving aircraft in different places. A following PC, any PC but the pilot flying's, draws the aircraft 400ms behind the flying one ([how a following PC draws the aircraft](how-does-a-following-pc-draw-the-aircraft.md)).
 
-Standing in the aircraft's frame, a pilot who stayed out while their crew member took off would have slid along with the aircraft on the flying PC: about 6m at 30 kt ground speed and 25m at 120 kt, rising with it once it climbed. Turned by the aircraft's pitch and bank, the figure also leaned as the aircraft did, even beside a parked aircraft that sits nose-high. We worked that out from the code and arithmetic on 2026-12-06, with nothing run in the sim (the figures' log, entry of 2026-12-06 on a figure on the earth).
+Standing in the aircraft's frame, a pilot who stayed out while their crew member took off would have slid along with the aircraft on the flying PC: about 6m at 30 kt ground speed and 25m at 120 kt, rising with it once it climbed. Turned by the aircraft's pitch and bank, the figure also leaned as the aircraft did, even beside a parked aircraft that sits nose-high. We [worked that out from the code and arithmetic](../findings/how-well-does-a-figure-on-foot-keep-to-its-pilot.md#another-pilots-figure) on 2026-12-06, with nothing run in the sim.
 
 While the aircraft is parked, both PCs draw it in the same place, so a figure placed on the earth lands where the aircraft's frame would have put it. A pilot at a wheel's chock shows at that chock on both PCs. Two PCs with the same scenery also [agreed on the ground's elevation](../findings/does-a-frozen-aircraft-know-its-on-the-ground.md).
 
@@ -66,13 +66,13 @@ We chose on 2026-10-25 that the figure runs with a gait of its own past a speed,
 
 On foot, when its pilot clicks something, the hand on that side reaches for the spot if it's within 3m of the shoulder. Past that, the arm points toward it, with the hand 0.6m out. The other hand stays at rest, and no hand goes to a yoke.
 
-We set 3m on 2026-10-17. On foot in the Baron 58P, our test pilot stood a median of 1.8m and 2.6m from the spot they clicked in two runs, and up to 5.8m away. That was measured on MSFS 2024 on 2026-10-03 (the figures' log, entry of 2026-10-03 on clicking on foot). A control the pilot changes without a click brings the hand too, reached from an eye 1.6m above the feet ([hands](../../parts/figures/hands.md)).
+We set 3m on 2026-10-17. On foot in the Baron 58P, our test pilot stood a median of 1.8m and 2.6m from the spot they clicked in two runs, and up to 5.8m away. That was [measured on MSFS 2024 on 2026-10-03](../findings/how-closely-does-a-click-ray-find-the-control.md#on-the-outside). A control the pilot changes without a click brings the hand too, reached from an eye 1.6m above the feet ([hands](../../parts/figures/hands.md)).
 
 ## A pilot's own figure
 
 This pilot's own figure stands on their avatar. `Figure` reads the avatar's place itself each frame, on the same `A:PLANE` variables as an aircraft. It uses no spring, no lead, and no ease on the facing. If the sim doesn't give the avatar's place, the figure goes where the core feeds it, still with no spring.
 
-So it runs one frame behind the avatar, because a write shows a frame after the read. We tried the other ways first, measured on MSFS 2024 in the Baron 58P at about 30 fps on 2026-11-05 (the figures' log, entry of 2026-11-05 on a pilot's own figure on foot):
+So it runs one frame behind the avatar, because a write shows a frame after the read. We tried the other ways first, [measured on MSFS 2024 in the Baron 58P at about 30 fps on 2026-11-05](../findings/how-well-does-a-figure-on-foot-keep-to-its-pilot.md#a-pilots-own-figure):
 
 | How the figure got its place | Behind by | Gap while walking, median | Gap, most | At a stop |
 | --- | --- | --- | --- | --- |

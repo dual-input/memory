@@ -25,8 +25,8 @@ A figure is the simple ball-and-stick person Dual Input draws for each pilot. A 
 
 A figure cost the same in the A380, which ran at about 21 fps without any, as in the light PA-24.
 
-The figures were an early model with 27 joints. Today's model hasn't been measured in numbers like these.
+The figures were an early model with 27 joints. Of today's model, 48 at once were measured on 2026-11-05, and each cost two to three times as much ([how does the sim pick a model's level of detail?](how-does-the-sim-pick-a-models-level-of-detail.md)).
 
 ## Evidence
 
-The probe is p28. Its results are `experiments/areas/avatars/results/p28-many-figures-2026-10-05-*` in Dual Input's repository, and the write-up is in `record/areas/avatars/log.md`, under 2026-10-05.
+The probe is p28. Its results are `experiments/areas/avatars/results/p28-many-figures-2026-10-05-*` in Dual Input's repository, and [How does the sim pick a model's level of detail?](how-does-the-sim-pick-a-models-level-of-detail.md#where-to-check) says which run is which and has more of what they showed.

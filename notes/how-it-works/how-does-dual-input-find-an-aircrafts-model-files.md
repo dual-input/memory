@@ -36,7 +36,7 @@ The aircraft model reads no file itself. Given what's been read so far, the walk
 
 The job fails, and the core logs why with "avatars couldn't read the aircraft's model", when:
 
-- no `aircraft.cfg` or no `model.cfg` is at any of the places above, as happens when an aircraft's files are encrypted and only `.fsc` is on disk, as in the iniBuilds A380 (read in its package, the figures' log of 2026-11-04);
+- no `aircraft.cfg` or no `model.cfg` is at any of the places above, as happens when an aircraft's files are encrypted and only `.fsc` is on disk, as in the iniBuilds A380 ([read in its package](../findings/what-are-an-aircrafts-model-files-made-of.md#aircraft-that-arent-like-this) on 2026-11-04);
 - `model.cfg` names neither an interior nor an exterior;
 - a model names no glTF, as the PMDG 777-300ER's job reported on 2026-11-04, for a reason we haven't looked into;
 - a glTF or a buffer it names isn't there, or the glTF's reader refuses it ([Why is the aircraft model four engines of our own?](../decisions/why-is-the-aircraft-model-four-engines-of-our-own.md));
@@ -54,7 +54,7 @@ The core runs as one loop that handles every input in turn, which is what lets a
 
 The loop takes it with `Model::take`, then watches the variables the model's code reads ([How does Dual Input pose an aircraft's model?](how-does-dual-input-pose-an-aircrafts-model.md)) and tells the match check the model was read. The model stays in memory for the rest of the flight.
 
-For the Black Square Baron 58P, the job built a model of 29.2 MB in 0.18s to 0.28s, against a budget of 2s, and taking it took 0.43ms. But the core's kernel copies a job's result as it hands it over, and the recording keeps a copy too, so each load costs the loop about 5.6ms in all, against a budget of 1ms (measured on our development machine with no sim running, the figures' log, both entries of 2026-11-04). The cost grows with the model: the Bluebird 757-200's is 582.9 MB, built in 4.07s, and costs the loop 136.8ms at its load, and while it's handed over the core holds up to three copies, about 1.7 GB (measured the same way, and arithmetic, same log, 2026-11-04). We accepted the stall at each load as a known limit on 2026-11-04. Getting under 1ms would take sharing an input's bytes between the kernel, the recording, and the handler, which every input goes through.
+For the Black Square Baron 58P, the job built a model of 29.2 MB in 0.18s to 0.28s, against a budget of 2s, and taking it took 0.43ms. But the core's kernel copies a job's result as it hands it over, and the recording keeps a copy too, so each load costs the loop about 5.6ms in all, against a budget of 1ms ([measured on our development machine](../findings/how-long-does-an-aircrafts-model-take-to-read.md) with no sim running, on 2026-11-04). The cost grows with the model: the Bluebird 757-200's is 582.9 MB, built in 4.07s, and costs the loop 136.8ms at its load, and while it's handed over the core holds up to three copies, about 1.7 GB ([measured the same way](../findings/how-long-does-an-aircrafts-model-take-to-read.md#what-was-measured), and [arithmetic](../findings/how-long-does-an-aircrafts-model-take-to-read.md#where-the-loops-time-goes), on 2026-11-04). We accepted the stall at each load as a known limit on 2026-11-04. Getting under 1ms would take sharing an input's bytes between the kernel, the recording, and the handler, which every input goes through.
 
 ## What it doesn't read
 

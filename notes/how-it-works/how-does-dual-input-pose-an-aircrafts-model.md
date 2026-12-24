@@ -34,7 +34,7 @@ At each load, the core logs how many animation and visibility codes the model fo
 
 The model lists every `A:` and `L:` variable its posed code reads, each with its unit, across the cockpit and the outside. Once the core takes the model, the sim service, the core's part that talks to the sim, watches them and hears each change at the sim frame it happens (`model_built` in `src/features/avatars/core/src/lib.rs`), and the core hands each new value to the model (`values_read` in `src/features/avatars/core/src/sim.rs`). A component's own `O:` variables start at 0 and are kept by the run.
 
-The yoke is the plainest case. The 58P plays its yoke's two animations from `(A:YOKE X POSITION WITH AP LINEAR, Percent)` and `(A:YOKE Y POSITION WITH AP, Percent)`, each halved and added to 50, and the Comanche from A2A's own `(L:YokeBank_Anim,number)` and `(L:YokePitch_Anim,number)`, negated, halved, and added to 50 (read in bksq-aircraft-baronpro 0.1.1 and a2a-aircraft-pa24 2.1.3, the figures' log of 2026-10-03).
+The yoke is the plainest case. The 58P plays its yoke's two animations from `(A:YOKE X POSITION WITH AP LINEAR, Percent)` and `(A:YOKE Y POSITION WITH AP, Percent)`, each halved and added to 50, and the Comanche from A2A's own `(L:YokeBank_Anim,number)` and `(L:YokePitch_Anim,number)`, negated, halved, and added to 50 ([read in bksq-aircraft-baronpro 0.1.1 and a2a-aircraft-pa24 2.1.3](../findings/how-do-aircraft-mark-and-move-their-yokes-and-sticks.md#what-moves-a-yoke) on 2026-10-03).
 
 ## When it runs
 
@@ -47,10 +47,10 @@ Each time, it runs only the code whose variables changed since the last pose. Th
 
 Then every part's place is worked out again from the one it hangs from, along with each mesh's box, so the ray meets the model as it's posed. Nothing of the model's triangles is rebuilt.
 
-In the 58P, a cast with its posing took 86µs at the 99th percentile, against a budget of 500µs (measured on our development machine with no sim running, the figures' log of 2026-11-04).
+In the 58P, a cast with its posing took 86µs at the 99th percentile, against a budget of 500µs (measured on our development machine with no sim running on 2026-11-04, by `src/engines/aircraft-model/tests/installed.rs`, with no raw result kept).
 
 While the model is built, its yokes are found from a pose with every variable at 0, which centers the 58P's yoke. A figure's hand on a yoke doesn't use this posing: each PC moves the grip from its own yoke's variables, every frame, as [How does a figure's hand hold the yoke?](how-does-a-figures-hand-hold-the-yoke.md) says.
 
 ## How much of an aircraft poses
 
-Our early test programs, which expanded no parameter or macro, posed 102 of the 58P cockpit's 499 animations from their code, among them both mixture levers. 346 were driven by the sim's templates and 44 kept their own state. Outside, 23 of its 51 animations posed, and its 55 visibility codes ran (read in bksq-aircraft-baronpro 0.1.1, and seen in the sim, parked, the figures' log of 2026-10-03). The engine poses more than they did, since it expands both, but the log holds no count from it: the core's log line gives it at each load.
+Our early test programs, which expanded no parameter or macro, posed 102 of the 58P cockpit's 499 animations from their code, among them both mixture levers. 346 were driven by the sim's templates and 44 kept their own state. Outside, 23 of its 51 animations posed, and its 55 visibility codes ran ([read in bksq-aircraft-baronpro 0.1.1, and seen in the sim](../findings/what-does-the-cursor-meet-during-a-drag.md#in-a-cockpit-posed-to-match-the-sim), parked, on 2026-10-03, with the outside's counts in `experiments/areas/avatars/results/p22-exterior-hand-2026-10-03-11-06-55.txt`, and the 346 and the 44 in no raw result that was kept). The engine poses more than they did, since it expands both, but no count from it was kept: the core's log line gives it at each load.

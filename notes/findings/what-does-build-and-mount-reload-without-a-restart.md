@@ -14,7 +14,7 @@ Build and Mount is in the Project Editor, a window of the sim's [Developer Mode]
 ## What it reloads
 
 - **A new module, at once.** After the first Build and Mount of `crosscheck-p02-panel`, its module ran with no restart. Each Build and Mount after that restarted it: the counter it keeps, `L:CROSSCHECK_P02_ALIVE`, started over from 0.
-- **A rebuilt model, on the next spawn.** A freshly spawned object drew the rebuilt model, over the copy in Community. Seen first on 2026-10-03 with a test model of the [figures](../../parts/figures.md), the pilots' ball-and-stick people, where a plain build in the Project Editor, without the mount, left the old model. The figures' own experiments have more on building models, a Build and Mount that took the sim down among it.
+- **A rebuilt model, on the next spawn.** A freshly spawned object drew the rebuilt model, over the copy in Community. Seen first on 2026-10-03 with a test model of the [figures](../../parts/figures.md), the pilots' ball-and-stick people, where a plain build in the Project Editor, without the mount, left the old model. [What can a model of our own do in the sim?](what-can-a-model-of-our-own-do-in-the-sim.md#building-one) has more on building models, a Build and Mount that took the sim down among it.
 - **A new script in the toolbar's page.** A toolbar script of ours loaded straight after its first Build and Mount, with no flight reload, though later builds of it didn't reach the page, as below ([how an add-on gets a script into the toolbar's page](how-does-an-add-on-get-a-script-into-the-toolbars-page.md)).
 
 ## What it doesn't

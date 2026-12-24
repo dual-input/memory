@@ -19,7 +19,7 @@ The sim's right button does two things: a click on some controls, and, held, a t
 
 A right click casts from the camera and cursor of its press, and its hand shows at the release, since only the release tells a click from a view turn. The hand then stays and goes back as after a left tap.
 
-The numbers come from our test pilot's right presses in the A2A Comanche, parked: of 16, the 14 that came up within 300ms with the cursor and mouse that still put the hand where they were pressed, and the 2 that turned the view, held 395ms with 46 counts and 210ms with 34, brought none (measured on 2026-10-03, the figures' log of 2026-10-03).
+The numbers come from our test pilot's right presses in the A2A Comanche, parked: of 16, the 14 that came up within 300ms with the cursor and mouse that still put the hand where they were pressed, and the 2 that turned the view, held 395ms with 46 counts and 210ms with 34, brought none ([measured on 2026-10-03](../findings/how-does-a-click-differ-from-a-look.md#what-we-measured)).
 
 ## A wheel notch
 
@@ -31,15 +31,15 @@ These times are those of our early test figures, and no test has measured how a 
 
 The helper hands the core the mouse only while the sim's main window is in front (`crosses` in `src/apps/core-helper/src/input/mouse.rs`). A press with another program or a popped-out display in front, or with the cursor off the main window, as on another monitor, brings no hand. Neither do a drag's moves or a right release while another window is in front.
 
-A left release is the exception, and crosses whatever is in front. A click that takes the focus from the sim, such as one on another program's window lying over the sim's view, reads as the sim's at its press and not at its release, so the release has to cross anyway, or its hand would stay out until the next click. A hand stayed out 38s that way before. With Alt and Tab in the middle of a held press, a hand on a yoke button and one on a panel switch each let go within about 3s (both seen in the Baron 58P at Providence on 2026-11-05, the figures' log of 2026-11-05).
+A left release is the exception, and crosses whatever is in front. A click that takes the focus from the sim, such as one on another program's window lying over the sim's view, reads as the sim's at its press and not at its release, so the release has to cross anyway, or its hand would stay out until the next click. A hand stayed out 38s that way before. With Alt and Tab in the middle of a held press, a hand on a yoke button and one on a panel switch each let go within about 3s ([both seen in the Baron 58P](../findings/which-window-is-under-the-cursor.md#while-a-click-changes-the-window-in-front) at Providence on 2026-11-05).
 
 What's left:
 
-- **A click on another program's window over the sim's view** brings a hand for as long as the click, since the sim is in front at its press. A check of the window under the cursor would stop it. It wouldn't take any click from a pilot with Steam's overlay open, since Steam draws its overlay inside the sim's own window (measured in the first of two sessions on 2026-11-11, the figures' log of 2026-11-11). Nothing builds the check yet.
-- **A click on the sim's own menus** brings a hand toward whatever is behind the menu, for as long as the click: about 1s on the top menu bar, in the 58P (seen on 2026-11-05, the figures' log of 2026-11-05).
+- **A click on another program's window over the sim's view** brings a hand for as long as the click, since the sim is in front at its press. A check of the window under the cursor would stop it. It wouldn't take any click from a pilot with Steam's overlay open, since Steam draws its overlay inside the sim's own window ([measured in the first of two sessions on 2026-11-11](../findings/which-window-is-under-the-cursor.md#with-steams-overlay-open)). Nothing builds the check yet.
+- **A click on the sim's own menus** brings a hand toward whatever is behind the menu, for as long as the click: about 1s on the top menu bar, in the 58P ([seen on 2026-11-05](../findings/which-window-is-under-the-cursor.md#what-neither-check-can-tell)).
 
 When the core helper itself is down, no press brings a hand, as [Why does a pilot's own core work out their figure?](../decisions/why-does-a-pilots-own-core-work-out-their-figure.md#what-it-costs-when-the-core-helper-is-down) describes.
 
 ## History
 
-- 2026-11-05: A left release crossed only while the sim's main window was in front, like every other press, so a click that took the focus from the sim left its hand out until the next click (seen in the Baron 58P on 2026-11-05, the figures' log of 2026-11-05).
+- 2026-11-05: A left release crossed only while the sim's main window was in front, like every other press, so a click that took the focus from the sim left its hand out until the next click ([seen in the Baron 58P on 2026-11-05](../findings/which-window-is-under-the-cursor.md#while-a-click-changes-the-window-in-front)).

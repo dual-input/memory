@@ -5,7 +5,7 @@ date: 2026-12-17
 code: [tools/profile-author/src/seats.rs]
 ---
 
-When an aircraft loads, the sim places an invisible object at each of its seats, a seat object, and the pilot's own avatar, the sim's character for them, sits exactly on the pilot's. A program can find these objects through [SimConnect](simconnect.md) by asking for every object near the aircraft.
+When an aircraft loads, the sim places an invisible object at each of its seats, a seat object, and the pilot's own [avatar](avatar.md), the sim's character for them, sits exactly on the pilot's. A program can find these objects through [SimConnect](simconnect.md) by asking for every object near the aircraft.
 
 A seat object's title names the seat, such as `SEAT_DEFAULT_Pilot`, `SEAT_C152_Pax`, or `SEAT_INI_A380_COPILOT`, and its category is `SimpleObjectSim`. The avatar is an object of its own, of the category `CharacterSim` and with an empty title. Every seat object we've seen was within 50m of the aircraft's reference point.
 

@@ -33,7 +33,7 @@ So as `Follow` first places the aircraft, it moves the pilot's avatar, the chara
 
 It moves the avatar only if both are true:
 
-- **The avatar stands within 100m of the aircraft.** An avatar farther off isn't beside it, since even an A380's wingtip is only 40m out. Nobody has measured what the sim gives for the avatar during the Ready to fly screen, and a place read wrong could carry the pilot far off.
+- **The avatar stands within 100m of the aircraft.** An avatar farther off isn't beside it, since even an A380's wingtip is only 40m out. A place read wrong could carry the pilot far off. In the one run that logged it, in the 58P on 2026-12-17, the sim gave the avatar's new place during the Ready to fly screen, 0.4 seconds before Dual Input moved it (`experiments/areas/avatars/results/p48-joiner-place-2026-12-17-17-48-41.txt`).
 - **The placement moves the aircraft 100m or less**, as Go to's does. A longer move, to another stand or airport, would carry the pilot at their old altitude, which there could be under the ground or above it. So they stay where they stand.
 
 It moves a seated pilot's avatar too, since that avatar, parked in the aircraft, keeps its spot in it the same way. Only this first placement moves the avatar. A write at once after a long gap, or a handover, leaves it where it is.
