@@ -41,7 +41,7 @@ Under each other pilot's name, in small muted text, is where their sim is (`wher
 
 A lost link and a crashed sim outrank everything else, and their head slumps. Otherwise, a feature can put its own words there, as Go to does for the pilot flying, saying where their aircraft stands ([how a feature shows itself in the EFB app](../how-it-works/how-does-a-feature-show-itself-in-the-efb-app.md)). This pilot's own row has nothing under the name.
 
-The end of a row holds nothing before preflight, except on the pilot flying's row on a joiner's card, where Go to puts Join, which takes the joiner into the pilot flying's flight from the world map. Join has a note of its own coming.
+The end of a row holds nothing before preflight, except on the pilot flying's row on a joiner's card, where Go to puts Join, which takes the joiner into the pilot flying's flight from the world map. [How does Join set up a joiner's flight?](../how-it-works/how-does-join-set-up-a-joiners-flight.md) has how it works.
 
 Alone in the session, the list ends in a faded row with an empty gray circle where a head would go, and "Send the invite code for others to join". The host's next step is a crewmate joining, so the card points there.
 

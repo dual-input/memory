@@ -71,7 +71,7 @@ A part of the app lights its tab's dot with the shell's `setDot` ([how a feature
 
 The tabs are Session, Traffic, ATC audio, Figures, and Settings, in that order. Session holds home until the pilot hosts or joins, and then the session ([the Session tab](../../parts/efb-app/session-tab.md)). Every tab's page stays mounted while another shows, so it keeps its scroll and what's typed in it.
 
-The button that takes control of the aircraft sits under the tab bar, on every tab, since taking control can't wait for a tab switch. Take control has a note of its own coming, on how the button works.
+The button that takes control of the aircraft sits under the tab bar, on every tab, since taking control can't wait for a tab switch. [How does a pilot take control?](../how-it-works/how-does-a-pilot-take-control.md) has how the button works.
 
 ## Left open
 

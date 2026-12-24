@@ -8,7 +8,7 @@ code: [src/platform/efb-shell/src/roles/role-card.tsx, src/features/traffic/efb/
 
 Each tab holds everything about its feature in one place: the switch that shares it, its settings, how it works, and what's going wrong with it. A switch alone doesn't tell a pilot how a feature works, so each tab explains its feature too, and shows its status where a pilot with trouble in it goes to look.
 
-Traffic shares one pilot's AI traffic, the other aircraft in their sim, into everyone else's sim, and ATC audio plays the sound of one pilot's air traffic control app on everyone else's PC. One pilot shares each, and holds the feature's role in the session while they do. Why the two are separate roles, with a switch each, and how each is shared underneath, are notes of their own coming. The docs teach pilots both: [Sharing AI traffic](https://docs.dualinput.app/pilots/sharing-ai-traffic) and [Sharing ATC audio](https://docs.dualinput.app/pilots/sharing-atc-audio).
+Traffic shares one pilot's AI traffic, the other aircraft in their sim, into everyone else's sim, and ATC audio plays the sound of one pilot's air traffic control app on everyone else's PC. One pilot shares each, and holds the feature's role in the session while they do. [How a pilot becomes the traffic or ATC host](../how-it-works/how-does-a-pilot-become-the-traffic-or-atc-host.md) is about the roles. Why there are two, and how each is shared underneath, are notes of their own coming. The docs teach pilots both: [Sharing AI traffic](https://docs.dualinput.app/pilots/sharing-ai-traffic) and [Sharing ATC audio](https://docs.dualinput.app/pilots/sharing-atc-audio).
 
 ## The sharing card
 

@@ -82,6 +82,6 @@ A pilot's PC refusing the other's connection reads in the same words as our serv
 
 After 6s with no answer, a plain line opens under the control with Cancel: "This is taking longer than usual." while our servers haven't answered, and "Still trying to reach the host…" once our servers have found a join's code and Dual Input is reaching the host. A normal attempt is done well under 2s, and by 6s a joiner has dialed the host again twice, since it redials every 2s, so a pilot who sees the line has waited longer than any normal attempt.
 
-Cancel stops the attempt and keeps the code in the box, so trying again is one press. A join that's reaching the host never gives up by itself, so Cancel is the only way to stop it.
+Cancel stops the attempt and keeps the code in the box, so trying again is one press. A join that's reaching the host stops by itself only once the backend says the session is over, or after 30 minutes with no answer, so Cancel is the quick way out.
 
 We settled home on 2026-10-26 and 2026-10-29, how Host and Join answer on 2026-10-29 and 2026-11-01, and that Host waits for its connection on 2026-11-02.

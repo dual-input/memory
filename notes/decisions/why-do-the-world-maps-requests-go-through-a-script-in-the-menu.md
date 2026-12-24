@@ -29,7 +29,7 @@ We decided it on 2026-10-25, while weighing a Dual Input whose only window is it
 
 The menu script also tells the core which page is up, as its socket joins and at each change (`src/sim-package/pages/menu.ts`), which is how the core knows the pilot is at the world map ([can code in the menu tell which page is up?](../findings/can-code-in-the-menu-tell-which-page-is-up.md)).
 
-What Join asks for, and in what order, belongs to the session's notes.
+What Join asks for, and in what order, is in [how Join sets up a joiner's flight](../how-it-works/how-does-join-set-up-a-joiners-flight.md).
 
 ## What it was chosen over
 

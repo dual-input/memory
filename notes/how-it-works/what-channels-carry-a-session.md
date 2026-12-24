@@ -68,7 +68,7 @@ A message on a channel no unit registered is dropped, with a trace in the log (`
 ## Three things the table doesn't show
 
 - **The flight model carries the yoke, rudder, and toe brakes.** A sample holds the aileron, elevator, and rudder positions and both brakes the flying aircraft applied (`Snapshot` in `src/engines/messages/src/flight_model/slots.rs`). They move nearly every frame while the pilot flying hand-flies, which would flood the cockpit stream and its replay. The engine levers and the trim move far less often, so they stay entries on the cockpit stream, owned by the pilot flying.
-- **The session channel's keys are each settled by a stamp,** so every PC keeps the same value of a key two pilots changed at once. How the stamp works belongs to the session's own notes.
+- **The session channel's keys are each settled by a stamp,** so every PC keeps the same value of a key two pilots changed at once. [How the cores agree on the session's state](how-do-the-cores-agree-on-the-sessions-state.md#when-two-are-written-at-once) says how the stamp works.
 - **Only the cockpit stream is replayed after a cut.** Everything else that must arrive is sent whole again on the new connection ([why](../decisions/why-is-the-cockpit-stream-the-only-channel-replayed.md)).
 
 ## History

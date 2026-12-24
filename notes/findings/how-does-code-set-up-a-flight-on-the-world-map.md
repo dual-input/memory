@@ -20,13 +20,14 @@ Measured on MSFS 2024 SunRise 12.2.282174.999 on 2026-10-05, at Free flight's wo
 | The departure airport, by the search | `engine.trigger("EVENT_TO_VIEW_LISTENER", "JS_LISTENER_AIRPORT_SEARCH", "AIRPORT_INPUT_TEXT", <uid>, "KSEA", "ON_DEPARTURE_AIRPORT_SELECTED")`, then, with the result's index and database, `engine.trigger("EVENT_TO_VIEW_LISTENER", "JS_LISTENER_AIRPORT_SEARCH", "ON_DEPARTURE_AIRPORT_SELECTED", index, database)` | 4 results came back, and the selection made KSEA the departure in 553ms, with its 145 stands and 6 runways under `game/currentFlight/gameFlight/departure` |
 | The departure airport, by its world location | `requestData` on `game/worldmap/worldLocations/fromICAO` with `KPDX`, then on `game/currentFlight/setFreeflightDeparture` with the location's `uID`, 4452 | Made KPDX the departure in 205ms, from the toolbar's page (2026-10-25) |
 | The stand | `requestData` on `game/currentFlight/setDepartureTaxiIndex` with the stand's `ID`, not its place in the list | Chose GATE N 17 -- GATE MEDIUM, ID 38, in 28ms |
+| A runway to start on | `requestData` on `game/currentFlight/setDepartureRunwayIndex` with the runway's `ID`, as for a stand | Chose the runway in 0.45s, and the Baron 58P then stood on it with both engines running (2026-11-17) |
 | The aircraft | `requestData` on `game/aircraft/configurator/setAircraftForConfigurator` with `"<aircraftId>\|\|<variationIndex>"` from the aircraft's entry in `game/aircraft/aircraftList`, such as `134\|\|12` | Changed `game/aircraft/currentAircraft` from the iniBuilds A380 to the A220-300 within 1s, and the world map showed the A220 |
 | The livery | `requestData` on `game/aircraft/configurator/saveVariationId` with an entry's `id` from `game/aircraft/configurator/liveries`, such as `16442315337606401108:1` | Set Air Canada's, one of the A220's 12 |
 | The start | `requestData` on `game/currentFlight/launchFlight` with `""` | Started the flight, and `FlightLoaded` came 0.7s later |
 
 After that start, SimConnect read `TITLE` "A220-300" and `LIVERY NAME` "Air Canada A220-300", at KSEA's gate N 17. A Baron 58P started the same way the next day read no `LIVERY NAME` at all, and its livery showed only at the end of its `TITLE` ([can a script in the menu take the sim to Ready to fly?](can-a-script-in-the-menu-take-the-sim-to-ready-to-fly.md)).
 
-The stand that p07 then chose from the world map's atlas page, PARKING 140 -- RAMP CARGO, went into the flight file. After Fly, its `[Departure]` read `GateName=PARKING; GateNumber=140`, and the aircraft stood at a cargo ramp.
+The stand that p07 then chose from the world map's atlas page, PARKING 140 -- RAMP CARGO, went into the flight file. After Fly, its `[Departure]` read `GateName=PARKING; GateNumber=140`, and the aircraft stood at a cargo ramp. A gate with a letter is written with an underscore for the space: the list's GATE N 17 -- GATE MEDIUM is `GateName=GATE_N` and `GateNumber=17` in the file (2026-11-17), so code that compares the two has to allow for it.
 
 The world map's own calls write their paths in capitals, such as `Game/CurrentFlight/SetCustomDepartureTypeIndex`. Ours are lowercase, and each took effect.
 

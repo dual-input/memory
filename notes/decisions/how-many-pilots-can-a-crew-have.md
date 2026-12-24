@@ -18,4 +18,5 @@ It was picked as a number no crew is likely to reach, and one we could test righ
 
 - **Our relay's limit for each pilot,** 2 MiB a second, which a pilot flying who shares traffic and audio would reach at about 50 pilots, by arithmetic.
 - **The pilot flying's upload,** about 7 Mbit/s at 25 when they share AI traffic and ATC audio. This one comes first for many homes.
+- **The session's own values,** of which each PC keeps [at most 32 members'](../how-it-works/how-do-the-cores-agree-on-the-sessions-state.md#how-the-values-travel). A 33rd pilot's name and Ready would be dropped.
 - **Figures,** of which each PC shows [at most eight](../how-it-works/what-are-the-figures-known-limits.md).

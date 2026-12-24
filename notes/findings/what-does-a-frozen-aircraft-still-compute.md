@@ -60,6 +60,8 @@ The pilot watching saw little difference between the two replays out of the wind
 
 Gauges that a frozen aircraft works out from its motion and that a sample doesn't carry, such as a G meter, haven't been checked.
 
+Two more things were seen at the sim on 2026-10-24, in an aircraft a test program held still in the middle of a taxi. Its turn coordinator went on following the rudder, and ChasePlane, an add-on camera, kept its motion effects. No result file shows either, and we didn't write down which aircraft it was.
+
 FS Copilot, another shared-cockpit add-on whose code we read, freezes and writes the aircraft the same way, but its physics packet leaves out `A:VELOCITY WORLD Y`, `A:VELOCITY BODY X`, and the rotation velocities, so going by this, those would drift on its following PC. Nobody has run it to see.
 
 ## Where to check

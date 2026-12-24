@@ -5,7 +5,7 @@ date: 2026-11-25
 code: [src/apps/core-helper/src/input.rs, src/apps/core-helper/src/input/keys.rs, src/apps/core-helper/src/input/buttons.rs, src/apps/core-helper/src/input/windows_of.rs, src/engines/messages/src/core_helper.rs]
 ---
 
-Through Raw Input in sink mode, Windows' way for a program to get a copy of every key and button press. The copies go to a hidden window of the core helper's own, which gets them whatever window is in front and sits in no program's input path. The core helper is the small program the core starts beside itself for the pilot's keys, buttons, mouse, and sound ([why a helper](../decisions/why-does-the-cores-input-and-audio-work-run-in-a-helper.md)). It reads a key or button only while a feature wants one, and sends the core only the presses that feature asked for. Today that feature is take-control, whose key or button a pilot presses to take the aircraft. What a press then does is take-control's, which moves here later with the session ([move control and the session](../items/move-control-and-the-session.md)). This note covers how the helper reads the press and what crosses to the core.
+Through Raw Input in sink mode, Windows' way for a program to get a copy of every key and button press. The copies go to a hidden window of the core helper's own, which gets them whatever window is in front and sits in no program's input path. The core helper is the small program the core starts beside itself for the pilot's keys, buttons, mouse, and sound ([why a helper](../decisions/why-does-the-cores-input-and-audio-work-run-in-a-helper.md)). It reads a key or button only while a feature wants one, and sends the core only the presses that feature asked for. Today that feature is take-control, whose key or button a pilot presses to take the aircraft. What a press then does is in [how a pilot takes control](how-does-a-pilot-take-control.md). This note covers how the helper reads the press and what crosses to the core.
 
 ## What it listens to
 
@@ -26,7 +26,7 @@ At each key's down, the helper lets go of any Ctrl, Shift, Alt, or Windows key, 
 
 A binding saved before modifiers came in, on 2026-11-25, reads as the key with none held (`Input` in `src/engines/messages/src/core_helper.rs`).
 
-One gap is named rather than handled: on a layout with AltGr, Windows sends AltGr as the left Ctrl and the right Alt, so a bound Ctrl+Alt combination can still fire from a text box (unverified).
+One gap is named rather than handled: on a layout with AltGr, Windows sends AltGr as the left Ctrl and the right Alt, so a bound Ctrl+Alt combination can still fire from a text box (unverified: [a test would settle it](../items/does-altgr-set-off-a-ctrl-alt-binding.md)).
 
 ## A button
 
@@ -51,4 +51,4 @@ The press the next press reports crosses only as the next press, and acts on no 
 - **Combinations, 2026-11-25,** at the desk with no sim: Ctrl+F24 held 2s crossed as one press and one release; F24 alone and Ctrl+Shift+F24 crossed nothing; the right Ctrl with F24 crossed as Ctrl; and letting go of Ctrl first ended the hold at Ctrl's up.
 - **Raw Input itself, 2026-10-09,** before the helper was built: p08's helper, in sink mode with the sim in front, got all 3 Page Down presses a person made and 22 changes of a flight-hardware button's state in 10s.
 
-Results: `experiments/areas/core/results/2026-10-22-stage-6-bench-and-desk.txt` and `experiments/areas/core/results/2026-10-23-stage-6-session.txt`. The combinations' run is in take-control's results, which move with take-control.
+Results: `experiments/areas/core/results/2026-10-22-stage-6-bench-and-desk.txt` and `experiments/areas/core/results/2026-10-23-stage-6-session.txt`. The combinations' run is in `experiments/areas/control/results/2026-11-25-combinations-desk.txt`, and once more with the PC in use in `2026-11-25-combinations-desk-pc-in-use.txt` beside it.

@@ -45,4 +45,4 @@ The desk run checks capturing against 2%, and playing against 1%. The sim run pr
 - `experiments/areas/core/results/2026-10-22-stage-6-bench-and-desk.txt`: the desk's pieces, and the three `GetProcessTimes` readings.
 - `experiments/areas/core/results/2026-10-23-stage-6-session.txt`: BeyondATC in Voip mode, the Audio mode desk run, and the probe's capture and encoding costs.
 - `experiments/areas/core/results/2026-11-16-stage-18-helper-session.txt`: the 1.44%.
-- Stage 20's figures are in take-control's results, which move with take-control.
+- Stage 20's figures are in `experiments/areas/control/results/2026-11-04-take-control-budget.txt`.

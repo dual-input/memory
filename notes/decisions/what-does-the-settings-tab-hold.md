@@ -12,7 +12,7 @@ Each section is a heading over a card (`src/platform/efb-shell/src/settings/sect
 
 ## Take control
 
-The key or button that takes control of the aircraft, which belongs to take control, the feature, and comes first since a feature's section goes above the platform's own. Take control has a note of its own coming. The docs show binding one in [Who flies](https://docs.dualinput.app/pilots/who-flies#binding-a-key).
+The key or button that takes control of the aircraft, which belongs to take control, the feature, and comes first since a feature's section goes above the platform's own. [How does a pilot take control?](../how-it-works/how-does-a-pilot-take-control.md) has how it works. The docs show binding one in [Who flies](https://docs.dualinput.app/pilots/who-flies#binding-a-key).
 
 ## Sound
 

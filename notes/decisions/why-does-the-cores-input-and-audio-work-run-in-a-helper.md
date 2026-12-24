@@ -15,14 +15,14 @@ We decided this on 2026-10-08 (decision 019).
 Each of these has to work with every Dual Input app closed, for a pilot in VR who can't see a window:
 
 - **The figure's hand** (decision 004): the core works out where the pilot clicked in the cockpit, so the other pilot's view can show the pilot's figure reaching there, and for that it reads the mouse.
-- **The take-control key** (decision 006): the core catches the key or flight-hardware button the pilot bound to take control, each press and release, through Windows' own input, rather than mapping it through the sim.
+- **The take-control key** ([why the core catches it](why-does-the-core-catch-the-take-control-key.md)): the core catches the key or flight-hardware button the pilot bound to take control, each press and release, through Windows' own input, rather than mapping it through the sim.
 - **The audio** (decision 007): the core captures the ATC app's sound on one PC, plays it on the others, and plays Dual Input's own sounds, such as the cue when control passes.
 
 ## What we turned down
 
 **Running it in the core's own process.** One process fewer, and no messages between two. But that code calls Windows' native code: its Raw Input, and its audio through WASAPI. A crash in any of it would end the core, and with it the pilot's session, until the core started again and they rejoined.
 
-## What a Rust helper showed before we decided
+## What a Rust helper showed
 
 From the architecture log:
 

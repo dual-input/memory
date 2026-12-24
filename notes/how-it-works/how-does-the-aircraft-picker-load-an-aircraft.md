@@ -41,7 +41,7 @@ The picker watches for the loaded aircraft's folder rather than its name, since 
 
 The menu script finds the entry by its folder too, read from the entry's thumbnail path, and skips entries the list marks unusable. The iniBuilds A380's folder held an entry for each preset (measured on MSFS 2024 SunRise 12.2.282174.999, 2026-10-05), while the Black Square Baron 58P's held one (measured on MSFS 2024, 2026-11-17). A pick asks for no particular preset, so it loads the folder's first entry, and a variant of the aircraft can't be loaded from the picker ([an item](../items/the-aircraft-picker-loads-a-profiles-first-folder.md)).
 
-The menu script is our script inside the sim's menu, which our copy of the sim's BlurPage component brings in. It also carries out Join's requests, which have a note of their own coming.
+The menu script is our script inside the sim's menu, which our copy of the sim's BlurPage component brings in. It also carries out [Join's requests](how-does-join-set-up-a-joiners-flight.md).
 
 ## Why only at the world map
 

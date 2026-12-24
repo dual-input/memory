@@ -34,7 +34,7 @@ Two routines in Dual Input's module inside the sim do the work each frame: `Lead
 
 ## As control passes, and as a pilot enters
 
-- [What does the aircraft do as control passes?](../notes/how-it-works/what-does-the-aircraft-do-as-control-passes.md)
+- [What does the aircraft do as control passes?](../notes/how-it-works/what-does-the-aircraft-do-as-control-passes.md) Who flies, and when that changes, is [control](session/control.md).
 - [Where does a joiner's aircraft go as they enter the flight?](../notes/how-it-works/where-does-a-joiners-aircraft-go-as-they-enter-the-flight.md)
 - [A crew member on foot can walk and sees the controls move](../notes/changes/2026-12-17-a-crew-member-on-foot-can-walk.md), and [a stopped module leaves the aircraft frozen for a pilot on foot](../notes/items/a-stopped-module-leaves-the-aircraft-frozen-on-foot.md).
 - [What happens to the 58P's autopilot while it follows?](../notes/findings/what-happens-to-the-58ps-autopilot-while-it-follows.md) It rolls the aircraft as control passes, a known limit, and [quick handovers made it worse in the C172](../notes/findings/what-happens-to-the-c172s-autopilot-through-quick-handovers.md).

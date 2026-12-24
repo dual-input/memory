@@ -6,7 +6,7 @@ date: 2026-12-18
 
 The sim's menu is everything a pilot sees outside a flight: the start screen, the home page, Settings, and Free flight's world map, where a pilot picks an aircraft and a place to start and then starts the flight. It all runs in one of the sim's pages, `mainUi`, the menu's document.
 
-Dual Input needs the menu for two things: loading an aircraft from the EFB app's aircraft picker, and setting up a joining pilot's flight at the pilot flying's spot. Both are the world map's own requests, which code in the menu's document can make, so Dual Input's package brings a script of ours into it. The notes here say how the world map is driven from code and how a package gets a script into the menu, measured with probes in `experiments/areas/interface/`.
+Dual Input needs the menu for two things: loading an aircraft from the EFB app's aircraft picker, and [setting up a joining pilot's flight](../../notes/how-it-works/how-does-join-set-up-a-joiners-flight.md) at the pilot flying's spot. Both are the world map's own requests, which code in the menu's document can make, so Dual Input's package brings a script of ours into it. The notes here say how the world map is driven from code and how a package gets a script into the menu, measured with probes in `experiments/areas/interface/`.
 
 The other pages the sim draws are under [pages](pages.md).
 

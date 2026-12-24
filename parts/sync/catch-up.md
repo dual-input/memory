@@ -10,7 +10,7 @@ Each value belongs to an entry, one thing the aircraft's profile lists to sync, 
 
 A catch-up runs when preflight ends, when a pilot joins late, and when one returns after their sim or Dual Input itself went down. It also runs when a change of control undoes something a pilot did. A short break in the connection is handled differently: the missed changes are [replayed in order](../../notes/how-it-works/how-does-a-replay-after-a-cut-link-work.md).
 
-While it runs, any synced control the pilot moves in that cockpit is put back, and they can't normally take control.
+While it runs, any synced control the pilot moves in that cockpit is put back, and they [can't normally take control](../../notes/how-it-works/how-does-a-pilot-take-control.md).
 
 ## How it works
 

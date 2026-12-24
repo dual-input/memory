@@ -8,7 +8,7 @@ code: [src/platform/efb-shell/src/session/session-side.tsx, src/platform/efb-she
 
 The session card, with Ready at the end of each crew row and the differences between the crew's setups under the rows, and then, under the card, a line asking pilots to avoid unnecessary cockpit interactions, and the profile's checklist. Preflight is the stretch before a session's flight starts, while every aircraft is held still and the cockpits don't sync yet. We kept it all on the one card the session already has, rather than a page of its own, since nearly every difference names a crewmate and belongs beside that crewmate's Ready.
 
-How pilots use it is in the docs, at [Preflight](https://docs.dualinput.app/pilots/preflight). How preflight runs underneath, who the countdown counts, and the match check that finds the differences each have a note of their own coming. This note says what the screen shows.
+How pilots use it is in the docs, at [Preflight](https://docs.dualinput.app/pilots/preflight). How preflight runs underneath and who the countdown counts is in [how preflight works](../how-it-works/how-does-preflight-work.md), and what finds the differences is in [what the match check compares](../how-it-works/what-does-the-match-check-compare.md). This note says what the screen shows.
 
 ## When it shows
 
@@ -28,7 +28,7 @@ A pilot's Ready is cleared whenever they leave the flight during preflight, so r
 
 ## Go without
 
-A pilot who drops out, by leaving the flight or losing their connection, stays not ready and still counted, so preflight waits for them. Their row then says "Connection lost" or "Sim crashed" under their name, in the warning color, where that's why, and their head slumps.
+A pilot who drops out, by leaving the flight or losing their connection, stays not ready and still counted, so preflight waits for them, as it does for one who hasn't loaded in yet. Their row then says "Connection lost" or "Sim crashed" under their name, in the warning color, where that's why, and their head slumps.
 
 Once this pilot is ready, a dropped-out pilot's row offers Go without in place of their state. A press takes that pilot out of the count, and their row reads "Not counted" from then on. The pilot flying can't be gone without, so their row never offers it: control stays with a pilot flying whose link is lost, so preflight waits for them. The docs' [Go without](https://docs.dualinput.app/pilots/preflight#go-without) says what the crew can do then.
 

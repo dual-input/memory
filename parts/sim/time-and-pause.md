@@ -6,7 +6,7 @@ date: 2026-12-18
 
 The sim keeps a clock of its own for each flight: its time of day and date, which set where the sun is and can choose the weather, and its simulation rate, how many times faster than real time it flies. A pilot can also pause it in more than one way, and not every pause stops that clock.
 
-Dual Input keeps every pilot's active pause, and the pilot flying's simulation rate, the same on every PC in the flight. It doesn't set the time of day or the date, and warns the crew when their sims' differ. The feature that does this is rate and pause, in `src/features/rate-and-pause`.
+Dual Input keeps every pilot's active pause, and the pilot flying's simulation rate, the same on every PC in the flight. It doesn't set the time of day or the date, and warns the crew when their sims' differ. The feature that does this is rate and pause, in `src/features/rate-and-pause`: [how do pause and the simulation rate stay the same?](../../notes/how-it-works/how-do-pause-and-the-simulation-rate-stay-the-same.md)
 
 ## Notes about them
 

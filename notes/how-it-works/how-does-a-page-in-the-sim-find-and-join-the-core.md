@@ -17,7 +17,7 @@ The core announces itself every 2s, and at once when a session starts or ends or
 | `session` | Whether a session runs |
 | `panels` | How many times this core has asked every cockpit panel to come back, which a panel told `none` connects again for. It's not a count of panels |
 
-How the core puts the announcement out, how each kind of page hears the CommBus, and why cockpit panels connect only in a session belong with the CommBus, whose notes haven't moved here yet. Here is what a page does with what it hears.
+[Which of the sim's pages hear the CommBus](../findings/which-of-the-sims-pages-hear-the-commbus.md) is a finding of its own. How the core puts the announcement out, and why cockpit panels connect only in a session, belong with the CommBus, whose notes haven't moved here yet. Here is what a page does with what it hears.
 
 ## What a page does with it
 
@@ -29,6 +29,8 @@ How the core puts the announcement out, how each kind of page hears the CommBus,
 - **When its socket closes, it connects again at the next announcement,** so it needs no backoff: the announcement is its retry, every 2s at most.
 
 On the bench in stage 5, on 2026-10-22, a page connected to a restarted core 2ms to 3ms after the bench heard the core's announcement, against a budget of 2s (`experiments/areas/core/results/2026-10-22-stage-5-budgets.txt`).
+
+The bench can't show whether a page of ours finds the core in the sim. Its stand-in pages give the page client surroundings of their own, so the code that takes the sim's CommBus never runs there. On 2026-10-24 the bench had passed, and in the sim our menu script loaded but never joined the core. So try a change to that code in the sim. `node tools/sim/session.ts` checks it for the menu script.
 
 ## Nothing waits for a socket
 
