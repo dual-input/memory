@@ -1,13 +1,13 @@
 ---
 title: How does a pilot become the traffic or ATC host?
-about: [session]
+about: [session, traffic, atc-audio]
 date: 2026-10-31
 code: [src/platform/session/src/slice.rs, src/platform/session/src/store.rs, src/platform/session/src/members.rs, src/features/traffic/core/src/lib.rs, src/features/traffic/core/src/host.rs, src/features/atc-audio/core/src/lib.rs]
 ---
 
 By turning on "Share my traffic" or "Share my ATC" in the EFB app, Dual Input's app on the sim's tablet, or by pressing Take over there while another pilot is sharing. Any pilot in the session can do it at any time, and nobody is asked.
 
-The traffic host is the pilot whose AI traffic everyone sees, and the ATC host is the one whose air traffic control app everyone hears. They're two separate roles, each with a switch of its own, so one pilot can hold both, or two pilots one each. They have nothing to do with who hosted the session or who flies. What the app shows is in [what the Traffic and ATC audio tabs show](../decisions/what-do-the-traffic-and-atc-audio-tabs-show.md).
+The traffic host is the pilot whose AI traffic everyone sees, and the ATC host is the one whose air traffic control app everyone hears. They're [two separate roles](../decisions/why-are-traffic-and-atc-audio-two-roles.md), each with a switch of its own, so one pilot can hold both, or two pilots one each. They have nothing to do with who hosted the session or who flies. What the app shows is in [what the Traffic and ATC audio tabs show](../decisions/what-do-the-traffic-and-atc-audio-tabs-show.md).
 
 ## A role is a shared value that names a pilot
 

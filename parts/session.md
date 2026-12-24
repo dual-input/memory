@@ -29,6 +29,7 @@ It has two parts of its own:
 - [When is a pilot in the flight?](../notes/how-it-works/when-is-a-pilot-in-the-flight.md) It takes more than being in the session.
 - [How many pilots can a crew have?](../notes/decisions/how-many-pilots-can-a-crew-have.md)
 - [How does a pilot become the traffic or ATC host?](../notes/how-it-works/how-does-a-pilot-become-the-traffic-or-atc-host.md)
+- [Why are traffic and ATC audio two roles?](../notes/decisions/why-are-traffic-and-atc-audio-two-roles.md)
 - [Why are sessions and pilots named by random IDs?](../notes/decisions/why-are-sessions-and-pilots-named-by-random-ids.md)
 
 ## What the crew shares
@@ -40,4 +41,5 @@ It has two parts of its own:
 
 - [Network](architecture/network.md): how the crew's PCs reach each other.
 - [Catch-up](sync/catch-up.md): how a cockpit that missed changes is brought into line.
+- [Traffic](traffic.md) and [ATC audio](atc-audio.md): what one pilot can share with everyone in the session.
 - [Session tab](efb-app/session-tab.md): where pilots see and use the session in the EFB app, Dual Input's app on the sim's tablet.

@@ -18,6 +18,8 @@ Each of these has to work with every Dual Input app closed, for a pilot in VR wh
 - **The take-control key** ([why the core catches it](why-does-the-core-catch-the-take-control-key.md)): the core catches the key or flight-hardware button the pilot bound to take control, each press and release, through Windows' own input, rather than mapping it through the sim.
 - **The audio** (decision 007): the core captures the ATC app's sound on one PC, plays it on the others, and plays Dual Input's own sounds, such as the cue when control passes.
 
+For the audio, the other choice was the desktop app, Dual Input's tray program. Our fork of FS Copilot, another developer's shared-cockpit app, did it that way: its desktop program captured the ATC app and played it back. But a pilot can close our desktop app and go on flying, and ATC and the cues would stop with it. The core runs [whenever the sim does](why-does-the-core-start-with-every-sim-run.md), whether the desktop app is open or not.
+
 ## What we turned down
 
 **Running it in the core's own process.** One process fewer, and no messages between two. But that code calls Windows' native code: its Raw Input, and its audio through WASAPI. A crash in any of it would end the core, and with it the pilot's session, until the core started again and they rejoined.

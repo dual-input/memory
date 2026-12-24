@@ -85,3 +85,6 @@ Each piece adds a line below when it lands, with its new notes and anything wort
   - The check found that [a hand's way home isn't the one our test pilot tuned](a-hands-way-home-isnt-the-one-our-pilot-tuned.md), with nothing written down on why.
   - Some numbers were only ever in the old log, such as a few distances and what the pilot said. Those findings say so, and link the log as GitHub keeps it.
   - 36 older notes pointed at the log, and now point at the findings. Opus did 25 of them, and the other 11 had no second check.
+- **Traffic and ATC audio**, 2026-12-24: 14 notes and an item, in two new parts, [Traffic](../../parts/traffic.md) and [ATC audio](../../parts/atc-audio.md). Start with [How does a PC show another pilot's traffic?](../how-it-works/how-does-a-pc-show-another-pilots-traffic.md)
+  - Two things the old pages had wrong. Shared ATC plays [155ms to 185ms behind on one PC](../findings/how-far-behind-does-shared-atc-play.md), not 130ms, since the tool that timed it started counting only after a piece was captured and filled. And FSLTL's aircraft [work out their own flaps](../findings/what-do-an-ai-aircrafts-lights-and-flaps-read.md#flaps), so a copy's most likely come out too, where the pages said they stay up.
+  - Opus wrote and checked these. What moves FSLTL's flaps, and five smaller facts, went in with no check of their words.

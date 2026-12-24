@@ -1,6 +1,6 @@
 ---
 title: What do the Traffic and ATC audio tabs show, and why?
-about: [efb-app]
+about: [efb-app, traffic, atc-audio]
 date: 2026-11-01
 rests_on: []
 code: [src/platform/efb-shell/src/roles/role-card.tsx, src/features/traffic/efb/part.tsx, src/features/atc-audio/efb/part.tsx, src/platform/efb-shell/src/header/phase.tsx]
@@ -8,7 +8,7 @@ code: [src/platform/efb-shell/src/roles/role-card.tsx, src/features/traffic/efb/
 
 Each tab holds everything about its feature in one place: the switch that shares it, its settings, how it works, and what's going wrong with it. A switch alone doesn't tell a pilot how a feature works, so each tab explains its feature too, and shows its status where a pilot with trouble in it goes to look.
 
-Traffic shares one pilot's AI traffic, the other aircraft in their sim, into everyone else's sim, and ATC audio plays the sound of one pilot's air traffic control app on everyone else's PC. One pilot shares each, and holds the feature's role in the session while they do. [How a pilot becomes the traffic or ATC host](../how-it-works/how-does-a-pilot-become-the-traffic-or-atc-host.md) is about the roles. Why there are two, and how each is shared underneath, are notes of their own coming. The docs teach pilots both: [Sharing AI traffic](https://docs.dualinput.app/pilots/sharing-ai-traffic) and [Sharing ATC audio](https://docs.dualinput.app/pilots/sharing-atc-audio).
+Traffic shares one pilot's AI traffic, the other aircraft in their sim, into everyone else's sim, and ATC audio plays the sound of one pilot's air traffic control app on everyone else's PC. One pilot shares each, and holds the feature's role in the session while they do. [How a pilot becomes the traffic or ATC host](../how-it-works/how-does-a-pilot-become-the-traffic-or-atc-host.md) is about the roles. [Why they're two roles](why-are-traffic-and-atc-audio-two-roles.md) has a note of its own, and so does how each is shared underneath: [traffic](../../parts/traffic.md) and [ATC audio](../../parts/atc-audio.md). The docs teach pilots both: [Sharing AI traffic](https://docs.dualinput.app/pilots/sharing-ai-traffic) and [Sharing ATC audio](https://docs.dualinput.app/pilots/sharing-atc-audio).
 
 ## The sharing card
 
@@ -76,8 +76,8 @@ While a tab holds a warning, an amber dot shows on its icon in the tab bar, on e
 
 ## Left open
 
-- Whether a copy in another pack's livery, or floating over other scenery, counts as missing. The first count sees only the creates the sim refused, and whether the sim refuses an aircraft it lacks the model for is still to be tried in the sim.
-- What the pack list can't show: a pack missing from traffic's known list, which starts with FSLTL's `fsltl-traffic-base`, and the version of a pack streamed from the sim's servers, which has none on disk. Nothing compares the scenery, which stays a rule the pilot reads.
+- Whether a copy in another pack's livery, or floating over other scenery, counts as missing. The first count sees only the creates the sim refused. [It refuses a title it lacks](../findings/what-happens-when-a-program-creates-an-aircraft-the-sim-lacks.md), but nobody has tried one that's there without its model.
+- What the pack list can't show: a pack missing from traffic's known list, which starts with FSLTL's `fsltl-traffic-base`, and a pack streamed from the sim's servers, which leaves no `manifest.json` on disk to find it by. Nothing compares the scenery, which stays a rule the pilot reads.
 - A warning when the shared ATC breaks up, which waits for a threshold, and one while the capture waits for an ATC app.
 
 ## History

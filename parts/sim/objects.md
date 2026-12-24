@@ -25,6 +25,13 @@ The sim has objects of its own too. It keeps an invisible one at each [seat](sea
 - [What holds an object still in a moving aircraft?](../../notes/findings/what-holds-an-object-still-in-a-moving-aircraft.md) Only the sim itself. A program's own writes come close, and shake when frame times vary.
 - [Does the sim move an object by the velocity written to it?](../../notes/findings/does-the-sim-move-an-object-by-the-velocity-written-to-it.md) Only an aircraft, a hot air balloon, an airship, and a parachute.
 
+## Aircraft, and what stands around an airport
+
+- [What happens when a program creates an aircraft the sim lacks?](../../notes/findings/what-happens-when-a-program-creates-an-aircraft-the-sim-lacks.md)
+- [Do traffic copies move smoothly?](../../notes/findings/do-traffic-copies-move-smoothly.md) An aircraft that's frozen and written every frame, against one the sim moves.
+- [What do an AI aircraft's lights and flaps read?](../../notes/findings/what-do-an-ai-aircrafts-lights-and-flaps-read.md)
+- [Which ground objects stand around a busy airport?](../../notes/findings/which-ground-objects-stand-around-a-busy-airport.md)
+
 ## People
 
 - [Which people can a program show and walk?](../../notes/findings/which-people-can-a-program-show-and-walk.md) Those an add-on ships, but not the sim's own.
@@ -42,6 +49,6 @@ The sim has objects of its own too. It keeps an invisible one at each [seat](sea
 ## What Dual Input does with them
 
 - **The figures.** [How does each PC draw the figures?](../../notes/how-it-works/how-does-each-pc-draw-the-figures.md) They still [shake in flight](../../notes/items/the-figures-shake-in-flight.md), which is why [a figure will be a parachute](../../notes/decisions/why-will-a-figure-be-a-parachute-carried-by-its-velocity.md).
-- **Traffic.** Every other pilot's PC shows the aircraft around one pilot as objects, copied from that pilot's sim. The code is in `src/features/traffic`.
+- **[Traffic](../traffic.md).** Every other pilot's PC shows the aircraft around one pilot as objects, copied from that pilot's sim. [How does a PC show another pilot's traffic?](../../notes/how-it-works/how-does-a-pc-show-another-pilots-traffic.md)
 
 In the code, `create`, `create_aircraft`, `release`, and `remove` in `src/engines/sim-client/src/client.rs` make the SimConnect calls. The other notes on how the sim behaves are under [the sim](../sim.md).

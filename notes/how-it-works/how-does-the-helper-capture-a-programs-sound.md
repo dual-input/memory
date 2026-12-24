@@ -7,7 +7,7 @@ code: [src/apps/core-helper/src/audio/capture.rs, src/apps/core-helper/src/audio
 
 Through WASAPI's process loopback, which records one program's sound and nothing else on the PC. The helper finds the first program on its list that's running, captures it, and sends the core 20ms Opus frames only while the sound is above a gate. The core helper is the small program the core starts beside itself for the pilot's keys, buttons, mouse, and sound ([why a helper](../decisions/why-does-the-cores-input-and-audio-work-run-in-a-helper.md)). Today only ATC audio asks for a capture. ATC audio is the feature that plays one pilot's ATC app, such as BeyondATC, in the other pilots' headsets, and the capture runs on the PC of the pilot who shares ATC, the ATC host.
 
-ATC audio picks which programs to capture, the bitrate, the gate, and the hangover, and the helper carries them out. Why ATC audio chose those, and what happens to a frame once it leaves this PC, belong to ATC audio, which moves here later ([move traffic and ATC audio](../items/move-traffic-and-atc-audio.md)). This note covers the helper's part, with today's values from the code.
+ATC audio picks which programs to capture, the bitrate, the gate, and the hangover, and the helper carries them out. This note covers the helper's part, with today's values from the code. What happens to a frame once it leaves this PC is in [how one pilot's ATC reaches the others](how-does-one-pilots-atc-reach-the-others.md), and why those programs in [which ATC apps Dual Input finds by itself](../decisions/which-atc-apps-does-dual-input-find-by-itself.md).
 
 ## Finding the program
 

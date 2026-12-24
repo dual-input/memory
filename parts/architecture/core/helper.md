@@ -5,7 +5,7 @@ date: 2026-12-18
 code: [src/apps/core-helper/, src/platform/core-helper-service/, src/engines/messages/src/core_helper.rs, src/apps/core/src/edges/core_helper.rs]
 ---
 
-The core helper is a small program the core starts beside itself for the work that touches Windows' input and sound: the take-control key or button a pilot bound, the mouse while they click in the sim, an ATC app's sound to share, and the ATC and cues to play. That code runs in a process of its own, so a crash there costs those features a few seconds rather than taking the core down.
+The core helper is a small program the core starts beside itself for the work that touches Windows' input and sound: the take-control key or button a pilot bound, the mouse while they click in the sim, an ATC app's sound to share, and the [ATC](../../atc-audio.md) and cues to play. That code runs in a process of its own, so a crash there costs those features a few seconds rather than taking the core down.
 
 The helper does only what the features want of it at the moment, and sends the core only what they asked for, so nothing else the pilot types or says reaches the core or its recording. It runs while a feature wants something: in a session, and while the pilot binds a key or picks a device.
 
