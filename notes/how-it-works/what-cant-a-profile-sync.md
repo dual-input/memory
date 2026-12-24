@@ -30,7 +30,7 @@ Some of these could be reached by a plugin, code of an aircraft's own that Dual 
 
 ## What a profile can't say
 
-**Settings for the other PCs.** A profile can't set something on every PC but the one of the pilot flying, who has control, for the length of a session. The Baron's tablet assesses failures every 10 seconds, from failure times that each PC draws at random, so two cockpits fail differently. A failure rate of 0 on the other PCs would leave only the pilot flying's failures, if a rate of 0 stops them, which hasn't been checked. What a profile can do today is tell pilots: `notes` shows text on the EFB app's home page before a session, and `checklist` puts an item on every pilot's preflight checklist. Each pilot then sets it themselves.
+**Settings for the other PCs.** A profile can't set something on every PC but the one of the pilot flying, who has control, for the length of a session. The Baron's tablet assesses failures every 10 seconds, from failure times that each PC draws at random, so two cockpits fail differently. A failure rate of 0 on the other PCs would leave only the pilot flying's failures. The tablet's own code draws none at 0, which we read in its files and haven't tried in the sim. What a profile can do today is tell pilots: `notes` shows text on the EFB app's home page before a session, and `checklist` puts an item on every pilot's preflight checklist. Each pilot then sets it themselves.
 
 **When the aircraft has finished loading.** A profile gives no such signal, since only an author who knew how Dual Input catches a cockpit up would fill it in right. Dual Input works it out by itself, as [why settling takes 30 seconds](../decisions/why-does-settling-take-30-seconds.md) explains.
 

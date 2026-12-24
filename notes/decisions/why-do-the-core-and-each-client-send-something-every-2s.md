@@ -21,7 +21,7 @@ A message every 2s covers both. The 8s are FS Copilot's: its panels gave up on t
 
 ## Why the core sends too
 
-With only the clients sending, a page heard nothing from the core between the core's own messages, so it couldn't tell a hung core from a quiet one. A cockpit panel needs to: a lock a panel module puts over a display, to keep the pilot's presses off it while another pilot's gesture plays there, has to go when the core hangs, or the pilot is locked out of that display for as long as the hang lasts.
+With only the clients sending, a page heard nothing from the core between the core's own messages, so it couldn't tell a hung core from a quiet one. A cockpit panel needs to: [a lock over a display](../how-it-works/when-does-a-display-lock.md), there while the PC is cut off or catching up, has to go when the core hangs, or the pilot is locked out of that display for as long as the hang lasts.
 
 ## Why only the core closes
 

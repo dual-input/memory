@@ -22,6 +22,7 @@ Because there's no value to compare, Dual Input can't check that the event had i
 - [How does a WASM module fire an H: event?](../../notes/findings/how-does-a-wasm-module-fire-an-h-event.md) With calculator code. The SDK's own function failed.
 - [Why does one panel hear every H: event?](../../notes/decisions/why-does-one-panel-hear-every-h-event.md) So that each press counts once.
 - [How does an event entry sync?](../../notes/how-it-works/how-does-an-event-entry-sync.md) What happens between hearing an event and firing it on the other PC.
+- [What do the 58P's gauges keep to themselves?](../../notes/findings/what-do-the-58ps-gauges-keep-to-themselves.md) One event can do different things in different modes.
 - [How do the L-1011's fuel pumps turn on?](../../notes/findings/how-do-the-l-1011s-fuel-pumps-turn-on.md) An example that needs a switch and an H: event together.
 - [Why do changes cross as values?](../../notes/decisions/why-do-changes-cross-as-values.md) Why repeating an event is the second choice.
 

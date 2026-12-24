@@ -6,7 +6,7 @@ date: 2026-12-17
 
 Sync keeps the crew's cockpits the same: when one pilot moves a switch, knob, or lever, it also moves in every other cockpit. Each pilot runs their own copy of the aircraft in their own simulator, so without Sync, a switch flipped in one would stay where it was in the others.
 
-Sync covers the controls named in the aircraft's profile, a file that says how to read and write each one. It can't restore what a profile can't read, such as the page many displays show or a route typed into the flight computer. Presses on a cockpit display cross in the same stream as Sync's changes, but another part of Dual Input, pointer sync, makes and plays them. The aircraft's movement through the air is sent separately.
+Sync covers the controls named in the aircraft's profile, a file that says how to read and write each one. It can't restore what a profile can't read, such as the page many displays show or a route typed into the flight computer. Presses on a cockpit display cross in the same stream as Sync's changes, but another part of Dual Input, [pointer sync](pointer-sync.md), makes and plays them. The aircraft's movement through the air is sent separately.
 
 ## Start here
 

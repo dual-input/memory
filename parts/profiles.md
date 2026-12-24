@@ -22,7 +22,7 @@ The live profiles and modules are in a repository of their own, [dual-input/prof
 | `notes` | What pilots should know before they fly together | The EFB app's home page, before a session |
 | `aircraft` | The variants, versions of the aircraft the profile covers, and a pace for the whole aircraft | The core, to find the profile for the aircraft that loaded, and the [sync engine](sync/engine.md), for the pace of its steps |
 | `import` | The modules it uses | The builder, which merges them in |
-| `displays` | The screens whose presses play in every cockpit | Pointer sync |
+| `displays` | The screens whose presses play in every cockpit | [Pointer sync](pointer-sync.md) |
 | `checklist` | What every pilot should do before they start flying | [State sync](sync/state-sync.md), which puts it on the Preflight Checklist |
 | `state` | An entry for each control that syncs | State sync and the sync engine |
 | `seats` | Where each pilot's figure sits | The [figures](figures.md) |
@@ -40,6 +40,7 @@ Most of a profile is its entries. [What does a profile entry tell the sync engin
 - [How does a shadow value work?](../notes/how-it-works/how-does-a-shadow-value-work.md)
 - [How does a tolerance work?](../notes/how-it-works/how-does-a-tolerance-work.md)
 - [How does ignore work?](../notes/how-it-works/how-does-ignore-work.md)
+- [How does Dual Input read a gauge's own JavaScript?](../notes/how-it-works/how-does-dual-input-read-a-gauges-own-javascript.md) What's behind `instrument()`.
 
 ## Inside Profiles
 
@@ -58,6 +59,7 @@ Most of a profile is its entries. [What does a profile entry tell the sync engin
 - [Why do names only name?](../notes/decisions/why-do-names-only-name.md) So the sync engine sees every write.
 - [Why does A() always take a unit?](../notes/decisions/why-does-a-always-take-a-unit.md) The unit sets the scale.
 - [Why can an instrument() read take a fallback?](../notes/decisions/why-can-an-instrument-read-take-a-fallback.md) So a gauge's empty field still gives a reading.
+- [Why does v1 build no plugins?](../notes/decisions/why-does-v1-build-no-plugins.md) Profiles can read what the one planned was for.
 - [Why must every entry say how it writes?](../notes/decisions/why-must-every-entry-say-how-it-writes.md) A forgotten line stops the load.
 - [Why do state and event entries share one block?](../notes/decisions/why-do-state-and-event-entries-share-one-block.md) A panel's switches and buttons stay together.
 

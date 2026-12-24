@@ -33,7 +33,7 @@ What `start` gets, `PanelCtx` in `bridge.ts`:
 - `onLock` and `hitTest`, to tell an event aimed at a lock and to find the element under a point, looking past every lock.
 - `unseenLock`, an invisible lock over one of its instruments, which lapses 2s after the module last renews it, and `visibleLock`, which shows text over one.
 
-A module that has stopped gets locks that hold nothing, so none it asks for late outlives it, and the bridge drops a stopped module's locks itself. What pointer sync does with a lock is pointer sync's, whose notes haven't moved here yet.
+A module that has stopped gets locks that hold nothing, so none it asks for late outlives it, and the bridge drops a stopped module's locks itself. [When a display locks](when-does-a-display-lock.md) says what pointer sync does with one.
 
 An instrument the sim creates after the panel joined the core stops the panel's modules and joins again, so the core gets a `hello` naming every instrument, and its new socket replaces the old.
 

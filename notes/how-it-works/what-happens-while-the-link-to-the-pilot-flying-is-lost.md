@@ -18,7 +18,7 @@ The link is the connection between two pilots' PCs. The pilot flying is the one 
 | After 5 seconds | The link [counts as lost](when-does-a-link-count-as-lost-and-how-does-it-come-back.md), and the PC tries to connect again every 2 seconds. The shared displays lock, and the banner, Dual Input's panel at the top right of the screen, says "Reconnecting to James" |
 | After 30 minutes | The two PCs count each other out. In a crew of two, that ends the session for both |
 
-- **The displays that lock** are the ones Dual Input shares between the cockpits. The aircraft's profile, the file that says what syncs, lists them. Each says "Lost the connection to the pilot flying. Take control to keep flying, or wait for the connection to come back."
+- **[The displays that lock](when-does-a-display-lock.md)** are the ones Dual Input shares between the cockpits. The aircraft's profile, the file that says what syncs, lists them. Each says "Lost the connection to the pilot flying. Take control to keep flying, or wait for the connection to come back."
 - **Switches and knobs don't lock.** What the pilot changes meanwhile reaches the others in the replay once the link is back.
 - **In preflight**, before the flight starts, no display locks, and nobody can take control yet.
 
