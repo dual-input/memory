@@ -44,7 +44,7 @@ Samples don't travel in the cockpit stream, which carries the crew's switch chan
 
 ## One case nobody has measured
 
-If the cockpit already matches the recording at Play, there's nothing to put back, and the first played sample can reach `Follow` in the same frame as the sample that puts the aircraft back. We don't know whether both arrive or the second replaces the first. If it's replaced, the aircraft should hold still for up to about 0.4 seconds and then go to the start of the path at once. That's from reading the code. It hasn't been seen.
+If the cockpit already matches the recording at Play, there's nothing to put back, and the first played sample can reach `Follow` in the same frame as the sample that puts the aircraft back. Both should arrive, since [a module once got 180 writes to one slot in a single frame](../findings/how-fast-does-a-value-cross-between-a-module-and-a-program.md), though nobody has tried two that the core makes back to back. If the second replaced the first, the aircraft should hold still for up to about 0.4 seconds and then go to the start of the path at once. That's from reading the code. It hasn't been seen.
 
 A recording too short to hold a sample leaves the aircraft frozen where it is until the playback ends.
 

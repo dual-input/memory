@@ -19,5 +19,6 @@ Dual Input holds every pilot's aircraft frozen in preflight, while the crew gets
 ## Who freezes, and what lets go
 
 - [Why does our module write the following aircraft?](../../notes/decisions/why-does-our-module-write-the-following-aircraft.md) It also says what lifts the freeze when Dual Input stops.
+- [What happens when our module stops?](../../notes/how-it-works/what-happens-when-our-module-stops.md) Everything that lets a frozen aircraft go, and when nothing does.
 - [Why is shared traffic drawn a second behind?](../../notes/decisions/why-is-shared-traffic-drawn-a-second-behind.md) Each copy of an AI aircraft is frozen too, and written every frame.
 - [What gets an event sent to object 0?](../../notes/findings/what-gets-an-event-sent-to-object-0.md) The pilot, while they're on foot, so the freeze goes to the aircraft's own object ID.

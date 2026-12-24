@@ -13,7 +13,7 @@ Tailwind 4's output draws nothing there at all, which is why we measured version
 
 ## How p17 graded it
 
-p17 ran with no sim on 2026-10-25. It built Tailwind 3.4.19, then ran autoprefixer 10.6.1 for Chrome 49 and Safari 10, and graded every declaration of the output against p14's measurements. p14 had tested CSS item by item in the sim's own page at the main menu, on MSFS 2024 Steam build 26058316, earlier that day (`experiments/areas/architecture/results/p14-coherent-css-full-2026-10-25-09-20-25.json`). A value the engine parses but ignores in layout, such as `gap`, counts as dropped.
+p17 ran with no sim on 2026-10-25. It built Tailwind 3.4.19, then ran autoprefixer 10.6.1 for Chrome 49 and Safari 10, and graded every declaration of the output against p14's measurements. p14 had tested CSS item by item in the sim's own page at the main menu, on MSFS 2024 Steam build 26058316, earlier that day (`experiments/areas/architecture/results/p14-coherent-css-full-2026-10-25-09-20-25.json`). A value the engine parses but ignores in layout, such as `column-gap`, counts as dropped.
 
 | Build | Declarations | Kept | Covered by a kept `-webkit-` twin | Dropped | Untested |
 | --- | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Its `-webkit-` twins turned 576 dropped declarations into covered ones. `select-
 The dropped utilities fall in about 25 families:
 
 - the logical ones: `ps-`, `pe-`, `ms-`, `me-`, `start-`, `end-`, `border-s-`, `border-e-`, `rounded-s-`, and `rounded-e-`;
-- `gap-`, `gap-x-`, and `gap-y-`, which the engine parses and ignores;
+- `gap-` and `gap-y-`, which the engine drops, and `gap-x-`, which it parses and ignores;
 - `inset-`, though `top-`, `left-`, `right-`, and `bottom-` work;
 - `aspect-`, `backdrop-`, `accent-`, `caret-`, and `contain-`;
 - the `scroll-` margins and paddings, `snap-`, `scroll-smooth`, and `overscroll-`;

@@ -37,4 +37,4 @@ What Dual Input ships, and what it won't change:
 - [Why does our package ship a copy of the sim's BlurPage?](../../notes/decisions/why-does-our-package-ship-a-copy-of-the-sims-blurpage.md)
 - [Does Dual Input ever change another developer's package?](../../notes/decisions/does-dual-input-ever-change-another-developers-package.md) Not from its own features, and only ever on the pilot's PC.
 
-`src/platform/sim-service/src/aircraft.rs` finds the loaded aircraft's package and reads its version, and `tools/lib/package.ts` lays out Dual Input's own. The other notes on how the sim behaves are under [the sim](../sim.md).
+[How the core knows which aircraft is loaded](../../notes/how-it-works/how-does-the-core-know-which-aircraft-is-loaded.md) says how Dual Input finds the loaded aircraft's package, and `tools/lib/package.ts` lays out Dual Input's own. The other notes on how the sim behaves are under [the sim](../sim.md).

@@ -1,12 +1,20 @@
 ---
 name: Coherent GT
 also: [CoherentGT, browser engine, CoherentGT Debugger, the SDK's debugger, zoom, canvas, SVG, CSS, fonts, Tailwind]
-date: 2026-12-18
+date: 2026-12-24
+replaces: [record/areas/architecture/coherent-gt.md, record/decisions/030-in-sim-code-es2017-esbuild.md, record/decisions/031-coherent-gt-check-tool.md]
 ---
 
 Coherent GT is the browser engine the sim draws its [pages](pages.md) with: its menu, its toolbar, its EFB, its in-game panels, and the instruments in every cockpit. Its user agent says Chrome 49, but what it parses, runs, and draws matches no browser, so what it does had to be measured.
 
-Every page Dual Input puts in the sim is written for it. The lists of the JavaScript syntax, built-ins, and CSS it keeps and drops are in `record/areas/architecture/coherent-gt.md` until they move here. The notes here are what we found as we built our pages: how it scales and draws a page, where it lays one out unlike a browser, and how well the SDK's own copy of it stands in for the sim.
+Every page Dual Input puts in the sim is written for it. Look a feature up in the two lists below before you use it in a panel. The other notes are what we found as we built our pages: how it scales and draws a page, where it lays one out unlike a browser, and how well the SDK's own copy of it stands in for the sim.
+
+## What it runs
+
+- [What JavaScript does Coherent GT run?](../../notes/findings/what-javascript-does-coherent-gt-run.md) Everything up to ES2017, and almost nothing newer.
+- [What CSS does Coherent GT keep?](../../notes/findings/what-css-does-coherent-gt-keep.md) Most older CSS, and little of what's newer. It drops the rest without an error.
+- [Why is our code in the sim compiled to ES2017?](../../notes/decisions/why-is-our-code-in-the-sim-compiled-to-es2017.md)
+- [What does the Coherent GT check catch?](../../notes/how-it-works/what-does-the-coherent-gt-check-catch.md) What the engine can't run, in every script and stylesheet we put in the sim.
 
 ## How it draws
 

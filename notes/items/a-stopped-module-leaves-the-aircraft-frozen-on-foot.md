@@ -13,6 +13,6 @@ The module freezes an aircraft during preflight and while another pilot flies. I
 
 The module had the same fault, [fixed on 2026-12-17](../changes/2026-12-17-a-crew-member-on-foot-can-walk.md) by sending to the aircraft's own object ID. The core could do the same.
 
-Nobody has run into this. It follows from the code and from what we measured about object 0.
+Nobody has run into this. It follows from the code and from what we measured about object 0. [A stopped module can leave the aircraft frozen](a-stopped-module-can-leave-the-aircraft-frozen.md) has two more ways, with the pilot in their seat, so fix them together.
 
 In the code, `unfreeze` in `src/platform/sim-service/src/module.rs` sends the three events with `key` in `src/engines/sim-client/src/client.rs`, which always uses object 0. `key_on` beside it takes an object, but the core would first have to ask the sim for the aircraft's ID. It sends the release in the same step as the freeze's end on purpose, so that it still goes out when Dual Input quits, which leaves no time to ask then.

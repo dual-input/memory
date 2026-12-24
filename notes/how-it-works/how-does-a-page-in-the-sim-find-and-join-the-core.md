@@ -17,7 +17,7 @@ The core announces itself every 2s, and at once when a session starts or ends or
 | `session` | Whether a session runs |
 | `panels` | How many times this core has asked every cockpit panel to come back, which a panel told `none` connects again for. It's not a count of panels |
 
-[Which of the sim's pages hear the CommBus](../findings/which-of-the-sims-pages-hear-the-commbus.md) is a finding of its own. How the core puts the announcement out, and why cockpit panels connect only in a session, belong with the CommBus, whose notes haven't moved here yet. Here is what a page does with what it hears.
+[Which of the sim's pages hear the CommBus](../findings/which-of-the-sims-pages-hear-the-commbus.md) is a finding of its own, and [why the core announces itself there](../decisions/why-do-the-sims-pages-find-the-core-over-the-commbus.md) and [why cockpit panels connect only in a session](../decisions/why-do-cockpit-panels-connect-only-in-a-session.md) are decisions. Here is what a page does with what it hears.
 
 ## What a page does with it
 

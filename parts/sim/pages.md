@@ -13,6 +13,7 @@ The sim's inspector, a debugger on 127.0.0.1:19999, lists every page that's open
 - [Can a page in the sim reach a program on the same PC?](../../notes/findings/can-a-page-in-the-sim-reach-a-program-on-the-same-pc.md) Every page we tried, by WebSocket and by HTTP on 127.0.0.1.
 - [Does a page's WebSocket close when the page goes?](../../notes/findings/does-a-pages-websocket-close-when-the-page-goes.md) No, so a program has to notice a page fall silent.
 - [Which of the sim's pages hear the CommBus?](../../notes/findings/which-of-the-sims-pages-hear-the-commbus.md) Every one we tried but `transition`.
+- [How can a script list what a panel hears on the CommBus?](../../notes/findings/how-can-a-script-list-what-a-panel-hears-on-the-commbus.md) The [CommBus](commbus.md) is a part of its own.
 - [Which of the sim's pages can read an `L:` variable?](../../notes/findings/which-of-the-sims-pages-can-read-an-l-variable.md) Those with `SimVar`, which leaves out the menu's.
 - [Which of the sim's pages can make the world map's requests?](../../notes/findings/which-of-the-sims-pages-can-make-the-world-maps-requests.md)
 - [How does an add-on get a script into the toolbar's page?](../../notes/findings/how-does-an-add-on-get-a-script-into-the-toolbars-page.md)

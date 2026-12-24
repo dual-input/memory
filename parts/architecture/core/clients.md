@@ -17,3 +17,5 @@ Clients are part of [the core](../core.md).
 - [How does a unit reach the core's clients?](../../../notes/how-it-works/how-does-a-unit-reach-the-cores-clients.md)
 - [How does a page in the sim find and join the core?](../../../notes/how-it-works/how-does-a-page-in-the-sim-find-and-join-the-core.md)
 - [How does our VCockpit.js load the panel bridge?](../../../notes/how-it-works/how-does-our-vcockpit-js-load-the-panel-bridge.md)
+- [Why do the sim's pages find the core over the CommBus?](../../../notes/decisions/why-do-the-sims-pages-find-the-core-over-the-commbus.md)
+- [Why do cockpit panels connect only in a session?](../../../notes/decisions/why-do-cockpit-panels-connect-only-in-a-session.md)

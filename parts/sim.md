@@ -12,6 +12,7 @@ Dual Input has to see what a pilot does in one sim and do the same in the other.
 
 - [SimConnect](sim/simconnect.md): the sim's interface for outside programs. It reads most values and sets variables.
 - [Calculator code](sim/calculator-code.md): the sim's own scripting language, which Dual Input runs from a module inside the sim.
+- [CommBus](sim/commbus.md): the sim's message channel between an aircraft's code, its pages, and outside programs, where our pages find Dual Input's core.
 
 [How does state sync reach the sim?](../notes/how-it-works/how-does-state-sync-reach-the-sim.md) shows which one is used for what, and what small scripts in the cockpit's panels do besides.
 

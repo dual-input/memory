@@ -16,5 +16,6 @@ Dual Input masks nothing yet. Two ideas would use it: one pilot taking over gent
 - [How does a program get its mask ahead of an aircraft's?](../../../notes/findings/how-does-a-program-get-its-mask-ahead-of-an-aircrafts.md) By taking its priority first, as Dual Input's core does.
 - [At which priority does a sent-back input reach the aircraft?](../../../notes/findings/at-which-priority-does-a-sent-back-input-reach-the-aircraft.md)
 - [Does masking hold back a lever SPAD.neXt drives?](../../../notes/findings/does-masking-hold-back-a-lever-spad-next-drives.md) No.
+- [Does clearing a notification group cut off another?](../../../notes/findings/does-clearing-a-notification-group-cut-off-another.md) On the same connection it does.
 
 [How late can a pilot's own pitch and roll input be?](../../../notes/findings/how-late-can-a-pilots-own-pitch-and-roll-input-be.md) is what mixed controls would have to fit in.
