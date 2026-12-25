@@ -1,16 +1,16 @@
 ---
 title: Look over the notes that moved
 about: [project-memory]
-date: 2026-12-17
+date: 2026-12-25
 type: upkeep
-status: later
+status: dropped
 ---
 
-Agents [moved the old record into this memory](../projects/move-the-old-record.md) while the user did other things, so nobody read the new notes before they went in. Other agents checked their facts, but that doesn't say whether a note is clear, or worth having. This is where the user catches up, now and then.
+Agents [moved the old record into this memory](../projects/move-the-old-record.md) while the user did other things, so nobody read the new notes before they went in. Other agents checked their facts, but that doesn't say whether a note is clear, or worth having. The user was to catch up here, and dropped it, since there are too many to read (user, 2026-12-25).
 
-Each piece of the move has a line below, with its new notes and anything worth a closer look. Take a line out once the user has looked, and close this when none is left.
+So take a note that moved as checked by agents, and read by nobody else unless it says so. If you find one that's wrong or unclear, fix it. Each piece of the move has a line below, with its new notes and what was uncertain in them.
 
-## To look over
+## What moved
 
 - **Sync's old pages**, 2026-12-17: [What sets the 58P's mixture?](../findings/what-sets-the-58ps-mixture.md), [Which autopilot events does the 58P take?](../findings/which-autopilot-events-does-the-58p-take.md), and a paragraph each in [How is a write checked?](../how-it-works/how-is-a-write-checked.md) and [How long does an aircraft restore its switches?](../findings/how-long-does-an-aircraft-restore-its-switches.md) That the aircraft copies its mixture over the sim's was read in its files, and nobody has tried the write.
 - **What profiles taught us about aircraft**, 2026-12-17: [Why does a switch spring back after it's set from outside?](../findings/why-does-a-switch-spring-back-after-its-set-from-outside.md) first, from trying out the way of working. It couldn't say how the magneto key's START failed to sync, since nobody wrote that down, and it now has the annunciator switch and the gear advisory button too. Then 16 more, under six new parts of [the sim](../../parts/sim.md) and one for the [PMDG 777](../../parts/aircraft/777.md):
@@ -113,3 +113,7 @@ Each piece of the move has a line below, with its new notes and anything worth a
 - **What was left of the old record**, 2026-12-25: no new notes. Its three plans held three small facts that no note had, and those went into older notes.
   - 35 notes cited a decision by its number, which meant nothing without the record. They keep the day and the reason.
   - The memory's own tool lost what only the move needed: the `missing` command, and `replaces` in a part's header.
+
+## History
+
+- 2026-12-25: It was open for the user to read the notes, now and then. There are too many, so it's dropped (user).

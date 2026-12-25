@@ -9,7 +9,7 @@ Before this memory, we wrote everything about Dual Input down in `record/`, a fo
 
 `record/` is gone, and nothing in Dual Input's code, docs, or instructions for agents links to it. When we started, 578 files of code did. Comments in `experiments/` still name its pages. [The README](https://github.com/dual-input/memory#the-old-record) says where to read them as they were.
 
-Two things are left, each an item of its own: the user [looks over the notes that moved](../items/look-over-the-notes-that-moved.md), and in a few months [the copy on the user's PC goes](../items/delete-the-copy-of-the-old-record.md).
+Agents wrote the notes, and other agents checked their facts. The user hasn't read them all, and [won't](../items/look-over-the-notes-that-moved.md), so fix one that you find wrong or unclear. One thing is left: in a few months, [the copy on the user's PC goes](../items/delete-the-copy-of-the-old-record.md).
 
 ## What stayed behind
 
