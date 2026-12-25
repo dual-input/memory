@@ -6,7 +6,7 @@ type: question
 status: later
 ---
 
-The user goes through Dual Input's app on the EFB, the tablet in the sim's cockpit, and lists what needs changing or fixing. That list is the work, and it doesn't exist yet. It's for later, after [the preview's release to profile developers](../projects/preview-for-profile-developers.md).
+The user goes through Dual Input's app on the EFB, the tablet in the sim's cockpit, and lists what needs changing or fixing. That list is the work, and it doesn't exist yet. It's for later.
 
 A few things are already known to be unfinished, and can go on the list:
 

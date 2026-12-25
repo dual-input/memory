@@ -5,7 +5,7 @@ date: 2026-12-25
 status: later
 ---
 
-The release of Dual Input for every pilot, once the people who write aircraft profiles have used the [preview](preview-for-profile-developers.md) and told us what breaks and what's missing.
+The release of Dual Input for every pilot. The people who write aircraft profiles are getting it first (user, 2026-12-25), to tell us what breaks and what's missing.
 
 Two things have to happen before it:
 
@@ -14,9 +14,9 @@ Two things have to happen before it:
 
 They were meant to end the first version. We closed that without them on 2026-11-29, since its first users are the people who write profiles (user). Our notes have neither yet. They tell of two flights with friends, and something went wrong on both. On the first, [a heading bug stuck on one PC](../findings/what-made-the-58p-drift-after-a-handover.md), which is fixed. On the second, [quick handovers with the autopilot on](../findings/what-happens-to-the-c172s-autopilot-through-quick-handovers.md) rolled the aircraft into the water, which [is still open](../items/the-58p-banks-and-trims-by-itself-after-a-handover.md).
 
-## What comes between the preview and this
+## What comes before it
 
-What the preview's users find comes first. The rest is already planned:
+What those first users find comes first. The rest is already planned:
 
 - [Go over the EFB app](../items/go-over-the-efb-app.md), the app on the cockpit's tablet.
 - [Better figures](better-figures.md), so that pilots can see each other in the cockpit by default.

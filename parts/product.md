@@ -17,10 +17,7 @@ What it does today is in the docs, at [What syncs](https://docs.dualinput.app/pi
 
 ## Where it's going
 
-The first version was finished on 2026-11-29, and new releases have come out since. Two of the releases ahead are projects of their own:
-
-1. [Preview for profile developers](../notes/projects/preview-for-profile-developers.md): the release we send to the people who write aircraft profiles, the files that say what syncs in each aircraft.
-2. [Wider release](../notes/projects/wider-release.md): the one for every pilot, after what the preview teaches us.
+The first version was finished on 2026-11-29, and new releases have come out since. The people who write aircraft profiles, the files that say what syncs in each aircraft, are getting Dual Input first (user, 2026-12-25). The [wider release](../notes/projects/wider-release.md), for every pilot, comes after what they teach us.
 
 [How do we plan bigger work?](../notes/decisions/how-do-we-plan-bigger-work.md) says how something gets from an idea to working code.
 
