@@ -12,7 +12,7 @@ What Dual Input is for, who it's for, what we left out of the first version and 
 
 The user went through the ideas on 2026-12-25. The 18 they kept are items for later, and what they dropped is an item too, with why, and so are the 13 that were turned down before. The small questions the old scope left open went into the notes they belong to, rather than items of their own (user, 2026-12-25).
 
-Working in stages ended the same day. [How do we plan bigger work?](../decisions/how-do-we-plan-bigger-work.md) says what took its place, and Dual Input's `AGENTS.md` says it too. What the build plan still had open is a project, [the wider release](../projects/wider-release.md).
+Working in stages ended the same day. [How do we plan bigger work?](../decisions/how-do-we-plan-bigger-work.md) says what took its place, and Dual Input's `AGENTS.md` says it too.
 
 The six pages in `record/areas/product/` are gone, and only its plan is left. The comments in the code that named them, or a stage of the build plan, keep their reasons and lose their links. Eleven of the docs' pages and the glossary name the notes as their sources.
 

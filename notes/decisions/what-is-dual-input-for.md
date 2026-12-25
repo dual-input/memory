@@ -13,7 +13,7 @@ It also settles close calls. When two choices are otherwise even, we take the on
 
 Not all of them are met yet, so each says where it stands.
 
-**Nobody has to understand Dual Input to use it.** Someone who has never heard of a profile, the file that says what syncs in an aircraft, goes from installing Dual Input to flying with a friend without reading any documentation. So a screen that only makes sense after reading the docs isn't finished. Nobody new has tried this without our help yet, and the [wider release](../projects/wider-release.md) waits until someone has.
+**Nobody has to understand Dual Input to use it.** Someone who has never heard of a profile, the file that says what syncs in an aircraft, goes from installing Dual Input to flying with a friend without reading any documentation. So a screen that only makes sense after reading the docs isn't finished. Nobody new has tried this without our help yet.
 
 **A session can hold any number of people.** So no design may count on there being two pilots. We promise [a crew of 25](how-many-pilots-can-a-crew-have.md), though no more than two have [flown together in the real sim](../items/fly-with-a-crew-of-three-or-more.md). Everyone aboard is crew, since [passengers](../items/passengers-in-the-cabin.md) aren't built.
 

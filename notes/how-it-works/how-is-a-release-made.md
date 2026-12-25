@@ -46,6 +46,8 @@ Each commit's title starts with its type, as in `fix(session): …`. The biggest
 
 So a commit with the wrong type gives the wrong version, or no release at all.
 
+**Versions stay below 1.0.0 for now,** since from 1.0.0 on [the profile format is frozen](what-is-a-level-of-the-profile-format.md), and the people who write profiles are still asking for changes to it (user, 2026-11-29). No commit can lead to 1.0.0 by itself, so the release tools need a way to make it first (`nextVersion` in `tools/lib/changes.ts`).
+
 When a pull request is squashed, its title and description become the commit's. That's another setting of our repository (user, 2026-11-21). So a `BREAKING CHANGE:` line in a pull request's description counts, and Claude reads the description when it drafts the notes.
 
 ## After the merge
