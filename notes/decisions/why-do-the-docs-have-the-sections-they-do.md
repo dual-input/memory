@@ -62,4 +62,4 @@ Every page uses the names our apps use, and a page for developers gives the code
 | the Windows helper | the core helper |
 | the tray app | the desktop app |
 
-A pilot only ever meets the first names, and a developer meets the second, so mixing them makes one program read as two. The glossary has both. The docs' home page still says "core", and should say the Dual Input service.
+A pilot only ever meets the first names, and a developer meets the second, so mixing them makes one program read as two. The glossary has both.

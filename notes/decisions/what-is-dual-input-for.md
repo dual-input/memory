@@ -1,7 +1,7 @@
 ---
 title: What is Dual Input for?
 about: [product]
-date: 2026-12-06
+date: 2026-12-25
 rests_on: []
 ---
 
@@ -14,8 +14,6 @@ It also settles close calls. When two choices are otherwise even, we take the on
 Not all of them are met yet, so each says where it stands.
 
 **Nobody has to understand Dual Input to use it.** Someone who has never heard of a profile, the file that says what syncs in an aircraft, goes from installing Dual Input to flying with a friend without reading any documentation. So a screen that only makes sense after reading the docs isn't finished. Nobody new has tried this without our help yet, and the [wider release](../projects/wider-release.md) waits until someone has.
-
-**Every aircraft we list has been flown gate to gate with Dual Input.** So a pilot can trust the list. This one doesn't hold today. It was made for a short list of aircraft whose profiles we'd write ourselves, and now [anyone can send in a profile](why-do-authors-submit-through-a-bot-instead-of-git.md). Someone has to approve it, but [an approval isn't a test](who-can-approve-a-change-to-a-profile.md#known-limits). What a pilot gets instead is a word beside each aircraft, from `experimental` to `flawless`, in which its author [says how well a crew can fly it](../how-it-works/what-does-a-profile-tell-pilots.md#maker-name-and-status). We haven't decided whether the aim should change to match.
 
 **A session can hold any number of people.** So no design may count on there being two pilots. We promise [a crew of 25](how-many-pilots-can-a-crew-have.md), though no more than two have [flown together in the real sim](../items/fly-with-a-crew-of-three-or-more.md). Everyone aboard is crew, since [passengers](../items/passengers-in-the-cabin.md) aren't built.
 
@@ -37,5 +35,6 @@ Today there's [one relay, in Frankfurt, at $4 a month](why-do-we-run-one-relay-i
 
 ## History
 
+- 2026-12-25: One more aim was that every aircraft we list has been flown gate to gate with Dual Input, so a pilot can trust the list. It was made for a short list of profiles of our own. Now [anyone can send one in](why-do-authors-submit-through-a-bot-instead-of-git.md), and [approving it isn't a test](who-can-approve-a-change-to-a-profile.md#known-limits), so we dropped the aim (user). What a pilot gets is a word beside each aircraft, from `experimental` to `flawless`, in which its author [says how well a crew can fly it](../how-it-works/what-does-a-profile-tell-pilots.md#maker-name-and-status).
 - 2026-12-06: We wrote and looked after the profiles ourselves, for a short list of aircraft, and meant to open that to everyone after the first version. That version was finished on 2026-11-29, and a week later we designed the bot that takes profiles from anyone.
 - 2026-11-20: From 2026-10-11, we aimed for relays in at least two regions, since a lossy connection to a relay far away is slow. We went down to one while Dual Input has no users.

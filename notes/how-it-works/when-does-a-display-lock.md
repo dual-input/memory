@@ -24,7 +24,7 @@ The lock runs from the button going down to it coming up, and each part of the p
 
 **It's invisible so the pilot can watch the display change.** Before Dual Input, we worked on a fork of FS Copilot, another developer's shared-cockpit app. The lock we added there once covered the display while it replayed a press, and hid just what its pilot was looking at.
 
-**It flashes because a press that does nothing looks like a broken display.** The flash ends as the pilot lets go, so it reads as their own press's doing. It has no words, since the other pilot's [figure](../../parts/figures.md) reaching for the display says who is pressing. Figures are off unless a pilot turns them on, so many pilots see only the flash. [Saying who is working a display](../items/show-who-is-working-a-display.md) is an idea nobody has decided on.
+**It flashes because a press that does nothing looks like a broken display.** The flash ends as the pilot lets go, so it reads as their own press's doing. It has no words, since the other pilot's [figure](../../parts/figures.md) reaching for the display says who is pressing. Figures are off unless a pilot turns them on, so many pilots see only the flash.
 
 **A lock never cuts a press in two:**
 
