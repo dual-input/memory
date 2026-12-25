@@ -39,7 +39,7 @@ Active pause takes a call of the sim's toolbar, from two of the sim's documents 
 
 ## What Dual Input does with them
 
-Only active pause stops the clock, so it's the pause that matters to keeping the PCs in step, and Dual Input syncs it from every pilot. A pilot who opens the pause menu doesn't stop anyone, since their sim flies on. When the pilot flying opens it, every other pilot's banner says so, with their name and "has paused", until they close it (`src/features/rate-and-pause/core/src/lib.rs`).
+Only active pause stops the clock, so it's the pause that matters to keeping the PCs in step, and Dual Input syncs it from every pilot. The pause menu isn't synced, so a pilot who opens it pauses nobody else's sim. If it's the pilot flying's, their aircraft stops, and so do the others that follow it, as the docs tell pilots. We've only measured the menu with an aircraft parked. When the pilot flying opens it, every other pilot's banner says so, with their name and "has paused", until they close it (`src/features/rate-and-pause/core/src/lib.rs`).
 
 ## Where to check
 

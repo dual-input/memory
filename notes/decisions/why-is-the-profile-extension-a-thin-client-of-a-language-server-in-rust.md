@@ -12,7 +12,7 @@ So that every language feature lives in one program, which checks and builds wit
 
 The server holds the open documents, the checks, completion, hovers, navigation, the formatter, building on save, and the [local folder](../how-it-works/what-is-the-local-folder.md) the builds go into. The extension holds the grammar, the commands, the settings, the webviews, and the Output panel ([how is the profile extension built?](../how-it-works/how-is-the-profile-extension-built.md)).
 
-- **Another editor needs little.** A client of its own and its own highlighting would be all it takes, since the Language Server Protocol is how most editors talk to a program that knows a language. Whether the Dual Input IDE builds on Zed waits on [what a Zed extension can do](../findings/what-can-a-zed-extension-do.md).
+- **Another editor needs little.** A client of its own and its own highlighting would be all it takes, since the Language Server Protocol is how most editors talk to a program that knows a language. We've looked at [what a Zed extension can do](../findings/what-can-a-zed-extension-do.md), and plan no client for it.
 - **The editor checks what CI checks.** The server is the profile builder, so it checks with the profile engine, and builds through the same `build` as `dualinput-profile-builder build` and the profiles' CI ([how does the builder build a bundle?](../how-it-works/how-does-the-builder-build-a-bundle.md)). A save writes the bytes CI would build from the same files. An error the editor shows is one a load would refuse ([what fails a profile's load?](../how-it-works/what-fails-a-profiles-load.md)).
 
 ## TypeScript's language service runs inside the server
@@ -21,7 +21,7 @@ Completion, signature help, and hovers inside a script come from TypeScript 6.0.
 
 - **Every language feature lives in one program**, rather than split between Rust and the extension's TypeScript.
 - **TypeScript ships once in the `.vsix`**, inside the builder, which the extension carries anyway ([why does the builder run TypeScript 6.0.3 inside QuickJS-ng?](why-does-the-builder-run-typescript-6-inside-quickjs-ng.md)).
-- **The Dual Input IDE**, the authoring tool we plan after v1, could use the server as it is.
+- **The Dual Input IDE**, the authoring app we still planned then, could have used the server as it is. We've since [dropped it](../items/an-authoring-app-of-our-own.md).
 
 What it cost is speed. A request inside a script takes about 40ms in QuickJS-ng, where Node took about 3ms. The budget is 100ms at p95, and the server met it ([how fast does the language server answer inside a script?](../findings/how-fast-does-the-language-server-answer-inside-a-script.md)). So that no request also waits behind a check or a build, the server holds TypeScript in two runtimes ([how does the language server run TypeScript?](../how-it-works/how-does-the-language-server-run-typescript.md)).
 

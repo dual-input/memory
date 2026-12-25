@@ -8,7 +8,7 @@ seen_on: [Zed's docs, 2026-11-22]
 
 A Zed extension can bring a language, with its grammar and a language server, but Zed's docs describe no way for it to add a panel, a status bar item, a webview, or a command of its own. Zed is a code editor, and this is what its docs said on 2026-11-22. So a Zed client of the profile extension's [language server](../../parts/profile-extension/language-server.md) would get completion, checks, navigation, and formatting from the same server VS Code runs. It wouldn't get the Dual Input panel, the Sync log, the Testing panel, the status of a build, or the extension's own commands, such as Build now.
 
-We looked because the user weighs Zed as a base for the Dual Input IDE. That's the authoring tool we planned before the extension, an idea for after v1. Whether it builds on Zed is [an open question](../items/does-the-dual-input-ide-build-on-zed.md).
+We looked because the user weighed Zed as a base for the Dual Input IDE, an authoring app of our own, and that would have settled whether the extension gets a client for Zed too. Both were [dropped](../items/does-the-dual-input-ide-build-on-zed.md) on 2026-12-25.
 
 ## What the docs say
 

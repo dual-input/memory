@@ -55,7 +55,7 @@ The pilot who took control hears a cue, and their banner says "You have control"
 ## Known limits
 
 - **Typing the key into one of the sim's own text boxes takes control** if it's bound alone, since the sim's window is in front. A combination avoids it, though one with [Ctrl+Alt may not on some keyboard layouts](how-does-the-helper-read-a-bound-key-or-button.md#a-key).
-- **A key the sim also uses does both.** Dual Input can't read the sim's own bindings, so the Settings tab asks the pilot to keep the key unbound there. Reading them and warning about a clash is an idea we haven't built.
+- **A key the sim also uses does both.** Dual Input can't read the sim's own bindings, so the Settings tab asks the pilot to keep the key unbound there. Reading them and warning about a clash is [an idea we haven't built](../items/warn-when-the-take-control-key-is-bound-in-the-sim.md).
 - **A jittery lever can jump as control passes.** The new pilot's levers stay where they were until their hardware moves, and an axis that sends values with nobody touching it counts as moving. A dead zone set in the sim should stop that. Whether pilots need more, we don't know yet.
 
 ## Where to check

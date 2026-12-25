@@ -12,5 +12,3 @@ This project brings that to the profile extension, the VS Code extension authors
 It's for later, after Better figures.
 
 It's done when an author can place an aircraft's seats from the extension, without our repository, and the docs explain how. The docs have no page on seats until then, and What's in a profile tells authors the feature is still being built, so that line changes too.
-
-The plan has it as stage 29 in `record/areas/build/plan.md`.

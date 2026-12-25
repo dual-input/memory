@@ -45,6 +45,8 @@ Taking control lets the aircraft go and unlocks the displays, and the warning go
 
 **Anyone can take control**, so that a pilot who can't get the connection back can finish the flight.
 
+**The flight doesn't pause.** A pause wouldn't help a pilot whose sim restarted, since they come back to a fresh cockpit either way, and it doesn't suit a flight on an online network such as VATSIM.
+
 **The displays lock** so that their pages stay as they were. The replay repeats the presses the pilot missed, and each has to land on the page it was made on. FS Copilot, another shared-cockpit add-on, locks them in a long outage too.
 
 **The warning is one line** because it can't be explained in one: the old pilot flying may still be in the air, and will jump to this aircraft when they're back. The docs lay that out, and the pilot decides. It shows before the press, since afterwards there's nothing left to decide.

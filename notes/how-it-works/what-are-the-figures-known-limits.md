@@ -14,6 +14,7 @@ Most of all, the figures don't look or move well enough yet, so they're off unle
 - **In flight they shake forward and back by centimeters** on the PC of the pilot flying, unless the sim's frame rate is locked. [The figures shake in flight unless the frame rate is locked](../items/the-figures-shake-in-flight.md).
 - **The head turns with no slow start,** most of a turn in about a third of a second, since it closes a share of the gap each frame from the first. The same item may soften it.
 - **A reach for a control looks janky.** The arm is a straight stick from shoulder to hand that changes length, with no elbow. [Reaches for the controls look janky](../items/reaches-for-the-controls-look-janky.md).
+- **The feet don't move with the pedals.** A seated figure's feet stay where the profile puts them, though an aircraft such as the Baron 58P moves its pedals. We left it out because a leg that stretches to a pedal looks uncanny, where an arm that stretches looks playful, and because an author can place a seat's feet, but not the path of a foot on a pedal.
 - **The figure has no eyes,** only a nose to show where it looks. [The figure's model needs work](../items/the-figures-model-needs-work.md).
 
 ## A pilot's own figure

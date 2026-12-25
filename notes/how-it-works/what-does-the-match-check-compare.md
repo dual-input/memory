@@ -25,10 +25,12 @@ An error says that something will likely go wrong, and a warning that it might. 
 
 **The aircraft itself isn't on the list.** A pilot who loads another aircraft, or another variant of it, is [out of the flight](when-is-a-pilot-in-the-flight.md), so there's nothing to compare.
 
-Two more things are left out:
+Four more things are left out:
 
 - **AI traffic.** A pilot whose sim shows other traffic than the one sharing it sees that [in the Traffic tab](../decisions/what-do-the-traffic-and-atc-audio-tabs-show.md).
 - **Other add-ons that replace Dual Input's files.** Nothing searches for them.
+- **Add-ons inside the aircraft.** The Baron 58P, for example, picks its GPS unit by whether the pilot has a license for TDS's GTNxi (documented in its manual, bksq-aircraft-baronpro 0.1.1, "TDS GTNxi 750 Integration"). So two pilots can pass the check with different units, and have to ask each other. A package's manifest names what it depends on, but not an optional add-on like this, so there's nothing to compare. A profile could name the packages that matter, which nobody has designed.
+- **Scenery.** Whether to compare it was left open. Where two pilots' sceneries put the ground at different heights, the aircraft can float or sink on one PC, so the docs [recommend the same scenery](https://docs.dualinput.app/pilots).
 
 ## How it works
 
@@ -37,7 +39,7 @@ Each pilot's core, the Dual Input program on their PC, sends the crew only its o
 - **Only pilots in the flight are compared,** and an item only once two of them have a value for it.
 - **A value that isn't known yet isn't sent,** such as while the core is still looking for the aircraft's package. So nothing shows over it.
 - **It isn't only for preflight.** It runs as long as the session does, so it compares a pilot who joins late too, and compares again when someone reloads the aircraft.
-- **Nothing in Dual Input acts on what it finds.** The apps show it, and the crew decides.
+- **Nothing in Dual Input acts on what it finds.** The apps show it, and the crew decides. An update that only fixes textures changes the aircraft's version without touching anything Dual Input syncs, and making a pilot spend 10 minutes installing it first would only get in the way.
 
 ## The aircraft's copies
 

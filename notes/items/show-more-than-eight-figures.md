@@ -14,4 +14,4 @@ The limit is memory, not frame rate. Dual Input hands all the figures to its mod
 - **For a crew of 25,** a few more blocks would do, with the figures spread over them.
 - **For a full cabin,** 200 figures would need about 120 KB that way. Passengers mostly sit still, so they could send and store much less than a pilot's full pose. To draw them for less too, they could be updated less often, a few at a time, with a lighter model whose seated version leaves out the legs that a seat hides. A seat map would say who sits where, and anyone with no seat would show as a head (user, 2026-10-05).
 
-The network needs an answer of its own for a full cabin. Every pilot's PC connects to every other's, which works for 25 and wouldn't for 200. The old record has an idea for it: passengers only receive, from one of the crew's PCs or passed along from one passenger to the next (`record/areas/product/ideas.md`, "Join modes").
+A full cabin also needs another kind of network, since every pilot's PC connects to every other's, which works for 25 and wouldn't for 200. [Passengers in the cabin](passengers-in-the-cabin.md) has the idea for that, and what else riding along takes.

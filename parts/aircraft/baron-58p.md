@@ -39,6 +39,7 @@ Dual Input's [flight model](../flight-model.md) was built and measured in the 58
 - [Can a write play a button's press and click?](../../notes/findings/can-a-write-play-a-buttons-press-and-click.md) Its weather radar's range buttons, which only `H:` events reach, did.
 - [What moves the 58P's landing gear?](../../notes/findings/what-moves-the-58ps-landing-gear.md) The sim's own templates, which Dual Input's copy of the model doesn't read.
 - [What do the 58P's gauges keep to themselves?](../../notes/findings/what-do-the-58ps-gauges-keep-to-themselves.md) The ADF's, altitude selector's, and radar's settings, and the events that change them.
+- [What do the 58P's gauges cost the sim?](../../notes/findings/what-do-the-58ps-gauges-cost-the-sim.md) The weather radar alone runs more JavaScript than all its other gauges together.
 - [How long does loading a profile take?](../../notes/findings/how-long-does-loading-a-profile-take.md) The 58P's takes about a millisecond.
 
 The tests use a copy of the profile, `tools/test-profiles/aircraft/bksq-baronpro.yaml`. [About aircraft](../aircraft.md) lists the other aircraft.

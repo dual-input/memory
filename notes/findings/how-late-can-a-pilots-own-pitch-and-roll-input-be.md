@@ -11,7 +11,7 @@ About 150ms, in the Black Square [Baron 58P](../../parts/aircraft/baron-58p.md) 
 
 ## Why it was asked
 
-Two pilots flying with their inputs mixed, as in a real cockpit, is an idea Dual Input hasn't built. The pilot not flying would move their own yoke, their input would travel to the flying PC, be mixed there with the pilot flying's, and the aircraft's answer would travel back to them. So they'd see the result of their own input late by the trip both ways, plus the time a following PC [draws the aircraft behind](../decisions/why-does-a-following-aircraft-trail-by-400ms-and-ease-over-3s.md), 400ms today.
+Two pilots flying with their inputs mixed, as in a real cockpit, was [an idea we've since dropped](../items/mix-both-pilots-flight-controls.md). The pilot not flying would move their own yoke, their input would travel to the flying PC, be mixed there with the pilot flying's, and the aircraft's answer would travel back to them. So they'd see the result of their own input late by the trip both ways, plus the time a following PC [draws the aircraft behind](../decisions/why-does-a-following-aircraft-trail-by-400ms-and-ease-over-3s.md), 400ms today.
 
 ## How it was measured
 

@@ -9,7 +9,7 @@ code: [src/features/traffic/core/src/host.rs]
 
 Mostly those of GSX, an add-on that runs an airport's ground services, on a PC that has it: signs at the gates, tugs, and other vehicles. The sim adds a few of its own, above all the tugs that push aircraft back.
 
-A program can ask the sim for all ground objects around the pilot, up to 200km away. That covers vehicles, but also things that never move, such as signs. Dual Input asks because it shares one pilot's [traffic](../../parts/traffic.md) with the others, and a tug belongs to the aircraft it pushes. [Which of a sim's traffic is shared?](../decisions/which-of-a-sims-traffic-is-shared.md) says what it does with the answer.
+A program can ask the sim for all ground objects around the pilot, up to 200km away. That covers vehicles, but also things that never move, such as signs. It doesn't cover jetways, which the sim lists as objects of another kind, `StaticObject`: two stood within 300m of us at Sarajevo on 2026-10-02 (`experiments/areas/avatars/results/p01-avatar-2026-10-02-21-05-51.txt`). Dual Input asks because it shares one pilot's [traffic](../../parts/traffic.md) with the others, and a tug belongs to the aircraft it pushes. [Which of a sim's traffic is shared?](../decisions/which-of-a-sims-traffic-is-shared.md) says what it does with the answer.
 
 ## At London Heathrow
 

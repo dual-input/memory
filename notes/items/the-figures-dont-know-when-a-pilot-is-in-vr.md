@@ -16,7 +16,7 @@ Our first design for the hands said a click in VR brings no hand, but nothing ca
 
 **To answer, with a headset in the sim:**
 
-- What tells a program that the sim is in VR, from SimConnect or from inside the sim.
+- What tells a program that the sim is in VR, from SimConnect or from inside the sim. ChasePlane, a camera add-on, reads `globalVars.vrMode` in [the toolbar's page](../findings/how-does-an-add-on-get-a-script-into-the-toolbars-page.md), which is a place to start.
 - Where the cursor's place and the camera read when the pilot clicks a switch in VR. If the line from them lands on the switch, VR may need nothing more than the check; if not, a click in VR should bring no hand.
 
 A control moved by hardware or a key doesn't depend on the cursor, so in VR it should still bring the hand to the spot the profile gives ([How does a profile place the figures?](../how-it-works/how-does-a-profile-place-the-figures.md#where-a-control-is), and [When does a change without a click bring the hand?](../how-it-works/when-does-a-change-without-a-click-bring-the-hand.md)). That needs checking in VR too.

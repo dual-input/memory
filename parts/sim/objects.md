@@ -15,7 +15,7 @@ Objects are the things in the sim's world that a program can add and move while 
 4. **It moves it** by writing the object's position and attitude, the same `A:PLANE` [variables](variables.md) an aircraft has.
 5. **It changes how it looks** by writing variables of the object's own, which its model reads. Those are [`Z:` variables](../../notes/findings/what-is-a-z-variable.md).
 
-An object goes when the program removes it, or when the connection that created it closes.
+An object goes when the program removes it, or when the connection that created it closes. A program can remove only [the objects it created itself](https://docs.flightsimulator.com/msfs2024/retail/programming-apis/simconnect/api-reference/ai-object/simconnect_airemoveobject/).
 
 The sim has objects of its own too. It keeps an invisible one at each [seat](seats.md), and the pilot's own character is one, the [avatar](avatar.md).
 

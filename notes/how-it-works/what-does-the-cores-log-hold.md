@@ -15,7 +15,7 @@ A log line is neither one of the loop's outputs nor part of the outputs' hash th
 
 ## What each unit logs
 
-At info, each unit logs every decision a pilot can notice, with why: control passing, a value applied or refused, a link lost, each step of a catch-up. When a pilot reports a problem, the run's `log.txt` is the first thing we ask for, and the recording only when the log isn't enough ([why the pilot sends it by hand](../decisions/why-does-a-pilot-send-a-bug-report-by-hand.md)), so the log has to tell the story alone.
+At info, each unit logs every decision a pilot can notice, with why: control passing, a control that couldn't be set, a link lost, each step of a catch-up. A switch that synced as it should gets no line. When a pilot reports a problem, the run's `log.txt` is the first thing we ask for, and the recording only when the log isn't enough ([why the pilot sends it by hand](../decisions/why-does-a-pilot-send-a-bug-report-by-hand.md)), so the log has to tell the story alone.
 
 ## The level
 

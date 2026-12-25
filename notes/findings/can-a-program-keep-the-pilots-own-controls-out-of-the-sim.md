@@ -11,7 +11,7 @@ Yes, for controls bound in the sim's own settings. A program connected through S
 
 Two things get past it. An aircraft whose own code masks at the same priority, such as A2A's PA-24, is ahead unless the program got there first, which is [how a program gets its mask ahead of an aircraft's](how-does-a-program-get-its-mask-ahead-of-an-aircrafts.md). And a lever driven by a tool such as SPAD.neXt, which sets the aircraft's input event itself and fires no key event, [isn't held back at all](does-masking-hold-back-a-lever-spad-next-drives.md).
 
-Dual Input masks nothing yet. These tests were for two ideas not built: a pilot taking over gently from another's controls when control passes, and two pilots flying with their inputs mixed.
+Dual Input masks nothing yet. These tests were for two ideas: [picking up the levers as control passes](../items/pick-up-the-levers-as-control-passes.md), which isn't built, and [mixing both pilots' flight controls](../items/mix-both-pilots-flight-controls.md), which we dropped.
 
 ## What a mask held back
 

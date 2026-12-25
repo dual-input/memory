@@ -46,6 +46,8 @@ A channel is a `Channel<M>` constant made with `Channel::new` (`src/engines/mess
 
 QUIC keeps no order between two streams, only within one. So a message that has to apply in the cockpit's order is a kind of message on the cockpit stream, not a channel of its own ([how the stream keeps order](how-does-the-cockpit-stream-keep-order.md)).
 
+For anything else, two kinds of message should share a stream only if neither is hurt by waiting behind the other. We learned that in our fork of FS Copilot, another developer's shared-cockpit app: about 130 traffic identities reached a joining PC on its one reliable stream, and every cockpit update waited behind them (2026-09-08). So traffic's identities have a stream of their own here, below the cockpit's in priority.
+
 A one-off channel's message type implements the message crate's `OneOff` trait, whose `wait()` gives its key or its deadline. The heartbeat, a flight sample, a pose, and a clock each name key 0, so only one of each waits per connection. A traffic batch names its place. What the sender does with these is in [how does a core send what matters first?](how-does-a-core-send-what-matters-first.md)
 
 ## Sending and receiving

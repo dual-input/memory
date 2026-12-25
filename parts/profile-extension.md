@@ -59,7 +59,7 @@ What a profile holds, and why its format is the way it is, is under [Profiles](p
 - [Why does v1 ship a VS Code extension for writing profiles?](../notes/decisions/why-does-v1-ship-a-vs-code-extension-for-writing-profiles.md)
 - [Why doesn't the extension write entries from a click?](../notes/decisions/why-doesnt-the-extension-write-entries-from-a-click.md)
 - [Why do all cockpit panels stay connected while authoring?](../notes/decisions/why-do-all-cockpit-panels-stay-connected-while-authoring.md)
-- [What can a Zed extension do?](../notes/findings/what-can-a-zed-extension-do.md), which [whether the Dual Input IDE builds on Zed](../notes/items/does-the-dual-input-ide-build-on-zed.md) waits on.
+- [What can a Zed extension do?](../notes/findings/what-can-a-zed-extension-do.md), from when we weighed a client for that editor. It was dropped with [an authoring app of our own](../notes/items/an-authoring-app-of-our-own.md), whose place the extension took.
 
 ## Its releases
 

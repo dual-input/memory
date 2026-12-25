@@ -49,6 +49,6 @@ Two routines in Dual Input's module inside the sim do the work each frame: `Lead
 
 How the sim's [freezing](sim/freezing.md) behaves decides what `Follow` has to write. What the 58P does by itself is under [the 58P](aircraft/baron-58p.md), and its toe brakes in [how does the 58P's toe brake read a brake axis event?](../notes/findings/how-does-the-58ps-toe-brake-read-a-brake-axis-event.md)
 
-## Mixed flight controls, an idea not built
+## Mixed flight controls, an idea we dropped
 
-Two pilots flying with their inputs mixed, as in a real cockpit, would hold back each pilot's own controls by [masking](sim/simconnect/masking.md). [How late can a pilot's own pitch and roll input be?](../notes/findings/how-late-can-a-pilots-own-pitch-and-roll-input-be.md) found about 150ms flyable in the 58P, far less than a following PC's 400ms.
+Two pilots flying with their inputs mixed, as in a real cockpit, would hold back each pilot's own controls by [masking](sim/simconnect/masking.md). [How late can a pilot's own pitch and roll input be?](../notes/findings/how-late-can-a-pilots-own-pitch-and-roll-input-be.md) found about 150ms flyable in the 58P, far less than a following PC's 400ms, so [we dropped it](../notes/items/mix-both-pilots-flight-controls.md).

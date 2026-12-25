@@ -10,7 +10,7 @@ code: [src/features/rate-and-pause/core/src/time.rs, src/platform/network/src/cl
 
 Dual Input syncs the simulation rate and active pause, but not the time of day or the date. The match check compares them instead, and warns when two sims are more than 10 minutes apart or on different dates (`src/features/rate-and-pause/core/src/time.rs`), so each pilot has to set their own sim to match. We want every PC to take the pilot flying's time and date.
 
-Both were in v1's scope until 2026-10-13. They left because the time of day goes stale as a session key (`record/areas/product/plan.md`, step 3): a key holds the last value written, so a time written as preflight ends is wrong by the time a late joiner reads it.
+Both were in v1's scope until 2026-10-13. They left because the time of day goes stale as a session key: a key holds the last value written, so a time written as preflight ends is wrong by the time a late joiner reads it.
 
 Two ways around that, neither decided:
 
@@ -25,4 +25,4 @@ It's done when:
 
 - A following PC's time and date match the pilot flying's as preflight ends, after a late join, and after the pilot flying changes either.
 - The match check's time of day item is gone, or covers only what the sync can't fix.
-- The pilots' docs (`docs/pilots/what-syncs.mdx`) and the scope (`record/areas/product/03-v1-scope.md`, "Time, date, sim rate, and pause") say they sync.
+- The pilots' docs (`docs/pilots/what-syncs.mdx`) say they sync.

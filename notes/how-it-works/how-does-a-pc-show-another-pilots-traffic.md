@@ -85,7 +85,7 @@ A folder without a `manifest.json` isn't listed. So a pack that's streamed from 
 ## Known limits
 
 - **Copies can float or sink.** The sim doesn't hold a frozen aircraft to the ground, so it sits at the height it had in the sharing pilot's sim. Where the two pilots have different scenery, that can be above or below the ground.
-- **A pilot's own AI traffic stays.** Dual Input hides nobody's traffic. It only counts it, and asks the pilot to turn it off.
+- **A pilot's own AI traffic stays.** Dual Input hides nobody's traffic. It only counts it, and asks the pilot to turn it off. It couldn't remove it: SimConnect, the sim's interface for outside programs, lets a program remove only [the objects it created itself](https://docs.flightsimulator.com/msfs2024/retail/programming-apis/simconnect/api-reference/ai-object/simconnect_airemoveobject/). And if it only hid it, ATC would talk to aircraft the pilot can't see.
 - **Spoilers stay in.** They aren't among what's read from the original, so a copy lands without them.
 - **Flaps may be out less far than the original's.** The airliners of FSLTL, a traffic pack, work out their own flaps, partly from the vertical speed and the spoilers, which a copy isn't given ([the finding](../findings/what-do-an-ai-aircrafts-lights-and-flaps-read.md#flaps)).
 - **Most ground vehicles are missing.** Only the sim's own pushback tugs are shared. The vehicles of GSX, an add-on for ground services, show only in the sim that runs it, and an aircraft pushed back by a tug that isn't shared rolls back by itself on the others' screens ([which traffic is shared](../decisions/which-of-a-sims-traffic-is-shared.md)).

@@ -25,7 +25,7 @@ Several ideas reach a point where changing an aircraft's own files would solve t
 
 Shipping a developer's file, changed or not, was never an option, since it redistributes their work.
 
-We chose plugins because the change happens only on the pilot's PC, to a product they bought, and stays in the plugin, so removing the plugin removes it. Dual Input's own features hold the pilots' figures through our own WASM module instead, our code that runs inside the sim. Whether that module holds a Dual Input object, such as a button on a window, still enough is unverified.
+We chose plugins because the change happens only on the pilot's PC, to a product they bought, and stays in the plugin, so removing the plugin removes it. Dual Input's own features hold the pilots' figures through our own WASM module instead, our code that runs inside the sim. What that module holds [still shakes by centimeters in flight](../findings/what-holds-an-object-still-in-a-moving-aircraft.md#uneven-frames-make-it-shake) unless every frame takes the same time.
 
 ## What it commits us to
 

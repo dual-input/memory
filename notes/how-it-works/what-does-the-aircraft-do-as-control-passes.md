@@ -43,7 +43,7 @@ In the first flight between two real pilots on two PCs, on 2026-11-11 and 12, co
 
 A raised rate moves the aircraft that many times faster than its velocity says. So `Follow` multiplies the velocity by the rate as it carries the aircraft's own motion. At a simulation rate of 2, the old pilot flying's aircraft carried on at about the speed it flew, neither half nor double: 130.8 m/s before the handover and 123.3 m/s in `Follow`'s first 400ms in one session, and 133.3 m/s and 123.8 m/s in the other.
 
-After that, `Follow` carries through a gap along the line between samples, which keeps whatever rate the samples were flown at.
+After that, `Follow` carries through a gap along the line between samples, which keeps whatever rate the samples were flown at. Nobody has measured how closely a following aircraft keeps up over a longer stretch at a raised rate. Flying one at a rate of 4 would show it.
 
 ## What else happens as control passes
 

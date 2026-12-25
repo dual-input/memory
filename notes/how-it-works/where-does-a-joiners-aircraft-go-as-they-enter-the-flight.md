@@ -46,6 +46,7 @@ It moves a seated pilot's avatar too, since that avatar, parked in the aircraft,
 
 ## Not known yet
 
+- What a very long move does to the joiner's sim. A pilot who loads on another continent, without Join, is still moved in one frame, and the sim then has all the scenery there to load, which could stall it or fill its video memory (unverified). The longest move we've made in the sim, [50km](../findings/how-closely-does-a-following-58p-keep-to-the-flying-aircraft.md), didn't stall it. Moving a parked aircraft to an airport on another continent would settle it.
 - Whether `Follow` places the aircraft late after the pilot loads a second flight. In two sessions on 2026-11-11, before this way of starting, the aircraft read 180m and 202m from the pilot flying's, about 1.5 seconds of flight where the delay accounts for 0.4. The script read the two aircraft up to 1 second apart, which may be the rest.
 - Whether moving a seated pilot's avatar leaves them as they were. Go to's starts with engines running and in the air, both seated, are meant to check it.
 

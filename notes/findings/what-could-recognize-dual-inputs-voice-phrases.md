@@ -10,7 +10,7 @@ Two free programs together look best: Silero VAD to tell when someone is speakin
 
 ## What the phrases would do
 
-Real crews hand over the aircraft by saying so. The idea is that Dual Input listens for it: the pilot flying says "You have control", another pilot answers "I have control" within 5 seconds, and control passes. We took it out of v1 on 2026-10-17, as nice to have. Today a pilot takes control [with a button or a key](../how-it-works/how-does-a-pilot-take-control.md).
+Real crews hand over the aircraft by saying so. [The idea](../items/hand-over-control-by-voice.md) is that Dual Input listens for it: the pilot flying says "You have control", another pilot answers "I have control" within 5 seconds, and control passes. We took it out of v1 on 2026-10-17, as nice to have. Today a pilot takes control [with a button or a key](../how-it-works/how-does-a-pilot-take-control.md).
 
 There are 14 phrases to know: "you have" or "I have", followed by "control", "controls", "the controls", "the flight controls", "the aircraft", or "the airplane", and also "your controls" and "my controls". What we looked for follows from how they'd be used:
 

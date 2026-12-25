@@ -14,7 +14,7 @@ Start from the tool we already have, `seats` in `tools/profile-author`, which ru
 
 To decide:
 
-- Which controls move the figure, and where they are. The extension's Dual Input panel in VS Code is the likely place.
+- Which controls move the figure, and where they are. The extension's Dual Input panel in VS Code is the likely place. We once thought of arrows on the figure itself, to drag in the sim. Telling that the cursor is on one is only arithmetic, but the click also reaches the sim, so the arrows would have to stay clear of the aircraft's controls, and nobody has looked for a way to hold a click back.
 - Whether it needs a Dual Input session. The extension's other tools that work in the sim do today, while `profile-author` runs without one.
-- What an author does when Dual Input can't read the aircraft's model, as with encrypted Marketplace aircraft and those the sim streams instead of installing.
+- What an author does when Dual Input can't read the aircraft's model, as with encrypted Marketplace aircraft and those the sim streams instead of installing. Two starts don't need the model: [the seats the sim lists](../findings/which-seats-does-the-sim-list-for-an-aircraft.md), which it does for the Phenom 300E and the A380, both encrypted in part, and where the author's camera is. Today's tool uses neither there, since it stops when it can't build the model.
 - Whether it also places controls' `location`s, the points a figure's hand reaches for, which `profile-author` has a second command for.

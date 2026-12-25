@@ -25,7 +25,7 @@ We expected the sim's binding to be held back: the 58P's input event takes every
 
 ## What it means
 
-Any plan that holds the pilot's controls back by masking covers only controls bound in the sim. That's true of both ideas masking was tested for, neither built: a pilot taking over gently when control passes, and two pilots flying with their inputs mixed. For a pilot whose levers go through SPAD.neXt, Dual Input would need another way, such as noticing a lever that moves with no key event and telling the pilot.
+Any plan that holds the pilot's controls back by masking covers only controls bound in the sim. That's true of both ideas masking was tested for: [picking up the levers as control passes](../items/pick-up-the-levers-as-control-passes.md), which isn't built, and [mixing both pilots' flight controls](../items/mix-both-pilots-flight-controls.md), which we dropped. For a pilot whose levers go through SPAD.neXt, Dual Input would need another way, such as noticing a lever that moves with no key event and telling the pilot.
 
 ## What isn't known
 

@@ -12,7 +12,7 @@ We decided this on 2026-10-07, and added starting it again after a crash on 2026
 
 ## Why so early
 
-- **To get ahead of the aircraft.** Some aircraft read the pilot's yoke and throttle through their own code before the sim does. One is A2A's PA-24. A program that takes a masking group, SimConnect's way to hear the pilot's input first and hold it back, before such an aircraft loads gets ahead of it. A program that takes one after doesn't ([what we measured](../findings/how-does-a-program-get-its-mask-ahead-of-an-aircrafts.md)). The core takes its group as soon as it connects to the sim. Nothing uses that place yet. Soft takeover and mixed flight controls, ideas we haven't built, would need it.
+- **To get ahead of the aircraft.** Some aircraft read the pilot's yoke and throttle through their own code before the sim does. One is A2A's PA-24. A program that takes a masking group, SimConnect's way to hear the pilot's input first and hold it back, before such an aircraft loads gets ahead of it. A program that takes one after doesn't ([what we measured](../findings/how-does-a-program-get-its-mask-ahead-of-an-aircrafts.md)). The core takes its group as soon as it connects to the sim. Nothing uses that place yet. [Picking up the levers as control passes](../items/pick-up-the-levers-as-control-passes.md), an idea we haven't built, would need it.
 - **To come back after a crash.** A core that crashes mid-flight stays down until something starts it again. Restarted, it brings its pilot back to the session ([how](why-does-a-crashed-core-come-back-as-a-late-joiner.md)).
 - **For a host before the sim.** A host can start a session, and a crew member can enter its code, before the sim runs.
 

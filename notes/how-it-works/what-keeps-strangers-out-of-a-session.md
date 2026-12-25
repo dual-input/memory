@@ -9,7 +9,7 @@ The invite code does. Anyone who holds it can join with no approval, so the othe
 
 ## The code is the credential
 
-A host gets the code from [the backend](../../parts/architecture/network/backend.md) and passes it on to the crew however they like. A pilot who types it in looks it up, gets the crew's endpoint IDs, and dials them. Nobody approves the join.
+A host gets the code from [the backend](../../parts/architecture/network/backend.md) and passes it on to the crew however they like. A pilot who types it in looks it up, gets the crew's endpoint IDs, and dials them. Nobody approves the join: it's a game among friends, and having the host confirm each of them would only get in the way.
 
 The code crosses the internet only inside encryption: in the backend's HTTPS, and inside QUIC's TLS 1.3 on the connection between two PCs ([how the PCs connect](how-do-the-pilots-pcs-connect.md)).
 
