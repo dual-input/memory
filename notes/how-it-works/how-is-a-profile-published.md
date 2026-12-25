@@ -13,7 +13,7 @@ A profile is the file that tells Dual Input what to sync in one aircraft. A bund
 
 The profiles have lived in [a repository of their own](../decisions/why-do-the-profiles-have-a-repository-of-their-own.md) since stage 25d, on 2026-12-06, with `aircraft/` and `modules/` at its root. Dual Input's own repository publishes nothing. Its tests, the bench, and the tools used in the sim read copies of the Baron, the C172, and the C172's modules in `tools/test-profiles/`, laid out as the profiles' repository is. Those copies change only when a test needs them, so a community fix to the live C172 can't break a test.
 
-A profile's file is named for its developer's package prefix and then its aircraft. Black Square's Baron Pro, whose package is `bksq-aircraft-baronpro`, is `aircraft/bksq-baronpro.yaml`, and the index calls it `aircraft/bksq-baronpro`.
+A profile's file is named for its developer's package prefix and then its aircraft. Black Square's Baron Pro, whose package is `bksq-aircraft-baronpro`, is `aircraft/bksq-baronpro.yaml`, and the index calls it `aircraft/bksq-baronpro`. Nothing checks the name, and a wrong one isn't refused. While there are few profiles, whoever reviews one suggests the right name (user, 2026-12-07).
 
 Authors never touch git: they [send changes](what-happens-when-an-author-submits-a-change.md) through the [profile extension](../../parts/profile-extension.md), and the docs show what they see, in [Submit your profile](https://docs.dualinput.app/profile-authors/submit-your-profile).
 

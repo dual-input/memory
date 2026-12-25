@@ -9,7 +9,7 @@ The release of Dual Input that we send to the people who write aircraft profiles
 
 It's an ordinary release, [made like any other](../how-it-works/how-is-a-release-made.md). Two things come before it:
 
-- **[The docs for profile authors](profile-authors-docs.md),** which they need to start. That project is almost done.
+- **[The docs for profile authors](profile-authors-docs.md),** which they need to start. They're done for now (user, 2026-12-25).
 - **A short flight with a friend,** to check that nothing big is broken. Small breaks get fixed in the releases after it (user, 2026-11-29). The last one in our notes was on 2026-12-05, with 0.3.0, when [quick handovers with the autopilot on](../findings/what-happens-to-the-c172s-autopilot-through-quick-handovers.md) rolled the aircraft into the water. We've left that as it is for now. No note says whether that flight counts as this check, and several releases have come out since.
 
 The [profile extension](../../parts/profile-extension.md), our add-on for writing profiles in VS Code, goes out with it. Every release since 0.2.0 has [put it on VS Code's Marketplace](../how-it-works/how-is-the-profile-extension-released.md), so nothing is left to do there. The [verified check](../items/verify-dualinput-app-for-the-marketplace-publisher.md) beside our name can't come before about May 2027, and the preview doesn't wait for it.
