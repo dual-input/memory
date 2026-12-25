@@ -3,7 +3,6 @@ name: Submitting
 also: [submit, Submit, submission, getting the profiles, Get Dual Input's profiles, profiles folder, profilesFolder, .dualinput, state.json, Your changes, Bring in, clash, conflict markers, merge, dualInput/merge, Outdated, walkthrough, Open in VS Code, Withdraw]
 date: 2026-12-24
 code: [src/apps/profile-extension/src/profiles-folder, src/apps/profile-extension/panel/src/changes.tsx, tools/profile-builder/src/serve/merge.rs, tools/profile-builder/src/serve/covers.rs, src/engines/profile-engine/src/conflict.rs]
-replaces: [record/areas/profiles/09-getting-and-submitting.md]
 ---
 
 Submitting is how the people who write aircraft profiles get the published ones onto their PC, and send a change to every pilot, without git. A profile is the file that tells Dual Input what to sync in one aircraft, and we call the people who write them authors.

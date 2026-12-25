@@ -30,7 +30,7 @@ From Dual Input 1.0, a pilot who doesn't update Dual Input keeps an older bundle
 
 ## Where it comes from
 
-We decided this between 2026-10-08 and 2026-10-12, as decision 021, together with how the profiles are published, how they're trusted, and how they're versioned:
+We decided this between 2026-10-08 and 2026-10-12, together with how the profiles are published, how they're trusted, and how they're versioned:
 
 - [Why are profiles published on GitHub Pages?](why-are-profiles-published-on-github-pages.md)
 - [Why are published profiles not signed?](why-are-published-profiles-not-signed.md)

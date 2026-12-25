@@ -8,7 +8,7 @@ code: [src/features/pointer-sync/core/src/lib.rs, src/features/pointer-sync/pane
 
 So the other pilots see it while it's made. If Dual Input waited for the release and sent the whole press at once, dragging a map would reach the other cockpits late by as long as the drag took.
 
-When a pilot presses, drags on, or holds a synced cockpit display, the button going down, each movement, and the button coming up each cross as a message of their own, and the other pilots' displays play each one as it arrives ([how it works](../how-it-works/how-does-a-press-on-a-display-reach-the-other-pilots.md)). We decided this on 2026-10-17 (decision 062 of the old record).
+When a pilot presses, drags on, or holds a synced cockpit display, the button going down, each movement, and the button coming up each cross as a message of their own, and the other pilots' displays play each one as it arrives ([how it works](../how-it-works/how-does-a-press-on-a-display-reach-the-other-pilots.md)). We decided this on 2026-10-17.
 
 ## What else it gives
 

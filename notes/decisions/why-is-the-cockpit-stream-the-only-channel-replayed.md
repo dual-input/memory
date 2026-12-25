@@ -9,7 +9,7 @@ Because everything else that must arrive is state, and a state's newest value is
 
 Why the cockpit stream itself is replayed, rather than its values copied across, is [why is a cut link replayed?](why-is-a-cut-link-replayed.md). How the replay runs is [how does a replay after a cut link work?](../how-it-works/how-does-a-replay-after-a-cut-link-work.md)
 
-We decided this on 2026-10-11, in the first channel design, numbered decision 035.
+We decided this on 2026-10-11, in the first channel design.
 
 ## What a new connection sends
 

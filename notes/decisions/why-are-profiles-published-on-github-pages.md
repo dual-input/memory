@@ -33,4 +33,4 @@ At most 1 GB, which is about 2,000 bundles of a made-up 500 KB. Ours will be lar
 
 That still leaves years. Nothing expires a bundle yet. Only an old pin needs an old bundle, so expiring the ones nothing can pin any more waits until the site nears 1 GB.
 
-Pages was decided as part of decision 021: [why do profiles reach pilots apart from Dual Input's releases?](why-do-profiles-reach-pilots-apart-from-dual-inputs-releases.md) The branch and the address were decided with the profile builder, and numbered with it as decision 065: [why doesn't the core build bundles?](why-doesnt-the-core-build-bundles.md)
+Pages was decided together with [why profiles reach pilots apart from Dual Input's releases](why-do-profiles-reach-pilots-apart-from-dual-inputs-releases.md), and the branch and the address with the profile builder, in [why the core doesn't build bundles](why-doesnt-the-core-build-bundles.md).

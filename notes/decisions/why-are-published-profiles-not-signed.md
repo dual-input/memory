@@ -26,4 +26,4 @@ Every bundle is known by the SHA-256 hash of its bytes, a session pins one by th
 
 Signing comes back with anything a profile carries that could reach the pilot's files, and then with a key kept off GitHub.
 
-This was decided as part of decision 021: [why do profiles reach pilots apart from Dual Input's releases?](why-do-profiles-reach-pilots-apart-from-dual-inputs-releases.md)
+This was decided together with [why profiles reach pilots apart from Dual Input's releases](why-do-profiles-reach-pilots-apart-from-dual-inputs-releases.md).

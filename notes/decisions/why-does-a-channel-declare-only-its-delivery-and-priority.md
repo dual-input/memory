@@ -9,7 +9,7 @@ Because those are the only parts of a channel the network can act on. A channel 
 
 The same reasoning took the vector clocks off the heartbeat. A vector clock says which cockpit messages a PC has applied, and the heartbeat is the network's packet that each link carries once a second. The clocks now go on a one-off channel of their own, `cockpit::CLOCKS`, and the heartbeat carries only the exchange that measures how far apart the two PCs' clocks are.
 
-We settled the cockpit's order on 2026-10-14, while mapping the code, and the rest on 2026-10-16, while designing the network's units. It was numbered decision 058 on 2026-12-15.
+We settled the cockpit's order on 2026-10-14, while mapping the code, and the rest on 2026-10-16, while designing the network's units.
 
 ## Who sends and receives
 
@@ -37,5 +37,5 @@ The rest of the first channel design stands: only the cockpit stream is replayed
 
 ## History
 
-- 2026-10-16: Each channel declared who sends and receives it, and the vector clock that acknowledges cockpit messages rode the heartbeat, as decision 035 and the later decisions on lost links, vector clocks, and the table of roles had it.
-- 2026-10-14: Each channel declared whether it joins the cockpit's order, and one that did rode the cockpit stream tagged with its channel, as decision 035 of 2026-10-11 had it.
+- 2026-10-16: Each channel declared who sends and receives it, and the vector clock that acknowledges cockpit messages rode the heartbeat.
+- 2026-10-14: Each channel declared whether it joins the cockpit's order, and one that did rode the cockpit stream tagged with its channel, as we'd decided on 2026-10-11.

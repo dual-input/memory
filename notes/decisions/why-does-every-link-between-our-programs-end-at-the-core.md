@@ -12,7 +12,7 @@ A click on a notification in the banner, for one, opens the EFB onto our app by 
 
 The sim gives our pages two ways to reach each other: the CommBus, its message bus between modules, panel JavaScript, and SimConnect programs, and `L:` variables, which a flight's pages and modules can read and write, though the main menu's page can't read one. Apart from the announcements by which the sim's pages find the core and learn whether a session runs ([how](../how-it-works/how-does-a-page-in-the-sim-find-and-join-the-core.md)), the core uses them only to reach the aircraft's state. How it reaches the sim and our WASM module, the code of ours inside the sim, moves from the old record later.
 
-We decided this on 2026-10-08, as decision 008.
+We decided this on 2026-10-08.
 
 ## What it was chosen over
 
@@ -25,10 +25,10 @@ A panel's action meant for our WASM module takes a WebSocket to the core, and th
 ## The links that don't end at the core
 
 - **The desktop app's to the server it updates from.** The desktop app, the tray program that runs from the pilot's login, checks for and downloads Dual Input's releases from GitHub, through Velopack (`src/apps/desktop/src/jobs/updates.rs`).
-- **The EFB app's to the desktop app,** which decision 053 adds. The EFB app connects to a fixed port of the desktop app's on 127.0.0.1 for what the core can't carry: an update's progress, the firewall rule, and starting with Windows, since the desktop app keeps a core running only while the sim runs or a session is held, so the core may not be there (`src/apps/desktop/src/port.rs`, `src/platform/efb-shell/src/desktop-link.ts`). [Why the EFB app talks to the tray app directly](why-does-the-efb-app-talk-to-the-tray-app-directly.md) says how that link works.
+- **The EFB app's to the desktop app.** The EFB app connects to a fixed port of the desktop app's on 127.0.0.1 for what the core can't carry: an update's progress, the firewall rule, and starting with Windows, since the desktop app keeps a core running only while the sim runs or a session is held, so the core may not be there (`src/apps/desktop/src/port.rs`, `src/platform/efb-shell/src/desktop-link.ts`). [Why the EFB app talks to the tray app directly](why-does-the-efb-app-talk-to-the-tray-app-directly.md) says how that link works.
 - **The profile tools' links to the profile builder's `serve`.** The profile extension and [the MCP server](../../parts/profile-extension/mcp-server.md) each start `serve`, the profile builder's language server, and talk to it directly over the Language Server Protocol on its standard input and output (`src/apps/mcp-server/src/serve.rs`); `serve` holds the socket to the core for them ([the profile extension](../../parts/profile-extension.md)). These are an author's tools, and no pilot's flight runs them.
 
 ## History
 
-- 2026-11-01: The update link was the only one that didn't end at the core. In the apps' design, between 2026-10-25 and 2026-11-01, decision 052 made the EFB app Dual Input's one full window, where a pilot binds a key, picks a device, and changes a setting, and decision 053 gave it its link to the desktop app for the update and the firewall.
+- 2026-11-01: The update link was the only one that didn't end at the core. In the apps' design, between 2026-10-25 and 2026-11-01, the EFB app became [Dual Input's one full window](why-is-the-efb-app-dual-inputs-one-full-window.md), where a pilot binds a key, picks a device, and changes a setting, and got its link to the desktop app for the update and the firewall.
 - 2026-10-18: The update link was the watcher's, a small program beside the desktop app that started with Windows. Decision 050 gave the watcher's jobs to the desktop app.

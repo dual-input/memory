@@ -3,7 +3,6 @@ name: Sync log
 also: [SyncLog, dualInput/syncLog, dualInput.syncLog, Show Sync log, Hide playback catch-up, Clear when you press Play, keep_log, take_log, LogStep, words.ts, landed, never landed]
 date: 2026-12-23
 code: [src/apps/profile-extension/sync-log, src/apps/profile-extension/src/sync-log.ts, src/apps/profile-extension/src/sync-log-text.ts, src/apps/profile-extension/src/words.ts, tools/profile-builder/src/serve/sync_log.rs, src/engines/messages/src/sync.rs]
-replaces: [record/areas/profiles/06-the-sync-log.md]
 ---
 
 The Sync log is a live list of what Dual Input decided about each change to a control on this PC: where the change came from, what was sent or set, and whether it worked. It's a view in VS Code's bottom panel, and part of the [profile extension](../profile-extension.md), which people use to write profiles, the files that say which of an aircraft's controls to sync.

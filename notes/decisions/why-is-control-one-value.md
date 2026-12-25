@@ -10,7 +10,7 @@ So that every PC in a session names the same pilot flying, even when two pilots 
 
 Every PC compares two such values the same way: the higher generation wins, and if they're equal, the lower pilot ID does. No PC has to ask another, and no clocks are involved.
 
-We decided this on 2026-10-11 (decision 036), and on 2026-10-18 that nothing else may change who flies (decision 059).
+We decided this on 2026-10-11, and on 2026-10-18 that nothing else may change who flies.
 
 ## Two pilots taking control at once
 

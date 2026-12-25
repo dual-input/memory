@@ -8,15 +8,15 @@ code: [src/apps/core-helper/src/main.rs, src/platform/core-helper-service/src/li
 
 So that a crash in that work's native code costs the pilot only those features, and only for a few seconds, rather than their place in the session. The core, the Dual Input program on each pilot's PC, reads the pilot's keyboard, flight hardware, and mouse, and plays and captures Dual Input's sound. All of that runs in the core helper, `dualinput-core-helper.exe`, a program of its own that the core starts. When the helper crashes, the core starts it again ([how](../how-it-works/when-does-the-core-helper-run.md)). If the same code ran in the core's own process, a crash would take the core down, and the pilot out of the session until the core came back.
 
-We decided this on 2026-10-08 (decision 019).
+We decided this on 2026-10-08.
 
 ## Why the core does this work at all
 
 Each of these has to work with every Dual Input app closed, for a pilot in VR who can't see a window:
 
-- **The figure's hand** (decision 004): the core works out where the pilot clicked in the cockpit, so the other pilot's view can show the pilot's figure reaching there, and for that it reads the mouse.
+- **The figure's hand**: the core works out where the pilot clicked in the cockpit, so the other pilot's view can show the pilot's figure reaching there, and for that it reads the mouse.
 - **The take-control key** ([why the core catches it](why-does-the-core-catch-the-take-control-key.md)): the core catches the key or flight-hardware button the pilot bound to take control, each press and release, through Windows' own input, rather than mapping it through the sim.
-- **The audio** (decision 007): the core captures the ATC app's sound on one PC, plays it on the others, and plays Dual Input's own sounds, such as the cue when control passes.
+- **The audio**: the core captures the ATC app's sound on one PC, plays it on the others, and plays Dual Input's own sounds, such as the cue when control passes.
 
 For the audio, the other choice was the desktop app, Dual Input's tray program. Our fork of FS Copilot, another developer's shared-cockpit app, did it that way: its desktop program captured the ATC app and played it back. But a pilot can close our desktop app and go on flying, and ATC and the cues would stop with it. The core runs [whenever the sim does](why-does-the-core-start-with-every-sim-run.md), whether the desktop app is open or not.
 

@@ -49,4 +49,4 @@ A fix published after the new block, while the profile still uses it, is at leve
 
 A loader as strict as ours refuses what it doesn't know, since any mistake fails a profile's load ([why](../decisions/why-does-any-mistake-fail-a-profiles-load.md)). FS Copilot shows what happens without levels: its fork's new `pointer:` key "bricks profile loading on older releases" (the FS Copilot fork's plan for pointer forwarding, item 6), because an unknown key emptied the whole profile. So a core has to know which bundles it can run.
 
-We decided that a level the builder works out tells it, rather than a version each author writes, since it asks nothing of authors (decision 021). [Why does a profile carry no version?](../decisions/why-does-a-profile-carry-no-version.md) has the rest of that choice.
+We decided that a level the builder works out tells it, rather than a version each author writes, since it asks nothing of authors. [Why does a profile carry no version?](../decisions/why-does-a-profile-carry-no-version.md) has the rest of that choice.

@@ -3,7 +3,6 @@ name: Testing
 also: [test, tests, unit test, bench, test bench, scenario, stand-in, stand-in sim, stand-in core helper, fake page, stub, bench core, check.ts, bench.ts, tools/bench, tools/sim, target/bench, node --test, cargo test, in the sim, with friends, timing budget, loop under load, release-with-checks]
 date: 2026-12-24
 code: [tools/check.ts, tools/bench.ts, tools/bench/, tools/sim/, src/engines/stand-in-sim/]
-replaces: [record/areas/build/02-testing.md]
 ---
 
 Testing is how we find out whether a change to Dual Input works before a pilot gets it. Nearly all of it needs no flight simulator: it runs on any developer's PC and on GitHub, with stand-ins for the sim and for the servers.

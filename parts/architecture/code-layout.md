@@ -3,7 +3,6 @@ name: Code layout
 also: [code map, repository layout, folder structure, tier, unit, platform, engine, feature, map check, map-check, crate, package, src, tools, where a file goes, dependencies, layering, Rust, TypeScript]
 date: 2026-12-24
 code: [Cargo.toml, tools/map-check.ts, src/apps/core/src/main.rs]
-replaces: [record/areas/architecture/02-code-map.md, record/decisions/018-rust-and-typescript.md]
 ---
 
 The code layout is how Dual Input's code is sorted into folders, and which part of it may use which. Most of it is a platform, engines, and features: the services everything shares, the libraries that work on their own, and the things a pilot gets, each in a folder that can be deleted without breaking the rest.

@@ -8,7 +8,7 @@ code: [src/apps/desktop/src/jobs/keeper.rs]
 
 So that it's already running by the time anything needs it: before the aircraft loads, after a crash mid-flight, and before a host's session reaches the sim. The core is the Dual Input program that runs out of sight on each pilot's PC. The desktop app, the tray program that runs from the pilot's login, starts the core with every run of the sim, session or not, and starts it again after it crashes. No code in the sim starts it.
 
-We decided this on 2026-10-07, and added starting it again after a crash on 2026-10-08 (decision 002).
+We decided this on 2026-10-07, and added starting it again after a crash on 2026-10-08.
 
 ## Why so early
 
@@ -29,5 +29,5 @@ What the core does while no session runs is in [how a session starts and ends](.
 
 ## History
 
-- 2026-10-25: Opening the desktop app's window started a core too. Stage 11b took the open window out of what wants a core (decision 050).
+- 2026-10-25: Opening the desktop app's window started a core too. Stage 11b took the open window out of what wants a core.
 - 2026-10-18: The watcher, a separate program that started with Windows, started the core with the sim and again after an exit while the sim ran. The desktop app also started the core when the pilot opened it. Decision 050 replaced the watcher with the desktop app running from login, which also starts a core while a session is held with the sim closed.

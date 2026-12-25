@@ -3,7 +3,6 @@ name: Tray app
 also: [desktop app, dualinput-desktop.exe, desktop-shell, tray icon, watcher, installer, updater, Velopack, Setup.exe, Update.exe, install, update, uninstall, Start with Windows, firewall rule, welcome, desktop.log, usage.jsonl]
 date: 2026-12-24
 code: [src/apps/desktop, src/platform/desktop-shell]
-replaces: [record/areas/install/01-installing-and-updating.md, record/areas/install/log.md, record/decisions/015-watcher-reads-files-core-writes.md, record/decisions/028-desktop-pages-react-vite-tailwind.md, record/decisions/050-desktop-app-does-watchers-jobs.md]
 ---
 
 The tray app is the small Windows program that runs from a pilot's login as an icon in the tray, and starts the rest of Dual Input when the sim starts. It also installs, updates, and uninstalls Dual Input.
@@ -16,7 +15,7 @@ From login, it:
 - checks that Windows Firewall lets other pilots' PCs reach the core, and adds the rule for it when the pilot agrees;
 - shows, in a small window, what it takes of the PC. Everything a pilot flies with is in the [EFB app](efb-app.md) instead.
 
-The code calls it the desktop app, as the old record did: its program is `dualinput-desktop.exe`, in `src/apps/desktop`, and its window's pages are in `src/platform/desktop-shell`. Tauri, a framework for desktop programs, opens its window, and Velopack, an installer and updater other apps use too, puts each release in place.
+The code calls it the desktop app: its program is `dualinput-desktop.exe`, in `src/apps/desktop`, and its window's pages are in `src/platform/desktop-shell`. Tauri, a framework for desktop programs, opens its window, and Velopack, an installer and updater other apps use too, puts each release in place.
 
 The docs tell pilots what it does, and what they lose without it, in [What runs on your PC](https://docs.dualinput.app/pilots/what-runs-on-your-pc).
 

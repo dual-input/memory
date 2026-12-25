@@ -3,7 +3,6 @@ name: Dual Input in the sim
 also: [in-sim code, WASM module, WebAssembly module, our module, wasm-module, dualinput.wasm, sim-package, routine, routine host, routine-host, slot, client data area, Wants, Hold, Camera, Events, Lead, Follow, Figure, Traffic, DUALINPUT_, DUALINPUT_MODULE_STATUS, module_init, Update_StandAlone, cargo-msfs, panel bridge, panel module]
 date: 2026-12-24
 code: [src/sim-package/, src/platform/routine-host/, src/platform/panel-bridge/]
-replaces: [record/areas/core/03-sim-seam-and-wasm-module.md, record/decisions/017-core-writes-control-slot-every-200ms.md, record/decisions/054-each-routine-has-its-own-slot.md]
 ---
 
 Dual Input in the sim is all of our code that runs inside Microsoft Flight Simulator itself, rather than beside it. It does what a program outside the sim can't do, or can't do as well, such as moving an aircraft in step with the sim's own frames, or putting an app on the cockpit's tablet.

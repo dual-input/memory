@@ -3,7 +3,6 @@ name: Messages
 also: [message crate, messages crate, protocol, wire format, JSON, ts-rs, serde, serde_json, postcard, slot, data slot, client data area, bytemuck, Pod, generated TypeScript types, stamp.ts, message hash, schema]
 date: 2026-12-24
 code: [src/engines/messages, tools/lib/messages.ts, .cargo/config.toml]
-replaces: [record/decisions/025-messages-in-one-rust-crate.md]
 ---
 
 Messages are what Dual Input's programs send each other, such as "this switch moved", from one pilot's PC to another's. Nearly all of them are defined once, in one Rust library we call the message crate, so the program that sends one and the program that reads it can't disagree about what's in it.

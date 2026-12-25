@@ -8,7 +8,7 @@ code: [src/platform/clients/src/lib.rs, src/engines/page-client/src/page-client.
 
 Because a message is the only sign that the other end is still there: a socket can stay open long after the program behind it has gone or stopped. The core is the Dual Input program on each pilot's PC, and its clients, such as the EFB app and every cockpit panel, each hold a WebSocket to it. Each client and the core send something at least every 2s, and only the core closes a socket that has been quiet for 8s ([how it works](../how-it-works/how-does-a-client-talk-to-the-core.md#something-every-2s-and-who-closes)).
 
-We decided on the clients' message every 2s and the core's close after 8s on 2026-10-08 (decision 010), and on the core's own message and the rule that only the core closes on 2026-10-15 (decision 055).
+We decided on the clients' message every 2s and the core's close after 8s on 2026-10-08, and on the core's own message and the rule that only the core closes on 2026-10-15.
 
 ## Why a message rather than the socket's close
 

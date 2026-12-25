@@ -10,7 +10,7 @@ Because only a high-resolution waitable timer, a Windows timer a thread sleeps o
 
 These are the timers the core's loop sets: a unit of the core asks for one, and when it's due, its firing reaches the loop as an input like any other ([how an input reaches the loop](../how-it-works/how-does-an-input-reach-the-cores-loop.md)). The thread reaches Windows through the windows-sys crate. The core never calls `timeBeginPeriod`, which asks Windows for a finer tick for the whole process, since that helped tokio in only one run of four.
 
-We decided this on 2026-10-15, while designing the core's loop and edge, and it was numbered decision 066 on 2026-12-15.
+We decided this on 2026-10-15, while designing the core's loop and edge.
 
 ## How the thread works
 
@@ -23,8 +23,8 @@ A timer is due at the stamp of the input whose handler set it, plus its delay, s
 
 ## What it was chosen over
 
-**tokio's timers,** which decision 027 had given them, along with the rest of the core's waiting work. They could be a frame late, and `timeBeginPeriod(1)` didn't reliably make them finer. The rest of decision 027 stands: tokio still carries the sockets and jobs, and the timers of the work that runs on it, such as the transport's.
+**tokio's timers,** which [our choice of tokio](why-does-the-core-run-on-tokio.md) had given them, along with the rest of the core's waiting work. They could be a frame late, and `timeBeginPeriod(1)` didn't reliably make them finer. The rest of that choice stands: tokio still carries the sockets and jobs, and the timers of the work that runs on it, such as the transport's.
 
 ## History
 
-- 2026-10-15: The loop's timers ran on tokio, as all the core's waiting work did under decision 027 of 2026-10-09.
+- 2026-10-15: The loop's timers ran on tokio, as all the core's waiting work had since 2026-10-09.

@@ -55,5 +55,5 @@ React, with [our own kit of components](why-do-our-screens-draw-with-react-and-a
 
 ## History
 
-- 2026-10-25: The pages were to be built with Vite and styled with Tailwind 4, and to share no components with the EFB app (decision 028 of the old record).
+- 2026-10-25: The pages were to be built with Vite and styled with Tailwind 4, and to share no components with the EFB app.
 - 2026-10-18: Tauri was to draw only a desktop app that the pilot opened when they wanted it. The program that ran from login was to be a separate one, in plain Rust.

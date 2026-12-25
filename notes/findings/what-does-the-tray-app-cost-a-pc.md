@@ -90,7 +90,7 @@ In `experiments/areas/install/results/`:
 - `2026-11-11-desktop-app-bench.txt`: the same minute in ticks and in cycles
 - `2026-11-10-release-cases.txt`: the window, opened and closed
 
-The debug build's readings, and the CPU of 2026-11-15, were kept only in the old record's log.
+The debug build's readings, and the CPU of 2026-11-15, were kept only in [our old record's log](https://github.com/dual-input/dualinput/blob/80360104/record/areas/install/log.md).
 
 ## History
 

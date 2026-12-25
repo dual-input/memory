@@ -46,4 +46,4 @@ How the banner shows in VR, which waits for a headset.
 
 ## History
 
-- 2026-10-18: The EFB app's code opened the panel when the core said the session had something to show, and closed it once there was nothing, each opening loading the page again (decision 012 of the old record, of 2026-10-09). That's the first of the two ways above, and we moved to the second, keeping it open (decision 056 of the old record).
+- 2026-10-18: The EFB app's code opened the panel when the core said the session had something to show, and closed it once there was nothing, each opening loading the page again (from 2026-10-09). That's the first of the two ways above, and we moved to the second, keeping it open.

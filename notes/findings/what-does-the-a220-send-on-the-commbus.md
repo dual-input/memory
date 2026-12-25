@@ -89,7 +89,7 @@ This would matter to a profile. The knob's own variable takes a number of clicks
 
 ## What isn't known
 
-- **Whether a program outside the sim, or a module, can hear these channels.** A sender picks who it reaches, and we've only listened from pages. Subscribing to `A22X.L ADS Data` from each while someone turns the altimeter knob would settle it.
+- **Whether a program outside the sim, or a module, can hear these channels.** A sender picks who it reaches, and we've only listened from pages. When we read the A220's module in October 2026, it seemed to pick only pages (unverified). Subscribing to `A22X.L ADS Data` from each while someone turns the altimeter knob would settle it.
 - **Whether sending such a message to another PC's A220 would change that aircraft,** or only what its displays draw.
 - **How much it sends in flight.** Every recording we have is from the ground.
 

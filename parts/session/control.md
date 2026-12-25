@@ -3,7 +3,6 @@ name: Control
 also: [take control, take-control, pilot flying, PF, pilot monitoring, PM, flying machine, handover, who flies, control value, generation, take-control key, bound key, hold, cue]
 date: 2026-12-24
 code: [src/platform/session/src/control.rs, src/features/take-control]
-replaces: [record/areas/control/01-take-control.md, record/areas/control/log.md, record/decisions/006-core-catches-take-control-input.md, record/decisions/036-control-is-one-value.md, record/decisions/037-while-a-link-is-lost.md, record/decisions/059-control-changes-only-through-its-key.md]
 ---
 
 Control is who flies. One pilot at a time is the pilot flying, everyone else's aircraft follows theirs, and once the flight has started, any other pilot in it can take over without asking.

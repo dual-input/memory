@@ -2,7 +2,6 @@
 name: What Dual Input is for
 also: [product, aims, goals, vision, audience, users, kinds of pilots, casual, teaching, by the book, groups, non-goals, scope, v1, first version, ideas, roadmap, what's next, preview, wider release, 1.0, shared cockpit]
 date: 2026-12-25
-replaces: [record/areas/product/01-aims.md, record/areas/product/02-users.md, record/areas/product/03-v1-scope.md, record/areas/product/04-room-for-later.md, record/areas/product/ideas.md, record/areas/product/log.md, record/areas/product/plan.md]
 ---
 
 What we want Dual Input to be, who we're making it for, what it won't do, and what comes next. It lets friends fly one aircraft together in Microsoft Flight Simulator 2024, each on their own PC.

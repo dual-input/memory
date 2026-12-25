@@ -8,7 +8,7 @@ code: [src/features/traffic/core/src/lib.rs, src/features/atc-audio/core/src/lib
 
 Because some crews want one without the other. "Share my traffic" makes a pilot the traffic host, whose AI traffic everyone sees, and "Share my ATC" makes a pilot the ATC host, whose air traffic control app everyone hears. One pilot can hold both roles, or two pilots one each, and Dual Input doesn't check which.
 
-[How a pilot becomes the traffic or ATC host](../how-it-works/how-does-a-pilot-become-the-traffic-or-atc-host.md) says how each role is taken, kept, and lost. We decided this on 2026-10-31 (decision 057).
+[How a pilot becomes the traffic or ATC host](../how-it-works/how-does-a-pilot-become-the-traffic-or-atc-host.md) says how each role is taken, kept, and lost. We decided this on 2026-10-31.
 
 ## Who wants only one
 
@@ -34,4 +34,4 @@ Dual Input doesn't warn about it. A crew that wants ATC and traffic to match has
 ## History
 
 - 2026-10-31: One switch, "Share my traffic and ATC", was to take both roles together.
-- 2026-10-14: One role was to cover both traffic and ATC audio (decision 044), since a crew with two hosts looked too rare to support.
+- 2026-10-14: One role was to cover both traffic and ATC audio, since a crew with two hosts looked too rare to support.

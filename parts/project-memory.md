@@ -1,7 +1,7 @@
 ---
 name: Project memory
 also: [memory.dualinput.app, llms.txt]
-date: 2026-12-17
+date: 2026-12-25
 code: [tools/memory.ts]
 ---
 
@@ -11,4 +11,4 @@ It's in a repository of its own, [dual-input/memory](https://github.com/dual-inp
 
 While an agent works on Dual Input's code, it's shown the notes about each file it opens. Whoever changes that code fixes the notes the change made wrong, as part of the same work.
 
-It replaces `record/`, the folder of long pages in Dual Input's own repository, [a part at a time](../notes/projects/move-the-old-record.md). Until a part has moved, what we know about it is still there.
+It replaced `record/`, a folder of long pages in Dual Input's own repository, [between 2026-12-17 and 2026-12-25](../notes/projects/move-the-old-record.md). Comments in `experiments/` still name its pages. Search here for what one said, or [read it as it was](https://github.com/dual-input/dualinput/tree/80360104/record).

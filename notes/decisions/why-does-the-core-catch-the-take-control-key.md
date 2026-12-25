@@ -10,7 +10,7 @@ Because the core runs whenever the sim does, with no window of ours open, and Wi
 
 Dual Input needs the release as well as the press, because the pilot can choose to hold the key rather than press it.
 
-We decided this on 2026-10-07 (decision 006). The next day we put the code that listens in a small program beside the core, the core helper, so that a crash there doesn't take the core down ([why](why-does-the-cores-input-and-audio-work-run-in-a-helper.md)).
+We decided this on 2026-10-07. The next day we put the code that listens in a small program beside the core, the core helper, so that a crash there doesn't take the core down ([why](why-does-the-cores-input-and-audio-work-run-in-a-helper.md)).
 
 ## What we turned down
 

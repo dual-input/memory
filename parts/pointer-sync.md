@@ -3,7 +3,6 @@ name: Pointer sync
 also: [displays, synced display, gesture, press, tap, click, drag, hold, long press, display lock, locked display, unseen lock, visible lock, flash]
 date: 2026-12-24
 code: [src/features/pointer-sync]
-replaces: [record/areas/pointer-sync/01-pointer-sync.md, record/areas/pointer-sync/log.md, record/decisions/062-gestures-go-as-they-happen.md]
 ---
 
 Pointer sync is the part of Dual Input that repeats what a pilot does on a cockpit display, such as a GPS or a tablet, on the same display in every other pilot's cockpit. A press, a drag, or a hold plays there at the same spot, as it's made.

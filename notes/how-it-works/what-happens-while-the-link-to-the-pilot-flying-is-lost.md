@@ -61,7 +61,7 @@ Carrying the aircraft on is the only one of these we built:
 - **Sending the last few readings again in each packet** would help little. When one is lost, those just before and after it, each 50ms away, are already there to draw between. And the readings that came too late in our tests were [held up at the relay, not lost](../findings/how-late-do-packets-run-through-the-relay-on-a-lossy-connection.md), so copies in later packets would have come no sooner.
 - **Sending copies through the relay while the direct path is in doubt** isn't possible on one connection. iroh, the library that makes our connections, sends on [one path at a time](how-do-the-pilots-pcs-connect.md).
 
-[Why the 30 minutes](../decisions/why-is-a-cut-link-replayed.md) is with the replay. We settled all of this on 2026-10-10 and 2026-10-11 (decision 037).
+[Why the 30 minutes](../decisions/why-is-a-cut-link-replayed.md) is with the replay. We settled all of this on 2026-10-10 and 2026-10-11.
 
 ## Where to check
 

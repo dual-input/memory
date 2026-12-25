@@ -45,5 +45,5 @@ The core only sees that no menu script is connected, not which of these happened
 
 ## History
 
-- 2026-10-18: The watcher, a program of ours that started with Windows, made the copy, watched the sim's file, and made the copy again whenever its hash changed (decision 003 of the old record). We moved to one copy in our package, since the file had barely changed and a program on the pilot's PC might not read the Store edition's files (decision 051 of the old record).
+- 2026-10-18: The watcher, a program of ours that started with Windows, made the copy, watched the sim's file, and made the copy again whenever its hash changed. We moved to one copy in our package, since the file had barely changed and a program on the pilot's PC might not read the Store edition's files.
 - 2026-10-07: The core made the copy on each pilot's PC from the sim's own file, at install, at each start, and before it launched the sim, whenever the stock file's hash differed from the one the copy was made from. The core starts with the sim, so it might not be running when the copy had to be right, before the sim boots, which is when the sim reads packages.

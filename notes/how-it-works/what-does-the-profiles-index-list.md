@@ -60,7 +60,7 @@ A bundle that leaves the index keeps its file on the site, so a session pinned t
 
 While every release is at level 1, each profile lists one bundle.
 
-**Why only these:** we chose this over listing every bundle ever published (decision 065, the second group of its options). Every core fetches the index at each start, and a list of every bundle would grow with each merge. This one grows only with profiles and levels.
+**Why only these:** we chose this over listing every bundle ever published. Every core fetches the index at each start, and a list of every bundle would grow with each merge. This one grows only with profiles and levels.
 
 ## Who reads it
 

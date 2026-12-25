@@ -228,16 +228,11 @@ test("a search box finds a title by its small words, and by a half-typed one", (
   assert.deepEqual(found("zebra"), [])
 })
 
-test("the hook sends an agent from an old file to the part that replaced it, once", async () => {
+test("the hook shows an agent the notes on a file it opens, once", async () => {
   const { onFile } = await import(pathToFileURL(path.join(dir, "memory/src/hook.ts")).href)
-  mkdirSync(path.join(code, "record"), { recursive: true })
-  writeFileSync(path.join(code, "record/knobs.md"), "")
-  put("parts/knobs.md", PART.replace("name: Knobs", "name: Knobs\nreplaces: [record/knobs.md]"))
   const open = (file: string) => onFile({ session_id: path.basename(dir), tool_input: { file_path: path.join(code, file) } }, code)
-  assert.match(open("record/knobs.md"), /under Knobs: start at .*knobs\.md/)
-  assert.equal(open("record/knobs.md"), undefined)
   assert.match(open("src/knob.rs"), /- decision: Why turn the knob\? Since it turns\. \(notes\//)
-  put("parts/knobs.md", PART)
+  assert.equal(open("src/knob.rs"), undefined)
   rmSync(path.join(os.tmpdir(), "dualinput-memory", `${path.basename(dir)}.json`), { force: true })
 })
 
@@ -279,8 +274,7 @@ test("a list of notes to write, in batches", () => {
   assert.deepEqual(otherNotes(batches, batches[1]!), ["- notes/findings/one.md: a finding"])
   assert.match(writing(batches[0]!, otherNotes(batches, batches[0]!)), /Other agents are writing these in the same move[\s\S]*notes\/findings\/two\.md/)
   assert.doesNotMatch(writing(batches[0]!, []), /Other agents are writing/)
-  // A check looks both ways: whether the notes are true, and what the old pages have that they don't.
-  assert.match(checking(batches[1]!, 2), /notes\/findings\/two\.md[\s\S]*Find out whether what they say is true[\s\S]*Find what would be lost[\s\S]*reports\/2\.md[\s\S]*"Missing"/)
+  assert.match(checking(batches[1]!, 2), /notes\/findings\/two\.md[\s\S]*Find out whether what they say is true[\s\S]*reports\/2\.md/)
   assert.equal(isClaude("claude-opus-5-6"), true)
   assert.equal(isClaude("gemini-4-neon-xhigh"), false)
 })

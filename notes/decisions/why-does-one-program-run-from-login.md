@@ -8,7 +8,7 @@ code: [src/apps/desktop/src/main.rs, src/apps/desktop/src/jobs.rs, src/apps/desk
 
 Because some of Dual Input's work has to happen before the sim starts or after it closes, when nothing else of ours is running. The tray app does it, as an icon in the Windows tray. It's one program because the first design, a window and a second program beside it called the watcher, needed files and messages only to keep the two in step.
 
-We decided this on 2026-10-18 (decision 050 of the old record).
+We decided this on 2026-10-18.
 
 ## Why anything runs from login
 
@@ -23,7 +23,7 @@ It's on at first, and the pilot can turn it off. What they lose is in the docs, 
 
 A small program that was to start with Windows and do these jobs, beside a desktop app that the pilot opened when they wanted it. It was only ever a design. Splitting the work in two had a price:
 
-- **A file for each fact that crossed.** The watcher had no connection to the core. To warn only pilots who had flown lately about a waiting update, it needed the date of their last session, and the core, which knew it, might not be running. So the core was to write the date to a file (decision 015).
+- **A file for each fact that crossed.** The watcher had no connection to the core. To warn only pilots who had flown lately about a waiting update, it needed the date of their last session, and the core, which knew it, might not be running. So the core was to write the date to a file.
 - **A way of its own to ask the core to quit.**
 - **A relay for the update's state,** since the watcher would find and install updates while the apps showed them.
 
@@ -54,4 +54,4 @@ These are bare test programs ([the measurements](why-is-the-tray-app-built-with-
 ## History
 
 - 2026-10-25: An open window of the tray app also started a core and kept it running, and a running core holds back an update. Every screen that needs the core had just moved to [the EFB app](why-is-the-efb-app-dual-inputs-one-full-window.md), so the window no longer needed one.
-- 2026-10-18: The watcher was to do these jobs, and read what it needed from files the core wrote (decisions 002, 003, and 015).
+- 2026-10-18: The watcher was to do these jobs, and read what it needed from files the core wrote.

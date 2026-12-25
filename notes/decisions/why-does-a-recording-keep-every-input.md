@@ -8,7 +8,7 @@ code: [src/apps/core/src/run.rs, src/platform/recording/src/lib.rs]
 
 So that a replay runs every unit of the core and checks what every unit put out. The core is the Dual Input program on each pilot's PC, and its units are the pieces of it that each do one job, such as state sync or traffic. If any of them were left partly out of the recording, a replay would drift wherever a decision turned on an input it didn't have. So no unit is partly recorded, no input goes unrecorded, and no setting records less ([what a recording holds](../how-it-works/what-does-a-recording-hold.md)).
 
-We decided this on 2026-10-21, numbered as decision 068, and on 2026-10-23 dropped the rules that had kept a partly recorded unit's drift from spreading, since nothing is partly recorded any more.
+We decided this on 2026-10-21, and on 2026-10-23 dropped the rules that had kept a partly recorded unit's drift from spreading, since nothing is partly recorded any more.
 
 ## What it was chosen over
 
@@ -29,4 +29,4 @@ Nothing in a session reads a recording: catch-up, which brings a PC that fell be
 
 - 2026-10-23: Rules kept a partly recorded unit's drift from spreading, though nothing was partly recorded any more. The kernel now draws every unit's handles from one counter and its random IDs from one generator, with no rule beside that.
 - 2026-10-21: A recording left features' high-rate inputs out, and a unit could be marked partly recorded and a channel, sim call, core helper want, or job unrecorded. We had chosen that on 2026-10-16, judging p10's 45 MB an hour too much to upload after every flight or to keep several flights of. Stage 4's three bugs ended it, and that judgement stopped mattering once v1 uploaded nothing.
-- 2026-10-16: v1's scope offered full and minimal recording, which decision 016 listed among the settings ([why the core keeps the settings](why-does-the-core-keep-the-pilots-settings.md)), and decisions 040 and 041 had even a minimal recording keep the cockpit stream, for catch-up and for a crashed core's return.
+- 2026-10-16: v1's scope offered full and minimal recording, one of [the pilot's settings](why-does-the-core-keep-the-pilots-settings.md), and even a minimal recording was to keep the cockpit stream, for catch-up and for a crashed core's return.

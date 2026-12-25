@@ -40,7 +40,7 @@ A new push to a pull request cancels the run still going for the push before, an
 
 ## What it skips
 
-**A pull request that changes no code** runs only the first job and the last, so it's green in about a minute. A file isn't code if it's Markdown, or in `record/`, `docs/`, `experiments/`, `.claude/`, or `.agents/`. One file outside those makes the whole pull request code. The docs site's own program, `src/docs-site/`, is code, and so are the profiles in `tools/test-profiles/`.
+**A pull request that changes no code** runs only the first job and the last, so it's green in about a minute. A file isn't code if it's Markdown, or in `docs/`, `experiments/`, `.claude/`, or `.agents/`. One file outside those makes the whole pull request code. The docs site's own program, `src/docs-site/`, is code, and so are the profiles in `tools/test-profiles/`.
 
 So three mistakes in the docs show only after the merge. A docs page that doesn't build first fails in `docs.yml`, on `main`, since no job of `ci.yml` builds the site. A broken link in an `.md` file first fails in CI's run on `main`. So does a new name for the heading `expect()` in `docs/profile-authors/functions.mdx`, which the profile extension links to and a unit test looks for. A broken link in one of the site's own pages, which are `.mdx` files, fails nowhere (all from the code).
 
@@ -51,6 +51,8 @@ So three mistakes in the docs show only after the merge. A docs page that doesn'
 ## What a merge waits for
 
 "All checks passed", and nothing else. `main`'s protection on GitHub names that one job, for two reasons: GitHub counts a skipped job as passed, and when the scenarios are skipped, none of them reports under its own name. A rule that named a scenario would leave a docs-only pull request waiting forever.
+
+Everyone else's changes need a pull request. The repository's admins can push to `main` without one, which is how most of our own work goes out (user, 2026-11-20).
 
 ## How the scenarios are shared out
 

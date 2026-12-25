@@ -3,7 +3,6 @@ name: Sim connection
 also: [sim seam, sim edge, sim-edge, sim client, sim-client, sim service, sim-service, sim awareness, sim-awareness, aircraft awareness, SimConnect.dll, simconnect-types, SimCall, SimEvent, SimChanged, AircraftChanged, on_sim, cx.sim, stage, Closed, Starting, Menu, Flying, crash or close]
 date: 2026-12-24
 code: [src/engines/sim-edge/, src/engines/sim-client/, src/engines/sim-awareness/, src/engines/simconnect-types/, src/platform/sim-service/, src/apps/core/src/edges/sim.rs]
-replaces: [record/areas/core/03-sim-seam-and-wasm-module.md, record/areas/core/log.md]
 ---
 
 The sim connection is how the core, the Dual Input program on each pilot's PC, talks to Microsoft Flight Simulator. Through it the core reads the pilot's aircraft and sets its controls, and knows whether the sim is at its menu, loading, flying, or closed.
@@ -25,7 +24,7 @@ A crate is one package of Rust code. A call goes down the first three to the sim
 
 `simconnect-types` holds SimConnect's own types, generated from the sim's development kit. On the bench, where several cores run on one PC with no sim, `src/engines/stand-in-sim` takes the edge's place.
 
-The line between `sim-edge` and the rest is called the *sim seam* in the code and the old record. Everything above it runs on the core's one deciding thread, so [a recording](../recording.md) of what the sim sent replays exactly.
+The line between `sim-edge` and the rest is called the *sim seam* in the code. Everything above it runs on the core's one deciding thread, so [a recording](../recording.md) of what the sim sent replays exactly.
 
 The sim connection is part of [the core](../core.md).
 

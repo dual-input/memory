@@ -8,7 +8,7 @@ code: [src/platform/core-helper-service/src/life.rs, src/apps/core-helper/src/pi
 
 Because a crash is what we expect to go wrong in the helper, and a crashed helper exits, while a sign of life from it could only ever catch a hang of the one thread that sends it. The core helper is the program the core starts for the pilot's keys, buttons, and mouse, and for sound. It sends no sign of life, and the core never kills one for being quiet: it starts the helper again 2s after it exits, and kills one whose first message names another build ([how](../how-it-works/when-does-the-core-helper-run.md)).
 
-We decided this on 2026-10-18, in the design review after the core's design (decision 055).
+We decided this on 2026-10-18, in the design review after the core's design.
 
 ## Why a sign of life would catch nothing
 
@@ -16,7 +16,7 @@ The helper writes its messages to the core from a thread of its own (`src/apps/c
 
 ## What we turned down
 
-**A message from the helper every 2s, and a restart after 8s without one**, as decisions 010 and 019 had it. Decision 010 gives the same rule to the core's clients, the apps and pages that hold a socket to it, where it does catch what matters ([why](why-do-the-core-and-each-client-send-something-every-2s.md)). For the helper, it caught only a deadlock of our writer.
+**A message from the helper every 2s, and a restart after 8s without one**, our first rule. The core's clients still have it, the apps and pages that hold a socket to it, where it does catch what matters ([why](why-do-the-core-and-each-client-send-something-every-2s.md)). For the helper, it caught only a deadlock of our writer.
 
 ## What it costs
 

@@ -14,7 +14,7 @@ Because any page in a browser on the PC can open a WebSocket to 127.0.0.1, so wi
 
 So the core accepts `coui://html_ui` or no `Origin` at all, and refuses every other. Our two programs outside the sim connect with tokio-websockets' client, which adds no `Origin`: the desktop app, the tray program that runs from the pilot's login, from its Rust side (`src/apps/desktop/src/jobs/core.rs`), and the profile builder's `serve`, the language server behind the profile extension (`tools/profile-builder/src/serve/connection.rs`).
 
-We decided this on 2026-10-08, as decision 013, and where the check runs on 2026-10-15, as the core's WebSocket server was designed.
+We decided this on 2026-10-08, and where the check runs on 2026-10-15, as the core's WebSocket server was designed.
 
 ## How it's done
 
@@ -24,7 +24,7 @@ The core serves its clients with tokio-websockets ([why that library](why-does-t
 
 - **Any `Origin`,** as FS Copilot's app takes, another developer's shared-cockpit app, whose fork we worked on before Dual Input. Any tab on the PC can then open a socket to it.
 - **Relying on the browser** to keep its pages off 127.0.0.1. Chrome may ask the pilot first, which we never checked.
-- **Only `coui://html_ui`.** That refuses our own desktop app, whose pages sent `http://tauri.localhost`, as RFC 6455 has a browser send, and whose Rust side sends none (measured with Tauri 2 on our development machine, 2026-10-08). The desktop app's pages don't connect to the core today: since decision 052, the EFB app is Dual Input's one full window, where a pilot binds a key, picks a device, and changes a setting.
+- **Only `coui://html_ui`.** That refuses our own desktop app, whose pages sent `http://tauri.localhost`, as RFC 6455 has a browser send, and whose Rust side sends none (measured with Tauri 2 on our development machine, 2026-10-08). The desktop app's pages don't connect to the core today: the EFB app is [Dual Input's one full window](why-is-the-efb-app-dual-inputs-one-full-window.md), where a pilot binds a key, picks a device, and changes a setting.
 
 ## What it leaves out
 

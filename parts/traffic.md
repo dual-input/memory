@@ -3,7 +3,6 @@ name: Traffic
 also: [AI traffic, AI aircraft, traffic sync, shared traffic, traffic host, copy, stand-in, traffic pack, FSLTL, fsltl-traffic-base, BeyondATC, injector, tug, object-mirror, gate, playout, Traffic routine, ASO_Pushback_]
 date: 2026-12-24
 code: [src/features/traffic, src/engines/object-mirror]
-replaces: [record/areas/traffic-atc/01-traffic-and-atc.md, record/areas/traffic-atc/log.md]
 ---
 
 Traffic is the part of Dual Input that lets everyone in a session see the same AI traffic, the other aircraft around them that the sim or an add-on flies. One pilot shares the traffic in their sim, and every other pilot's sim shows a copy of each aircraft.

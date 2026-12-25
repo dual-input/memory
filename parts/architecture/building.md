@@ -3,7 +3,6 @@ name: Building
 also: [build, compile, build.ts, setup.ts, stock.ts, compile-panel.ts, figure.ts, dev.ts, new PC, setup, developer setup, dev app, install, stage, switch, release folder, Cargo, cargo-msfs, Cargo workspace, Cargo.lock, npm, lockfile, esbuild, RUSTFLAGS, crt-static, SDK, msfs-sdk.txt, bindgen, libclang, LLVM, fspackagetool, spb, stock files, stock.json, layout.json, manifest.json, target]
 date: 2026-12-24
 code: [tools/build.ts, tools/setup.ts, tools/stock.ts, tools/compile-panel.ts, tools/figure.ts, tools/lib/, Cargo.toml, msfs-sdk.txt, .cargo/config.toml, package.json]
-replaces: [record/areas/build/01-the-build.md, record/areas/build/log.md]
 ---
 
 Building turns Dual Input's code into the programs and files that run on a pilot's PC. One command, `node tools/build.ts`, does it on a developer's PC, and GitHub runs the same one for a release.

@@ -1,9 +1,6 @@
 // What Claude Code shows an agent as it opens or edits one of Dual Input's files: the notes that name
 // the file, each by its title, with the answer where the title is a question. tools/memory.ts in Dual Input's repository calls it from its hook.
 //
-// A file of the old record whose part has moved here gets a pointer to that part instead, since a
-// search for a word still lands there.
-//
 // It stays quiet so an agent keeps reading it: each file once in a session, each note once, and
 // nothing for a file no note names.
 
@@ -14,7 +11,7 @@ import path from "node:path"
 import { locate } from "./code.ts"
 import { forFile } from "./find.ts"
 import { load, ROOT } from "./load.ts"
-import { answer, list, marked, type Memory, names, type Note, text } from "./notes.ts"
+import { answer, marked, type Note } from "./notes.ts"
 
 /** The older changes to a file stay out of the list, since a busy file gathers dozens. */
 const CHANGES = 3
@@ -46,14 +43,6 @@ export function onFile(payload: Payload, project: string): string | undefined {
   seen.notes.push(...shown.map((note) => note.file))
   mkdirSync(path.dirname(kept), { recursive: true })
   writeFileSync(kept, JSON.stringify(seen))
-  const moved = replaced(memory, at.rel)
-  if (moved) {
-    return [
-      `${at.rel} is kept as it was and nobody updates it, so parts of it are out of date. What holds today is in the project memory, under ${text(moved.header["name"])}: start at ${path.join(ROOT, moved.file)}, or ask with`,
-      `  node tools/memory.ts search <words>`,
-      `  node tools/memory.ts part ${moved.name}`,
-    ].join("\n")
-  }
   if (shown.length === 0) return undefined
 
   const more = changes.length - CHANGES
@@ -62,11 +51,6 @@ export function onFile(payload: Payload, project: string): string | undefined {
     ...shown.map((note) => `- ${[`${kindOf(note)}:`, marked(note), answer(note), `(${note.file})`].filter(Boolean).join(" ")}`),
     ...(more > 0 ? [`- and ${more} older ${more === 1 ? "change" : "changes"}: node tools/memory.ts file ${at.rel}`] : []),
   ].join("\n")
-}
-
-/** The part that took the place of one of the old record's files. */
-function replaced(memory: Memory, rel: string): Note | undefined {
-  return [...memory.parts.values()].find((part) => list(part.header["replaces"]).some((entry) => names(entry, rel)))
 }
 
 /** A compacted or cleared session has lost what it was shown, so it's shown again. */

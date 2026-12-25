@@ -8,7 +8,7 @@ code: [src/apps/core/src/edges/sockets.rs, src/engines/messages/src/clients.rs, 
 
 Because the way the sim's pages find the core can't reach them. The core is the Dual Input program on each pilot's PC, and the programs that connect to it, its clients, talk to it over a WebSocket on a port Windows picks. The pages inside the sim learn that port from the core's announcements on the CommBus, the sim's message bus ([how](../how-it-works/how-does-a-page-in-the-sim-find-and-join-the-core.md)). The CommBus reaches only the sim's pages and programs connected to the sim through SimConnect. Our programs outside the sim hold no SimConnect connection, so they read the core's port from `port.json` in its data folder instead ([what's in it](../how-it-works/where-does-the-core-keep-its-files.md#the-port-file)).
 
-We decided this on 2026-10-08, and added the creation time on 2026-10-09 (decision 014).
+We decided this on 2026-10-08, and added the creation time on 2026-10-09.
 
 ## Why it names the core by its ID and its creation time
 
@@ -20,7 +20,7 @@ A fixed port could already be taken on a pilot's PC. The core takes a port Windo
 
 ## Who reads it today
 
-- **The desktop app,** which matches the ID and the creation time to find a running core, and starts one when the file names none. Since decision 052 made the EFB app Dual Input's one full window, the desktop app opens a socket only to send Quit.
+- **The desktop app,** which matches the ID and the creation time to find a running core, and starts one when the file names none. Since the EFB app became [Dual Input's one full window](why-is-the-efb-app-dual-inputs-one-full-window.md), the desktop app opens a socket only to send Quit.
 - **The profile builder's `serve`,** the language server behind the profile extension, which takes the port alone and tries again every 2s while nothing answers.
 - **[The MCP server](../../parts/profile-extension/mcp-server.md),** which lets AI tools use the profile extension's features, through a `serve` of its own.
 

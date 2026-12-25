@@ -3,7 +3,6 @@ name: Session
 also: [host, join, leave, quit, crew, crew member, member, member list, in the flight, invite code, session key, session file, role, traffic host, ATC host, pilot ID, restart count, session crate]
 date: 2026-12-24
 code: [src/platform/session]
-replaces: [record/areas/session/01-roles-and-members.md, record/areas/session/02-units.md, record/areas/session/log.md, record/decisions/022-random-uuids-as-text.md, record/decisions/023-pilot-id-and-restart-count.md, record/decisions/044-table-of-roles.md, record/decisions/060-restarted-core-rejoins-without-asking.md]
 ---
 
 A session is what a crew flies in: two or more pilots, each in their own sim, sharing one aircraft. One pilot hosts it, and the others join with its invite code.

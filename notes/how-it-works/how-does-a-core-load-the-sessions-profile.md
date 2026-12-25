@@ -39,6 +39,6 @@ A bundle's size has no cap. Our profiles carry seats, possibly hundreds on an ai
 
 The core records every input it takes, so a run can be replayed exactly. A job's result is an input, so the recording keeps the decoded profile, not just the bundle's hash. A replay runs no job: it decodes the same profile from the recording, with no file read and no fetch. That works for an unpublished bundle too, which no site holds.
 
-So a run's folder, which a pilot sends us by hand when we ask, needs no bundle's text. The old record had left open how the folder would carry a local bundle's text. Keeping the decoded profile answers that.
+So a run's folder, which a pilot sends us by hand when we ask, needs no bundle's text.
 
 We chose both, the job and the recorded result, on 2026-10-16.

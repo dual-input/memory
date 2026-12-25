@@ -44,4 +44,4 @@ A microphone setting beside this one, following Windows' default in the same way
 
 ## History
 
-- 2026-11-01: The pilot picked the device in the desktop app, the tray program, which asked the helper for the list, until decision 052 made the EFB app Dual Input's one full window, where a pilot picks a device.
+- 2026-11-01: The pilot picked the device in the desktop app, the tray program, which asked the helper for the list, until the EFB app became [Dual Input's one full window](../decisions/why-is-the-efb-app-dual-inputs-one-full-window.md), where a pilot picks a device.

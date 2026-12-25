@@ -3,7 +3,6 @@ name: CommBus
 also: [Communication API, comm bus, message bus, JS_LISTENER_COMM_BUS, RegisterCommBusListener, CommBus.js, COMM_BUS_WASM_CALLBACK, COMM_BUS_SIMCONNECT_CALLBACK, fsCommBusCall, fsCommBusRegister, SimConnect_CallCommBusEvent, SimConnect_SubscribeToCommBusEvent, callWasm, DUALINPUT_CORE_ANNOUNCE, A22X.Resync, event bus, EventBus, wt.eb.evt]
 date: 2026-12-24
 code: [src/platform/sim-service/src/announce.rs, src/engines/page-client/src/sim-env.ts, experiments/areas/commbus/]
-replaces: [record/areas/commbus/log.md, record/decisions/009-sim-pages-find-core-over-commbus.md, record/decisions/011-cockpit-panels-connect-only-in-session.md]
 ---
 
 The CommBus is a message channel built into the sim. An aircraft's own code, the sim's screens, and programs running beside the sim use it to send each other texts.

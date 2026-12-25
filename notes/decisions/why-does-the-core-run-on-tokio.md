@@ -20,7 +20,7 @@ The runtime has two worker threads, and its blocking pool at most four.
 
 What doesn't run on it is the loop, the one thread where all of the core's decisions are made ([why one loop](why-does-the-core-run-everything-on-one-loop.md)). Its handlers never wait, so they have nothing to give an async runtime. Nor do the loop's timers, which wait on a thread of their own ([why](why-do-the-cores-timers-run-on-a-thread-of-their-own.md)). Each piece on tokio pushes what it hears into the loop's queue, and carries out what the loop puts out.
 
-We decided this on 2026-10-09, while choosing Dual Input's frameworks, as decision 027.
+We decided this on 2026-10-09, while choosing Dual Input's frameworks.
 
 ## What it was chosen over
 
@@ -35,4 +35,4 @@ The record compared no other async runtime. Which WebSocket library the core ser
 
 ## History
 
-- 2026-10-15: tokio ran the loop's timers too, which then moved to a thread of their own, since tokio's sleep woke up to 16.9ms late on Windows ([why](why-do-the-cores-timers-run-on-a-thread-of-their-own.md)). And the core was to be able to listen for clients beyond the PC, off by default, until we decided not to build that ([why nothing reaches the core from beyond the PC](why-does-nothing-reach-the-core-from-beyond-the-pc.md)). Both changes are decision 066.
+- 2026-10-15: tokio ran the loop's timers too, which then moved to a thread of their own, since tokio's sleep woke up to 16.9ms late on Windows ([why](why-do-the-cores-timers-run-on-a-thread-of-their-own.md)). And the core was to be able to listen for clients beyond the PC, off by default, until we decided not to build that ([why nothing reaches the core from beyond the PC](why-does-nothing-reach-the-core-from-beyond-the-pc.md)).

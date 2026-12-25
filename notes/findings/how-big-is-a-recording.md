@@ -84,4 +84,4 @@ We didn't take it, since a recording mustn't set what a pilot feels, such as tra
 - p10: `experiments/areas/architecture/results/p10-recording-2026-10-16-13-52-24.txt`, `p10-delta-2026-10-16-13-52-24.txt`, and `p10-lean-2026-10-16-13-52-24.txt`.
 - The writer's frames: `experiments/areas/recording/results/2026-10-23-writer-size.txt` and `2026-10-23-writer-size-built.txt`.
 - Stage 3: `experiments/areas/core/results/2026-10-20-stage-3-bench.txt`.
-- The flight with friends: the recording log's entry of 2026-11-12 in the old record.
+- The flight with friends: [the recording log's entry of 2026-11-12](https://github.com/dual-input/dualinput/blob/80360104/record/areas/recording/log.md) in our old record.

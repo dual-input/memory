@@ -3,7 +3,6 @@ name: Recorder
 also: [tape, playback, Record, Stop, Play, tape deck, pretend sender, PRETEND, flight-model replay]
 date: 2026-12-03
 code: [src/platform/tape, src/apps/profile-extension/panel/src/recorder.tsx]
-replaces: [record/areas/profiles/05-the-recorder.md]
 ---
 
 The recorder records what an author does in the cockpit, and plays it back into the same cockpit as if another pilot had done it. An author is someone writing a profile, the file that says which of an aircraft's controls Dual Input syncs, and this lets them see alone, on one PC, what a crew member's changes would do.

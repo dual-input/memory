@@ -3,7 +3,6 @@ name: MCP server
 also: [mcp, Model Context Protocol, AI tools, AI agent, Claude Code, dualinput-mcp-server, dualinput-mcp-launcher, mcp-launcher, release.txt, rmcp, sync_log, check_test, instrument_paths]
 date: 2026-12-17
 code: [src/apps/mcp-server, src/apps/mcp-launcher, tools/profile-builder/src/serve/mcp.rs, src/apps/profile-extension/panel/src/mcp.tsx]
-replaces: [record/areas/profiles/08-the-mcp-server.md]
 ---
 
 The MCP server lets an AI tool, such as Claude Code, help someone write a profile, the file that says which of an aircraft's controls Dual Input syncs. It gives the AI what the author has in VS Code, such as live values from the sim, a way to try one control, and a log of what synced.

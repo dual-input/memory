@@ -48,7 +48,7 @@ The note took the place of the figures' notifications on the [banner](../../part
 
 ## "Figure", not "avatar"
 
-Anything a pilot reads says "figure" for Dual Input's people and "avatar" only for the sim's own character, so the two never share a word. The code and the old record still call ours avatars, as in `src/features/avatars`.
+Anything a pilot reads says "figure" for Dual Input's people and "avatar" only for the sim's own character, so the two never share a word. The code still calls ours avatars, as in `src/features/avatars`.
 
 ## History
 

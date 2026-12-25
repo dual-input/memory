@@ -29,4 +29,4 @@ Both CPUs are AMD's, so a recording from an Intel CPU is still untried: [does a 
 
 ## Evidence
 
-The recording log's entry of 2026-11-12 in the old record, "A friend's recording of a 47-minute flight replayed on our PC, with another CPU, and every checkpoint matched". No raw result of the replay was kept beside it.
+[The recording log's entry of 2026-11-12](https://github.com/dual-input/dualinput/blob/80360104/record/areas/recording/log.md) in our old record, "A friend's recording of a 47-minute flight replayed on our PC, with another CPU, and every checkpoint matched". No raw result of the replay was kept beside it.

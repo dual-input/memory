@@ -40,4 +40,4 @@ How pilots meet the two is in the docs: [What runs on your PC](https://docs.dual
 
 ## History
 
-- 2026-10-25: Two full apps. The tray app's window was where a pilot changed the settings, before the headset went on, and the EFB app offered none (decision 016 of the old record). Who may change a setting had already moved to any client on 2026-10-17.
+- 2026-10-25: Two full apps. The tray app's window was where a pilot changed the settings, before the headset went on, and the EFB app offered none. Who may change a setting had already moved to any client on 2026-10-17.

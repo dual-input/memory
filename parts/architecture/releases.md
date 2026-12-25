@@ -3,7 +3,6 @@ name: Releases
 also: [releasing, publish, new version, version number, release pull request, release commit, chore(release), release branch, release notes, draft release, release.ts, release.yml, release-pr.yml, dual-input-releases, vpk, Velopack, Setup.exe, nupkg, delta, releases.win.json, Marketplace, deploy, go live]
 date: 2026-12-24
 code: [.github/workflows/release-pr.yml, .github/workflows/release.yml, tools/release.ts, tools/lib/release.ts, tools/lib/changes.ts, tools/lib/notes.ts, .agents/skills/release-notes/]
-replaces: [record/areas/build/01-the-build.md]
 ---
 
 A release is a new version of Dual Input, published on GitHub, where every pilot's PC finds it and installs it by itself. One person makes it by merging one pull request, and programs of ours do the rest.

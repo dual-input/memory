@@ -39,4 +39,4 @@ The framework draws with FSComponent, which has no conditional rendering and no 
 
 ## History
 
-- 2026-11-01: Both our pages in the sim drew with the framework's FSComponent (decision 029 of the old record, of 2026-10-09). The banner was to bundle our own copy, pinned to one version, as Working Title ships its avionics, and whether the EFB app could bundle one too was left open, since no run had registered an EFB app drawn with a second copy. Our probe apps registered and drew with the EFB's `msfssdk`.
+- 2026-11-01: Both our pages in the sim drew with the framework's FSComponent (from 2026-10-09). The banner was to bundle our own copy, pinned to one version, as Working Title ships its avionics, and whether the EFB app could bundle one too was left open, since no run had registered an EFB app drawn with a second copy. Our probe apps registered and drew with the EFB's `msfssdk`.

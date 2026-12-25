@@ -102,7 +102,6 @@ rests_on: [how-long-does-an-aircraft-restore-its-switches]
 | `code` | any | The files or folders of Dual Input's code it explains, from that repository's root. An agent that opens one of them is shown this note's question and answer |
 | `name` | overview | What people call the part |
 | `also` | overview | Its other names, and the words for what's in it, which search finds it by |
-| `replaces` | overview | The files of Dual Input's old `record/` this part took the place of. An agent that opens one is sent here |
 | `evidence` | finding | `measured`, `read in files`, `documented`, or `unverified` |
 | `seen_on` | finding | The version of the sim, and of the aircraft, it was seen on |
 | `rests_on` | decision | The findings behind it, or `[]` |
@@ -128,7 +127,7 @@ Move an item on when they say so, and close it once its work has landed, since t
 
 If you contribute from outside, send the notes as a second pull request here, and link the two.
 
-For many notes at once, such as a piece of the old record, `node memory.ts write <folder>` has fresh agents write them, through Claude Code, and others check them, through Antigravity CLI.
+For many notes at once, `node memory.ts write <folder>` has fresh agents write them, through Claude Code, and others check them, through Antigravity CLI.
 How to use it is at the top of `src/write.ts`.
 
 ## Who reads the notes
@@ -139,6 +138,12 @@ Other people follow along too, technical or not: some are new to Dual Input, and
 They know what Dual Input is, since the memory's front page says it, but not its parts or its words, and should be able to follow a note from its first sentence.
 
 Everything here is public: no personal details, no home folder paths, and nothing from our private record.
+
+## The old record
+
+Before this memory, we kept what we knew in `record/`, a folder of long pages in Dual Input's repository. Its last pages went on 2026-12-25. [As a whole, it's in commit 80360104](https://github.com/dual-input/dualinput/tree/80360104/record), as it was on 2026-12-17.
+
+Some notes link to a page there, and comments in Dual Input's `experiments/` name many. Don't take a page for what holds now: search the notes for that.
 
 ## The check
 
@@ -160,4 +165,4 @@ Each deploy makes both lists from the notes, so there's nothing to update by han
 It also reads, from Dual Input's history, what each change's commits did to the code, which the Changes page shows beside the change (`browser/commits.ts`).
 And from the memory's own history, it reads what each commit did to the notes, which the Activity page lists day by day: what's new, which answers changed and what they said before, which items moved on, and what was dropped (`browser/notes-history.ts`).
 It tells a changed answer by its new line in History, and a dropped note by `dropped:` or its status, and leaves out a note that was taken back the day it was written.
-It lists a new note under its own `date`, so one moved from the old record goes under the day it's about.
+It lists a new note under its own `date`, so one written later goes under the day it's about.

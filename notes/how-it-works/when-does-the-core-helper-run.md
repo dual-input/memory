@@ -76,4 +76,4 @@ On 2026-10-22, on our development machine, on the bench with its stand-in helper
 ## History
 
 - 2026-11-25: A want the helper couldn't carry out showed a warning the service built from the unit's name, and a failure after its want went off still raised one. The trouble notification named the features whose wants were on. A helper whose input window didn't open still said `Hello`.
-- 2026-11-01: With no session, the helper ran while the desktop app bound a key or listed devices, until decision 052 moved both to the EFB app.
+- 2026-11-01: With no session, the helper ran while the desktop app bound a key or listed devices, until both moved to the EFB app.

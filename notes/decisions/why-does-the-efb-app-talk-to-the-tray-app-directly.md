@@ -48,4 +48,4 @@ No other way for the EFB app to find the tray app was weighed.
 
 ## History
 
-- 2026-10-25: No two of Dual Input's programs talked except through the core (decision 008 of the old record). Start with Windows joined the update and the firewall on this link as it was built.
+- 2026-10-25: No two of Dual Input's programs talked except through the core. Start with Windows joined the update and the firewall on this link as it was built.

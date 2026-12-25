@@ -8,7 +8,7 @@ code: [src/platform/clients/src/settings.rs]
 
 Because the core acts on them while no app is open, as for a pilot flying in VR with every window closed. The core is the Dual Input program that runs out of sight on each pilot's PC, and the apps are its clients. In flight, the core catches the take-control key or button the pilot bound, through the core helper, the program it starts for keys, buttons, and sound, and it plays the crew's ATC and Dual Input's sounds on the output device the pilot picked. The apps show Dual Input's state, send it commands, and decide nothing, so the values the core acts on live with the core, in `settings.json` in its data folder ([how they're kept](../how-it-works/how-are-the-pilots-settings-kept.md)).
 
-We decided this on 2026-10-09 (decision 016), after a walk through a session found that the core needed the pilot's settings while the desktop app, which was then where a pilot edited them, was closed.
+We decided this on 2026-10-09, after a walk through a session found that the core needed the pilot's settings while the desktop app, which was then where a pilot edited them, was closed.
 
 ## What it was chosen over
 

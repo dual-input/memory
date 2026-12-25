@@ -28,9 +28,7 @@ const HELP = `node memory.ts <command>
                               --lan to open it from other devices too, --port <port>
   build                     the browser as a website, in browser/out, for memory.dualinput.app
   write <folder>            has fresh agents write many notes at once, and others check them
-                              --model <id>, --checker <id>, --effort <level>, --no-check (src/write.ts says how)
-  missing <folder> <page>   what a page of the old record says that no note does, for one page or more
-                              --model <id>, --effort <level>`
+                              --model <id>, --checker <id>, --effort <level>, --no-check (src/write.ts says how)`
 
 export async function run(args: string[]): Promise<number> {
   const { values, positionals } = parseArgs({
@@ -142,12 +140,6 @@ export async function run(args: string[]): Promise<number> {
       if (!rest[0]) return fail("write takes a folder of your own with a list.md in it. src/write.ts says what goes in it")
       const { write } = await import("./src/write.ts")
       return write(rest[0], { model: values.model, checker: values.checker, effort: values.effort, noCheck: values["no-check"] })
-    }
-    case "missing": {
-      const [folder, ...pages] = rest
-      if (!folder || pages.length === 0) return fail("missing takes a folder of your own and the pages, as `missing <folder> record/areas/sync/log.md`")
-      const { missing } = await import("./src/write.ts")
-      return missing(folder, pages, { model: values.model, effort: values.effort })
     }
     default:
       console.log(HELP)

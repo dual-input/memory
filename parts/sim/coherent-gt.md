@@ -2,7 +2,6 @@
 name: Coherent GT
 also: [CoherentGT, browser engine, CoherentGT Debugger, the SDK's debugger, zoom, canvas, SVG, CSS, fonts, Tailwind]
 date: 2026-12-24
-replaces: [record/areas/architecture/coherent-gt.md, record/decisions/030-in-sim-code-es2017-esbuild.md, record/decisions/031-coherent-gt-check-tool.md]
 ---
 
 Coherent GT is the browser engine the sim draws its [pages](pages.md) with: its menu, its toolbar, its EFB, its in-game panels, and the instruments in every cockpit. Its user agent says Chrome 49, but what it parses, runs, and draws matches no browser, so what it does had to be measured.

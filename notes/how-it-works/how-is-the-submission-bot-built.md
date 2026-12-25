@@ -86,6 +86,7 @@ What a smaller script would save is under a tenth of a second, on pages an autho
 ## Working on it
 
 - **Its tests never touch the real services.** They run the Worker on your PC with a local database, against stand-ins for Discord and GitHub (`src/bot/test/harness.ts`).
+- **There's no second bot to try a change on.** We tried it out in our own Discord server and on the real profiles' repository, since neither had users yet (user, 2026-12-06). Once people use them, trying a change on Discord itself needs a second Discord app and a server of its own, which nobody has set up.
 - **It deploys whenever CI passes on `main`** (`.github/workflows/bot.yml`): first the pages, then the database's migrations, then the Worker, so the Worker never meets tables it doesn't know. A run that `main` has moved past deploys nothing.
 - **Its paths carry a version,** the `/v1/`, as [the backend's do](../decisions/why-is-the-backend-a-cloudflare-worker-on-d1.md#how-it-deploys). The bot is always `main`'s, while an author's extension can be older, so a request whose body changes needs a new path beside the old one.
 - **Its address is written in four places:** `routes` and `BOT_ADDRESS` in `src/bot/wrangler.jsonc`, and `BOT` in both `src/docs-site/lib/paths.ts` and the extension's `src/profiles-folder/bot.ts`. Change them together, then run `node tools/bot.ts chips`, which deploys the bot and writes the address of each picture in its messages into `src/bot/src/chips.ts`.

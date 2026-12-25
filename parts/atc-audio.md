@@ -3,7 +3,6 @@ name: ATC audio
 also: [shared ATC, Share my ATC, ATC app, ATC host, ATC volume, air traffic control, BeyondATC, SayIntentions, transmission, jitter buffer, buffer depth]
 date: 2026-12-24
 code: [src/features/atc-audio, src/engines/messages/src/atc_audio.rs]
-replaces: [record/areas/traffic-atc/01-traffic-and-atc.md, record/areas/traffic-atc/log.md, record/decisions/007-core-runs-audio.md, record/decisions/057-traffic-and-atc-are-two-roles.md]
 ---
 
 ATC audio lets a whole crew hear one pilot's air traffic control app, such as BeyondATC. That pilot shares the sound of their app, and every other pilot hears it in their own headset, a fraction of a second later.
