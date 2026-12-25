@@ -108,3 +108,6 @@ Each piece adds a line below when it lands, with its new notes and anything wort
   - [How things work](write-how-things-work.md) was planned before this memory was public. The item asks first what the section would give a reader that the memory doesn't.
   - Writing it down turned up a small fault on the live site: [links load ahead from a file that isn't there](links-in-the-docs-load-ahead-from-a-missing-file.md).
   - Opus wrote and checked these. Four small facts the check found missing went in with no check of their words.
+- **The learning course**, 2026-12-25: gone, with one new finding, [Where does each aircraft keep its controls?](../findings/where-does-each-aircraft-keep-its-controls.md) It sets five airliners and the C172 side by side, checked against the versions installed that day.
+  - Everything else that code, a skill, or a docs page rested on was in a note already.
+  - The other chapters weren't compared with the notes, since you'd said the course doesn't move. Git still has them.

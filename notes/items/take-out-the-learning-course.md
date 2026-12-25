@@ -1,14 +1,15 @@
 ---
 title: Take out the learning course
 about: [project-memory]
-date: 2026-12-17
+date: 2026-12-25
 type: upkeep
-status: later
+status: done
 project: move-the-old-record
+led_to: [where-does-each-aircraft-keep-its-controls]
 ---
 
-`record/learn/` is a course of 32 chapters on the sim and on networking, which agents wrote for the user to learn from. The user doesn't need it anymore, and nobody ever checked it in full, so it doesn't move.
+`record/learn/` was a course of 32 chapters on the sim and on networking, which agents wrote for the user to learn from. The user doesn't need it anymore, and nobody ever checked it in full, so it didn't move. Git keeps it, last [in this commit](https://github.com/dual-input/dualinput/tree/c951b9399852/record/learn).
 
-About a dozen comments in `src/` and `tools/` rest on a fact from a chapter, such as how the sim names an aircraft's path. Check each of those facts, and if no note has it yet, make it a finding. `docs/profile-authors/find-variables-and-events.mdx` lists a chapter among its sources, and [Write Coming from FS Copilot](write-coming-from-fs-copilot.md) starts from two.
+Twelve comments in the code rested on a fact from a chapter. Each was in a note already, so they keep the fact and lose the link. The `study-aircraft` skill starts from two notes in place of two chapters. One of them is new, [Where does each aircraft keep its controls?](../findings/where-does-each-aircraft-keep-its-controls.md), since no note set the aircraft side by side. We checked it against the aircraft installed that day.
 
-The `/learn` skill, the `chapter-writer` agent, and `.claude/rules/chapter-guide.md` go with it. The `study-aircraft` skill and the `fact-checker` agent stay, so take the course out of what they say.
+The course's own skill, agent, and rules had gone before this.

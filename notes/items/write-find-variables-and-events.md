@@ -52,4 +52,4 @@ The example is the ADF's entry, as on Overview's tile, with the inspector's pict
 
 - **Link to it from "Write one entry" in Your first entry,** for a reader whose aircraft doesn't have the beacon's names. "This entry works in most aircraft, so it may just work in yours too." ends there today.
 - **Advanced techniques links here already,** under "Read it from the instrument", for how to find the path. So the second section has to answer that.
-- **Give it new `sources`.** The placeholder lists a page of the old record, `record/learn/foundations/02-03-the-running-sim.md`, and [the site won't build](../decisions/why-do-the-docs-have-the-sections-they-do.md#how-a-page-keeps-up-with-the-code) once that's gone.
+- **Give it new `sources`.** The placeholder lists this item.

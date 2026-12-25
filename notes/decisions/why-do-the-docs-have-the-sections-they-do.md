@@ -50,8 +50,6 @@ Each page lists, under `sources` at its top, the code and the notes it was writt
 - **Nothing notices a page that's gone stale.** A path that still exists says nothing about whether the page is still right, so it takes whoever makes the change to look.
 - **Where a source and the code disagree,** the page says what the code does, since that's what the reader gets.
 
-As of 2026-12-25, one page still lists a page of our old record, in `record/`: Find variables and events. Point it somewhere else before `record/` goes, or the site stops building.
-
 ## What the parts are called
 
 Every page uses the names our apps use, and a page for developers gives the code's name once, beside it (user, 2026-11-22):

@@ -40,6 +40,7 @@ What a page in the sim can do with an `L:` variable:
 
 Where an aircraft keeps a control in its own `L:` variables rather than the sim's `A:` ones:
 
+- [Where does each aircraft keep its controls?](../../notes/findings/where-does-each-aircraft-keep-its-controls.md)
 - [What sets the 58P's mixture?](../../notes/findings/what-sets-the-58ps-mixture.md)
 - [What sets the A350's heading?](../../notes/findings/what-sets-the-a350s-heading.md)
 - [How fast does the A350 take commands?](../../notes/findings/how-fast-does-the-a350-take-commands.md)

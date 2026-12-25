@@ -19,6 +19,8 @@ Some take the sim's standard commands. Others run their own systems and ignore t
 | [Black Square Bonanza](aircraft/bonanza.md) | Known mostly from its files. A click on its autopilot button can turn on the flight director too. |
 | [PMDG 777](aircraft/777.md) | It [puts its fuel back](../notes/findings/can-a-program-set-the-777s-fuel-and-payload.md) from its own fuel model every frame. |
 
+[Where does each aircraft keep its controls?](../notes/findings/where-does-each-aircraft-keep-its-controls.md) sets the airliners side by side, and is where to start with a new one.
+
 The FSReborn Phenom 300E and the iniBuilds A380 were measured only for [which seats the sim lists](../notes/findings/which-seats-does-the-sim-list-for-an-aircraft.md), and have no part of their own.
 
 The 58P and the Cessna 172 have full profiles, with copies in `tools/test-profiles/aircraft/`. The others were tried with small test profiles or separate test scripts, so what we know of them covers only a few controls.

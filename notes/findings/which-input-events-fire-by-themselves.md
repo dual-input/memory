@@ -35,4 +35,4 @@ If a profile includes one by mistake, Dual Input can catch it. An entry that kee
 
 ## Where to check
 
-The A220 was measured with fsc-editor, our earlier tool for writing profiles. The finding is in that project's log, `docs/sim-vars/build/v1-log.md`, under 2026-09-04. This project's record repeats it in `record/learn/foundations/03-02-events-and-other-namespaces.md`. The PA-24's reports are in `experiments/areas/sync/results/p03-double-fire-2026-10-05-18-09-44.ndjson`.
+The A220 was measured with fsc-editor, our earlier tool for writing profiles. The finding is in that project's log, `docs/sim-vars/build/v1-log.md`, under 2026-09-04. The PA-24's reports are in `experiments/areas/sync/results/p03-double-fire-2026-10-05-18-09-44.ndjson`.
