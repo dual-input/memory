@@ -9,7 +9,7 @@ They react with the bell, 🔔, to the profile's card on Dual Input's Discord se
 
 ## What pings them
 
-- **A change goes live:** "Submission is live. Restart the sim to get it."
+- **A change goes live:** "Submission is live. Restart Dual Input to get it."
 - **The profile is taken out:** "Profile taken out. Pilots lose it the next time they start the sim."
 
 Nothing else in the post does. A new version of a submission, a comment, or a report pings no follower.

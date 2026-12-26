@@ -78,7 +78,7 @@ Each update is a small card of its own, so it stands apart from what people writ
 | When | The update says |
 | --- | --- |
 | The submitter sends a new version | "@mia added changes", with their words |
-| A submission goes live | "Submission is live. Restart the sim to get it." |
+| A submission goes live | "Submission is live. Restart Dual Input to get it." |
 | The core team takes the profile out | "Profile taken out. Pilots lose it the next time they start the sim." |
 | Someone comments on lines of the pull request on GitHub | Their GitHub name, the file, and the lines, then the lines as a colored diff and the comment |
 | Someone comments on the whole pull request, or writes a review there | Their GitHub name, "commented on GitHub" or "asked for changes on GitHub", and their words |
